@@ -51,7 +51,8 @@ svg text{font-family:Manrope,sans-serif;paint-order:stroke;stroke:#0d1c37;stroke
 .route small{display:block;color:var(--mut);font-size:13px}
 .warn{color:#ff9b84;font-size:14px;display:block}
 main{padding-bottom:40px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1px;position:relative}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1px;position:relative;align-items:flex-end}
+.tabs button{display:inline-flex;align-items:center;gap:7px}.tabs .ico{flex:none;opacity:.85}.tsep{width:1px;align-self:stretch;margin:8px 4px 6px;background:var(--line)}
 .tabs button{border-radius:12px 12px 0 0;border-bottom:0;min-height:44px}
 .tabs button[aria-selected=true]{border-color:var(--saf);color:var(--ink);font-weight:800}
 .tabs button[aria-selected=false]{color:var(--mut)}
@@ -115,7 +116,7 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.8: торговля на Шёлковом пути, 750 год</p>
+  <p>Прототип v0.8.2: торговля на Шёлковом пути, 750 год</p>
 </header>
 <div class="mapbar"><div class="wrap"><button id="maptog" aria-expanded="true">Скрыть карту ▲</button></div></div>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
@@ -669,7 +670,16 @@ function renderRoads(){
  el.innerHTML=h;
  if(pending){$('askY').onclick=()=>{const f=pending.fn;pending=null;f();render()};$('askN').onclick=()=>{pending=null;render()}}
 }
-const TABS=[['city','Город','tb-city'],['bazaar','Базар','tb-bazaar'],['inn','Караван-сарай','tb-inn'],['lend','Ростовщик','tb-lend'],['work','Заработок','tb-work'],['docs','Канцелярия','tb-docs'],['people','Люди и языки','tb-city']];
+const TABS=[['city','Город','tb-city','landmark'],['bazaar','Базар','tb-bazaar','basket'],['inn','Караван-сарай','tb-inn','tent'],['|'],['lend','Ростовщик','tb-lend','coins'],['work','Заработок','tb-work','brief'],['docs','Канцелярия','tb-docs','scroll'],['|'],['people','Люди и языки','tb-city','users']];
+/* icons: Lucide (ISC license) */
+const ICO={landmark:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
+basket:'<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
+tent:'<path d="M3.5 21 14 3"/><path d="M20.5 21 10 3"/><path d="M15.5 21 12 15l-3.5 6"/><path d="M2 21h20"/>',
+coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/>',
+brief:'<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+scroll:'<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
+users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'};
+const ico=k=>'<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';
 function cardHTML(c){
  const k=C[c];
  return '<div class="row" style="justify-content:space-between"><h2><a href="'+wl(k.w)+'" target="_blank" rel="noopener" style="color:'+k.col+';text-decoration:none">'+k.n+'</a></h2><span class="tag '+k.tag+'">'+({doc:'задокументировано',typ:'типично для эпохи',leg:'есть легенда'})[k.tag]+'</span></div>'+
@@ -749,7 +759,7 @@ function tabDocs(){
 function renderCity(){
  const tab=S.tab||'city';const t=TABS.find(x=>x[0]===tab);
  const body={city:tabCity,bazaar:tabBazaar,inn:tabInn,lend:tabLend,work:tabWork,docs:tabDocs,people:tabPeople}[tab]();
- $('main').innerHTML='<div class="tabs" role="tablist">'+TABS.map(([id,n,cl])=>'<button role="tab" class="'+cl+'" aria-selected="'+(id===tab)+'" data-tab="'+id+'" id="tab-'+id+'">'+n+'</button>').join('')+'</div><div class="tabbody '+t[2]+'" role="tabpanel">'+body+'</div>';
+ $('main').innerHTML='<div class="tabs" role="tablist">'+TABS.map(([id,n,cl,ic])=>id==='|'?'<span class="tsep" aria-hidden="true"></span>':'<button role="tab" class="'+cl+'" aria-selected="'+(id===tab)+'" data-tab="'+id+'" id="tab-'+id+'">'+ico(ic)+'<span>'+n+'</span></button>').join('')+'</div><div class="tabbody '+t[2]+'" role="tabpanel">'+body+'</div>';
 }
 function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log" style="max-height:340px;overflow:auto">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
 function renderTravel(){
