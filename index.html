@@ -116,7 +116,7 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.9: торговля на Шёлковом пути, 750 год</p>
+  <p>Прототип v0.9.1: торговля на Шёлковом пути, 750 год</p>
 </header>
 <div class="mapbar"><div class="wrap"><button id="maptog" aria-expanded="true">Скрыть карту ▲</button></div></div>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
@@ -943,7 +943,7 @@ function sceneMode(){
  else if(nightMarch?(f>0.12&&f<0.62):(f>0.7&&f<0.98))k='camp';
  return {k,ter,dir,f,nightMarch};
 }
-function camel(x,y,s,ph,l,dir,load,lying){
+function camel0(x,y,s,ph,l,dir,load,lying){
  ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.fillStyle=shade('#8a6338',l);ctx.strokeStyle=shade('#5b3f22',l);ctx.lineWidth=2.2;
  if(lying){ctx.beginPath();ctx.ellipse(0,-7,17,7,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(-6,-15,5,6,0,0,7);ctx.ellipse(6,-15,5,6,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(14,-8);ctx.quadraticCurveTo(24,-12,22,-24);ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.ellipse(25,-25,5,3,0,0,7);ctx.fill();ctx.restore();return}
  const sw=Math.sin(ph)*6,sw2=Math.sin(ph+Math.PI)*6;ctx.lineWidth=3;
@@ -955,7 +955,7 @@ function camel(x,y,s,ph,l,dir,load,lying){
  if(load){ctx.fillStyle=shade(load,l);ctx.fillRect(-13,-28,9,13);ctx.fillRect(4,-28,9,13);ctx.fillStyle=shade('#d9c7a0',l);ctx.fillRect(-2,-31,5,4)}
  ctx.restore();
 }
-function person(x,y,s,ph,l,dir,kind){
+function person0(x,y,s,ph,l,dir,kind){
  ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.strokeStyle=shade(kind==='guard'?'#2d3a55':'#4b2f2a',l);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.4;
  const sw=Math.sin(ph)*4;ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(sw,0);ctx.moveTo(0,-12);ctx.lineTo(-sw,0);ctx.stroke();
  ctx.beginPath();ctx.moveTo(-4,-12);ctx.lineTo(4,-12);ctx.lineTo(3,-24);ctx.lineTo(-3,-24);ctx.fill();
@@ -963,7 +963,7 @@ function person(x,y,s,ph,l,dir,kind){
  if(kind==='guard'){ctx.beginPath();ctx.moveTo(6,-4);ctx.lineTo(9,-38);ctx.stroke()}else{ctx.beginPath();ctx.moveTo(-3,-30);ctx.lineTo(0,-36);ctx.lineTo(3,-30);ctx.fill()}
  ctx.restore();
 }
-function horse(x,y,s,ph,l,dir,rider){
+function horse0(x,y,s,ph,l,dir,rider){
  ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.strokeStyle=shade(rider?'#2a2420':'#6b4a2e',l);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.6;
  const sw=Math.sin(ph*1.4)*7;[[-9,sw],[-5,-sw],[7,-sw],[11,sw]].forEach(([lx,o])=>{ctx.beginPath();ctx.moveTo(lx,-12);ctx.lineTo(lx+o*.6,0);ctx.stroke()});
  ctx.beginPath();ctx.ellipse(1,-15,13,5.5,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(10,-17);ctx.lineTo(17,-27);ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.ellipse(19,-27,5,2.6,0.6,0,7);ctx.fill();
@@ -1014,6 +1014,34 @@ function artBG(ter,W,H,hz,l,dir,f){
  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(off,0,0);ctx.restore();
  return true;
 }
+
+/* ---- painted sprites (assets/scene/sprites): [cell w, cell h, frames] ---- */
+const SPM={camel_walk:[177,134,8],camel_walk_empty:[182,139,8],camel_rest:[177,100,2],bale:[102,79,7],horse_walk:[201,143,7],merchant_walk:[80,179,5],guard_walk:[80,191,5],monk_walk:[95,173,5]};
+const SPR={};Object.keys(SPM).forEach(n=>{const im=new Image();im.onload=()=>{SPR[n]=im};im.src='assets/scene/sprites/'+n+'.webp'});
+const SPH={camel:0.34,horse:0.31,person:0.27};/* display height as share of banner height, for the family's reference cell */
+let tcv=null,tcx=null;
+function sprite(n,fr,x,y,hpx,dir,l){
+ const im=SPR[n];if(!im)return false;const [cw,ch,nf]=SPM[n];const f=((fr%nf)+nf)%nf;const sc=hpx/ch,w=cw*sc,h=ch*sc;
+ if(l>=0.98){ctx.save();ctx.translate(x,y);ctx.scale(dir,1);ctx.drawImage(im,f*cw,0,cw,ch,-w/2,-h,w,h);ctx.restore();return true}
+ const dpr=Math.min(2,window.devicePixelRatio||1);if(!tcv){tcv=document.createElement('canvas');tcx=tcv.getContext('2d')}
+ const W2=Math.ceil(w*dpr)+2,H2=Math.ceil(h*dpr)+2;if(tcv.width<W2||tcv.height<H2){tcv.width=Math.max(tcv.width,W2);tcv.height=Math.max(tcv.height,H2)}
+ tcx.setTransform(1,0,0,1,0,0);tcx.globalCompositeOperation='source-over';tcx.clearRect(0,0,tcv.width,tcv.height);tcx.drawImage(im,f*cw,0,cw,ch,0,0,w*dpr,h*dpr);
+ tcx.globalCompositeOperation='source-atop';tcx.fillStyle='rgba(10,16,48,'+((1-l)*0.95).toFixed(3)+')';tcx.fillRect(0,0,W2,H2);
+ ctx.save();ctx.translate(x,y);ctx.scale(dir,1);ctx.drawImage(tcv,0,0,w*dpr,h*dpr,-w/2,-h,w,h);ctx.restore();return true;
+}
+const sprOK=()=>SPR.camel_walk&&SPR.camel_walk_empty&&SPR.merchant_walk;
+const bH=()=>cv.clientHeight||170;
+function camel(x,y,s,ph,l,dir,load,lying){
+ const H=bH(),ref=H*SPH.camel;
+ if(lying){if(sprite('camel_rest',Math.round(ph*10)%2,x,y,ref*SPM.camel_rest[1]/SPM.camel_walk[1],dir,l))return}
+ else if(sprite(load?'camel_walk':'camel_walk_empty',Math.floor(ph*1.2),x,y,ref*(load?1:SPM.camel_walk_empty[1]/SPM.camel_walk[1]),dir,l))return;
+ camel0(x,y,s,ph,l,dir,load,lying)}
+function person(x,y,s,ph,l,dir,kind){
+ const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];const n=kind==='guard'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';
+ if(sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l))return;person0(x,y,s,ph,l,dir,kind)}
+function horse(x,y,s,ph,l,dir,rider){
+ if(!rider&&sprite('horse_walk',Math.floor(ph*1.2),x,y,bH()*SPH.horse,dir,l))return;horse0(x,y,s,ph,l,dir,rider)}
+function gapCamel(s){return sprOK()?bH()*SPH.camel*SPM.camel_walk[0]/SPM.camel_walk[1]*0.78:46*s}
 function drawScene(ts){
  const m=sceneMode();cv.parentElement.style.display=m?'':'none';if(!m)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
@@ -1059,11 +1087,13 @@ function drawScene(ts){
  const n=Math.max(1,Math.min(8,S.camels||1)),s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
  const loads=Object.keys(S.cargo).filter(k=>!isHead(k)).map(k=>GI[k].col);
  if(m.k==='camp'){tent(head+dir*-1*40,gy,l);tent(head+dir*-1*90,gy,l);fire(head+dir*-1*130,gy,ts)}
- person(head+dir*32*s,gy,s,ph,l,dir,'lead');
- for(let i=0;i<n;i++){const x=head-dir*i*46*s;camel(x,gy,s,ph+i*0.9,l,dir,lying?null:(loads.length?loads[i%loads.length]:null),lying)}
- let tail=head-dir*n*46*s;
- const hc=Math.min(4,(S.cargo.horse||0)+frH());for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i,l,dir,false);tail-=dir*34*s}
- for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*20*s,gy,s,ph+i*1.3,l,dir,'guard')}
+ const gc=gapCamel(s),loaded=Math.ceil(used()/2);
+ person(head+dir*(sprOK()?gc*0.75:32*s),gy,s,ph,l,dir,'lead');
+ for(let i=n-1;i>=0;i--){const x=head-dir*i*gc;camel(x,gy,s,ph+i*2.7,l,dir,lying?null:(i<loaded?(loads[i%loads.length]||'#ccc'):null),lying)}
+ let tail=head-dir*n*gc;
+ const hc=Math.min(4,(S.cargo.horse||0)+frH());for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
+ if(S.flags.monk){person(tail,gy,s,ph+1.7,l,dir,'monk');tail-=dir*(sprOK()?gc*0.45:20*s)}
+ for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*(sprOK()?gc*0.45:20*s),gy,s,ph+i*1.3,l,dir,'guard')}
  /* events */
  if(m.k==='event'){const e=m.ev;
   if(e==='news'){const ox=W*(dir<0?0.06:0.94);for(let i=0;i<3;i++)camel(ox-dir*-1*i*46*s,gy,s*0.95,0,l,-dir,'#9c8a6a',false);person(ox-dir*30*s,gy,s,0,l,-dir,'lead')}
