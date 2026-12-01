@@ -272,7 +272,7 @@ function rt(s){
 
 let cx={};
 try{cx=JSON.parse(localStorage.getItem('silk750')||'{}')}catch(e){cx={}}
-function unlock(k,label){if(cx[k])return;cx[k]=1;try{localStorage.setItem('silk750',JSON.stringify(cx))}catch(e){}if(label)toast('В кодексе: '+label);renderCodex()}
+function unlock(k,label){if(cx[k])return;cx[k]=1;try{localStorage.setItem('silk750',JSON.stringify(cx))}catch(e){}if(label)toast('В путевых записках: '+label);renderCodex()}
 let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
 
 function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(0.7+0.8*(D[s0][city]+(ex||0))/1000)))}
@@ -780,7 +780,7 @@ function renderCodex(){
  if(cxTab==='ev')body=all.map(e=>'<div class="'+(cx['e_'+e.id]?'':'off')+'">'+(cx['e_'+e.id]?'<b>'+e.t+'</b> '+tagHTML(e.tag)+(e.fact?'<p class="now" style="font-size:14px">'+rt(e.fact)+'</p>':''):'Событие ещё не встречено')+'</div>').join('');
  if(cxTab==='city')body=CK.map(k=>'<div class="'+(cx['c_'+k]?'':'off')+'">'+(cx['c_'+k]?cL(k)+'<br><span class="now">'+rt(C[k].alt)+'</span><details><summary>Карточка</summary><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>':'Город не открыт')+'</div>').join('');
  if(cxTab==='ach')body=ACH.map(a=>'<div class="'+(cx['a_'+a[0]]?'':'off')+'">'+(cx['a_'+a[0]]?'<b>'+a[1]+'</b>':a[1])+'</div>').join('');
- $('codex').innerHTML='<h2>Кодекс Шёлкового пути</h2><p class="now">Открыто '+n+' из '+tot+'. Сохраняется между партиями в этом браузере.</p>'+
+ $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Открыто '+n+' из '+tot+'. Сохраняется между партиями в этом браузере.</p>'+
  '<div class="tabs" role="tablist" style="margin-top:14px">'+[['ev','События и факты · '+evN+'/'+all.length,'tb-city'],['city','Города · '+cN2+'/'+CK.length,'tb-bazaar'],['ach','Достижения · '+aN+'/'+ACH.length,'tb-lend']].map(([id,l,cl])=>'<button role="tab" class="'+cl+'" aria-selected="'+(cxTab===id)+'" data-cx="'+id+'">'+l+'</button>').join('')+'</div>'+
  '<div class="tabbody '+({ev:'tb-city',city:'tb-bazaar',ach:'tb-lend'})[cxTab]+'"><div class="cx" style="margin-top:0">'+body+'</div></div>';
 }
