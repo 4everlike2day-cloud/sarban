@@ -1,0 +1,10 @@
+name = "sarban"
+main = "worker/index.js"
+compatibility_date = "2025-06-01"
+workers_dev = false
+routes = [ { pattern = "game.silkpass.uz", custom_domain = true } ]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
