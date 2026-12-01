@@ -553,11 +553,13 @@ function tick(){
   if(S.fat>=70)hurt(0.3);
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
   if(S.mood<30&&S.guards>0&&rnd()<0.03*S.guards){S.guards--;S.log.push('Недовольный охранник ушёл ночью.')}}
+ if(S.food<0)S.food=0;
+ {const left=t.len-t.i,need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cN(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.3});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0)return finish('dead');
  let ev=forced();if(!ev&&rnd()<0.075)ev=roadEvent();
  if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';render();return}
- if(t.i>=t.len){stop();S.flags.tired=0;S.km+=Math.round(t.len*27);S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
+ if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.km+=Math.round(t.len*27);S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
  renderTravel();renderStats();drawMap();
 }
 function choose(k){
@@ -631,12 +633,19 @@ function finish(kind){
 }
 
 /* ---------- render ---------- */
+function foodChip(){
+ const f=Math.max(0,Math.floor(S.food)),t=S.trip;
+ if(f<=0)return ['Запас','кончился',true];
+ if(t){const left=Math.max(0,t.len-t.i);const need=Math.ceil(left*((t.ter==='desert'&&summer(S.day))?1.5:1));
+  if(f<need)return ['Запас',f+' дн. · не хватит '+(need-f),true];
+  return ['Запас',f+' дн. · до цели '+left,f-need<2]}
+ return ['Запас',f+' / '+maxFood()+' дн.',f<5]}
 function renderStats(){
  if(!S){$('stats').innerHTML='';return}
  const h=Math.round(S.health);const poor=S.silver<10;
  $('stats').innerHTML=[
   ['Дата',dstr(S.day)],...(S.age0?[['Возраст',age()]]:[]),['Серебро',fmt(S.silver),poor],['Верблюды',S.camels],['Охрана',S.guards],
-  ['Запас',Math.floor(S.food)+' / '+maxFood()+' дн.',S.food<5],['Груз',used()+' / '+cap()]
+  foodChip(),['Груз',used()+' / '+cap()]
  ].map(([a,b,bad])=>'<span class="chip'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+b+'</b></span>').join('')+
  (S.debt>0?'<span class="chip bad"><small>Долг</small><b>'+fmt(S.debt)+'</b></span>':'')+
  '<span class="chip'+(h<35?' bad':'')+'"><small>Здоровье</small><b>'+h+'</b><span class="hb"><i class="'+(h<35?'low':'')+'" style="width:'+h+'%"></i></span></span>'+
