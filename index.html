@@ -116,7 +116,7 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.8.2: торговля на Шёлковом пути, 750 год</p>
+  <p>Прототип v0.9: торговля на Шёлковом пути, 750 год</p>
 </header>
 <div class="mapbar"><div class="wrap"><button id="maptog" aria-expanded="true">Скрыть карту ▲</button></div></div>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
@@ -125,7 +125,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.8. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
+  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.9. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
 <div class="toast" id="toast"></div>
@@ -982,6 +982,38 @@ function cityShape(x,y,s,l,city){
 }
 function tent(x,y,l){ctx.fillStyle=shade('#8b7b62',l);ctx.beginPath();ctx.moveTo(x-18,y);ctx.lineTo(x,y-22);ctx.lineTo(x+18,y);ctx.fill()}
 function fire(x,y,ts){const fl=Math.sin(ts/90)*2+Math.sin(ts/53)*1.5;ctx.fillStyle='rgba(255,170,60,.25)';ctx.beginPath();ctx.arc(x,y-6,22+fl,0,7);ctx.fill();ctx.fillStyle='#ffb347';ctx.beginPath();ctx.moveTo(x-6,y);ctx.quadraticCurveTo(x,y-18-fl,x+6,y);ctx.fill();ctx.fillStyle='#fff1b0';ctx.beginPath();ctx.moveTo(x-3,y);ctx.quadraticCurveTo(x,y-9-fl/2,x+3,y);ctx.fill()}
+
+/* ---- painted backgrounds (assets/scene/bg) ---- */
+const ART={};
+['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
+/* layer: [name, bottom (fraction of H), height (fraction of H), parallax] */
+function artLayers(ter){
+ const t=S.trip;const v=t&&((t.a.charCodeAt(0)+t.b.charCodeAt(0))%2)?'desertB':'desertA';const w=S.trip&&winter(S.day)?'winter':'summer';
+ if(ter==='desert')return {L:[[v+'_far',0.62,0.32,0.08],[v+'_ground',1.0,0.44,1.0],[v+'_mid',0.80,0.36,0.5]]};
+ if(ter==='corridor')return {L:[['corridor_far',0.62,0.40,0.06],['corridor_ground',1.0,0.44,1.0],['corridor_mid',0.80,0.38,0.5]]};
+ if(ter==='mountain')return {L:[['mountain_far_'+w,0.66,0.56,0.06],['mountain_mid_'+w,0.94,0.42,0.6]],fill:'mountain_mid_'+w,fillFrom:0.92};
+ if(ter==='oasis')return {L:[['oasis_far',0.64,0.36,0.1],['oasis_near',1.02,0.80,0.6]]};
+ if(ter==='city')return {L:[['oasis_far',0.64,0.36,0],['desertB_ground',1.0,0.44,0]]};
+ return null;
+}
+let off=null,offx=null;
+function artBG(ter,W,H,hz,l,dir,f){
+ const cfg=artLayers(ter);if(!cfg)return false;if(!cfg.L.every(x=>ART[x[0]]))return false;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ if(!off){off=document.createElement('canvas');offx=off.getContext('2d')}
+ if(off.width!==cv.width||off.height!==cv.height){off.width=cv.width;off.height=cv.height}
+ offx.setTransform(dpr,0,0,dpr,0,0);offx.globalCompositeOperation='source-over';offx.clearRect(0,0,W,H);
+ if(cfg.fill){offx.fillStyle=ART[cfg.fill].col;offx.fillRect(0,H*cfg.fillFrom,W,H)}
+ for(const [n,bot,hf,par] of cfg.L){const im=ART[n].im;const h=H*hf,tw=im.width*h/im.height,y=H*bot-h;
+  let o=(camX*par*dir)%tw;if(o<0)o+=tw;for(let x=-o;x<W;x+=tw)offx.drawImage(im,Math.floor(x),y,Math.ceil(tw)+1,h)}
+ offx.globalCompositeOperation='source-atop';
+ if(l<1){offx.fillStyle='rgba(10,16,48,'+((1-l)*0.95).toFixed(3)+')';offx.fillRect(0,0,W,H)}
+ const warm=f<0.08?(0.08-f)/0.08:(f>0.5&&f<0.68)?1-Math.abs(f-0.6)/0.08:0;
+ if(warm>0){offx.fillStyle='rgba(240,120,60,'+(0.22*warm).toFixed(3)+')';offx.fillRect(0,0,W,H)}
+ offx.globalCompositeOperation='source-over';
+ ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(off,0,0);ctx.restore();
+ return true;
+}
 function drawScene(ts){
  const m=sceneMode();cv.parentElement.style.display=m?'':'none';if(!m)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
@@ -995,6 +1027,7 @@ function drawScene(ts){
  if(f<0.62){const a=f/0.6;const sx=W*(east?0.92-0.84*a:0.08+0.84*a),sy=hz-Math.sin(Math.PI*a)*hz*0.85;ctx.fillStyle='rgba(255,220,140,.25)';ctx.beginPath();ctx.arc(sx,sy,20,0,7);ctx.fill();ctx.fillStyle='#ffe09a';ctx.beginPath();ctx.arc(sx,sy,11,0,7);ctx.fill()}
  else{const a=(f-0.62)/0.38;const sx=W*(east?0.9-0.8*a:0.1+0.8*a),sy=hz-Math.sin(Math.PI*a)*hz*0.7;ctx.fillStyle='#e9eef7';ctx.beginPath();ctx.arc(sx,sy,8,0,7);ctx.fill();ctx.fillStyle=st;ctx.beginPath();ctx.arc(sx+3,sy-2,7,0,7);ctx.fill()}
  const [c0,c1,c2]=TERC[ter]||TERC.desert;const X=camX;
+ if(!artBG(ter,W,H,hz,l,dir,f)){
  /* far layer */
  ctx.fillStyle=shade(ter==='mountain'?'#6c6f86':ter==='corridor'?'#7b7a8c':c1,l*0.85);ctx.beginPath();ctx.moveTo(0,hz);
  const far=ter==='mountain'||ter==='corridor';
@@ -1014,6 +1047,7 @@ function drawScene(ts){
  }
  /* path */
  ctx.fillStyle=shade(c0,l*0.82);ctx.fillRect(0,gy-3,W,6);
+ }
  /* city at start/end */
  const head0=W*(dir<0?0.36:0.64);
  if(m.k==='city')cityShape(W*0.62,gy-4,Math.min(1.1,H/170),l,S.city);
