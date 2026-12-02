@@ -82,7 +82,7 @@ main{padding-bottom:40px}
 .tabbody{border:1px solid var(--saf);border-radius:0 14px 14px 14px;padding:18px 20px}
 .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
 .panel{background:rgba(21,40,71,.92);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
-.panel+.panel{margin-top:16px}
+.panel+.panel{margin-top:16px}.grid>.panel+.panel,.grid>div>.panel:first-child{margin-top:0}
 .sec{margin-top:12px}
 .lab{color:var(--saf);font-weight:800;font-size:14px}
 .know{border-left:3px solid var(--tq);padding-left:12px;margin-top:14px}
@@ -131,6 +131,17 @@ button.danger{border-color:var(--cin)}
 .cx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
 .cx>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
 .cx>div.off{color:#8a95ad;border-style:dashed}
+.cx.cities{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.cx.cities>div.ccard{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.ccard .th{position:relative;height:92px;overflow:hidden}.ccard .th i{position:absolute;inset:0;background-size:cover;background-position:center}
+.ccard .th::before{z-index:1;content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cc);box-shadow:0 0 0 3px rgba(13,28,55,.85),0 0 10px var(--cc)}
+.ccard .th::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,28,55,.92))}
+.ccard .th b{position:absolute;left:12px;bottom:8px;z-index:1;font:400 22px Forum,Georgia,serif;color:#f3e8d0;text-shadow:0 1px 3px #000}
+.ccard .bd{padding:8px 12px 10px;font-size:13px;line-height:1.4}
+.ccard .bd .meta{color:var(--mut);margin-top:2px}
+.ccard details{margin-top:6px}.ccard summary{cursor:pointer;color:var(--saf);font-weight:600}
+.ccard details p{margin:6px 0 0}
+.ccard.off .th i{filter:grayscale(1) blur(2px) brightness(.5);inset:-6px}.ccard.off .th::before{display:none}.ccard.off .th b{color:#8a95ad}
 .start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .big{font-family:Forum,Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.05}
 .foot{color:var(--mut);font-size:14px;padding-bottom:30px}
@@ -163,7 +174,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.17.3 · эпоха Тан, 750 год.</p>
+  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.17.4 · эпоха Тан, 750 год.</p>
   <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта). Версия 0.15. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
@@ -1009,11 +1020,15 @@ function renderCodex(){
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
  let body='';
  if(cxTab==='ev')body=all.map(e=>'<div class="'+(cx['e_'+e.id]?'':'off')+'">'+(cx['e_'+e.id]?'<b>'+e.t+'</b> '+tagHTML(e.tag)+(e.fact?'<p class="now" style="font-size:14px">'+rt(e.fact)+'</p>':''):'Событие ещё не встречено')+'</div>').join('');
- if(cxTab==='city')body=CK.map(k=>'<div class="'+(cx['c_'+k]?'':'off')+'">'+(cx['c_'+k]?cL(k)+'<br><span class="now">'+rt(C[k].alt)+'</span><details><summary>Карточка</summary><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>':'Город не открыт')+'</div>').join('');
+ if(cxTab==='city')body=CK.map(k=>{const open=cx['c_'+k];const r=regOf(k);
+  return '<div class="ccard'+(open?'':' off')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+(open?C[k].n:'Не открыт')+'</b></div><div class="bd">'+
+  (open?'<div class="now">'+rt(C[k].alt)+'</div><div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'</div><div class="meta">Говорят: '+CLANG[k].map(l=>LANG[l]).join(', ')+'</div><div class="meta">Товары: '+C[k].sells.map(g=>GI[g].n.toLowerCase()).join(', ')+'</div>'+
+   '<details><summary>Подробнее</summary><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>'
+   :'<div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'</div><div class="meta">Побывайте здесь, чтобы открыть карточку.</div>')+'</div></div>'}).join('');
  if(cxTab==='ach')body=ACH.map(a=>'<div class="'+(cx['a_'+a[0]]?'':'off')+'">'+(cx['a_'+a[0]]?'<b>'+a[1]+'</b>':a[1])+'</div>').join('');
  $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Открыто '+n+' из '+tot+'. Сохраняется между партиями в этом браузере.</p>'+
  '<div class="tabs" role="tablist" style="margin-top:14px">'+[['ev','События и факты · '+evN+'/'+all.length,'tb-city'],['city','Города · '+cN2+'/'+CK.length,'tb-bazaar'],['ach','Достижения · '+aN+'/'+ACH.length,'tb-lend']].map(([id,l,cl])=>'<button role="tab" class="'+cl+'" aria-selected="'+(cxTab===id)+'" data-cx="'+id+'">'+l+'</button>').join('')+'</div>'+
- '<div class="tabbody '+({ev:'tb-city',city:'tb-bazaar',ach:'tb-lend'})[cxTab]+'"><div class="cx" style="margin-top:0">'+body+'</div></div>';
+ '<div class="tabbody '+({ev:'tb-city',city:'tb-bazaar',ach:'tb-lend'})[cxTab]+'"><div class="cx'+(cxTab==='city'?' cities':'')+'" style="margin-top:0">'+body+'</div></div>';
 }
 $('codex').addEventListener('click',e=>{const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
 
