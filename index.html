@@ -34,6 +34,16 @@ b.g,b.c{font-weight:800}
 .top p{color:var(--mut);margin:0}
 .eff{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;margin:3px 3px 0 0;border:1px solid}.eff.up{color:#7fe0a8;border-color:rgba(127,224,168,.4)}.eff.dn{color:#ff9a8a;border-color:rgba(255,154,138,.4)}.effs{display:block}
 #help{border:1px solid var(--line);border-radius:16px;background:#12264a;color:var(--ink);padding:0;max-width:640px;width:calc(100% - 24px)}#help::backdrop{background:rgba(5,10,25,.7)}.hbox{padding:20px 22px 22px;max-height:80vh;overflow:auto}.hhead{display:flex;justify-content:space-between;align-items:center}.hhead h2{margin:0}.hhead button{min-height:36px;padding:2px 12px}.rules dt{font-weight:700;color:var(--saf);margin-top:12px}.rules dd{margin:4px 0 0}.helpbtn{margin-left:10px;min-height:32px;padding:2px 12px;font-size:14px}
+.stats{display:none}.stats.on{display:block;position:sticky;top:0;z-index:5;background:rgba(11,23,48,.96);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:10px 0 8px}
+.sb1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;margin-bottom:6px;flex-wrap:wrap}
+.sctl{display:flex;gap:4px}.sctl button{min-height:32px;min-width:36px;padding:2px 8px;font-size:13px;border-radius:8px}.sctl button.on{background:var(--saf);color:#1d1406;border-color:var(--saf)}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.sc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}
+.sc small{display:block;color:var(--mut);font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
+.sc.bad{border-color:var(--cin)}
+.sbar{display:block;height:5px;border-radius:3px;background:#0a1428;margin-top:3px;overflow:hidden}.sbar i{display:block;height:100%}
+@media(max-width:600px){.top h1{font-size:30px}.top{padding-top:14px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
 .mapbar{display:flex;justify-content:center;position:relative;z-index:2;margin-bottom:-6px}.mapbar button{min-height:32px;padding:2px 22px 6px;font-size:14px;border-radius:0 0 16px 16px;border-top:0;background:#12264a;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .mapband{overflow:hidden;max-height:900px;transition:max-height .4s ease}.mapband.hide{max-height:0}@media(prefers-reduced-motion:reduce){.mapband{transition:none}}
 .mapband{background:linear-gradient(#0b1730,#12264a)}
@@ -118,11 +128,11 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.13.1: торговля на Шёлковом пути, 750 год <button id="helpBtn" class="helpbtn">Как играть</button></p>
+  <p><span class="ver">Прототип v0.14 · </span>Шёлковый путь, 750 год <button id="helpBtn" class="helpbtn">Как играть</button></p>
 </header>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
-<dt>Цель</dt><dd><b>Великий путь</b> — выйти от Врат Поднебесной и дойти до Самарканда. <b>Вольный купец</b> — торговать где угодно и разбогатеть. Партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
+<dt>Два режима — две цели</dt><dd><b>Великий путь.</b> Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Самарканда.<br><b>Вольный купец.</b> Вы рождаетесь в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке пути, богатейте, живите до старости — так торговало большинство купцов.<br>В обоих режимах партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
 <dt>Торговля</dt><dd>Товар дешевле там, где его делают, и дороже вдали. Покупайте дёшево, везите, продавайте дорого. Цены в других городах вы узнаёте сами, от встречных караванов и из слухов — сведения стареют.</dd>
 <dt>Караван</dt><dd>Верблюд несёт два вьюка по 80 кг. Запасы воды и еды считаются в днях пути. Охрана бережёт от разбойников, но просит жалованья.</dd>
 <dt>В пути</dt><dd>Дни идут сами, скорость можно менять. Случаются события — выбирайте, как поступить. Если воды мало — ищите её или поворачивайте назад. Следите за здоровьем, усталостью и настроением людей.</dd>
@@ -355,7 +365,7 @@ function genOffers(){
 function arrive(c,first){
  S.city=c;if(!S.visited.includes(c))S.visited.push(c);
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
- S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'.</b> Прибыли в '+cN(c)+'.');
+ S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cN(c)+'.');
  unlock('c_'+c,C[c].n);
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
@@ -592,7 +602,7 @@ function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;
  S.trip={a:from,b:to,len:days,i:0,ter};acc=0;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
- S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'.</b> Вышли из '+cN(from)+' в '+cN(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
+ S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cN(from)+' в '+cN(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
 function run(){timer=1}
@@ -708,15 +718,17 @@ function foodChip(){
   return ['Запас',f+' дн. · до цели '+left,f-need<2]}
  return ['Запас',f+' / '+maxFood()+' дн.',f<5]}
 function renderStats(){
- if(!S){$('stats').innerHTML='';return}
- const h=Math.round(S.health);const poor=S.silver<10;
- $('stats').innerHTML=[
-  ['Дата',dstr(S.day)],...(S.age0?[['Возраст',age()]]:[]),['Серебро',fmt(S.silver),poor],['Верблюды',S.camels],['Охрана',S.guards],
-  foodChip(),['Груз',used()+' / '+cap()]
- ].map(([a,b,bad])=>'<span class="chip'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+b+'</b></span>').join('')+
- (S.debt>0?'<span class="chip bad"><small>Долг</small><b>'+fmt(S.debt)+'</b></span>':'')+
- '<span class="chip'+(h<35?' bad':'')+'"><small>Здоровье</small><b>'+h+'</b><span class="hb"><i class="'+(h<35?'low':'')+'" style="width:'+h+'%"></i></span></span>'+
- (S.fat==null?'':(()=>{const f=Math.round(S.fat),m=Math.round(S.mood);return '<span class="chip'+(f>=70?' bad':'')+'" title="Растёт в пути, падает от отдыха. От 70 — болезни, от 90 — караван идёт медленнее"><small>Усталость</small><b>'+f+'</b><span class="hb"><i class="'+(f>=70?'low':'')+'" style="width:'+f+'%;background:'+(f>=70?'':'#d9a441')+'"></i></span></span><span class="chip'+(m<30?' bad':'')+'" title="Дух людей. Ниже 30 уходит охрана, от 70 люди быстрее поправляются"><small>Настроение</small><b>'+m+'</b><span class="hb"><i class="'+(m<30?'low':'')+'" style="width:'+m+'%;background:'+(m<30?'':'#8fd3ff')+'"></i></span></span>'})());
+ if(!S||S.screen==='create'||S.screen==='end'){$('stats').innerHTML='';$('stats').classList.remove('on');return}
+ $('stats').classList.add('on');
+ const h=Math.round(S.health),f=Math.round(S.fat||0),m=Math.round(S.mood==null?70:S.mood);const fc=foodChip();
+ const tv=S.trip&&S.screen==='travel';
+ const ctr=tv?'<div class="sctl"><button data-pp="1" aria-label="'+(timer?'Пауза':'Дальше')+'">'+(timer?'❚❚':'▶')+'</button>'+SPEEDS.map(v=>'<button data-spd="'+v+'"'+(speed===v?' class="on" aria-pressed="true"':'')+'>'+v+'×</button>').join('')+'</div>':'';
+ const cell=(a,b,bad)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+b+'</b></div>';
+ const bar=(a,v,pct,col,bad,note)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+v+'</b><span class="sbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(bad?'var(--cin)':col)+'"></i></span>'+(note?'<em>'+note+'</em>':'')+'</div>';
+ const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
+ $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+'</span>'+ctr+'</div>'+
+ '<div class="sg">'+cell('Серебро',fmt(S.silver),S.silver<10)+cell('Верблюды',S.camels)+cell('Охрана',S.guards)+cell('Груз',used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
+ '<div class="sg">'+bar('Здоровье',h,h,'#57c7a6',h<35)+bar('Запас',fd>0?fd+' дн.':'нет',fpct,'#8fd3ff',fc[2],fnote)+bar('Усталость',f,f,'#d9a441',f>=70)+bar('Дух людей',m,m,'#e98fb0',m<30)+'</div>';
 }
 function renderRoads(){
  const el=$('roads');
@@ -834,20 +846,18 @@ function waterChance(){const t=S.trip;let p={oasis:.85,corridor:.55,steppe:.6,mo
  if(summer(S.day))p*=t.ter==='mountain'?1.1:0.6;if(winter(S.day)&&t.ter==='mountain')p=Math.max(p,0.9);if([2,3,4].includes(mon(S.day)))p*=1.15;
  if(S.flags.wellHint)p+=0.25;if(natHere(t.a)||natHere(t.b))p+=0.1;return Math.min(0.95,p)}
 function searchWater(){const t=S.trip;if(!t||S.flags.sw===S.day)return;S.flags.sw=S.day;t.len+=1;const p=waterChance();spirit(3,0);
- if(rnd()<p){const n=Math.max(0,Math.min(ri(2,5),maxFood()-Math.floor(S.food)));S.food+=n;S.dry=0;S.log.push('<b>'+dstr(S.day)+'.</b> '+(t.ter==='mountain'&&winter(S.day)?'Растопили снег':t.ter==='oasis'?'Нашли арык':'Нашли воду')+(n>0?': +'+pl(n,'день','дня','дней')+' запаса.':', но бурдюки и так полны.')+' Потерян день пути.');toast('Вода найдена')}
- else{spirit(4,-5);S.log.push('<b>'+dstr(S.day)+'.</b> Искали воду целый день, но не нашли.');toast('Воды не нашли')}
+ if(rnd()<p){const n=Math.max(0,Math.min(ri(2,5),maxFood()-Math.floor(S.food)));S.food+=n;S.dry=0;S.log.push('<b>'+dstr(S.day)+'</b> '+(t.ter==='mountain'&&winter(S.day)?'Растопили снег':t.ter==='oasis'?'Нашли арык':'Нашли воду')+(n>0?': +'+pl(n,'день','дня','дней')+' запаса.':', но бурдюки и так полны.')+' Потерян день пути.');toast('Вода найдена')}
+ else{spirit(4,-5);S.log.push('<b>'+dstr(S.day)+'</b> Искали воду целый день, но не нашли.');toast('Воды не нашли')}
  renderTravel();renderStats()}
 function turnBack(){const t=S.trip;if(!t)return;stop();renderTravel();ask('Повернуть назад в '+cN(t.a)+'? Обратный путь займёт около '+pl(Math.max(1,t.i),'дня','дней','дней')+'.',()=>{
- S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1};acc=0;S.log.push('<b>'+dstr(S.day)+'.</b> Повернули назад в '+cN(t.a)+'.');
+ S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1};acc=0;S.log.push('<b>'+dstr(S.day)+'</b> Повернули назад в '+cN(t.a)+'.');
  if(S.trip.i>=S.trip.len){S.trip.i=S.trip.len-1}S.screen='travel';render();run()})}
 function renderTravel(){
  const t=S.trip;if(!t)return;
  const pct=Math.min(100,t.i/t.len*100);
- $('main').innerHTML='<div class="grid"><div class="panel"><h2>'+cN(t.a)+' → '+cN(t.b)+'</h2><p class="now">'+TER[t.ter]+'; день '+t.i+' из '+t.len+'</p><div class="bar"><i style="width:'+pct+'%"></i></div><div class="row"><button id="pp">'+(timer?'Пауза':'Дальше')+'</button>'+SPEEDS.map(v=>'<button data-spd="'+v+'" '+(speed===v?'aria-pressed="true" style="border-color:var(--saf)"':'')+'>×'+v+'</button>').join('')+'</div>'+travelActs()+'<p style="margin-top:12px">'+cargoList()+'</p></div>'+
+ $('main').innerHTML='<div class="grid"><div class="panel"><h2>'+cN(t.a)+' → '+cN(t.b)+'</h2><p class="now">'+TER[t.ter]+'; день '+t.i+' из '+t.len+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>'+(timer?'':'<p class="now" style="margin:8px 0 0">Пауза. Нажмите ▶ вверху, чтобы идти дальше.</p>')+travelActs()+'<p style="margin-top:12px">'+cargoList()+'</p></div>'+
  '<div class="panel"><h3>Журнал</h3>'+logHTML()+'</div></div>';
- $('pp').onclick=()=>{timer?stop():run();renderTravel()};
  $('sw').onclick=searchWater;$('tb').onclick=turnBack;
- document.querySelectorAll('[data-spd]').forEach(b=>b.onclick=()=>{const old=dayMs();speed=+b.dataset.spd;acc=acc/old*dayMs();renderTravel()});
 }
 function tagHTML(t){return '<span class="tag '+t+'">'+({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[t]+'</span>'}
 function renderEvent(){
@@ -871,7 +881,7 @@ function renderCreate(){
  '<div class="sec"><div class="lab">Вера</div><p>'+up(REL[d.rel])+' <button id="rerel">Другая</button></p><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div>'+
  '<div class="sec"><div class="lab">Имя</div><div class="row"><input id="nm" value="'+d.name.replace(/"/g,'')+'" maxlength="40" style="font:16px Manrope,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px"><button id="rename">Другое</button></div><p class="now">Имена вымышленные. Возраст: '+pl(d.age,'год','года','лет')+'. Родной язык: '+LANG[NAT[d.nat].lang]+'.</p></div>'+
  '<div class="row" style="margin-top:14px"><button class="go" id="begin">Начать путь</button><button id="reroll">Случайная судьба</button><button id="daily">Испытание дня</button></div></div>'+
- '<div class="panel"><h3>Добро пожаловать</h3><p>Вы — купец на Шёлковом пути в 750 году. Покупайте там, где товар дёшев, везите через пустыни и перевалы и продавайте там, где он дорог.</p><p><button class="go" data-help="1">Правила и подсказки</button></p><p class="now">Код судьбы: '+S.seed+'.</p></div></div>';
+ '<div class="panel"><h3>Добро пожаловать на Шёлковый путь!</h3><p>750 год. Перед вами тысячи ли пути, караваны верблюдов и богатые базары Востока. Станьте купцом, торгуйте между великими городами и создайте своё состояние.</p><p><button class="go" data-help="1">Правила и подсказки</button></p><p class="now">Код судьбы: '+S.seed+'.</p></div></div>';
  const nm=$('nm');nm.oninput=()=>{S.draft.name=nm.value.trim()||S.draft.name};
  $('rerel').onclick=()=>{S.draft.rel=rollRel(d.nat,d.city);render()};
  $('rename').onclick=()=>{S.draft.name=pick(NAT[d.nat].names);render()};
@@ -932,7 +942,7 @@ const MECH=[
  ['Запасы','Вода и еда в днях пути. Верблюды везут не больше, чем позволяет их число. Без запасов падает здоровье и настроение.'],
  ['Здоровье','Падает от событий, голода, жары, мороза и усталости. Восстанавливается в пути понемногу и при отдыхе.'],
  ['Усталость','0–100. Растёт каждый день пути (больше в горах, летом в пустыне, зимой на перевале), падает от отдыха в городе. От 70 — потеря здоровья, от 90 — караван идёт медленнее.'],
- ['Настроение','0–100. Дух людей каравана. Падает в долгом пути и от голода, растёт от отдыха и хороших событий. Ниже 30 охрана может уйти; от 70 люди быстрее поправляются.'],
+ ['Дух людей (настроение)','0–100. Настроение людей каравана. Падает в долгом пути и от голода, растёт от отдыха и хороших событий. Ниже 30 охрана может уйти; от 70 люди быстрее поправляются.'],
  ['Гуосо','В землях Тан нужен пропуск. Число верблюдов и охраны должно совпадать с записанным, иначе на постах штраф или задержка.'],
  ['Работа','Подработка в городе даёт серебро, но тратит дни и меняет здоровье, усталость, настроение и языки — эффекты указаны у каждой работы.'],
  ['Время','В пути сутки идут около 9 секунд, скорость можно менять. Персонаж стареет.']
@@ -1001,7 +1011,7 @@ const mapRO=new ResizeObserver(drawMap);mapRO.observe(svg);
 function setMap(open){$('mapband').classList.toggle('hide',!open);$('maptog').textContent=open?'▲ Скрыть карту':'▼ Показать карту';$('maptog').setAttribute('aria-expanded',open);try{localStorage.setItem('sarban_map',open?'1':'0')}catch(e){}if(open)drawMap()}
 $('helpBtn').onclick=()=>$('help').showModal();$('helpX').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').close()});
 $('maptog').onclick=()=>setMap($('mapband').classList.contains('hide'));
-try{if(localStorage.getItem('sarban_map')==='0')setMap(false)}catch(e){}
+try{const v=localStorage.getItem('sarban_map');if(v==='0'||(v===null&&innerWidth<600))setMap(false)}catch(e){}
 
 /* ---- scene banner ---- */
 const FAST=/fast/.test(location.hash);
@@ -1220,6 +1230,8 @@ function render(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
  if(d.help){$('help').showModal();return}
+ if(d.pp){timer?stop():run();renderTravel();renderStats();return}
+ if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
  if(d.map){const own=regOf(S.city);const p=d.map===own?8:12;if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта края: '+REG[d.map].n+'.');toast('Карта: '+REG[d.map].n);render();return}
  if(d.kc){const k=S.kcols||[];S.kcols=k.includes(d.kc)?k.filter(x=>x!==d.kc):[...k,d.kc].slice(-6);render();return}
  if(d.mode){const m=d.mode;const ok=m==='path'?REG.east.c:CK;let c=S.draft.city;if(!ok.includes(c))c=pick(ok);S.draft=Object.assign(c===S.draft.city?S.draft:draftFor(c),{mode:m});S.city=c;render();return}
