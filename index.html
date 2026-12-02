@@ -99,7 +99,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .prof{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px}.prof h3{font-size:26px;margin-bottom:10px}.prof dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.prof dt{color:var(--mut)}.prof dd{margin:0}
 .bsec{margin:22px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--sand)}.bsec.first{margin-top:0;padding-top:0;border-top:0}
 .kpick{margin:6px 0}.kpick button{min-height:32px;padding:4px 10px;font-size:13px;opacity:.65}.kpick button.on{opacity:1;border-color:var(--saf)}
-td.up{color:var(--tq)}td.dn{color:var(--cin)}.mapic{width:26px;height:26px;vertical-align:middle;margin-right:6px}.lxn{font-size:11px;color:var(--mut);margin-left:6px}
+td.up{color:var(--tq)}td.dn{color:var(--cin)}.anic{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:8px}.mapic{width:26px;height:26px;vertical-align:middle;margin-right:6px}.lxn{font-size:11px;color:var(--mut);margin-left:6px}
 table{border-collapse:collapse;width:100%}
 th,td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.12);text-align:left}
 th{color:var(--mut);font-weight:600;font-size:14px}
@@ -133,7 +133,7 @@ button.danger{border-color:var(--cin)}
 .cx>div.off{color:#8a95ad;border-style:dashed}
 .cx.cities{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
 .cx.cities>div.ccard{padding:0;overflow:hidden;display:flex;flex-direction:column}
-.ccard .th{position:relative;height:92px;overflow:hidden}.ccard .th i{position:absolute;inset:0;background-size:cover;background-position:center}
+.ccard .th{position:relative;height:104px;overflow:hidden}.ccard .th i{position:absolute;inset:0;background-size:cover;background-position:center}
 .ccard .th::before{z-index:1;content:'';position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--cc);box-shadow:0 0 0 3px rgba(13,28,55,.85),0 0 10px var(--cc)}
 .ccard .th::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,28,55,.92))}
 .ccard .th b{position:absolute;left:12px;bottom:8px;z-index:1;font:400 22px Forum,Georgia,serif;color:#f3e8d0;text-shadow:0 1px 3px #000}
@@ -141,7 +141,7 @@ button.danger{border-color:var(--cin)}
 .ccard .bd .meta{color:var(--mut);margin-top:2px}
 .ccard details{margin-top:6px}.ccard summary{cursor:pointer;color:var(--saf);font-weight:600}
 .ccard details p{margin:6px 0 0}
-.ccard.off .th i{filter:grayscale(1) blur(2px) brightness(.5);inset:-6px}.ccard.off .th::before{display:none}.ccard.off .th b{color:#8a95ad}
+.ccard.art .th::before{display:none}.ccard.art .th b{border-bottom:3px solid var(--cc);padding-bottom:1px}.ccard.off .th i{filter:grayscale(1) blur(2px) brightness(.5);inset:-6px}.ccard.off .th::before{display:none}.ccard.off .th b{color:#8a95ad}
 .start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .big{font-family:Forum,Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.05}
 .foot{color:var(--mut);font-size:14px;padding-bottom:30px}
@@ -174,7 +174,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.17.4 · эпоха Тан, 750 год.</p>
+  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.17.5 · эпоха Тан, 750 год.</p>
   <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта). Версия 0.15. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
@@ -897,8 +897,8 @@ function tabInn(){
  const k=C[S.city];const rp=restCost();
  return '<div class="svc">'+
  '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; животные везут до '+maxFood()+' дней</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
- '<span>Верблюд <small>у вас: '+S.camels+'</small><small>купить '+k.camel+', продать '+Math.round(k.camel*0.6)+'. '+AN.camel.note+'</small></span><div class="row"><button data-s="camel-">−1</button><button data-s="camel+">+1</button></div>'+
- ['donkey','yak'].map(a=>{const p=anPrice(a);if(!p&&!nA(a))return '';return '<span>'+up(AN[a].n)+' <small>у вас: '+nA(a)+'</small><small>'+(p?'купить '+p+', ':'здесь не продают; ')+'продать '+anSell(a)+'. '+AN[a].note+'</small></span><div class="row"><button data-s="'+a+'-" '+(nA(a)?'':'disabled')+'>−1</button><button data-s="'+a+'+" '+(p?'':'disabled')+'>+1</button></div>'}).join('')+
+ '<span><img class="anic" src="assets/icons/camel.webp" alt="">Верблюд <small>у вас: '+S.camels+'</small><small>купить '+k.camel+', продать '+Math.round(k.camel*0.6)+'. '+AN.camel.note+'</small></span><div class="row"><button data-s="camel-">−1</button><button data-s="camel+">+1</button></div>'+
+ ['donkey','yak'].map(a=>{const p=anPrice(a);if(!p&&!nA(a))return '';return '<span><img class="anic" src="assets/icons/'+a+'.webp" alt="">'+up(AN[a].n)+' <small>у вас: '+nA(a)+'</small><small>'+(p?'купить '+p+', ':'здесь не продают; ')+'продать '+anSell(a)+'. '+AN[a].note+'</small></span><div class="row"><button data-s="'+a+'-" '+(nA(a)?'':'disabled')+'>−1</button><button data-s="'+a+'+" '+(p?'':'disabled')+'>+1</button></div>'}).join('')+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
  '<span>Отдохнуть 5 дней<small>'+rp+' серебра</small><small class="effs">'+effHTML({hp:30,fat:-45,mood:15,xp:'+'+10*DF().lx})+'</small></span><div class="row"><button data-s="rest">Отдыхать</button></div>'+
  '<span>Переждать 15 дней<small>ждать сезона; цены и фрахты обновятся; 3 серебра</small><small class="effs">'+effHTML({hp:20,fat:-60,mood:15,xp:'+'+15*DF().lx})+'</small></span><div class="row"><button data-s="wait">Ждать</button></div>'+
@@ -1020,8 +1020,10 @@ function renderCodex(){
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
  let body='';
  if(cxTab==='ev')body=all.map(e=>'<div class="'+(cx['e_'+e.id]?'':'off')+'">'+(cx['e_'+e.id]?'<b>'+e.t+'</b> '+tagHTML(e.tag)+(e.fact?'<p class="now" style="font-size:14px">'+rt(e.fact)+'</p>':''):'Событие ещё не встречено')+'</div>').join('');
+ // Города, для которых уже есть нарисованная обложка (остальные — кусочек карты с меткой).
+ const CART=['CA','LZ','DH','TF'];
  if(cxTab==='city')body=CK.map(k=>{const open=cx['c_'+k];const r=regOf(k);
-  return '<div class="ccard'+(open?'':' off')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+(open?C[k].n:'Не открыт')+'</b></div><div class="bd">'+
+  return '<div class="ccard'+(open?'':' off')+(CART.includes(k)?' art':'')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+(open?C[k].n:'Не открыт')+'</b></div><div class="bd">'+
   (open?'<div class="now">'+rt(C[k].alt)+'</div><div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'</div><div class="meta">Говорят: '+CLANG[k].map(l=>LANG[l]).join(', ')+'</div><div class="meta">Товары: '+C[k].sells.map(g=>GI[g].n.toLowerCase()).join(', ')+'</div>'+
    '<details><summary>Подробнее</summary><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>'
    :'<div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'</div><div class="meta">Побывайте здесь, чтобы открыть карточку.</div>')+'</div></div>'}).join('');
