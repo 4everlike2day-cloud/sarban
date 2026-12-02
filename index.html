@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sarban: прототип 750</title>
+<title>Караван-баши: Хозяин Шёлкового пути</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -30,7 +30,7 @@ a:hover{text-decoration-color:currentColor}
 i.pers{color:#f6dca6}
 b.g,b.c{font-weight:800}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
-.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:10px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:10px}
 .top p{color:var(--mut);margin:0}
 .eff{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;margin:3px 3px 0 0;border:1px solid}.eff.up{color:#7fe0a8;border-color:rgba(127,224,168,.4)}.eff.dn{color:#ff9a8a;border-color:rgba(255,154,138,.4)}.effs{display:block}
 #help{border:1px solid var(--line);border-radius:16px;background:#12264a;color:var(--ink);padding:0;max-width:640px;width:calc(100% - 24px)}#help::backdrop{background:rgba(5,10,25,.7)}.hbox{padding:20px 22px 22px;max-height:80vh;overflow:auto}.hhead{display:flex;justify-content:space-between;align-items:center}.hhead h2{margin:0}.hhead button{min-height:36px;padding:2px 12px}.rules dt{font-weight:700;color:var(--saf);margin-top:12px}.rules dd{margin:4px 0 0}.helpbtn{margin-left:10px;min-height:32px;padding:2px 12px;font-size:14px}
@@ -40,10 +40,15 @@ b.g,b.c{font-weight:800}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
 .sc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}
 .sc small{display:block;color:var(--mut);font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
+.sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc .ic{vertical-align:-2px}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
 .sc.bad{border-color:var(--cin)}
 .sbar{display:block;height:5px;border-radius:3px;background:#0a1428;margin-top:3px;overflow:hidden}.sbar i{display:block;height:100%}
 @media(max-width:600px){.top h1{font-size:30px}.top{padding-top:14px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
+.fig#map{position:relative}.mapnav{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 6px;z-index:2;pointer-events:none}
+.mapnav button{pointer-events:auto;min-height:32px;padding:2px 10px;font-size:13px;background:rgba(11,23,48,.85)}.mapnav button:disabled{opacity:.45}
+.mapnav span{background:rgba(11,23,48,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;text-align:center}.mapnav span small{color:var(--saf);font-family:Manrope,sans-serif;font-size:12px;margin-right:4px}
+@media(max-width:600px){.mapnav button{font-size:0;min-width:36px;padding:2px 8px}.mapnav button::first-letter{font-size:14px}.mapnav span{font-size:15px}}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.acts2 button{min-height:44px;padding:5px 8px;font-size:14px;line-height:1.2}.acts2 small{font-weight:400;color:var(--mut);font-size:12px}
 .mapbar{display:flex;justify-content:center;position:relative;z-index:2;margin-bottom:-6px}.mapbar button{min-height:32px;padding:2px 22px 6px;font-size:14px;border-radius:0 0 16px 16px;border-top:0;background:#12264a;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .mapband{overflow:hidden;max-height:900px;transition:max-height .4s ease}.mapband.hide{max-height:0}@media(prefers-reduced-motion:reduce){.mapband{transition:none}}
 .mapband{background:linear-gradient(#0b1730,#12264a)}
@@ -126,10 +131,7 @@ button.danger{border-color:var(--cin)}
 </style>
 </head>
 <body>
-<header class="wrap top">
-  <h1>Sarban</h1>
-  <p><span class="ver">Прототип v0.14 · </span>Шёлковый путь, 750 год <button id="helpBtn" class="helpbtn">Как играть</button></p>
-</header>
+<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути">Караван-баши</h1><button id="helpBtn" class="helpbtn">Как играть</button></header>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
 <dt>Два режима — две цели</dt><dd><b>Великий путь.</b> Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Самарканда.<br><b>Вольный купец.</b> Вы рождаетесь в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке пути, богатейте, живите до старости — так торговало большинство купцов.<br>В обоих режимах партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
@@ -141,14 +143,15 @@ button.danger{border-color:var(--cin)}
 <dt>Языки и люди</dt><dd>Зная язык рынка, вы торгуете выгоднее. Там, где живёт ваш народ и единоверцы, вам больше доверяют. Языки растут от дел; можно нанять переводчика.</dd>
 <dt>История</dt><dd>Города, товары и события — настоящие, факты проверены по источникам. Легенды помечены как легенды. Всё открытое собирается в «Путевых записках» и энциклопедии внизу страницы.</dd>
 </dl></div></dialog>
-<section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
+<section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband">▲ Скрыть карту</button></div>
 <div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas></div><div class="stats" id="stats"></div><div id="roads"></div></div>
 <main class="wrap" id="main"><p>Загрузка…</p></main>
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.13. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
+  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.15 · эпоха Тан, 750 год.</p>
+  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта). Версия 0.15. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
 <div class="toast" id="toast"></div>
@@ -333,7 +336,7 @@ function newGame(seed){
   fat:0,mood:70,debt:0,borrowed:0,freight:[],offers:[],frDone:0,worked:{},mk:{},known:{},pass:null,lx:{},interp:null});
  S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
 }
-const REG={east:{n:'Ганьсу и столица',c:['CA','LZ','DH']},tarim:{n:'Таримская впадина',c:['TF','KU','HT','KS']},west:{n:'Семиречье, Фергана и Согд',c:['SY','OS','CH','SM']}};
+const REG={east:{t:'Врата Поднебесной',r:'I',n:'Ганьсу и столица',c:['CA','LZ','DH']},tarim:{t:'Ожерелье оазисов',r:'II',n:'Таримская впадина',c:['TF','KU','HT','KS']},west:{t:'Согдийские сады',r:'III',n:'Семиречье, Фергана и Согд',c:['SY','OS','CH','SM']}};
 const regOf=k=>Object.keys(REG).find(r=>REG[r].c.includes(k));
 const regNear=r=>Object.keys(REG).filter(q=>q!==r&&E.some(e=>(regOf(e[0])===r&&regOf(e[1])===q)||(regOf(e[1])===r&&regOf(e[0])===q)));
 function knownC(k){if(!S||!S.maps)return true;if(S.maps.includes(regOf(k))||S.visited.includes(k))return true;
@@ -365,7 +368,7 @@ function genOffers(){
 function arrive(c,first){
  S.city=c;if(!S.visited.includes(c))S.visited.push(c);
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
- S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cN(c)+'.');
+ S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cN(c)+'.');
  unlock('c_'+c,C[c].n);
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
@@ -601,7 +604,7 @@ function tryTrip(i){
 function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;
- S.trip={a:from,b:to,len:days,i:0,ter};acc=0;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
+ S.trip={a:from,b:to,len:days,i:0,ter};acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cN(from)+' в '+cN(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
@@ -723,12 +726,14 @@ function renderStats(){
  const h=Math.round(S.health),f=Math.round(S.fat||0),m=Math.round(S.mood==null?70:S.mood);const fc=foodChip();
  const tv=S.trip&&S.screen==='travel';
  const ctr=tv?'<div class="sctl"><button data-pp="1" aria-label="'+(timer?'Пауза':'Дальше')+'">'+(timer?'❚❚':'▶')+'</button>'+SPEEDS.map(v=>'<button data-spd="'+v+'"'+(speed===v?' class="on" aria-pressed="true"':'')+'>'+v+'×</button>').join('')+'</div>':'';
+ const COIN='<svg class="ic" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#cfd6e0" stroke="#8c96a6"/><circle cx="8" cy="8" r="3.2" fill="none" stroke="#8c96a6"/></svg>';
+ const CAM='<svg class="ic" viewBox="0 0 24 16" width="18" height="12" aria-hidden="true"><path d="M2 9c1-3 3-3 4-1 1-4 3-4 4-1 1-3 3-3 4 0l3-3 2 1-1 2-2 1-1 3v6h-1.5l-.5-4h-6l-.8 4H5.5l.3-4.5C4 12 2.5 11 2 9z" fill="#d9a441"/></svg>';
  const cell=(a,b,bad)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+b+'</b></div>';
  const bar=(a,v,pct,col,bad,note)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+v+'</b><span class="sbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(bad?'var(--cin)':col)+'"></i></span>'+(note?'<em>'+note+'</em>':'')+'</div>';
  const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
  $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+'</span>'+ctr+'</div>'+
- '<div class="sg">'+cell('Серебро',fmt(S.silver),S.silver<10)+cell('Верблюды',S.camels)+cell('Охрана',S.guards)+cell('Груз',used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
- '<div class="sg">'+bar('Здоровье',h,h,'#57c7a6',h<35)+bar('Запас',fd>0?fd+' дн.':'нет',fpct,'#8fd3ff',fc[2],fnote)+bar('Усталость',f,f,'#d9a441',f>=70)+bar('Дух людей',m,m,'#e98fb0',m<30)+'</div>';
+ '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(S.camels+(S.cargo.horse||0)))+cell('Охрана',S.guards)+cell('Груз',used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
+ '<div class="sg">'+bar('Запас',fd>0?fd+' дн.':'нет',fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+bar('Усталость',f,f,'#d9a441',f>=70)+bar('Дух людей',m,m,'#e98fb0',m<30)+'</div>';
 }
 function renderRoads(){
  const el=$('roads');
@@ -841,7 +846,7 @@ function renderCity(){
 }
 function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log" style="max-height:340px;overflow:auto">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
 function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'высокие':p>=0.45?'средние':'низкие';
- return '<div class="row" style="margin-top:10px"><button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'>Искать воду (+1 день)</button><button id="tb">Вернуться в '+C[t.a].n+'</button></div><p class="now" style="margin:6px 0 0">Шансы найти воду здесь: '+lbl+'. Зависят от местности, времени года, подсказок и того, знаете ли вы эти края.</p>'}
+ return '<div class="acts2"><button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Искать воду</b><br><small>+1 день пути</small></button><button id="tb"><b>Повернуть назад</b><br><small>в '+C[t.a].n+'</small></button></div><p class="now" style="margin:6px 0 0">Шансы найти воду здесь: '+lbl+'. Зависят от местности, времени года, подсказок и того, знаете ли вы эти края.</p>'}
 function waterChance(){const t=S.trip;let p={oasis:.85,corridor:.55,steppe:.6,mountain:.7,desert:.25}[t.ter]||.5;
  if(summer(S.day))p*=t.ter==='mountain'?1.1:0.6;if(winter(S.day)&&t.ter==='mountain')p=Math.max(p,0.9);if([2,3,4].includes(mon(S.day)))p*=1.15;
  if(S.flags.wellHint)p+=0.25;if(natHere(t.a)||natHere(t.b))p+=0.1;return Math.min(0.95,p)}
@@ -976,7 +981,13 @@ let MAPOK=false;{const im=new Image();im.onload=()=>{MAPOK=true;try{drawMap()}ca
 function drawMap(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const narrow=W<560;
- const L0=64.5,L1=111,A0=33.2,A1=44.6;
+const VIEW={west:[63,79,40.8],tarim:[74.5,95.5,40],east:[91,112.5,37.2]};const RORD=['west','tarim','east'];
+ let L0=64.5,L1=111,A0=33.2,A1=44.6;const nav=$('mapnav');
+ if(S&&S.maps&&S.screen!=='create'){const own=RORD.filter(r=>S.maps.includes(r)||S.visited.some(c=>regOf(c)===r));const here=regOf(S.trip?S.trip.b:S.city);if(!own.includes(here))own.push(here);own.sort((a,b)=>RORD.indexOf(a)-RORD.indexOf(b));
+  let v=S.mapView&&own.includes(S.mapView)?S.mapView:here;const [l0,l1,lc0]=VIEW[v];const cs=Math.cos(lc0*Math.PI/180);let lon=l1-l0,span=lon*(H/W)/cs;if(span>13.5){span=13.5;lon=span*cs*W/H}const mc=(l0+l1)/2;L0=mc-lon/2;L1=mc+lon/2;const lc=Math.min(46-span/2,Math.max(31.5+span/2,lc0));A0=lc-span/2;A1=lc+span/2;
+  const i=own.indexOf(v),wv=own[i-1],ev=own[i+1];const RN=RORD.indexOf(v);const lockW=RN>0&&!wv,lockE=RN<2&&!ev;
+  nav.innerHTML='<button data-mv="'+(wv||'')+'" '+(wv?'':'disabled')+' aria-label="Край к западу">◀ '+(wv?REG[wv].t:lockW?'нужна карта':'')+'</button><span><small>'+REG[v].r+' ·</small> '+REG[v].t+'</span><button data-mv="'+(ev||'')+'" '+(ev?'':'disabled')+' aria-label="Край к востоку">'+(ev?REG[ev].t:lockE?'нужна карта':'')+' ▶</button>';nav.style.display=''}
+ else nav.style.display='none';
  const px=lon=>16+(lon-L0)/(L1-L0)*(W-32),py=lat=>14+(A1-lat)/(A1-A0)*(H-28);
  const P=k=>[px(C[k].lon),py(C[k].lat)];
  let s='<defs><radialGradient id="sd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a46a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/></radialGradient><filter id="fog" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".35" stop-color="#5a6f96"/><stop offset="1" stop-color="#2a3f66"/></linearGradient></defs>';
@@ -1002,7 +1013,7 @@ function drawMap(){
   if(show){const below=['HT','KS','OS','SM','CA','DH'].includes(k);s+='<text x="'+x+'" y="'+(below?y+20:y-11)+'" text-anchor="middle" font-size="'+(narrow?13:14)+'" fill="'+C[k].col+'" font-weight="'+(cur?800:600)+'" opacity="'+(v||cur?1:.75)+'">'+C[k].n+'</text>'}});
  if(tw){const [x1,y1]=P(tw.a),[x2,y2]=P(tw.b);const f=Math.min(1,tw.i/tw.len);const x=x1+(x2-x1)*f,y=y1+(y2-y1)*f;
   s+='<g transform="translate('+x+','+(y-6)+') scale(1.7)"><ellipse cx="0" cy="6" rx="12" ry="3" fill="#000" opacity=".35"/><path d="M-11 2 Q-9 -6 -4 -4 Q-1 -12 3 -4 Q7 -10 9 -3 L12 -6 L13 -3 L10 2 Z" fill="#f2a93b" stroke="#1d1406" stroke-width="1.2"/><path d="M-8 2 L-8 6 M-3 2 L-3 6 M4 2 L4 6 M8 2 L8 6" stroke="#1d1406" stroke-width="1.6"/></g>'}
- s+='<text x="16" y="20" font-size="13" fill="#c2b89f">← запад</text><text x="'+(W-16)+'" y="20" font-size="13" fill="#c2b89f" text-anchor="end">восток →</text>';
+ if(!S||S.screen==='create')s+='<text x="16" y="20" font-size="13" fill="#c2b89f">← запад</text><text x="'+(W-16)+'" y="20" font-size="13" fill="#c2b89f" text-anchor="end">восток →</text>';
  if(!narrow)s+='<text x="'+px(83)+'" y="'+(py(39)+4)+'" text-anchor="middle" font-size="14" fill="#e3cc9d" font-style="italic">Такла-Макан</text><text x="'+px(82)+'" y="'+(py(43.9))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Тянь-Шань</text><text x="'+px(87)+'" y="'+(py(35.5))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Куньлунь</text><text x="'+px(73.2)+'" y="'+(py(36.9))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Памир</text>';
  if(S&&S.maps&&S.maps.length<Object.keys(REG).length)s+='<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#c2b89f" opacity=".85">Карта неполная: карты краёв продаются на базарах</text>';
  svg.innerHTML=s;
@@ -1230,6 +1241,7 @@ function render(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
  if(d.help){$('help').showModal();return}
+ if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
  if(d.map){const own=regOf(S.city);const p=d.map===own?8:12;if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта края: '+REG[d.map].n+'.');toast('Карта: '+REG[d.map].n);render();return}
