@@ -183,7 +183,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.18.2</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.19.0</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -227,14 +227,16 @@ const IMPACT=0.02;
 const G=[
  {id:'silk',n:'Шёлк',col:'#ffd166',base:12,src:[['CA',1],['HT',2.2]]},
  {id:'paper',n:'Бумага',col:'#f4ecdc',base:6,src:[['CA',1]]},
- {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1]]},
+ {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1],['BK',1.1],['MV',1.15]]}, // Согд славился хлопковыми тканями (Smithsonian, «Sogdians»)
  {id:'naosha',n:'Нашатырь',col:'#b9d3a8',base:8,src:[['KU',1],['TF',1.15]]},
  {id:'jade',n:'Нефрит',col:'#6fdc9c',base:14,src:[['HT',1]]},
  {id:'horse',n:'Ферганские кони',col:'#e0a46a',base:24,unit:'head',src:[['OS',1],['SY',1.15]]},
  {id:'silver',n:'Серебряная утварь',col:'#dfe5ee',base:20,src:[['SM',1]]},
- {id:'glass',n:'Стекло',col:'#8fd3ff',base:10,src:[['SM',1,600]]},
- {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['SM',1,1100]]},
- {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]}
+ {id:'glass',n:'Стекло',col:'#8fd3ff',base:10,src:[['SM',1,600],['NS',1,150]]},
+ {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['SM',1,1100],['NS',1,700]]},
+ {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]},
+ // Земля IV: бирюза из копей у Нишапура (docs/fact-registry.md)
+ {id:'turq',n:'Бирюза',col:'#5fe0d2',base:13,src:[['NS',1]]}
 ];
 const GI=Object.fromEntries(G.map(g=>[g.id,g]));
 
@@ -293,18 +295,41 @@ SM:{n:'Самарканд',w:'Самарканд',col:'#4fd1c1',alt:'город�
  now:'Сердце Согда, родина торговцев Шёлкового пути. С 712 года город под властью арабов (его взял ((Кутейба ибн Муслим))). В 750 году к власти в халифате приходят Аббасиды.',
  see:'Дворцовый «Зал послов» с [[росписями|Афрасиабская живопись]] около 648–651 годов: к царю ((Вархуману|Вархуман)) идут посольства из Китая, Кореи и от тюрков. Китайцы несут шёлк и связку коконов.',
  fut:'В 1220 году город разрушит ((Чингисхан)). ((Тимур)) сделает Самарканд столицей; его внук ((Улугбек)) построит медресе на [[Регистане|Регистан]] (1417–1420) и обсерваторию. Рядом встанут медресе Шердор (1619–1636) и Тилля-Кари (1646–1660). Росписи Афрасиаба найдут в 1965 году.',
- know:'{paper:Бумагу} в Самарканде знали ещё до 751 года, хотя популярная легенда приписывает её появление китайским пленным после Таласа.',tag:'doc'}
+ know:'{paper:Бумагу} в Самарканде знали ещё до 751 года, хотя популярная легенда приписывает её появление китайским пленным после Таласа.',tag:'doc'},
+// ---- Бухара (земля III) и Земля восхода (IV, Хорасан). Факты — docs/fact-registry.md, раздел «Земля IV».
+BK:{n:'Бухара',w:'Бухара',col:'#e9c46a',alt:'сегодня [[Бухара]], Узбекистан',x:4300,lon:64.42,lat:39.77,sells:['cotton'],sogd:1,tang:0,camel:10,
+ now:'Согдийское владение в низовьях Зеравшана. Правителей зовут бухар-худатами, «господами Бухары». В 709 году город взял ((Кутейба ибн Муслим)), но оставил трон местной династии: ((Тугшада)), ставший царём ещё младенцем в 681 году, правил до 739-го.',
+ see:'Прямоугольный город за стеной, дворец бухар-худатов на Регистане, загородные усадьбы богатых купцов.',
+ fut:'В X веке Бухара станет столицей [[Саманидов|Саманиды]]. Здесь родится ((аль-Бухари|Мухаммад аль-Бухари)), собиратель хадисов. Исторический центр города — в списке Всемирного наследия ЮНЕСКО.',
+ know:'В V веке весь Бухарский оазис обнесли стеной длиной более 400 километров.',tag:'doc'},
+AM:{n:'Амуль',w:'Амуль (Туркменистан)',col:'#8ec5e8',alt:'городище у [[Туркменабат]]а, Туркменистан',x:4450,lon:63.6,lat:39.1,sells:[],sogd:0,tang:0,camel:9,
+ now:'Город у главной переправы через Амударью; арабы зовут реку Джейхун. На другом берегу стоит Фараб, владение Бухары. Средневековые географы называли здешнюю переправу самой оживлённой для караванов.',
+ see:'Широкую мутную реку, лодки перевозчиков, пески Каракумов за городом.',
+ fut:'Позже город станет Чарджуем, сегодня это [[Туркменабат]].',
+ know:'Чтобы не путать с Амулем на Каспии, этот город звали «Амулем на берегу» и «Амулем Джейхуна».',tag:'doc'},
+MV:{n:'Мерв',w:'Мерв',col:'#e38fd4',alt:'городище [[Мерв]] у города Мары, Туркменистан',x:4600,lon:61.85,lat:37.66,mlon:62.9,mlat:38.5,sells:['cotton','glass','incense'],sogd:1,tang:0,camel:8,big:1,
+ now:'Столица арабского Хорасана. В 747 году ((Абу Муслим)) захватил город, в феврале 748-го провозгласил здесь власть Аббасидов и теперь правит Хорасаном отсюда. В Мерве вперемешку живут арабы и персы, есть согдийцы и христианский митрополит Церкви Востока.',
+ see:'Огромные стены старого города, каналы реки Мургаб, мечеть, которую ((Абу Муслим)) велел построить у канала Маджан.',
+ fut:'В начале IX века Мерв ненадолго станет столицей всего халифата при ((аль-Мамуне|Аль-Мамун)), а в XI–XII веках — столицей сельджуков. Руины Мерва — объект ЮНЕСКО.',
+ know:'В зороастрийской традиции Мерв (Моуру) — одна из 16 совершенных земель, созданных Ахура Маздой.',tag:'doc'},
+NS:{n:'Нишапур',w:'Нишапур',col:'#62d6f0',alt:'сегодня [[Нишапур]], Иран',x:4850,lon:58.8,lat:36.2,sells:['turq','cotton'],sogd:0,tang:0,camel:10,
+ now:'Город у подножия гор Биналуд, основанный ((Шапуром I|Шапур I)) в III веке. На монетах его зовут Абаршахр. При Омейядах он уступает Мерву, но здесь сходятся дороги из Ирана в Хорасан.',
+ see:'Плодородную равнину, сады, лавки резчиков {turq:бирюзы}.',
+ fut:'Нишапур расцветёт при Саманидах в X веке и станет одним из четырёх великих городов Хорасана. Здесь похоронят ((Омара Хайяма|Омар Хайям)).',
+ know:'Рядом с городом копи, откуда по меньшей мере две тысячи лет добывают лучшую в мире {turq:бирюзу}.',tag:'doc'}
 };
 const CK=Object.keys(C);
 const E=[
  ['CA','LZ',28,'corridor'],['LZ','DH',32,'corridor'],['DH','TF',22,'desert'],['DH','HT',45,'desert'],
  ['TF','KU',24,'oasis'],['KU','KS',25,'oasis'],['KU','SY',20,'mountain'],['HT','KS',18,'oasis'],
- ['KS','OS',18,'mountain'],['SY','CH',22,'steppe'],['OS','SM',18,'oasis'],['OS','CH',16,'oasis'],['CH','SM',12,'steppe']
+ ['KS','OS',18,'mountain'],['SY','CH',22,'steppe'],['OS','SM',18,'oasis'],['OS','CH',16,'oasis'],['CH','SM',12,'steppe'],
+ // Земля IV. Дни — игровая оценка по 25–30 км в день.
+ ['SM','BK',9,'oasis'],['BK','AM',7,'desert'],['AM','MV',8,'desert'],['MV','NS',14,'steppe']
 ];
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
 /* languages, religions, peoples of 750 (sources: docs/fact-registry.md) */
-const LANG={zh:'китайский',sog:'согдийский',turk:'тюркский',toch:'тохарский (кучанский)',saka:'сакский (хотанский)',ar:'арабский'};
+const LANG={zh:'китайский',sog:'согдийский',turk:'тюркский',toch:'тохарский (кучанский)',saka:'сакский (хотанский)',ar:'арабский',fa:'персидский'};
 const REL={buddh:'буддизм',dao:'даосизм',zor:'зороастризм',manich:'манихейство',christ:'Церковь Востока (христианство)',islam:'ислам',tengri:'вера в Тенгри'};
 const NAT={
  han:{n:'ханец',pl:'ханьцы',lang:'zh',rel:{buddh:65,dao:35},names:['Ли Чэн','Ван Мин','Чжан Шоу','Чэнь Лян','Лю Фан','Чжао Юань']},
@@ -312,10 +337,12 @@ const NAT={
  kuch:{n:'кучанец',pl:'кучанцы (тохары)',lang:'toch',rel:{buddh:100},names:['Суварнадева','Ратнадхара','Дхармасена']},
  saka:{n:'сак',pl:'саки (хотанцы, кашгарцы)',lang:'saka',rel:{buddh:100},names:['Виджая Сангхадатта','Видьядатта','Шура Нандака']},
  turk:{n:'тюрк',pl:'тюрки (тюргеши, карлуки)',lang:'turk',rel:{tengri:85,christ:10,buddh:5},names:['Кутлуг Бёри','Алп Тархан','Сенгир','Бёке']},
- arab:{n:'араб',pl:'арабы',lang:'ar',rel:{islam:100},names:['Абдаллах ибн Сайд','Халид ибн Амр','Умар ибн Хафс']}
+ arab:{n:'араб',pl:'арабы',lang:'ar',rel:{islam:100},names:['Абдаллах ибн Сайд','Халид ибн Амр','Умар ибн Хафс']},
+ // Персы Хорасана. Доли вер — игровая условность; имена вымышленные, в духе эпохи.
+ pers:{n:'перс',pl:'персы',lang:'fa',rel:{zor:55,islam:30,christ:15},names:['Бахрам','Михран','Фаррухзад','Хуршид','Азадмард']}
 };
-const CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab']};
-const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar']};
+const CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab'],BK:['sog','arab'],AM:['pers','sog'],MV:['pers','arab','sog'],NS:['pers','arab']};
+const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar'],BK:['sog','ar'],AM:['fa','sog'],MV:['fa','ar'],NS:['fa','ar']};
 const CREL={};for(const c in CNAT){const set=new Set();CNAT[c].forEach(n=>Object.keys(NAT[n].rel).forEach(r=>set.add(r)));if(c==='CA'){set.add('zor');set.add('manich')}if(['SM','CH','OS'].includes(c))set.add('islam');CREL[c]=[...set]}
 const SOGISL=['SM','CH','OS'];
 const ACH=[
@@ -373,13 +400,13 @@ const herdTxt=()=>ANK.filter(k=>nA(k)>0).map(k=>pl(nA(k),...AN[k].f)).join(', ')
 const wl=t=>'https://ru.wikipedia.org/w/index.php?search='+encodeURIComponent(t)+'&go=Go';
 const cN=k=>'<b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b>';
 // Падежи названий городов: родительный (из, до) и винительный (в — куда).
-const GEN={CA:'Чанъаня',LZ:'Ляньчжоу',DH:'Дуньхуана',TF:'Турфана',KU:'Кучи',HT:'Хотана',KS:'Кашгара',SY:'Суяба',OS:'Ферганы',CH:'Чача',SM:'Самарканда'};
-const ACC={CA:'Чанъань',LZ:'Ляньчжоу',DH:'Дуньхуан',TF:'Турфан',KU:'Кучу',HT:'Хотан',KS:'Кашгар',SY:'Суяб',OS:'Фергану',CH:'Чач',SM:'Самарканд'};
-const INS={CA:'Чанъанем',LZ:'Ляньчжоу',DH:'Дуньхуаном',TF:'Турфаном',KU:'Кучей',HT:'Хотаном',KS:'Кашгаром',SY:'Суябом',OS:'Ферганой',CH:'Чачем',SM:'Самаркандом'};
+const GEN={CA:'Чанъаня',LZ:'Ляньчжоу',DH:'Дуньхуана',TF:'Турфана',KU:'Кучи',HT:'Хотана',KS:'Кашгара',SY:'Суяба',OS:'Ферганы',CH:'Чача',SM:'Самарканда',BK:'Бухары',AM:'Амуля',MV:'Мерва',NS:'Нишапура'};
+const ACC={CA:'Чанъань',LZ:'Ляньчжоу',DH:'Дуньхуан',TF:'Турфан',KU:'Кучу',HT:'Хотан',KS:'Кашгар',SY:'Суяб',OS:'Фергану',CH:'Чач',SM:'Самарканд',BK:'Бухару',AM:'Амуль',MV:'Мерв',NS:'Нишапур'};
+const INS={CA:'Чанъанем',LZ:'Ляньчжоу',DH:'Дуньхуаном',TF:'Турфаном',KU:'Кучей',HT:'Хотаном',KS:'Кашгаром',SY:'Суябом',OS:'Ферганой',CH:'Чачем',SM:'Самаркандом',BK:'Бухарой',AM:'Амулем',MV:'Мервом',NS:'Нишапуром'};
 const cI=k=>'<b class="c" style="color:'+C[k].col+'">'+(INS[k]||C[k].n)+'</b>';
 const cG=k=>'<b class="c" style="color:'+C[k].col+'">'+(GEN[k]||C[k].n)+'</b>';
 const cA=k=>'<b class="c" style="color:'+C[k].col+'">'+(ACC[k]||C[k].n)+'</b>';
-const PREP={CA:'Чанъане',LZ:'Ляньчжоу',DH:'Дуньхуане',TF:'Турфане',KU:'Куче',HT:'Хотане',KS:'Кашгаре',SY:'Суябе',OS:'Фергане',CH:'Чаче',SM:'Самарканде'};
+const PREP={CA:'Чанъане',LZ:'Ляньчжоу',DH:'Дуньхуане',TF:'Турфане',KU:'Куче',HT:'Хотане',KS:'Кашгаре',SY:'Суябе',OS:'Фергане',CH:'Чаче',SM:'Самарканде',BK:'Бухаре',AM:'Амуле',MV:'Мерве',NS:'Нишапуре'};
 const cP=k=>'<b class="c" style="color:'+C[k].col+'">'+PREP[k]+'</b>';
 const cL=k=>'<a href="'+wl(C[k].w)+'" target="_blank" rel="noopener"><b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b></a>';
 const gN=g=>'<b class="g" style="color:'+GI[g].col+'">'+GI[g].n+'</b>';
@@ -422,9 +449,10 @@ function newGame(seed){
   fat:0,mood:70,debt:0,borrowed:0,freight:[],offers:[],frDone:0,worked:{},mk:{},known:{},pass:null,lx:{},interp:null});
  S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
 }
-const REG={east:{t:'Врата Поднебесной',r:'I',n:'Ганьсу и столица',c:['CA','LZ','DH']},tarim:{t:'Ожерелье оазисов',r:'II',n:'Таримская впадина',c:['TF','KU','HT','KS']},west:{t:'Согдийские сады',r:'III',n:'Семиречье, Фергана и Согд',c:['SY','OS','CH','SM']}};
+const REG={east:{t:'Врата Поднебесной',r:'I',n:'Ганьсу и столица',c:['CA','LZ','DH']},tarim:{t:'Ожерелье оазисов',r:'II',n:'Таримская впадина',c:['TF','KU','HT','KS']},west:{t:'Согдийские сады',r:'III',n:'Семиречье, Фергана и Согд',c:['SY','OS','CH','SM','BK']},
+ khor:{t:'Земля восхода',r:'IV',n:'Хорасан',c:['AM','MV','NS']}};
 // Путевые записки к картам (тексты утверждены владельцем проекта, 2 декабря 2026)
-REG.east.d='За стенами великих городов лежат земли, где заканчиваются знакомые дороги и начинаются дальние пути. Здесь караваны собираются перед долгим путешествием на запад, а за Нефритовыми воротами каждого путника ждут новые земли.';REG.tarim.d='Бескрайние пески скрывают зелёные острова жизни. Между ними лежат древние города, где путник может найти воду, кров и товары из далёких стран. Здесь каждый колодец дороже золота, а знание дороги ценится выше богатства.';REG.west.d='Здесь горные реки питают долины, а среди садов возвышаются богатые торговые города. Самарканд славится своими рынками, а согдийские купцы известны далеко за пределами родной земли. В этих краях встречаются товары, языки и обычаи всего Востока.';
+REG.east.d='За стенами великих городов лежат земли, где заканчиваются знакомые дороги и начинаются дальние пути. Здесь караваны собираются перед долгим путешествием на запад, а за Нефритовыми воротами каждого путника ждут новые земли.';REG.tarim.d='Бескрайние пески скрывают зелёные острова жизни. Между ними лежат древние города, где путник может найти воду, кров и товары из далёких стран. Здесь каждый колодец дороже золота, а знание дороги ценится выше богатства.';REG.west.d='Здесь горные реки питают долины, а среди садов возвышаются богатые торговые города. Самарканд славится своими рынками, а согдийские купцы известны далеко за пределами родной земли. В этих краях встречаются товары, языки и обычаи всего Востока.';REG.khor.d='Хорасан — страна широких дорог, древних городов и плодородных оазисов. Здесь пересекаются пути из Ирана, Мавераннахра и дальних восточных земель. Тот, кто знает дороги Хорасана, знает немалую часть торгового мира.';
 const mapName=r=>'«'+REG[r].t+'»';
 const regOf=k=>Object.keys(REG).find(r=>REG[r].c.includes(k));
 const regNear=r=>Object.keys(REG).filter(q=>q!==r&&E.some(e=>(regOf(e[0])===r&&regOf(e[1])===q)||(regOf(e[1])===r&&regOf(e[0])===q)));
@@ -445,6 +473,7 @@ function beginGame(){
 }
 function genOffers(){
  const c=S.city;S.offers=[];
+ if(!C[c].sells.length)return; // переправа без своих товаров (Амуль) — фрахта нет
  const n=ri(1,2);
  for(let i=0;i<n;i++){
   const targets=CK.filter(k=>k!==c&&D[c][k]<1700);
@@ -552,7 +581,7 @@ const EV=[
   fact:'Верблюд может идти без воды около недели летом и больше двух недель зимой, конь без воды живёт лишь несколько дней, а человек в жару — около двух.'},
  {id:'news',t:'Встречный караван',tag:'typ',ter:['any'],w:4,rep:1,
   gen:()=>{const t=S.trip;const far=CK.filter(k=>k!==t.a&&k!==t.b&&D[k][t.b]<D[k][t.a]);const o=far.length?pick(far):t.b;
-   const nn=pick(CNAT[o]);const lang=NAT[nn].lang;const W=[({han:'ханьский',sog:'согдийский',kuch:'кучанский',saka:'сакский',turk:'тюркский',arab:'арабский'})[nn]+(rnd()<0.5?' купец':' караванщик'),NAT[nn].names];
+   const nn=pick(CNAT[o]);const lang=NAT[nn].lang;const W=[({han:'ханьский',sog:'согдийский',kuch:'кучанский',saka:'сакский',turk:'тюркский',arab:'арабский',pers:'персидский'})[nn]+(rnd()<0.5?' купец':' караванщик'),NAT[nn].names];
    const lag2=t.len-t.i;const lag=lag2+fmt(D[o][t.b]/27);const goods=C[o].sells.slice(0,2);
    mkGet(o);const bg=goods[0];const bp=fmt(sellP(bg,o)*1.35);
    const mine=Object.keys(S.cargo).filter(g=>S.cargo[g]>=0.01);const sg=mine.length?pick(mine):null;const sp=sg?fmt(sellP(sg,t.a)*0.8):0;
@@ -609,7 +638,12 @@ const EV=[
  {id:'talas',t:'Война у Таласа',tag:'doc',ter:['steppe'],w:30,cond:()=>talasWin(S.day)&&onEdge('SY'),
   txt:()=>'Степь гудит: армия Гао Сяньчжи идёт против арабов.',
   ch:[['Продать коней армии втридорога',()=>{const h=S.cargo.horse||0;if(!h)return 'Коней нет. Вы идёте дальше, стараясь не попадаться никому на глаза.';const s=h*60;S.silver+=s;delete S.cargo.horse;if(rnd()<0.4){hurt(20);return 'Продали коней за '+s+', но попали под удар отступающих.'}return 'Продали всех коней за '+s+' серебра.'},'риск: −20 здоровья'],['Уйти в горы и переждать',()=>{S.trip.len+=12;S.food-=12;return 'Двенадцать дней в ущелье, вдали от дорог.'},'−12 дней запасов']],
-  fact:'[[Битва при Таласе|Таласская битва]] летом 751 года: войска Аббасидского халифата разбили армию ((Гао Сяньчжи)).'}
+  fact:'[[Битва при Таласе|Таласская битва]] летом 751 года: войска Аббасидского халифата разбили армию ((Гао Сяньчжи)).'},
+ {id:'oxus',t:'Переправа через Джейхун',tag:'doc',ter:['desert'],w:25,cond:()=>onEdge('AM')&&onEdge('BK'),
+  txt:()=>'Дорога выходит к Амударье. Река широкая и мутная, перевозчики у лодок называют цену за каждого верблюда.',
+  ch:()=>[['Заплатить перевозчикам ('+Math.max(2,Math.ceil(herd()/3))+' серебра)',()=>{S.silver-=Math.max(2,Math.ceil(herd()/3));return 'Лодки перевозят караван по частям. К вечеру все на другом берегу.'},'',()=>Math.max(2,Math.ceil(herd()/3))],
+      ['Переправиться самим на бурдюках',()=>rnd()<0.35?loseCamel():'Холодно и страшно, но все переправились.','риск 35%: потеря верблюда с грузом']],
+  fact:'Переправа у Амуля была самой оживлённой на Амударье: средневековые географы называли её главной для караванов. Напротив, на другом берегу, стоял Фараб.'}
 ];
 const CEV=[
  {id:'letter',t:'Письмо домой',tag:'typ',city:['LZ','DH','TF'],w:5,cond:()=>!S.flags.letter,
@@ -645,7 +679,16 @@ const CEV=[
  {id:'horses',t:'Барышник',tag:'doc',city:['OS'],w:5,
   txt:()=>'Барышник показывает коня, который «потеет кровью».',
   ch:[['Купить за 30',()=>{S.silver-=30;addBuy('horse',1,30);return 'Конь ваш.'},'−30 серебра',30],['Отказаться',()=>'Барышник ищет другого.']],
-  fact:'Китайские хроники называли ферганских коней «потеющими кровью». Возможно, дело в паразитах, вызывавших кровяные точки на коже.'}
+  fact:'Китайские хроники называли ферганских коней «потеющими кровью». Возможно, дело в паразитах, вызывавших кровяные точки на коже.'},
+ // ---- Земля IV (Хорасан)
+ {id:'banners',t:'Чёрные знамёна',tag:'doc',city:['MV'],w:30,
+  txt:()=>'Над воротами Мерва чёрные знамёна, стража в чёрном. На базаре шепчутся: власть в халифате переменилась.',
+  ch:[['Расспросить менял на базаре',()=>{S.heard=true;return 'Меняла объясняет: три года назад отсюда начал восстание ((Абу Муслим)), а теперь халифом стал аббасид. Пошлины прежние, но печати на бумагах новые.'}],['Не встревать в политику',()=>'Вы занимаетесь своими делами.']],
+  fact:'В 747 году ((Абу Муслим)) поднял в Хорасане восстание, а в феврале 748 года в Мерве провозгласил власть Аббасидов. Их сторонников звали «людьми чёрных одежд». В 750 году Омейяды пали.'},
+ {id:'turqmine',t:'Бирюзовые копи',tag:'doc',city:['NS'],w:5,
+  txt:()=>'Резчик камня зовёт посмотреть копи в горах: «Такой бирюзы нет больше нигде».',
+  ch:[['Съездить на 2 дня',()=>{S.day+=2;if(rnd()<0.5&&used()+0.125<=cap()){addBuy('turq',0.125,0);return 'Старатель уступил вам мешочек неровных камней, около 10 кг.'}return 'Копи впечатляют, но камни раскупили до вас.'}],['Остаться в городе',()=>'Резчик пожимает плечами.']],
+  fact:'Рядом с Нишапуром находятся бирюзовые копи, которые дают лучшую в мире бирюзу по меньшей мере две тысячи лет.'}
 ];
 const chs=ev=>typeof ev.ch==='function'?ev.ch():ev.ch;
 const costOf=c=>typeof c[3]==='function'?c[3]():(c[3]||0);
@@ -1113,24 +1156,29 @@ renderEnc();
 
 /* ---------- map ---------- */
 const svg=$('msvg');
-let MAPOK=false;{const im=new Image();im.onload=()=>{MAPOK=true;try{drawMap()}catch(e){}};im.src='assets/map/map_tang750.webp'}
+// Карта 750 года от Средиземного моря до Китая: долготы 26.87–113.5, широты 31.5–46 (линейно).
+const MAPL=26.867;
+let MAPOK=false;{const im=new Image();im.onload=()=>{MAPOK=true;try{drawMap()}catch(e){}};im.src='assets/map/map_750_full.webp'}
 function drawMap(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const narrow=W<560;
-const VIEW={west:[63,79,40.8],tarim:[74.5,95.5,40],east:[91,112.5,37.2]};const RORD=['west','tarim','east'];
+const VIEW={khor:[56,67,38.2],west:[62.5,79,40.8],tarim:[74.5,95.5,40],east:[91,112.5,37.2]};const RORD=['khor','west','tarim','east'];
  let L0=64.5,L1=111,A0=33.2,A1=44.6;const nav=$('mapnav');
  if(S&&S.maps&&S.screen!=='create'){const own=RORD.filter(r=>S.maps.includes(r)||S.visited.some(c=>regOf(c)===r));const here=regOf(S.trip?S.trip.b:S.city);if(!own.includes(here))own.push(here);own.sort((a,b)=>RORD.indexOf(a)-RORD.indexOf(b));
   let v=S.mapView&&own.includes(S.mapView)?S.mapView:here;const [l0,l1,lc0]=VIEW[v];const cs=Math.cos(lc0*Math.PI/180);let lon=l1-l0,span=lon*(H/W)/cs;if(span>13.5){span=13.5;lon=span*cs*W/H}const mc=(l0+l1)/2;L0=mc-lon/2;L1=mc+lon/2;const lc=Math.min(46-span/2,Math.max(31.5+span/2,lc0));A0=lc-span/2;A1=lc+span/2;
-  const i=own.indexOf(v),wv=own[i-1],ev=own[i+1];const RN=RORD.indexOf(v);const lockW=RN>0&&!wv,lockE=RN<2&&!ev;
+  const i=own.indexOf(v),wv=own[i-1],ev=own[i+1];const RN=RORD.indexOf(v);const lockW=RN>0&&!wv,lockE=RN<RORD.length-1&&!ev;
   const tW=wv?'На запад: '+REG[wv].t:lockW?'Западнее — нужна карта':'',tE=ev?'На восток: '+REG[ev].t:lockE?'Восточнее — нужна карта':'';
   nav.innerHTML='<button data-mv="'+(wv||'')+'" '+(wv?'':'disabled')+' aria-label="'+(tW||'Земля к западу')+'" title="'+tW+'">◀</button><span><small>'+REG[v].r+' ·</small> '+REG[v].t+'</span><button data-mv="'+(ev||'')+'" '+(ev?'':'disabled')+' aria-label="'+(tE||'Земля к востоку')+'" title="'+tE+'">▶</button>';nav.style.display=''}
  else nav.style.display='none';
  const px=lon=>16+(lon-L0)/(L1-L0)*(W-32),py=lat=>14+(A1-lat)/(A1-A0)*(H-28);
- const P=k=>[px(C[k].lon),py(C[k].lat)];
+ // mlon/mlat — где город стоит на нарисованной карте, если рисунок расходится с географией (см. art-prompts.md, раздел 15)
+ const P=k=>[px(C[k].mlon??C[k].lon),py(C[k].mlat??C[k].lat)];
  let s='<defs><radialGradient id="sd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a46a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/></radialGradient><filter id="mk" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.66  0 0 0 0 0.23  0 0 0 1 0" result="c"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#1d1406"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="c"/></feMerge></filter><filter id="fog" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".35" stop-color="#5a6f96"/><stop offset="1" stop-color="#2a3f66"/></linearGradient></defs>';
- if(MAPOK){const ix=px(62),iy=py(46);s+='<image href="assets/map/map_tang750.webp" x="'+ix+'" y="'+iy+'" width="'+(px(113.5)-ix)+'" height="'+(py(31.5)-iy)+'" preserveAspectRatio="none"/><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#0b1730" opacity=".18"/>';
-  if(S&&S.maps){const fog={west:[[62,46],[77.5,46],[75.6,41.2],[75.4,31.5],[62,31.5]],tarim:[[77.5,46],[93.6,46],[93.6,31.5],[75.4,31.5],[75.6,41.2]],east:[[93.6,46],[113.5,46],[113.5,31.5],[93.6,31.5]]};
-   Object.keys(fog).filter(r=>!S.maps.includes(r)).forEach(r=>{s+='<polygon points="'+fog[r].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#0b1730" opacity=".78" filter="url(#fog)"/>'})}}
+ if(MAPOK){const ix=px(MAPL),iy=py(46);s+='<image href="assets/map/map_750_full.webp" x="'+ix+'" y="'+iy+'" width="'+(px(113.5)-ix)+'" height="'+(py(31.5)-iy)+'" preserveAspectRatio="none"/><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#0b1730" opacity=".18"/>';
+  if(S&&S.maps){const fog={khor:[[54.5,46],[63.9,46],[63.9,31.5],[54.5,31.5]],west:[[63.9,46],[77.5,46],[75.6,41.2],[75.4,31.5],[63.9,31.5]],tarim:[[77.5,46],[93.6,46],[93.6,31.5],[75.4,31.5],[75.6,41.2]],east:[[93.6,46],[113.5,46],[113.5,31.5],[93.6,31.5]]};
+   Object.keys(fog).filter(r=>!S.maps.includes(r)).forEach(r=>{s+='<polygon points="'+fog[r].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#0b1730" opacity=".78" filter="url(#fog)"/>'});
+   // Земли V–VIII ещё не открыты в игре: всегда под туманом
+   s+='<polygon points="'+[[MAPL,46],[54.5,46],[54.5,31.5],[MAPL,31.5]].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#0b1730" opacity=".86" filter="url(#fog)"/>'}}
  else{
  s+='<ellipse cx="'+px(83)+'" cy="'+py(39)+'" rx="'+(px(89)-px(77))/1.6+'" ry="'+(py(37.6)-py(40.4))/1.5+'" fill="url(#sd)"/>';
  s+='<ellipse cx="'+px(99)+'" cy="'+py(41.8)+'" rx="'+(px(105)-px(93))/1.6+'" ry="'+(py(40.5)-py(43))/1.7+'" fill="url(#sd)" opacity=".6"/>';
