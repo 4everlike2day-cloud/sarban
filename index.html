@@ -33,6 +33,7 @@ b.g,b.c{font-weight:800}
 .top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:10px}
 .top p{color:var(--mut);margin:0}
 .eff{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;margin:3px 3px 0 0;border:1px solid}.eff.up{color:#7fe0a8;border-color:rgba(127,224,168,.4)}.eff.dn{color:#ff9a8a;border-color:rgba(255,154,138,.4)}.effs{display:block}
+#help{border:1px solid var(--line);border-radius:16px;background:#12264a;color:var(--ink);padding:0;max-width:640px;width:calc(100% - 24px)}#help::backdrop{background:rgba(5,10,25,.7)}.hbox{padding:20px 22px 22px;max-height:80vh;overflow:auto}.hhead{display:flex;justify-content:space-between;align-items:center}.hhead h2{margin:0}.hhead button{min-height:36px;padding:2px 12px}.rules dt{font-weight:700;color:var(--saf);margin-top:12px}.rules dd{margin:4px 0 0}.helpbtn{margin-left:10px;min-height:32px;padding:2px 12px;font-size:14px}
 .mapbar{display:flex;justify-content:center;position:relative;z-index:2;margin-bottom:-6px}.mapbar button{min-height:32px;padding:2px 22px 6px;font-size:14px;border-radius:0 0 16px 16px;border-top:0;background:#12264a;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .mapband{overflow:hidden;max-height:900px;transition:max-height .4s ease}.mapband.hide{max-height:0}@media(prefers-reduced-motion:reduce){.mapband{transition:none}}
 .mapband{background:linear-gradient(#0b1730,#12264a)}
@@ -117,8 +118,19 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.13: торговля на Шёлковом пути, 750 год</p>
+  <p>Прототип v0.13.1: торговля на Шёлковом пути, 750 год <button id="helpBtn" class="helpbtn">Как играть</button></p>
 </header>
+<dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
+<dl class="rules">
+<dt>Цель</dt><dd><b>Великий путь</b> — выйти от Врат Поднебесной и дойти до Самарканда. <b>Вольный купец</b> — торговать где угодно и разбогатеть. Партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
+<dt>Торговля</dt><dd>Товар дешевле там, где его делают, и дороже вдали. Покупайте дёшево, везите, продавайте дорого. Цены в других городах вы узнаёте сами, от встречных караванов и из слухов — сведения стареют.</dd>
+<dt>Караван</dt><dd>Верблюд несёт два вьюка по 80 кг. Запасы воды и еды считаются в днях пути. Охрана бережёт от разбойников, но просит жалованья.</dd>
+<dt>В пути</dt><dd>Дни идут сами, скорость можно менять. Случаются события — выбирайте, как поступить. Если воды мало — ищите её или поворачивайте назад. Следите за здоровьем, усталостью и настроением людей.</dd>
+<dt>В городе</dt><dd>Отдых и слухи — в караван-сарае, деньги в долг — у ростовщика, подработка — в «Заработке», пропуск-гуосо — в канцелярии (в землях Тан без него нельзя).</dd>
+<dt>Карты</dt><dd>Общей карты нет. На старте видна только карта родного края, карты соседних краёв продаются на базарах.</dd>
+<dt>Языки и люди</dt><dd>Зная язык рынка, вы торгуете выгоднее. Там, где живёт ваш народ и единоверцы, вам больше доверяют. Языки растут от дел; можно нанять переводчика.</dd>
+<dt>История</dt><dd>Города, товары и события — настоящие, факты проверены по источникам. Легенды помечены как легенды. Всё открытое собирается в «Путевых записках» и энциклопедии внизу страницы.</dd>
+</dl></div></dialog>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband">▲ Скрыть карту</button></div>
 <div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas></div><div class="stats" id="stats"></div><div id="roads"></div></div>
@@ -859,7 +871,7 @@ function renderCreate(){
  '<div class="sec"><div class="lab">Вера</div><p>'+up(REL[d.rel])+' <button id="rerel">Другая</button></p><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div>'+
  '<div class="sec"><div class="lab">Имя</div><div class="row"><input id="nm" value="'+d.name.replace(/"/g,'')+'" maxlength="40" style="font:16px Manrope,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px"><button id="rename">Другое</button></div><p class="now">Имена вымышленные. Возраст: '+pl(d.age,'год','года','лет')+'. Родной язык: '+LANG[NAT[d.nat].lang]+'.</p></div>'+
  '<div class="row" style="margin-top:14px"><button class="go" id="begin">Начать путь</button><button id="reroll">Случайная судьба</button><button id="daily">Испытание дня</button></div></div>'+
- '<div class="panel"><h3>Как играть</h3><p>Цена товара растёт с расстоянием от места, где его делают. '+gN('silk')+' стоит дешевле в Чанъане и дороже в Самарканде, а '+gl('silver')+' и '+gl('glass')+' наоборот.</p><p>Народ, вера и языки меняют цены и отношение людей. На рынке, где вы понимаете язык, вы торгуете выгоднее; там, где живёт ваша община, вам больше доверяют.</p><p><b>Весь путь или свой участок?</b> Историки считают, что почти никто не проходил Шёлковый путь целиком: товары шли по цепочке рынков, из рук в руки. Можно попытаться пройти всю дорогу, а можно торговать на своём участке. Решать вам.</p><p>Карты всего пути нет: карты краёв покупают на базарах.</p><p>Груз считается в килограммах, вьюк — 80 кг, верблюд несёт два. В империи Тан нужен пропуск-гуосо. Игра не кончается в конце дороги: водите караваны, пока не решите осесть.</p><p class="now">Код судьбы: '+S.seed+'.</p></div></div>';
+ '<div class="panel"><h3>Добро пожаловать</h3><p>Вы — купец на Шёлковом пути в 750 году. Покупайте там, где товар дёшев, везите через пустыни и перевалы и продавайте там, где он дорог.</p><p><button class="go" data-help="1">Правила и подсказки</button></p><p class="now">Код судьбы: '+S.seed+'.</p></div></div>';
  const nm=$('nm');nm.oninput=()=>{S.draft.name=nm.value.trim()||S.draft.name};
  $('rerel').onclick=()=>{S.draft.rel=rollRel(d.nat,d.city);render()};
  $('rename').onclick=()=>{S.draft.name=pick(NAT[d.nat].names);render()};
@@ -987,6 +999,7 @@ function drawMap(){
 }
 const mapRO=new ResizeObserver(drawMap);mapRO.observe(svg);
 function setMap(open){$('mapband').classList.toggle('hide',!open);$('maptog').textContent=open?'▲ Скрыть карту':'▼ Показать карту';$('maptog').setAttribute('aria-expanded',open);try{localStorage.setItem('sarban_map',open?'1':'0')}catch(e){}if(open)drawMap()}
+$('helpBtn').onclick=()=>$('help').showModal();$('helpX').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').close()});
 $('maptog').onclick=()=>setMap($('mapband').classList.contains('hide'));
 try{if(localStorage.getItem('sarban_map')==='0')setMap(false)}catch(e){}
 
@@ -1206,6 +1219,7 @@ function render(){
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
+ if(d.help){$('help').showModal();return}
  if(d.map){const own=regOf(S.city);const p=d.map===own?8:12;if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта края: '+REG[d.map].n+'.');toast('Карта: '+REG[d.map].n);render();return}
  if(d.kc){const k=S.kcols||[];S.kcols=k.includes(d.kc)?k.filter(x=>x!==d.kc):[...k,d.kc].slice(-6);render();return}
  if(d.mode){const m=d.mode;const ok=m==='path'?REG.east.c:CK;let c=S.draft.city;if(!ok.includes(c))c=pick(ok);S.draft=Object.assign(c===S.draft.city?S.draft:draftFor(c),{mode:m});S.city=c;render();return}
