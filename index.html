@@ -117,7 +117,7 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.12: торговля на Шёлковом пути, 750 год</p>
+  <p>Прототип v0.13: торговля на Шёлковом пути, 750 год</p>
 </header>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband">▲ Скрыть карту</button></div>
@@ -126,7 +126,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.12. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
+  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.13. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
 <div class="toast" id="toast"></div>
@@ -232,7 +232,7 @@ const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch
 const CREL={};for(const c in CNAT){const set=new Set();CNAT[c].forEach(n=>Object.keys(NAT[n].rel).forEach(r=>set.add(r)));if(c==='CA'){set.add('zor');set.add('manich')}if(['SM','CH','OS'].includes(c))set.add('islam');CREL[c]=[...set]}
 const SOGISL=['SM','CH','OS'];
 const ACH=[
- ['sm','Дойти до Самарканда'],['ca','Дойти до Чанъаня'],['poly','Знать три языка на уровне «свободно»'],['south','Пройти южным путём через Хотан'],['suyab','Перейти перевал Бедель к Суябу'],
+ ['path','Пройти Великий путь: от Врат Поднебесной до Самарканда'],['sm','Дойти до Самарканда'],['ca','Дойти до Чанъаня'],['poly','Знать три языка на уровне «свободно»'],['south','Пройти южным путём через Хотан'],['suyab','Перейти перевал Бедель к Суябу'],
  ['x3','Утроить капитал'],['silk4','Продать шёлк в 4 раза дороже, чем купили'],['talas','Пережить лето Таласа'],
  ['letter','Доставить согдийское письмо'],['noguard','Дойти до Самарканда без охраны'],['freight','Выполнить три фрахта'],['debtfree','Дойти до Самарканда без долгов, взяв заём']
 ];
@@ -309,7 +309,7 @@ function newGame(seed){
  Object.assign(S,{day:ri(20,200),start:0,city:'CA',silver:130,camels:4,guards:1,food:20,health:100,
   cargo:{},basis:{},visited:[],path:[],edges:[],km:0,trials:0,ach:{},flags:{},seen:{},log:[],screen:'create',tab:'city',noise:{},adj:{},trip:null,ev:null,end:null,startWorth:0,hadGuard:false,rumor:null,
   fat:0,mood:70,debt:0,borrowed:0,freight:[],offers:[],frDone:0,worked:{},mk:{},known:{},pass:null,lx:{},interp:null});
- S.draft=draftFor(pick(CK));S.city=S.draft.city;
+ S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
 }
 const REG={east:{n:'Ганьсу и столица',c:['CA','LZ','DH']},tarim:{n:'Таримская впадина',c:['TF','KU','HT','KS']},west:{n:'Семиречье, Фергана и Согд',c:['SY','OS','CH','SM']}};
 const regOf=k=>Object.keys(REG).find(r=>REG[r].c.includes(k));
@@ -321,7 +321,7 @@ function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own)].fi
  return '<h3 style="margin-top:18px">Карты краёв</h3><p class="now">Общей карты нет: на ней видны только края, чьи карты у вас есть, и города, где вы бывали. Здесь продают карты этого и соседних краёв.</p>'+
  (offer.length?'<div class="svc">'+offer.map(r=>{const p=r===own?8:12;return '<span>'+REG[r].n+'<small>'+REG[r].c.map(k=>C[k].n).join(', ')+'</small></span><div class="row"><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>':'<p>'+(left.length?'Карты остальных краёв продают ближе к ним.':'У вас карты всех известных краёв.')+'</p>')}
 function beginGame(){
- const d=S.draft;S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
+ const d=S.draft;S.mode=d.mode||'free';S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
  S.lx={};S.lx[NAT[d.nat].lang]=200;
  if(C[d.city].tang)S.pass={camels:S.camels,guards:S.guards,city:d.city};
  S.maps=[regOf(d.city)];
@@ -351,6 +351,7 @@ function arrive(c,first){
  if(done.length)toast('Фрахт оплачен');
  S.freight=S.freight.filter(f=>f.to!==c);
  if(S.frDone>=3)ach('freight');
+ if(c==='SM'&&!first&&S.mode==='path'&&!S.flags.pathDone){S.flags.pathDone=1;ach('path');setTimeout(()=>ask('Великий путь пройден: вы дошли от Врат Поднебесной до Самарканда! Подвести итог пути? (Иначе можно торговать дальше вольным купцом.)',()=>finish('path')),50)}
  if(c==='SM'&&!first){ach('sm');if(!S.hadGuard)ach('noguard');if(S.borrowed&&S.debt<=0)ach('debtfree');if(S.flags.letter===1){S.flags.letter=2;S.silver+=25;ach('letter');S.log.push('Семья в Самарканде благодарит за письмо: +25 серебра.')}}
  genOffers();
  if(!first){const ce=cityEvent();if(ce){S.evTxt=null;S.ev=ce.id;S.screen='event'}}
@@ -848,10 +849,12 @@ function renderEvent(){
 }
 function renderCreate(){
  const d=S.draft;
- const cityBtns=CK.map(k=>'<button data-bc="'+k+'" aria-pressed="'+(d.city===k)+'" style="'+(d.city===k?'border-color:var(--saf);background:var(--panel2)':'')+'">'+cN(k)+'</button>').join('');
+ const md=d.mode||'path';const births=md==='path'?REG.east.c:CK;
+ const modeBtns=[['path','Великий путь','Старт у Врат Поднебесной (Чанъань, Ляньчжоу, Дуньхуан). Цель — дойти до Самарканда. Пока путь ведёт только до Согда, дальше на запад — в следующих версиях.'],['free','Вольный купец','Родиться в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке, богатейте, живите до старости.']].map(([m,n,t])=>'<button data-mode="'+m+'" style="text-align:left;flex:1 1 260px;'+(md===m?'border-color:var(--saf);background:var(--panel2)':'')+'"><b>'+n+'</b><br><small style="font-weight:400">'+t+'</small></button>').join('');
+ const cityBtns=births.map(k=>'<button data-bc="'+k+'" aria-pressed="'+(d.city===k)+'" style="'+(d.city===k?'border-color:var(--saf);background:var(--panel2)':'')+'">'+cN(k)+'</button>').join('');
  const natBtns=CNAT[d.city].map(n=>'<button data-bn="'+n+'" style="'+(d.nat===n?'border-color:var(--saf);background:var(--panel2)':'')+'">'+up(NAT[n].n)+'</button>').join('');
  $('main').innerHTML='<div class="start"><div class="panel"><h2>Новый сарбан</h2><p class="now">Эпоха: империя Тан, '+dstr(S.day)+'</p>'+
- '<div class="sec"><div class="lab">Место рождения</div><div class="row" style="margin-top:6px">'+cityBtns+'</div><p class="now">'+rt(C[d.city].alt)+'. Здесь живут: '+CNAT[d.city].map(n=>NAT[n].pl).join(', ')+'.</p></div>'+
+ '<div class="sec"><div class="lab">Режим</div><div class="row" style="margin-top:6px;align-items:stretch">'+modeBtns+'</div></div><div class="sec"><div class="lab">Место рождения</div><div class="row" style="margin-top:6px">'+cityBtns+'</div><p class="now">'+rt(C[d.city].alt)+'. Здесь живут: '+CNAT[d.city].map(n=>NAT[n].pl).join(', ')+'.</p></div>'+
  '<div class="sec"><div class="lab">Народ</div><div class="row" style="margin-top:6px">'+natBtns+'</div></div>'+
  '<div class="sec"><div class="lab">Вера</div><p>'+up(REL[d.rel])+' <button id="rerel">Другая</button></p><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div>'+
  '<div class="sec"><div class="lab">Имя</div><div class="row"><input id="nm" value="'+d.name.replace(/"/g,'')+'" maxlength="40" style="font:16px Manrope,sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px"><button id="rename">Другое</button></div><p class="now">Имена вымышленные. Возраст: '+pl(d.age,'год','года','лет')+'. Родной язык: '+LANG[NAT[d.nat].lang]+'.</p></div>'+
@@ -861,15 +864,15 @@ function renderCreate(){
  $('rerel').onclick=()=>{S.draft.rel=rollRel(d.nat,d.city);render()};
  $('rename').onclick=()=>{S.draft.name=pick(NAT[d.nat].names);render()};
  $('begin').onclick=()=>{S.draft.name=($('nm').value.trim()||S.draft.name).slice(0,40);beginGame()};
- $('reroll').onclick=()=>{newGame((Math.random()*4294967296)>>>0);render()};
+ $('reroll').onclick=()=>{const m=S.draft.mode;newGame((Math.random()*4294967296)>>>0);if(m==='free'){S.draft=Object.assign(draftFor(pick(CK)),{mode:'free'});S.city=S.draft.city}render()};
  $('daily').onclick=()=>{const t=new Date();newGame(t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate());render()};
 }
 function renderEnd(){
  const o={n:NAT[S.nat].n};const w=worth();const mult=(w/S.startWorth).toFixed(1);
  const dead=S.end==='dead';
- const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Багдад, а может быть, и в Константинополь.':(S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
+ const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Ктесифон, а может быть, и в Константинополь.':(S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
  const fut=S.visited.map(c=>'<p>'+cL(c)+'. '+rt(C[c].fut.split('. ')[0])+'.</p>').join('');
- $('main').innerHTML='<div class="grid"><div class="panel"><p class="now">Биография</p><p class="big"><i>'+S.name+'</i></p><p>'+up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(dead?'Умер в пути, '+(S.trip?'между '+cN(S.trip.a)+' и '+cN(S.trip.b):'в '+cN(S.city))+', ':('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+'</p>'+
+ $('main').innerHTML='<div class="grid"><div class="panel"><p class="now">Биография</p><p class="big"><i>'+S.name+'</i></p><p>'+up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до Самарканда в '+pl(age(),'год','года','лет')+', ':dead?'Умер в пути, '+(S.trip?'между '+cN(S.trip.a)+' и '+cN(S.trip.b):'в '+cN(S.city))+', ':('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+'</p>'+
  '<p>Прошёл около '+S.km+' км за '+pl(S.day-S.start,'день','дня','дней')+', повидал '+pl(S.visited.length,'город','города','городов')+', пережил '+pl(S.trials,'испытание','испытания','испытаний')+'. Состояние: '+S.startWorth+' → '+w+' серебра (×'+mult+')'+(S.debt>0?', с учётом долга '+fmt(S.debt):'')+'.</p><p>'+fate+'</p><div class="row" style="margin-top:12px"><button class="go" id="again">Новая судьба</button></div></div>'+
  '<div class="panel"><h3>Что стало с городами вашего пути</h3>'+fut+'</div></div>';
  $('again').onclick=()=>{newGame((Math.random()*4294967296)>>>0);render()};
@@ -1205,8 +1208,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
  if(d.map){const own=regOf(S.city);const p=d.map===own?8:12;if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта края: '+REG[d.map].n+'.');toast('Карта: '+REG[d.map].n);render();return}
  if(d.kc){const k=S.kcols||[];S.kcols=k.includes(d.kc)?k.filter(x=>x!==d.kc):[...k,d.kc].slice(-6);render();return}
- if(d.bc){S.draft=draftFor(d.bc);S.city=d.bc;render();return}
- if(d.bn){S.draft=draftFor(S.draft.city,d.bn);render();return}
+ if(d.mode){const m=d.mode;const ok=m==='path'?REG.east.c:CK;let c=S.draft.city;if(!ok.includes(c))c=pick(ok);S.draft=Object.assign(c===S.draft.city?S.draft:draftFor(c),{mode:m});S.city=c;render();return}
+ if(d.bc){S.draft=Object.assign(draftFor(d.bc),{mode:S.draft.mode});S.city=d.bc;render();return}
+ if(d.bn){S.draft=Object.assign(draftFor(S.draft.city,d.bn),{mode:S.draft.mode});render();return}
  if(d.study){if(S.silver<4)return;S.silver-=4;S.lx[d.study]=(S.lx[d.study]||0)+15;passDays(10);checkPoly();S.log.push('Десять дней учили '+LANG[d.study]+'.');render();return}
  if(d.hire){if(S.silver<5)return;S.silver-=5;const ls=[...new Set([...CLANG[S.city],'sog'])].filter(l=>l!==NAT[S.nat].lang).slice(0,2);S.interp={langs:ls.length?ls:['sog'],q:rnd()<0.6?2:1,wage:0.2};S.log.push('Нанят переводчик.');render();return}
  if(d.fire){S.interp=null;render();return}
