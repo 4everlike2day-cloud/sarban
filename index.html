@@ -154,12 +154,12 @@ button.danger{border-color:var(--cin)}
 </style>
 </head>
 <body>
-<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути">Караван-баши</h1><span class="hbtns"><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
+<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути">Караван-баши</h1><span class="hbtns"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
 <dt>Два режима — две цели</dt><dd><b>Великий путь.</b> Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Самарканда.<br><b>Вольный купец.</b> Вы рождаетесь в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке пути, богатейте, живите до старости — так торговало большинство купцов.<br>В обоих режимах партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
-<dt>Сложность</dt><dd><b>Лёгкий — Путешествие</b>: история и спокойное исследование; видны запасы и здоровье, погибнуть нельзя — встречные путники помогут, но груз пропадёт. <b>Средний — Испытание</b>: добавляется усталость, караван может погибнуть. <b>Тяжёлый — Выживание</b>: ещё и дух каравана; недовольные спутники уходят, слухам верить труднее. Уровень выбирают перед началом пути.</dd><dt>Сохранение</dt><dd>Партия сохраняется сама. Закройте страницу — в следующий раз продолжите с того же места. «Новая партия» в шапке начинает заново.</dd><dt>Торговля</dt><dd>Товар дешевле там, где его делают, и дороже вдали. Покупайте дёшево, везите, продавайте дорого. Цены в других городах вы узнаёте сами, от встречных караванов и из слухов — сведения стареют.</dd>
+<dt>Сложность</dt><dd><b>Лёгкий — Путешествие</b>: история и спокойное исследование; видны запасы и здоровье, погибнуть нельзя — встречные путники помогут, но груз пропадёт. <b>Средний — Испытание</b>: добавляется усталость, караван может погибнуть. <b>Тяжёлый — Выживание</b>: ещё и дух каравана; недовольные спутники уходят, слухам верить труднее. Уровень выбирают перед началом пути.</dd><dt>Музыка</dt><dd>Включается после первого нажатия в игре (так требуют браузеры). Кнопка «Музыка» в шапке выключает и включает её; выбор запоминается.</dd><dt>Сохранение</dt><dd>Партия сохраняется сама. Закройте страницу — в следующий раз продолжите с того же места. «Новая партия» в шапке начинает заново.</dd><dt>Торговля</dt><dd>Товар дешевле там, где его делают, и дороже вдали. Покупайте дёшево, везите, продавайте дорого. Цены в других городах вы узнаёте сами, от встречных караванов и из слухов — сведения стареют.</dd>
 <dt>Караван</dt><dd>Верблюд несёт два вьюка по 80 кг, осёл — около 60 кг, як — один вьюк. Як бережёт людей на перевалах, но не выносит жары; осёл дёшев, но в зной пьёт много. Запасы воды и еды считаются в днях пути. Охрана бережёт от разбойников, но просит жалованья.</dd>
 <dt>В пути</dt><dd>Дни идут сами, скорость можно менять. Случаются события — выбирайте, как поступить. Если воды мало — ищите её или поворачивайте назад. Следите за здоровьем, усталостью и настроением людей.</dd>
 <dt>В городе</dt><dd>Отдых и слухи — в караван-сарае, деньги в долг — у ростовщика, подработка — в «Заработке», пропуск-гуосо — в канцелярии (в землях Тан без него нельзя).</dd>
@@ -174,7 +174,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.17.5 · эпоха Тан, 750 год.</p>
+  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.18.0 · эпоха Тан, 750 год.</p>
   <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта). Версия 0.15. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
@@ -1143,6 +1143,28 @@ const INFO={
  diff:()=>['Уровни сложности',Object.keys(DIFF).map(k=>'<h3 style="margin:16px 0 4px">'+DIFF[k].n+' — '+DIFF[k].t+'</h3><p class="now" style="margin:0 0 6px">'+DIFF[k].w+'</p><p style="margin:0">'+DIFF[k].d+'</p>').join('')+'<p class="now">Уровень выбирается перед началом пути. Часть достижений можно получить только на определённом уровне.</p>'],
  mode:()=>['Режимы игры','<h3 style="margin:6px 0">Великий путь</h3><p>Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад. Пока путь ведёт до Самарканда, дальше на запад — в следующих версиях.</p><h3 style="margin:14px 0 6px">Вольный купец</h3><p>Нет определённой цели. Родитесь в любом городе, торгуйте на любом участке, исследуйте земли и путешествуйте до старости.</p>'],
  fate:()=>['Случайная судьба и испытание дня','<h3 style="margin:6px 0">Случайная судьба</h3><p>Новый купец наугад: город, народ, вера, имя и дата выхода. Нажимайте, пока судьба не понравится.</p><h3 style="margin:14px 0 6px">Испытание дня</h3><p>Одна и та же судьба для всех игроков сегодня, на среднем уровне. Сравните, кто доберётся дальше и разбогатеет больше. Завтра — новое испытание.</p>']};
+// ---------- музыка ----------
+// Петля воспроизводится через Web Audio (AudioBufferSourceNode.loop) — без паузы на стыке.
+// Браузер разрешает звук только после действия игрока, поэтому старт — по первому нажатию.
+const MUS={url:'assets/music/theme.ogg',vol:0.4,ctx:null,gain:null,src:null,buf:null,on:true,busy:false};
+try{MUS.on=localStorage.getItem('sarban_mus')!=='0'}catch(e){}
+function musUI(){const b=$('musBtn');b.textContent=MUS.on?'🔊 Музыка':'🔇 Музыка';b.setAttribute('aria-pressed',MUS.on?'true':'false');b.title=MUS.on?'Выключить музыку':'Включить музыку'}
+async function musStart(){
+ if(!MUS.on||MUS.src||MUS.busy)return;MUS.busy=true;
+ try{
+  if(!MUS.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;MUS.ctx=new AC();MUS.gain=MUS.ctx.createGain();MUS.gain.gain.value=0;MUS.gain.connect(MUS.ctx.destination)}
+  if(MUS.ctx.state==='suspended')await MUS.ctx.resume();
+  if(!MUS.buf){const r=await fetch(MUS.url);MUS.buf=await MUS.ctx.decodeAudioData(await r.arrayBuffer())}
+  if(!MUS.on||MUS.src)return;
+  const sN=MUS.ctx.createBufferSource();sN.buffer=MUS.buf;sN.loop=true;sN.connect(MUS.gain);sN.start();MUS.src=sN;
+  const t=MUS.ctx.currentTime;MUS.gain.gain.cancelScheduledValues(t);MUS.gain.gain.setValueAtTime(MUS.gain.gain.value,t);MUS.gain.gain.linearRampToValueAtTime(MUS.vol,t+2.5);
+ }catch(e){}finally{MUS.busy=false}
+}
+function musStop(){if(!MUS.src)return;const sN=MUS.src;MUS.src=null;const t=MUS.ctx.currentTime;MUS.gain.gain.cancelScheduledValues(t);MUS.gain.gain.setValueAtTime(MUS.gain.gain.value,t);MUS.gain.gain.linearRampToValueAtTime(0,t+0.6);setTimeout(()=>{try{sN.stop()}catch(e){}},700)}
+$('musBtn').onclick=e=>{e.stopPropagation();MUS.on=!MUS.on;try{localStorage.setItem('sarban_mus',MUS.on?'1':'0')}catch(e){}musUI();MUS.on?musStart():musStop()};
+document.addEventListener('pointerdown',()=>{if(MUS.on&&!MUS.src)musStart()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(!MUS.ctx)return;document.hidden?MUS.ctx.suspend():MUS.ctx.resume()});
+musUI();
 $('helpBtn').onclick=()=>$('help').showModal();$('helpX').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').close()});
 $('maptog').onclick=()=>setMap($('mapband').classList.contains('hide'));
 try{const v=localStorage.getItem('sarban_map');if(v==='0'||(v===null&&innerWidth<600))setMap(false)}catch(e){}
