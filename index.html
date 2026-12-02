@@ -147,6 +147,10 @@ button.danger{border-color:var(--cin)}
 .start{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .big{font-family:Forum,Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.05}
 .foot{color:var(--mut);font-size:14px;padding-bottom:30px}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding-top:22px}.fgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:10px 40px}@media(max-width:700px){.fgrid{grid-template-columns:1fr}}
+.fname{font:400 20px Forum,Georgia,serif;color:var(--ink);margin-bottom:4px}.fh{color:var(--sand);font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-size:12px;margin-bottom:4px}
+.flinks{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px 14px}.flinks a{color:var(--ink)}
+.disc{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(21,40,71,.6);font-size:13px;line-height:1.5}.copy{font-size:12px;margin-top:10px}
 .foot a{color:var(--tq)}
 @media(max-width:900px){.grid,.start{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}.tsep{display:none}th,td{padding:6px 4px;font-size:14px}.chip{padding:5px 9px}.hb{width:46px}.tabbody{padding:14px 12px;border-radius:0 0 14px 14px}.tabs button{padding:0 10px;font-size:14px}}
@@ -176,9 +180,23 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.18.1 · эпоха Тан, 750 год.</p>
-  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта). Версия 0.15. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
-  <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
+  <div class="fgrid">
+    <div>
+      <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.18.2</span>.</p>
+      <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
+    </div>
+    <div>
+      <p class="fh">Связаться</p>
+      <ul class="flinks" id="flinks">
+        <li><a href="https://silkpass.uz" target="_blank" rel="noopener">silkpass.uz</a></li>
+      </ul>
+      <p class="fh" style="margin-top:14px">Основные источники</p>
+      <p>Энциклопедия Iranica; Британская библиотека, IDP; Британский музей; V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
+    </div>
+  </div>
+  <p class="disc"><b>Важно.</b> Игра создана в развлекательных и ознакомительных целях. Мы сверяем исторические сведения с источниками и помечаем легенды, но игра — не учебник: цены, расстояния, дни пути, персонажи, диалоги и многие события упрощены или придуманы, а сведения могут расходиться с данными исторической науки. Для учёбы и исследований опирайтесь на научную литературу.</p>
+  <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div>
 <script>
@@ -1156,6 +1174,9 @@ const VIEW={west:[63,79,40.8],tarim:[74.5,95.5,40],east:[91,112.5,37.2]};const R
 const mapRO=new ResizeObserver(drawMap);mapRO.observe(svg);
 function setMap(open){$('mapband').classList.toggle('hide',!open);$('maptog').innerHTML='<img src="assets/icons/map.webp" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">'+(open?'Скрыть карту':'Показать карту');$('maptog').setAttribute('aria-expanded',open);try{localStorage.setItem('sarban_map',open?'1':'0')}catch(e){}if(open)drawMap()}
 $('newBtn').onclick=()=>ask('Начать новую партию? Текущее путешествие будет потеряно (путевые записки и достижения останутся).',()=>{stop();try{localStorage.removeItem(SAVEK)}catch(e){}newGame((Math.random()*4294967296)>>>0);render()});
+// Контакты и соцсети в подвале. Пустые ссылки не показываются — впишите адреса, когда они будут.
+const SOCIAL=[['Telegram',''],['Instagram',''],['YouTube',''],['Почта','']];
+SOCIAL.filter(x=>x[1]).forEach(([n,u])=>{const li=document.createElement('li');const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=n;li.appendChild(a);$('flinks').appendChild(li)});
 $('infoX').onclick=()=>$('info').close();$('info').addEventListener('click',e=>{if(e.target.id==='info')$('info').close()});
 function showInfo(t,h){$('infoT').textContent=t;$('infoB').innerHTML=h;$('info').showModal()}
 const INFO={
