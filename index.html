@@ -117,7 +117,7 @@ button.danger{border-color:var(--cin)}
 <body>
 <header class="wrap top">
   <h1>Sarban</h1>
-  <p>Прототип v0.11: торговля на Шёлковом пути, 750 год</p>
+  <p>Прототип v0.12: торговля на Шёлковом пути, 750 год</p>
 </header>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband">▲ Скрыть карту</button></div>
@@ -126,7 +126,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.11. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
+  <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта Sarban). Версия 0.12. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
 <div class="toast" id="toast"></div>
@@ -947,13 +947,18 @@ renderEnc();
 
 /* ---------- map ---------- */
 const svg=$('msvg');
+let MAPOK=false;{const im=new Image();im.onload=()=>{MAPOK=true;try{drawMap()}catch(e){}};im.src='assets/map/map_tang750.webp'}
 function drawMap(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const narrow=W<560;
  const L0=64.5,L1=111,A0=33.2,A1=44.6;
  const px=lon=>16+(lon-L0)/(L1-L0)*(W-32),py=lat=>14+(A1-lat)/(A1-A0)*(H-28);
  const P=k=>[px(C[k].lon),py(C[k].lat)];
- let s='<defs><radialGradient id="sd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a46a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/></radialGradient><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".35" stop-color="#5a6f96"/><stop offset="1" stop-color="#2a3f66"/></linearGradient></defs>';
+ let s='<defs><radialGradient id="sd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a46a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/></radialGradient><filter id="fog" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".35" stop-color="#5a6f96"/><stop offset="1" stop-color="#2a3f66"/></linearGradient></defs>';
+ if(MAPOK){const ix=px(62),iy=py(46);s+='<image href="assets/map/map_tang750.webp" x="'+ix+'" y="'+iy+'" width="'+(px(113.5)-ix)+'" height="'+(py(31.5)-iy)+'" preserveAspectRatio="none"/><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#0b1730" opacity=".18"/>';
+  if(S&&S.maps){const fog={west:[[62,46],[77.5,46],[75.6,41.2],[75.4,31.5],[62,31.5]],tarim:[[77.5,46],[93.6,46],[93.6,31.5],[75.4,31.5],[75.6,41.2]],east:[[93.6,46],[113.5,46],[113.5,31.5],[93.6,31.5]]};
+   Object.keys(fog).filter(r=>!S.maps.includes(r)).forEach(r=>{s+='<polygon points="'+fog[r].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#0b1730" opacity=".78" filter="url(#fog)"/>'})}}
+ else{
  s+='<ellipse cx="'+px(83)+'" cy="'+py(39)+'" rx="'+(px(89)-px(77))/1.6+'" ry="'+(py(37.6)-py(40.4))/1.5+'" fill="url(#sd)"/>';
  s+='<ellipse cx="'+px(99)+'" cy="'+py(41.8)+'" rx="'+(px(105)-px(93))/1.6+'" ry="'+(py(40.5)-py(43))/1.7+'" fill="url(#sd)" opacity=".6"/>';
  const ridge=pts=>{let o='';for(const [lo,la,sc] of pts){const x=px(lo),y=py(la),hh=22*(sc||1)*(narrow?.65:1),ww=hh*1.1;o+='<path d="M'+(x-ww)+' '+y+' L'+x+' '+(y-hh)+' L'+(x+ww)+' '+y+'Z" fill="url(#mt)" opacity=".85"/><path d="M'+x+' '+(y-hh)+' L'+(x+ww)+' '+y+' L'+(x+ww*.35)+' '+y+'Z" fill="#0f1d38" opacity=".35"/>'}return o};
@@ -962,6 +967,7 @@ function drawMap(){
  s+=ridge(line(77,96,36.1,37.4,narrow?8:13,0.2,0.9));
  s+=ridge(line(72.5,75.5,37.6,39.2,4,0.2,1.2));
  s+=ridge(line(97,103,38.6,37.6,5,0.2,0.75));
+ }
  const tw=S&&S.trip;
  E.forEach(([a,b])=>{if(!knownC(a)||!knownC(b))return;const [x1,y1]=P(a),[x2,y2]=P(b);const done=S&&S.edges.includes([a,b].sort().join('-'));const act=tw&&((tw.a===a&&tw.b===b)||(tw.a===b&&tw.b===a));
   s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(act||done?'#f2a93b':'#8ea2c8')+'" stroke-width="'+(act?3:2)+'" stroke-dasharray="'+(act||done?'0':'5 6')+'" opacity="'+(act||done?1:.6)+'"/>'});
