@@ -5,6 +5,10 @@
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Караван-баши: Хозяин Шёлкового пути</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1b33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -143,7 +147,7 @@ button.danger{border-color:var(--cin)}
 <dt>В пути</dt><dd>Дни идут сами, скорость можно менять. Случаются события — выбирайте, как поступить. Если воды мало — ищите её или поворачивайте назад. Следите за здоровьем, усталостью и настроением людей.</dd>
 <dt>В городе</dt><dd>Отдых и слухи — в караван-сарае, деньги в долг — у ростовщика, подработка — в «Заработке», пропуск-гуосо — в канцелярии (в землях Тан без него нельзя).</dd>
 <dt>Карты</dt><dd>Общей карты нет. На старте видна только карта родного края, карты соседних краёв продаются на базарах.</dd>
-<dt>Языки и люди</dt><dd>Зная язык рынка, вы торгуете выгоднее. Там, где живёт ваш народ и единоверцы, вам больше доверяют. Язык растёт от жизни в городе и от дел: «немного» — около 2 месяцев практики, «свободно» — около 2,5 лет. Переводчика нанимают один раз; он идёт с вами, пока вы платите.</dd>
+<dt>Языки и люди</dt><dd>Зная язык рынка, вы торгуете выгоднее. Там, где живёт ваш народ и единоверцы, вам больше доверяют. Язык растёт от жизни в городе и от дел: «немного» — около 2 месяцев практики, «свободно» — около 2,5 лет.</dd>
 <dt>История</dt><dd>Города, товары и события — настоящие, факты проверены по источникам. Легенды помечены как легенды. Всё открытое собирается в «Путевых записках» и энциклопедии внизу страницы.</dd>
 </dl></div></dialog>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Самарканда до Чанъаня"></svg></div></div></section>
@@ -153,7 +157,7 @@ button.danger{border-color:var(--cin)}
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
 <footer class="wrap foot">
-  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.16.0 · эпоха Тан, 750 год.</p>
+  <p><b>Караван-баши: Хозяин Шёлкового пути</b> · прототип v0.16.1 · эпоха Тан, 750 год.</p>
   <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию. Все исторические утверждения сверены с источниками (реестр фактов проекта). Версия 0.15. Расстояния и дни пути приблизительные (25–30 км в день), цены упрощены.</p>
   <p>Основные источники: Энциклопедия Iranica (Афрасиаб, Суяб); Британская библиотека, IDP (Дуньхуан, Алмазная сутра); Британский музей (доска с «шёлковой принцессой»); V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
 </footer>
@@ -163,6 +167,8 @@ button.danger{border-color:var(--cin)}
 const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const ML=[31,28,31,30,31,30,31,31,30,31,30,31];
 const TER={corridor:'Хэсийский коридор',desert:'пустыня',oasis:'цепь оазисов',mountain:'горный перевал',steppe:'степь'};
+// Временно выключенные механики. Код сохранён; описание — docs/parked-mechanics.md.
+const FEAT={interp:false};
 const SELLF=0.85;
 // Спред рынка: лучший продавец (свой язык, свой народ, единоверцы) продаёт по 0,92 от «ядра», а покупает не дешевле 0,98.
 // Сдвиг цены от одной сделки — 2% в обе стороны. Круг «купил→продал» всегда в минус: 0,92×1,02 < 0,98.
@@ -871,11 +877,11 @@ function tabPeople(){
  const c=S.city;const L=cityLvl(c);
  const here=CNAT[c].map(n=>NAT[n].pl).join(', ');
  const langs=Object.keys(LANG).map(l=>'<span>'+up(LANG[l])+(CLANG[c].includes(l)?' <span class="tag typ">здесь говорят</span>':'')+'<small>'+LVLN[lvl(l)]+'</small></span><div class="row">'+langBar(l)+(CLANG[c].includes(l)&&lvl(l)<3?'<button data-study="'+l+'">Учить 10 дней (4)</button>':'')+'</div>').join('');
- const ip=S.interp?'<p>С вами переводчик: знает '+S.interp.langs.map(l=>LANG[l]).join(' и ')+', работает '+(S.interp.q>=2?'хорошо':'так себе')+'; жалованье '+S.interp.wage+' в день. '+(S.interp.langs.some(l=>CLANG[S.city].includes(l))?'Здесь он вам помогает.':'<b>Здесь его языки не в ходу</b>: можно отпустить его и нанять местного.')+' <button data-fire="1">Отпустить</button></p>':'<p>Переводчика нет. <button data-hire="1" '+(S.silver<5?'disabled':'')+'>Нанять переводчика (5 серебра)</button></p><p class="now">Какой попадётся, хороший или плохой, заранее не узнать. Флорентиец Пеголотти около 1340 года советовал купцам не экономить на переводчике.</p>';
+ const ip=!FEAT.interp?'':S.interp?'<p>С вами переводчик: знает '+S.interp.langs.map(l=>LANG[l]).join(' и ')+', работает '+(S.interp.q>=2?'хорошо':'так себе')+'; жалованье '+S.interp.wage+' в день. '+(S.interp.langs.some(l=>CLANG[S.city].includes(l))?'Здесь он вам помогает.':'<b>Здесь его языки не в ходу</b>: можно отпустить его и нанять местного.')+' <button data-fire="1">Отпустить</button></p>':'<p>Переводчика нет. <button data-hire="1" '+(S.silver<5?'disabled':'')+'>Нанять переводчика (5 серебра)</button></p><p class="now">Какой попадётся, хороший или плохой, заранее не узнать. Флорентиец Пеголотти около 1340 года советовал купцам не экономить на переводчике.</p>';
  return '<div class="grid"><div><h3>'+S.name+'</h3><p>'+up(NAT[S.nat].n)+', '+pl(age(),'год','года','лет')+'. Место рождения — '+cN(S.home)+'. Вера: '+REL[S.rel]+'. Родной язык: '+LANG[NAT[S.nat].lang]+'.</p>'+
  '<div class="sec"><div class="lab">'+C[c].n+': кто здесь живёт</div><p>'+here+(natHere(c)?' — здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p></div>'+
  '<div class="sec"><div class="lab">Ваш язык на этом рынке</div><p><b>'+up(LVLN[L])+'</b>. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2?' Согдийский выручает почти везде: на нём говорили купцы по всему пути.':'')+'</p></div>'+ip+'</div>'+
- '<div><h3>Языки</h3><p class="now">Язык меряется в днях живой практики: <b>немного</b> — 60, <b>сносно</b> — 300, <b>свободно</b> — 900 (около двух с половиной лет в среде). Каждый день в городе даёт 1 день практики его языков, торг — до 10 в день, разговор со встречным — 2, переводчик в пути — 0,5 в день, 10 дней учёбы — 20 (и ещё 10 за прожитые дни). Полоска показывает путь до следующей ступени.</p><div class="svc">'+langs+'</div></div></div>';
+ '<div><h3>Языки</h3><p class="now">Язык меряется в днях живой практики: <b>немного</b> — 60, <b>сносно</b> — 300, <b>свободно</b> — 900 (около двух с половиной лет в среде). Каждый день в городе даёт 1 день практики его языков, торг — до 10 в день, разговор со встречным — 2, 10 дней учёбы — 20 (и ещё 10 за прожитые дни). Полоска показывает путь до следующей ступени.</p><div class="svc">'+langs+'</div></div></div>';
 }
 function tabDocs(){
  const tang=C[S.city].tang;const ok=passOK();const fee=S.nat==='han'?0:2;
@@ -979,7 +985,7 @@ const GLOSS=[
  ['Караван-сарай','Постоялый двор для караванов. Каменные караван-сараи распространились в основном позже 750 года (к проверке); в игре так названа стоянка в городе.'],
  ['Фрахт','Перевозка чужого груза за плату. Плата при доставке, за опоздание — половина.'],
  ['Ростовщик','Даёт серебро в долг под проценты; долг растёт каждый день.'],
- ['Переводчик','Нанятый знаток языков. Пеголотти около 1340 года советовал купцам не экономить на переводчике.'],
+ ...(FEAT.interp?[['Переводчик','Нанятый знаток языков. Пеголотти около 1340 года советовал купцам не экономить на переводчике.']]:[]),
  ['Путевые записки','Ваш дневник между партиями: встреченные события, открытые города, достижения.']
 ];
 const MECH=[
@@ -1295,7 +1301,7 @@ document.addEventListener('click',e=>{
  if(d.bc){S.draft=Object.assign(draftFor(d.bc),{mode:S.draft.mode});S.city=d.bc;render();return}
  if(d.bn){S.draft=Object.assign(draftFor(S.draft.city,d.bn),{mode:S.draft.mode});render();return}
  if(d.study){if(S.silver<4)return;S.silver-=4;S.lx[d.study]=(S.lx[d.study]||0)+20;passDays(10);checkPoly();S.log.push('Десять дней учили '+LANG[d.study]+'.');render();return}
- if(d.hire){if(S.silver<5)return;S.silver-=5;const ls=[...new Set([...CLANG[S.city],'sog'])].filter(l=>l!==NAT[S.nat].lang).slice(0,2);S.interp={langs:ls.length?ls:['sog'],q:rnd()<0.6?2:1,wage:0.2};S.log.push('Нанят переводчик.');render();return}
+ if(d.hire&&FEAT.interp){if(S.silver<5)return;S.silver-=5;const ls=[...new Set([...CLANG[S.city],'sog'])].filter(l=>l!==NAT[S.nat].lang).slice(0,2);S.interp={langs:ls.length?ls:['sog'],q:rnd()<0.6?2:1,wage:0.2};S.log.push('Нанят переводчик.');render();return}
  if(d.fire){S.interp=null;render();return}
  if(d.reissue){const fee=S.nat==='han'?0:(S.pass?2:5);if(S.silver<fee)return;S.silver-=fee;passDays(1);S.pass={camels:S.camels,guards:S.guards,city:S.city};S.log.push('Гуосо переоформлен в '+cN(S.city)+'.');render();return}
  if(d.tab){S.tab=d.tab;render()}
