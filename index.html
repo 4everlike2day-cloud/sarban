@@ -62,6 +62,7 @@ html{overflow-x:clip}
 @media(max-width:600px){.top h1{font-size:30px}.top h1 .logo{height:56px}.top{padding-top:4px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
 .fig#map{position:relative}.mapnav{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 6px;z-index:2;pointer-events:none}
 .mapnav button{pointer-events:auto;min-height:32px;padding:2px 10px;font-size:13px;background:rgba(20,18,23,.85)}.mapnav button:disabled{opacity:.45}
+.mapnav .mnote{background:rgba(20,18,23,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;min-height:0;cursor:pointer}.mapnav .mnote small{color:var(--saf)}.mapnav .mnote:hover{border-color:var(--saf)}@media(max-width:600px){.mapnav .mnote{font-size:15px}}
 .mapnav span{background:rgba(20,18,23,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;text-align:center}.mapnav span small{color:var(--saf);font-family:'Golos Text',sans-serif;font-size:12px;margin-right:4px}
 @media(max-width:600px){.mapnav span{font-size:15px}}
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.acts2 button{min-height:44px;padding:5px 8px;font-size:14px;line-height:1.2}.acts2 small{font-weight:400;color:var(--mut);font-size:12px}
@@ -202,7 +203,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.24.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.24.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -566,9 +567,9 @@ REG.east.d='За стенами великих городов лежат зем�
 REG.jibal.d='За Нишапуром дорога долго идёт вдоль края солёной пустыни, а потом поднимается в горы Мидии. Здесь древние Рей и Экбатана, а дальше на запад горы Загроса и путь в Ирак. Год назад здесь прошло хорасанское войско с чёрными знамёнами, и о нём ещё помнят в каждом караван-сарае.';
 // Записка Земли VI — утверждена владельцем проекта 3 декабря 2026
 REG.iraq.d='С перевала Хульван дорога спускается в плоскую жаркую страну двух рек — Тигра и Евфрата. Здесь каналы, пальмовые рощи и древние столицы. Только что пала династия Омейядов: в Куфе присягнули новому халифу из рода Аббаса, и весь Ирак ждёт, что будет дальше.';
-// Черновик записки Земли VII — на утверждение владельцу проекта
+// Записка Земли VII — утверждена владельцем проекта 3 декабря 2026
 REG.syria.d='Вверх по Евфрату, мимо пальмовых рощ и пустынных берегов, дорога выходит в Сирию — страну каменных городов, оливковых холмов и моря на западе. Здесь только что сменилась власть: Дамаск больше не столица. На севере, за горами, начинаются земли ромеев.';
-// Черновик записки Земли VIII — на утверждение владельцу проекта
+// Записка Земли VIII — утверждена владельцем проекта 3 декабря 2026
 REG.rum.d='За Киликийскими воротами начинается земля ромеев — христианской империи со столицей у Золотого Рога. Через пограничье купцы ходят редко: дороги стерегут крепости, а без проводника и хорошей карты в горах Тавра легко пропасть. Зато в конце пути — Константинополь, город, о котором рассказывают на всех базарах от Самарканда до Дамаска.';
 // Редкие карты: карта ромейской земли продаётся только рядом с границей и стоит втрое дороже
 const RARE={rum:3};
@@ -1381,7 +1382,7 @@ const VIEW={rum:[26.9,38.6,39.2],syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jib
   let v=S.mapView&&own.includes(S.mapView)?S.mapView:here;const [l0,l1,lc0]=VIEW[v];const cs=Math.cos(lc0*Math.PI/180);let lon=l1-l0,span=lon*(H/W)/cs;if(span>13.5){span=13.5;lon=span*cs*W/H}const mc=(l0+l1)/2;L0=mc-lon/2;L1=mc+lon/2;const lc=Math.min(46-span/2,Math.max(31.5+span/2,lc0));A0=lc-span/2;A1=lc+span/2;
   const i=own.indexOf(v),wv=own[i-1],ev=own[i+1];const RN=RORD.indexOf(v);const lockW=RN>0&&!wv,lockE=RN<RORD.length-1&&!ev;
   const tW=wv?'На запад: '+REG[wv].t:lockW?'Западнее — нужна карта':'',tE=ev?'На восток: '+REG[ev].t:lockE?'Восточнее — нужна карта':'';
-  nav.innerHTML='<button data-mv="'+(wv||'')+'" '+(wv?'':'disabled')+' aria-label="'+(tW||'Земля к западу')+'" title="'+tW+'">◀</button><span><small>'+REG[v].r+' ·</small> '+REG[v].t+'</span><button data-mv="'+(ev||'')+'" '+(ev?'':'disabled')+' aria-label="'+(tE||'Земля к востоку')+'" title="'+tE+'">▶</button>';nav.style.display=''}
+  nav.innerHTML='<button data-mv="'+(wv||'')+'" '+(wv?'':'disabled')+' aria-label="'+(tW||'Земля к западу')+'" title="'+tW+'">◀</button><button class="mnote" data-note="'+v+'" title="Путевая записка"><small>'+REG[v].r+' ·</small> '+REG[v].t+' <span aria-hidden="true">📜</span></button><button data-mv="'+(ev||'')+'" '+(ev?'':'disabled')+' aria-label="'+(tE||'Земля к востоку')+'" title="'+tE+'">▶</button>';nav.style.display=''}
  else nav.style.display='none';
  const px=lon=>16+(lon-L0)/(L1-L0)*(W-32),py=lat=>14+(A1-lat)/(A1-A0)*(H-28);
  // mlon/mlat — где город стоит на нарисованной карте, если рисунок расходится с географией (см. docs/prompts/large.md, раздел 5.1)
@@ -1699,6 +1700,8 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!S)return;const d=b.dataset;
  if(d.help){$('help').showModal();return}
  if(d.info&&INFO[d.info]){const [t,h]=INFO[d.info]();showInfo(t,h);return}
+ // Путевая записка земли — по нажатию на её название над картой
+ if(d.note){const r=REG[d.note];showInfo(r.r+' · '+r.t,'<p>'+r.d+'</p><p class="now">'+r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.</p>');return}
  if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
