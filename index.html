@@ -23,7 +23,7 @@
  --t-city:#17294b;--t-bazaar:#123a3c;--t-inn:#3a2a19;--t-lend:#33203f;--t-work:#2b3519;--t-docs:#3a1f24}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:linear-gradient(180deg,rgba(14,27,51,.86),rgba(14,27,51,.95) 55%,rgba(14,27,51,.98)),url(assets/scene/bg/desertA_far.webp) center top/cover fixed,var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;overflow-x:clip}
+body{background:linear-gradient(180deg,rgba(14,27,51,.35),rgba(14,27,51,.8) 45%,rgba(14,27,51,.97) 75%),url(assets/scene/bg/page_night.webp) center top/cover fixed,var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(32px,4.4vw,48px)}
 h2{font-size:clamp(26px,3vw,34px)}
@@ -47,7 +47,7 @@ b.g,b.c{font-weight:800}
 .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
 .sc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 8px;min-width:0}
 .sc small{display:block;color:var(--mut);font-size:11.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc .ic{vertical-align:-3px}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
+.sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc .ic{vertical-align:-3px;object-fit:contain}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
 .sc.bad{border-color:var(--cin)}
 .sbar{display:block;height:5px;border-radius:3px;background:#0a1428;margin-top:3px;overflow:hidden}.sbar i{display:block;height:100%}
 @media(max-width:600px){.top h1{font-size:30px}.top{padding-top:14px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
@@ -183,7 +183,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -430,7 +430,10 @@ const cA=k=>'<b class="c" style="color:'+C[k].col+'">'+(ACC[k]||C[k].n)+'</b>';
 const PREP={CA:'Чанъане',LZ:'Ляньчжоу',DH:'Дуньхуане',TF:'Турфане',KU:'Куче',HT:'Хотане',KS:'Кашгаре',SY:'Суябе',OS:'Фергане',CH:'Чаче',SM:'Самарканде',BK:'Бухаре',AM:'Амуле',MV:'Мерве',NS:'Нишапуре',RY:'Рее',HM:'Хамадане',KR:'Керманшахе'};
 const cP=k=>'<b class="c" style="color:'+C[k].col+'">'+PREP[k]+'</b>';
 const cL=k=>'<a href="'+wl(C[k].w)+'" target="_blank" rel="noopener"><b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b></a>';
-const gN=g=>'<b class="g" style="color:'+GI[g].col+'">'+GI[g].n+'</b>';
+// Иконки из единого набора (assets/icons/set, исходники в assets/source/icons/set)
+const IC=(n,sz)=>'<img class="ic" src="assets/icons/set/'+n+'.webp" width="'+(sz||18)+'" height="'+(sz||18)+'" alt="">';
+const GICON={silk:'silk',paper:'paper',cotton:'cotton',naosha:'naosha',jade:'jade',horse:'horse',silver:'silver',glass:'glass',incense:'incense',lapis:'lapis',saff:'herbs'};
+const gN=g=>'<b class="g" style="color:'+GI[g].col+'">'+(GICON[g]?IC(GICON[g],16)+' ':'')+GI[g].n+'</b>';
 const gl=g=>'<b class="g" style="color:'+GI[g].col+'">'+GI[g].n.toLowerCase()+'</b>';
 function rt(s){
  return s.replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g,(m,a,b)=>{if(C[a]&&b===undefined)return cL(a);const t=b===undefined?a:b;return '<a href="'+wl(t)+'" target="_blank" rel="noopener">'+a+'</a>'})
@@ -928,14 +931,14 @@ function renderStats(){
  const h=Math.round(S.health),f=Math.round(S.fat||0),m=Math.round(S.mood==null?70:S.mood);const fc=foodChip();
  const tv=S.trip&&S.screen==='travel';
  const ctr=tv?'<div class="sctl"><button data-pp="1" aria-label="'+(timer?'Пауза':'Дальше')+'">'+(timer?'❚❚':'▶')+'</button>'+SPEEDS.map(v=>'<button data-spd="'+v+'"'+(speed===v?' class="on" aria-pressed="true"':'')+'>'+v+'×</button>').join('')+'</div>':'';
- const COIN='<svg class="ic" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="#cfd6e0" stroke="#8c96a6"/><circle cx="8" cy="8" r="3.2" fill="none" stroke="#8c96a6"/></svg>';
+ const COIN=IC('coin');
  const CAM='<img class="ic" src="assets/icons/camel.webp" width="20" height="20" alt="">';
  const cell=(a,b,bad)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+b+'</b></div>';
  const bar=(a,v,pct,col,bad,note)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+v+'</b><span class="sbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(bad?'var(--cin)':col)+'"></i></span>'+(note?'<em>'+note+'</em>':'')+'</div>';
  const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
  $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+'</span>'+ctr+'</div>'+
- '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(herd()+(S.cargo.horse||0)))+cell('Охрана',S.guards)+cell('Груз',used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
- '<div class="sg">'+bar('Запас',fd>0?fd+' дн.':'нет',fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+(DF().fat?bar('Усталость',f,f,'#d9a441',f>=70):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',m<30):'')+'</div>';
+ '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(herd()+(S.cargo.horse||0)))+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
+ '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+(DF().fat?bar('Усталость',f,f,'#d9a441',f>=70):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',m<30):'')+'</div>';
 }
 function renderRoads(){
  const el=$('roads');
