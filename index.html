@@ -26,6 +26,8 @@ html,body{margin:0}
 body{background:linear-gradient(180deg,rgba(14,27,51,.35),rgba(14,27,51,.8) 45%,rgba(14,27,51,.97) 75%),url(assets/scene/bg/page_night.webp) center top/cover fixed,var(--bg);color:var(--ink);font:16px/1.55 'Golos Text',system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
 h1{font-size:clamp(32px,4.4vw,48px)}
+h1 .logo{display:block;height:clamp(64px,8vw,96px);width:auto}
+.startlogo{display:block;margin:0 auto 14px;height:clamp(120px,22vw,200px);width:auto}
 h2{font-size:clamp(26px,3vw,34px)}
 h3{font-size:22px}
 p{margin:.4em 0}
@@ -50,7 +52,7 @@ b.g,b.c{font-weight:800}
 .sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc .ic{vertical-align:-3px;object-fit:contain}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
 .sc.bad{border-color:var(--cin)}
 .sbar{display:block;height:5px;border-radius:3px;background:#0a1428;margin-top:3px;overflow:hidden}.sbar i{display:block;height:100%}
-@media(max-width:600px){.top h1{font-size:30px}.top{padding-top:14px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
+@media(max-width:600px){.top h1{font-size:30px}.top h1 .logo{height:56px}.top{padding-top:14px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
 .fig#map{position:relative}.mapnav{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 6px;z-index:2;pointer-events:none}
 .mapnav button{pointer-events:auto;min-height:32px;padding:2px 10px;font-size:13px;background:rgba(11,23,48,.85)}.mapnav button:disabled{opacity:.45}
 .mapnav span{background:rgba(11,23,48,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;text-align:center}.mapnav span small{color:var(--saf);font-family:'Golos Text',sans-serif;font-size:12px;margin-right:4px}
@@ -160,7 +162,7 @@ button.danger{border-color:var(--cin)}
 </style>
 </head>
 <body>
-<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути">Караван-баши</h1><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
+<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
@@ -183,7 +185,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.1</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.2</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -1105,7 +1107,7 @@ function renderCreate(){
  const diffBtns=Object.keys(DIFF).map(k=>'<button class="opt'+(prefDiff===k?' on':'')+'" data-df="'+k+'"><b>'+DIFF[k].n+' — '+DIFF[k].t+'</b><small>'+DIFF[k].s+'</small></button>').join('');
  const cityBtns=births.map(k=>'<button data-bc="'+k+'" aria-pressed="'+(d.city===k)+'" style="'+(d.city===k?'border-color:var(--saf);background:var(--panel2)':'')+'">'+cN(k)+'</button>').join('');
  const natBtns=CNAT[d.city].map(n=>'<button data-bn="'+n+'" style="'+(d.nat===n?'border-color:var(--saf);background:var(--panel2)':'')+'">'+up(NAT[n].n)+'</button>').join('');
- $('main').innerHTML='<div class="start"><div class="panel"><h2>Новая игра</h2><p class="now">Эпоха: империя Тан, '+dstr(S.day)+'</p>'+
+ $('main').innerHTML='<div class="start"><img class="startlogo" src="assets/icons/logo_big.webp" alt=""><div class="panel"><h2>Новая игра</h2><p class="now">Эпоха: империя Тан, '+dstr(S.day)+'</p>'+
  (S.daily?'<div class="sec"><div class="lab">Испытание дня</div><p class="now">Одна судьба на всех сегодня, средний уровень.</p></div>':'<div class="sec"><div class="lab">Сложность <button class="ibtn" data-info="diff" aria-label="Подробнее об уровнях">ⓘ подробнее</button></div><div class="row" style="margin-top:8px;align-items:stretch">'+diffBtns+'</div></div>')+'<div class="sec"><div class="lab">Режим <button class="ibtn" data-info="mode" aria-label="Подробнее о режимах">ⓘ подробнее</button></div><div class="row" style="margin-top:8px;align-items:stretch">'+modeBtns+'</div></div><div class="sec"><div class="lab">Место рождения</div><div class="row" style="margin-top:6px">'+cityBtns+'</div><p class="now">'+rt(C[d.city].alt)+'. Здесь живут: '+CNAT[d.city].map(n=>NAT[n].pl).join(', ')+'.</p></div>'+
  '<div class="sec"><div class="lab">Народ</div><div class="row" style="margin-top:6px">'+natBtns+'</div></div>'+
  '<div class="sec"><div class="lab">Вера</div><p>'+up(REL[d.rel])+' <button id="rerel">Другая</button></p><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div>'+
