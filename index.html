@@ -202,7 +202,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.23.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.24.0</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -259,7 +259,9 @@ const G=[
  // Земля V: шафран из Рудравара между Хамаданом и Нехавендом (docs/fact-registry.md)
  {id:'saff',n:'Шафран',col:'#ff8c42',base:18,src:[['HM',1]]},
  // Земля VI: финики пальмовых рощ Савада (Нижний Ирак)
- {id:'dates',n:'Финики',col:'#b5651d',base:4,src:[['KF',1]]}
+ {id:'dates',n:'Финики',col:'#b5651d',base:4,src:[['KF',1]]},
+ // Земля VIII: шёлк ромейских мастерских (лучшие сорта вывозить запрещено)
+ {id:'bsilk',n:'Ромейский шёлк',col:'#9b5de5',base:24,src:[['CP',1]]}
 ];
 const GI=Object.fromEntries(G.map(g=>[g.id,g]));
 
@@ -389,7 +391,22 @@ DM:{n:'Дамаск',w:'Дамаск',col:'#ffd6a5',alt:'сегодня [[Дам
  now:'До этой весны — столица Омейядов. Весной 750 года город после осады взяло войско Аббасидов под началом Абдаллаха ибн Али, дяди нового халифа. Гробницы Омейядов разорены.',
  see:'Огромная мечеть Омейядов с золотыми мозаиками садов и рек, сады оазиса Гута, на базаре — стекло из мастерских Леванта.',
  fut:'Аббасиды уведут столицу в Ирак, и Дамаск надолго станет провинциальным городом. Его новое возвышение придёт в XII веке при Нур ад-Дине.',
- know:'Мечеть Омейядов построил халиф ал-Валид I в 706–715 годах на месте собора. Её план потом повторяли мечети от Кордовы до Каира.',tag:'doc'}
+ know:'Мечеть Омейядов построил халиф ал-Валид I в 706–715 годах на месте собора. Её план потом повторяли мечети от Кордовы до Каира.',tag:'doc'},
+AMR:{n:'Аморий',w:'Аморий',col:'#b8c0ff',alt:'развалины у деревни Хисаркёй, Турция',x:5400,lon:31.3,lat:39.02,sells:[],sogd:0,tang:0,camel:13,
+ now:'Крепость в сердце Малой Азии и столица фемы Анатоликов — самого большого военного округа ромеев. Стоит на военной дороге из Константинополя к Киликии.',
+ see:'Две линии стен — верхний город на холме и нижний вокруг. Казармы, склады, церкви. Отсюда войско выходит навстречу арабским набегам.',
+ fut:'В 838 году Аморий возьмёт и разорит халиф ал-Мутасим. Пленных воинов казнят, и Церковь почтит их как 42 мучеников Аморийских.',
+ know:'Аморий выдержал большие арабские осады 716 и 796 годов. Отсюда начинал путь к трону император Лев III, отец нынешнего императора.',tag:'doc'},
+NIC:{n:'Никея',w:'Никея',col:'#ffc6ff',alt:'сегодня Изник, Турция',x:5300,lon:29.72,lat:40.43,mlon:31.0,mlat:40.6,sells:[],sogd:0,tang:0,camel:13,
+ now:'Главный город Вифинии и столица фемы Опсикий, у озера. В 727 году арабы осадили Никею, но взять не смогли.',
+ see:'Мощные стены с башнями вокруг всего города, ворота с римскими арками, озеро у западной стены.',
+ fut:'В 787 году здесь пройдёт Второй Никейский собор, который вернёт почитание икон. В XIII веке Никея станет столицей ромеев, пока Константинополь будет в руках крестоносцев.',
+ know:'В 325 году в Никее прошёл Первый Вселенский собор, принявший Символ веры.',tag:'doc'},
+CP:{n:'Константинополь',w:'Константинополь',col:'#ffd700',alt:'сегодня [[Стамбул]], Турция',x:5200,lon:28.98,lat:41.01,mlon:30.45,mlat:41.15,sells:['bsilk'],sogd:0,tang:0,camel:14,big:1,
+ now:'Столица ромеев на Босфоре, у бухты Золотой Рог. Правит император Константин V. Три года назад город опустошила чума, и многие кварталы ещё стоят пустыми.',
+ see:'Тройные Феодосиевы стены, купол Святой Софии, ипподром, гавани, полные кораблей. На каждом тюке у таможни — свинцовая печать коммеркиария.',
+ fut:'Константинополь простоит столицей ромеев до 1453 года. Сегодня это Стамбул, а Святая София стоит до сих пор.',
+ know:'Императоры держали в столице свои шёлковые мастерские. Самые дорогие ткани, прежде всего пурпурные, вывозить за границу запрещалось.',tag:'doc'}
 };
 const CK=Object.keys(C);
 const E=[
@@ -403,7 +420,9 @@ const E=[
  // Земля VI: через перевал Хульван в Двуречье; по Саваду — каналами
  ['KR','CT',13,'mountain'],['CT','KF',6,'oasis'],['CT','AN',4,'oasis'],
  // Земля VII: вверх по Евфрату и через северную Сирию
- ['AN','RQ',16,'desert'],['RQ','AL',6,'steppe'],['AL','AT',4,'steppe'],['AL','DM',13,'steppe']
+ ['AN','RQ',16,'desert'],['RQ','AL',6,'steppe'],['AL','AT',4,'steppe'],['AL','DM',13,'steppe'],
+ // Земля VIII: через Киликийские ворота по военной дороге ромеев (без карты не пройти)
+ ['AT','AMR',24,'mountain'],['AMR','NIC',12,'steppe'],['NIC','CP',4,'oasis']
 ];
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
@@ -423,15 +442,15 @@ const NAT={
  // Персы Хорасана. Доли вер — игровая условность; имена вымышленные, в духе эпохи.
  pers:{n:'перс',pl:'персы',lang:'fa',rel:{zor:55,islam:30,christ:15},names:['Бахрам','Михран','Фаррухзад','Хуршид','Азадмард']}
 };
-const CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab'],BK:['sog','arab'],AM:['pers','sog'],MV:['pers','arab','sog'],NS:['pers','arab'],RY:['pers','arab'],HM:['pers','arab','jew'],KR:['pers','arab'],CT:['aram','arab','pers'],KF:['arab','aram'],AN:['arab','aram','jew','pers'],RQ:['arab','aram'],AL:['arab','aram','rum'],AT:['rum','aram','arab'],DM:['arab','rum','aram']};
-const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar'],BK:['sog','ar'],AM:['fa','sog'],MV:['fa','ar'],NS:['fa','ar'],RY:['fa','ar'],HM:['fa','ar'],KR:['fa','ar'],CT:['syr','ar','fa'],KF:['ar','syr'],AN:['ar','syr','fa'],RQ:['ar','syr'],AL:['ar','syr','gr'],AT:['gr','syr','ar'],DM:['ar','gr','syr']};
+const CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab'],BK:['sog','arab'],AM:['pers','sog'],MV:['pers','arab','sog'],NS:['pers','arab'],RY:['pers','arab'],HM:['pers','arab','jew'],KR:['pers','arab'],CT:['aram','arab','pers'],KF:['arab','aram'],AN:['arab','aram','jew','pers'],RQ:['arab','aram'],AL:['arab','aram','rum'],AT:['rum','aram','arab'],DM:['arab','rum','aram'],AMR:['rum'],NIC:['rum'],CP:['rum','aram']};
+const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar'],BK:['sog','ar'],AM:['fa','sog'],MV:['fa','ar'],NS:['fa','ar'],RY:['fa','ar'],HM:['fa','ar'],KR:['fa','ar'],CT:['syr','ar','fa'],KF:['ar','syr'],AN:['ar','syr','fa'],RQ:['ar','syr'],AL:['ar','syr','gr'],AT:['gr','syr','ar'],DM:['ar','gr','syr'],AMR:['gr'],NIC:['gr'],CP:['gr','syr']};
 const CREL={};for(const c in CNAT){const set=new Set();CNAT[c].forEach(n=>Object.keys(NAT[n].rel).forEach(r=>set.add(r)));if(c==='CA'){set.add('zor');set.add('manich')}if(['SM','CH','OS'].includes(c))set.add('islam');CREL[c]=[...set]}
 const SOGISL=['SM','CH','OS'];
 const ACH=[
  ['path','Пройти Великий путь: от Врат Поднебесной до Самарканда'],['sm','Дойти до Самарканда'],['ca','Дойти до Чанъаня'],['poly','Знать три языка на уровне «свободно»'],['south','Пройти южным путём через Хотан'],['suyab','Перейти перевал Бедель к Суябу'],
  ['tamer','Укротитель верблюдов: собрать караван из 10 верблюдов'], ['x3','Утроить капитал'],['silk4','Продать шёлк в 4 раза дороже, чем купили'],['talas','Пережить лето Таласа'],
  ['letter','Доставить согдийское письмо'],['noguard','Дойти до Самарканда без охраны'],['freight','Выполнить три фрахта'],['debtfree','Дойти до Самарканда без долгов, взяв заём'],
- ['mv','Дойти до Мерва'],['hm','Дойти до Хамадана — города семи стен'],['bisotun','Увидеть скалу Бисутун'],['ct','Дойти до Двуречья — Ктесифона'],['dm','Дойти до Дамаска'],['at','Дойти до Антиохии — края земель халифата']
+ ['mv','Дойти до Мерва'],['hm','Дойти до Хамадана — города семи стен'],['bisotun','Увидеть скалу Бисутун'],['ct','Дойти до Двуречья — Ктесифона'],['dm','Дойти до Дамаска'],['at','Дойти до Антиохии — края земель халифата'],['cp','Дойти до Константинополя — конца Шёлкового пути']
 ];
 
 let S=null;
@@ -483,13 +502,13 @@ const herdTxt=()=>ANK.filter(k=>nA(k)>0).map(k=>pl(nA(k),...AN[k].f)).join(', ')
 const wl=t=>'https://ru.wikipedia.org/w/index.php?search='+encodeURIComponent(t)+'&go=Go';
 const cN=k=>'<b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b>';
 // Падежи названий городов: родительный (из, до) и винительный (в — куда).
-const GEN={CA:'Чанъаня',LZ:'Ляньчжоу',DH:'Дуньхуана',TF:'Турфана',KU:'Кучи',HT:'Хотана',KS:'Кашгара',SY:'Суяба',OS:'Ферганы',CH:'Чача',SM:'Самарканда',BK:'Бухары',AM:'Амуля',MV:'Мерва',NS:'Нишапура',RY:'Рея',HM:'Хамадана',KR:'Керманшаха',CT:'Ктесифона',KF:'Куфы',AN:'Анбара',RQ:'Ракки',AL:'Халеба',AT:'Антиохии',DM:'Дамаска'};
-const ACC={CA:'Чанъань',LZ:'Ляньчжоу',DH:'Дуньхуан',TF:'Турфан',KU:'Кучу',HT:'Хотан',KS:'Кашгар',SY:'Суяб',OS:'Фергану',CH:'Чач',SM:'Самарканд',BK:'Бухару',AM:'Амуль',MV:'Мерв',NS:'Нишапур',RY:'Рей',HM:'Хамадан',KR:'Керманшах',CT:'Ктесифон',KF:'Куфу',AN:'Анбар',RQ:'Ракку',AL:'Халеб',AT:'Антиохию',DM:'Дамаск'};
-const INS={CA:'Чанъанем',LZ:'Ляньчжоу',DH:'Дуньхуаном',TF:'Турфаном',KU:'Кучей',HT:'Хотаном',KS:'Кашгаром',SY:'Суябом',OS:'Ферганой',CH:'Чачем',SM:'Самаркандом',BK:'Бухарой',AM:'Амулем',MV:'Мервом',NS:'Нишапуром',RY:'Реем',HM:'Хамаданом',KR:'Керманшахом',CT:'Ктесифоном',KF:'Куфой',AN:'Анбаром',RQ:'Раккой',AL:'Халебом',AT:'Антиохией',DM:'Дамаском'};
+const GEN={CA:'Чанъаня',LZ:'Ляньчжоу',DH:'Дуньхуана',TF:'Турфана',KU:'Кучи',HT:'Хотана',KS:'Кашгара',SY:'Суяба',OS:'Ферганы',CH:'Чача',SM:'Самарканда',BK:'Бухары',AM:'Амуля',MV:'Мерва',NS:'Нишапура',RY:'Рея',HM:'Хамадана',KR:'Керманшаха',CT:'Ктесифона',KF:'Куфы',AN:'Анбара',RQ:'Ракки',AL:'Халеба',AT:'Антиохии',DM:'Дамаска',AMR:'Амория',NIC:'Никеи',CP:'Константинополя'};
+const ACC={CA:'Чанъань',LZ:'Ляньчжоу',DH:'Дуньхуан',TF:'Турфан',KU:'Кучу',HT:'Хотан',KS:'Кашгар',SY:'Суяб',OS:'Фергану',CH:'Чач',SM:'Самарканд',BK:'Бухару',AM:'Амуль',MV:'Мерв',NS:'Нишапур',RY:'Рей',HM:'Хамадан',KR:'Керманшах',CT:'Ктесифон',KF:'Куфу',AN:'Анбар',RQ:'Ракку',AL:'Халеб',AT:'Антиохию',DM:'Дамаск',AMR:'Аморий',NIC:'Никею',CP:'Константинополь'};
+const INS={CA:'Чанъанем',LZ:'Ляньчжоу',DH:'Дуньхуаном',TF:'Турфаном',KU:'Кучей',HT:'Хотаном',KS:'Кашгаром',SY:'Суябом',OS:'Ферганой',CH:'Чачем',SM:'Самаркандом',BK:'Бухарой',AM:'Амулем',MV:'Мервом',NS:'Нишапуром',RY:'Реем',HM:'Хамаданом',KR:'Керманшахом',CT:'Ктесифоном',KF:'Куфой',AN:'Анбаром',RQ:'Раккой',AL:'Халебом',AT:'Антиохией',DM:'Дамаском',AMR:'Аморием',NIC:'Никеей',CP:'Константинополем'};
 const cI=k=>'<b class="c" style="color:'+C[k].col+'">'+(INS[k]||C[k].n)+'</b>';
 const cG=k=>'<b class="c" style="color:'+C[k].col+'">'+(GEN[k]||C[k].n)+'</b>';
 const cA=k=>'<b class="c" style="color:'+C[k].col+'">'+(ACC[k]||C[k].n)+'</b>';
-const PREP={CA:'Чанъане',LZ:'Ляньчжоу',DH:'Дуньхуане',TF:'Турфане',KU:'Куче',HT:'Хотане',KS:'Кашгаре',SY:'Суябе',OS:'Фергане',CH:'Чаче',SM:'Самарканде',BK:'Бухаре',AM:'Амуле',MV:'Мерве',NS:'Нишапуре',RY:'Рее',HM:'Хамадане',KR:'Керманшахе',CT:'Ктесифоне',KF:'Куфе',AN:'Анбаре',RQ:'Ракке',AL:'Халебе',AT:'Антиохии',DM:'Дамаске'};
+const PREP={CA:'Чанъане',LZ:'Ляньчжоу',DH:'Дуньхуане',TF:'Турфане',KU:'Куче',HT:'Хотане',KS:'Кашгаре',SY:'Суябе',OS:'Фергане',CH:'Чаче',SM:'Самарканде',BK:'Бухаре',AM:'Амуле',MV:'Мерве',NS:'Нишапуре',RY:'Рее',HM:'Хамадане',KR:'Керманшахе',CT:'Ктесифоне',KF:'Куфе',AN:'Анбаре',RQ:'Ракке',AL:'Халебе',AT:'Антиохии',DM:'Дамаске',AMR:'Амории',NIC:'Никее',CP:'Константинополе'};
 const cP=k=>'<b class="c" style="color:'+C[k].col+'">'+PREP[k]+'</b>';
 const cL=k=>'<a href="'+wl(C[k].w)+'" target="_blank" rel="noopener"><b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b></a>';
 // Иконки из единого набора (assets/icons/set, исходники в assets/source/icons/set)
@@ -539,7 +558,8 @@ const REG={east:{t:'Врата Поднебесной',r:'I',n:'Ганьсу и 
  khor:{t:'Земля восхода',r:'IV',n:'Хорасан',c:['AM','MV','NS']},
  jibal:{t:'Семь стен',r:'V',n:'Джибаль (древняя Мидия)',c:['RY','HM','KR']},
  iraq:{t:'Две великие реки',r:'VI',n:'Ирак (Савад)',c:['CT','KF','AN']},
- syria:{t:'Пальмовые земли',r:'VII',n:'Сирия (аш-Шам)',c:['RQ','AL','AT','DM']}};
+ syria:{t:'Пальмовые земли',r:'VII',n:'Сирия (аш-Шам)',c:['RQ','AL','AT','DM']},
+ rum:{t:'Золотой Рог',r:'VIII',n:'Земли ромеев (Византия)',c:['AMR','NIC','CP']}};
 // Путевые записки к картам (тексты утверждены владельцем проекта, 2 декабря 2026)
 REG.east.d='За стенами великих городов лежат земли, где заканчиваются знакомые дороги и начинаются дальние пути. Здесь караваны собираются перед долгим путешествием на запад, а за Нефритовыми воротами каждого путника ждут новые земли.';REG.tarim.d='Бескрайние пески скрывают зелёные острова жизни. Между ними лежат древние города, где путник может найти воду, кров и товары из далёких стран. Здесь каждый колодец дороже золота, а знание дороги ценится выше богатства.';REG.west.d='Здесь горные реки питают долины, а среди садов возвышаются богатые торговые города. Самарканд славится своими рынками, а согдийские купцы известны далеко за пределами родной земли. В этих краях встречаются товары, языки и обычаи всего Востока.';REG.khor.d='Хорасан — страна широких дорог, древних городов и плодородных оазисов. Здесь пересекаются пути из Ирана, Мавераннахра и дальних восточных земель. Тот, кто знает дороги Хорасана, знает немалую часть торгового мира.';
 // Записка Земли V — утверждена владельцем проекта 3 декабря 2026
@@ -548,6 +568,10 @@ REG.jibal.d='За Нишапуром дорога долго идёт вдоль
 REG.iraq.d='С перевала Хульван дорога спускается в плоскую жаркую страну двух рек — Тигра и Евфрата. Здесь каналы, пальмовые рощи и древние столицы. Только что пала династия Омейядов: в Куфе присягнули новому халифу из рода Аббаса, и весь Ирак ждёт, что будет дальше.';
 // Черновик записки Земли VII — на утверждение владельцу проекта
 REG.syria.d='Вверх по Евфрату, мимо пальмовых рощ и пустынных берегов, дорога выходит в Сирию — страну каменных городов, оливковых холмов и моря на западе. Здесь только что сменилась власть: Дамаск больше не столица. На севере, за горами, начинаются земли ромеев.';
+// Черновик записки Земли VIII — на утверждение владельцу проекта
+REG.rum.d='За Киликийскими воротами начинается земля ромеев — христианской империи со столицей у Золотого Рога. Через пограничье купцы ходят редко: дороги стерегут крепости, а без проводника и хорошей карты в горах Тавра легко пропасть. Зато в конце пути — Константинополь, город, о котором рассказывают на всех базарах от Самарканда до Дамаска.';
+// Редкие карты: карта ромейской земли продаётся только рядом с границей и стоит втрое дороже
+const RARE={rum:3};
 const mapName=r=>'«'+REG[r].t+'»';
 const regOf=k=>Object.keys(REG).find(r=>REG[r].c.includes(k));
 const regNear=r=>Object.keys(REG).filter(q=>q!==r&&E.some(e=>(regOf(e[0])===r&&regOf(e[1])===q)||(regOf(e[1])===r&&regOf(e[0])===q)));
@@ -557,7 +581,7 @@ function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own)].fi
  const left=Object.keys(REG).filter(r=>!S.maps.includes(r));
  const mine='<p class="now">У вас: '+S.maps.map(r=>'<b>'+REG[r].r+' '+mapName(r)+'</b>').join(', ')+'.</p>';
  return '<p class="now">Общей карты нет: видны только земли, чьи карты у вас есть, и города, где вы бывали. Здесь продают карты этой и соседних земель.</p>'+mine+
- (offer.length?'<div class="svc">'+offer.map(r=>{const p=DF().mapP[r===own?0:1];return '<span><img class="mapic" src="assets/icons/map.webp" alt="">'+REG[r].r+' '+mapName(r)+'<small>'+REG[r].n+': '+REG[r].c.map(k=>C[k].n).join(', ')+'</small></span><div class="row"><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>':'<p>'+(left.length?'Карты остальных земель продают ближе к ним.':'У вас карты всех известных земель.')+'</p>')}
+ (offer.length?'<div class="svc">'+offer.map(r=>{const p=DF().mapP[r===own?0:1]*(RARE[r]||1);return '<span><img class="mapic" src="assets/icons/map.webp" alt="">'+REG[r].r+' '+mapName(r)+'<small>'+REG[r].n+': '+REG[r].c.map(k=>C[k].n).join(', ')+'</small></span><div class="row"><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>':'<p>'+(left.length?'Карты остальных земель продают ближе к ним.':'У вас карты всех известных земель.')+'</p>')}
 function beginGame(){
  const d=S.draft;S.mode=d.mode||'free';S.diff=S.daily?'normal':prefDiff;S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
  S.lx={};S.lx[NAT[d.nat].lang]=900;
@@ -584,7 +608,7 @@ function arrive(c,first){
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
  unlock('c_'+c,C[c].n);
- if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at')}if(c==='CA'&&!first)ach('ca');
+ if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
  done.forEach(f=>{const late=S.day>f.due;const p=late?fmt(f.pay/2):f.pay;S.silver+=p;S.frDone++;S.log.push('Фрахт доставлен в '+C[c].n+': +'+p+' серебра'+(late?' (опоздание, половина платы)':'')+'.')});
  if(done.length)toast('Фрахт оплачен');
@@ -752,7 +776,15 @@ const EV=[
  {id:'zab',t:'Гонец с Заба',tag:'doc',ter:['mountain','oasis','steppe'],w:20,cond:()=>tripIn('jibal','iraq')&&(regOf(S.trip.a)==='iraq'||regOf(S.trip.b)==='iraq'),
   txt:()=>'Навстречу скачет гонец в чёрном. На привале он рассказывает: на реке Большой Заб войско Аббасидов разбило самого халифа Марвана, и тот бежит на запад.',
   ch:[['Угостить гонца и расспросить',()=>{S.food-=1;S.heard=true;return 'Гонец советует держаться больших дорог: на них теперь стоят хорасанские заставы, а разбойники прячутся по деревням.'},'−1 день запасов'],['Поторопиться дальше',()=>'Вы прибавляете шаг: в такое время лучше не задерживаться в пути.']],
-  fact:'В январе 750 года на реке Большой Заб армия Аббасидов разгромила последнего омейядского халифа Марвана II. Марван бежал в Египет и в августе того же года был убит. Так закончилась власть Омейядов на Востоке.'}
+  fact:'В январе 750 года на реке Большой Заб армия Аббасидов разгромила последнего омейядского халифа Марвана II. Марван бежал в Египет и в августе того же года был убит. Так закончилась власть Омейядов на Востоке.'},
+ {id:'ciliciangates',t:'Киликийские ворота',tag:'doc',ter:['mountain'],w:30,cond:()=>onEdge('AT')&&onEdge('AMR'),
+  txt:()=>'Дорога втискивается в узкое ущелье Тавра. На скалах — сторожевые башни, внизу шумит река. Проводник говорит, что здесь кончаются земли халифа и начинаются земли ромеев.',
+  ch:[['Нанять местного проводника',()=>{const p=Math.max(3,Math.ceil(herd()/2));if(S.silver<p)return 'Серебра не хватает, идёте сами.';S.silver-=p;return 'Проводник ведёт вас тропами в обход застав и выводит к ромейскому посту, где у вас проверяют грамоты.'},'серебро за проводника'],['Идти самим',()=>{if(rnd()<0.35){const l=Math.min(S.food,3);S.food-=l;return 'Вы сбиваетесь с пути и теряете три дня, пока не находите дорогу.'}return 'Вам везёт: тропа ясно видна, и к вечеру вы у ромейского поста.'}]],
+  fact:'Киликийские ворота — главный перевал через Тавр между Киликией и центральной Анатолией. В VIII веке здесь проходила граница между халифатом и Византией, и обе стороны держали в этих горах крепости.'},
+ {id:'kommerkion',t:'Таможня ромеев',tag:'doc',ter:['oasis'],w:40,cond:()=>onEdge('NIC')&&onEdge('CP')&&!S.flags.komm,
+  txt:()=>{const v=Math.ceil(Object.keys(S.cargo).filter(g=>!isHead(g)).reduce((a,g)=>a+S.cargo[g]*(S.basis[g]||GI[g].base),0)/10);return 'У переправы через Босфор — таможенный пост. Чиновник-коммеркиарий пересчитывает тюки и требует десятую часть стоимости товара — около '+v+' серебра.'},
+  ch:[['Заплатить пошлину',()=>{const v=Math.ceil(Object.keys(S.cargo).filter(g=>!isHead(g)).reduce((a,g)=>a+S.cargo[g]*(S.basis[g]||GI[g].base),0)/10);const p=Math.min(S.silver,v);S.silver-=p;S.flags.komm=1;return 'Вы платите '+p+' серебра. На каждый тюк вешают свинцовую печать — знак, что пошлина уплачена.'}],['Попробовать спрятать часть груза',()=>{S.flags.komm=1;if(rnd()<0.5){const g=Object.keys(S.cargo).filter(g=>!isHead(g))[0];if(g){const t=takeQ(g,Math.min(S.cargo[g],1));return 'Обман раскрыт: у вас отбирают '+(+t.toFixed(2))+' вьюка '+GI[g].n.toLowerCase()+'.'}}return 'Чиновник устал и не стал проверять. Вы проходите без пошлины.'}]],
+  fact:'Коммеркион — византийская пошлина в размере 10% стоимости товара. Её собирали чиновники-коммеркиарии и вешали на тюки свинцовые печати; тысячи таких печатей сохранились до наших дней.'}
 ];
 const CEV=[
  {id:'letter',t:'Письмо домой',tag:'typ',city:['LZ','DH','TF'],w:5,cond:()=>!S.flags.letter,
@@ -832,7 +864,16 @@ const CEV=[
  {id:'frontier',t:'Вести с пограничья',tag:'typ',city:['AT','AL'],w:4,
   txt:()=>'В город возвращаются воины из пограничных крепостей. Они рассказывают о набегах ромеев и о том, что дороги через горы Тавра сейчас опасны для купцов.',
   ch:[['Спросить про дорогу к ромеям',()=>{S.heard=true;return 'Воины качают головами: без проводника, знающего перевалы, и без грамоты туда лучше не соваться.'}],['Поблагодарить и уйти',()=>'Воины уходят в харчевню.']],
-  fact:'Пограничье между халифатом и Византией (авасим и сугур) обустраивали с начала VIII века. В 703 году Омейяды поселили 300 воинов в Массисе (Мопсуэстии), при первых Аббасидах там стояло уже около 4 000.'}
+  fact:'Пограничье между халифатом и Византией (авасим и сугур) обустраивали с начала VIII века. В 703 году Омейяды поселили 300 воинов в Массисе (Мопсуэстии), при первых Аббасидах там стояло уже около 4 000.'},
+ // ---- Земля VIII
+ {id:'leo',t:'Сын императора',tag:'doc',city:['CP'],w:5,
+  txt:()=>'На улицах говорят о мальчике, который родился в январе в Порфировой палате дворца, — сыне императора Константина и хазарской царевны, принявшей имя Ирина.',
+  ch:[['Расспросить о хазарах',()=>{S.heard=true;return 'Вам рассказывают, что хазары держат степи к северу от Чёрного моря и через их земли идёт путь на восток — к тем же тюркам, которых вы видели в степях.'}],['Вернуться к делам',()=>'Город шумит о своём.']],
+  fact:'Лев IV, сын Константина V и хазарской царевны Чичак (в крещении Ирины), родился 25 января 750 года. Его прозвали Хазаром; он правил в 775–780 годах.'},
+ {id:'plague747',t:'Пустые кварталы',tag:'doc',city:['CP'],w:4,
+  txt:()=>'Целые улицы стоят пустыми, дома заколочены. Старик-сторож вспоминает чуму: люди умирали так быстро, что мёртвых не успевали хоронить.',
+  ch:[['Дать старику монету',()=>{if(S.silver<1)return 'Серебра нет.';S.silver-=1;spirit(0,3);return 'Старик крестится и желает вам доброго пути.'},'−1 серебро'],['Пройти мимо',()=>'Вы ускоряете шаг.']],
+  fact:'Чума 746–747 годов была одной из самых тяжёлых вспышек со времён Юстиниановой чумы и опустошила Константинополь. Позже Константин V заново заселил город.'}
 ];
 // Событие только для дорог, оба конца которых лежат в указанных землях
 function tripIn(...rs){return !!S.trip&&rs.includes(regOf(S.trip.a))&&rs.includes(regOf(S.trip.b))}
@@ -871,7 +912,7 @@ function ask(text,fn){pending={text,fn};render();window.scrollTo({top:$('roads')
 
 /* ---------- travel ---------- */
 let timer=null,speed=1;
-function tryTrip(i){
+function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=E[i];const to=S.city===a?b:a;const ws=[];
  if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
  else if(S.food<days)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+'. Купите провиант в караван-сарае');
@@ -882,7 +923,7 @@ function tryTrip(i){
 }
 function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
- learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;
+ learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
  S.trip={a:from,b:to,len:days,i:0,ter};acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
@@ -1049,7 +1090,10 @@ function renderRoads(){
   else if(S.food<e[2])ws.push('запасов меньше, чем дней пути');
   if(C[c].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает');
   const fr=S.freight.some(f=>f.to===to);
-  return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(ws.length?'<span class="warn">'+ws.join('; ')+'</span>':'')+'</span><button class="go" data-go="'+i+'">В путь</button></div>'}).join('')+'</div>';}
+  // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
+  const lock=regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum');
+  if(lock)ws.push('нужна карта ромейской земли (продаётся в Антиохии)');
+  return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(ws.length?'<span class="warn">'+ws.join('; ')+'</span>':'')+'</span><button class="go" data-go="'+i+'"'+(lock?' disabled':'')+'>В путь</button></div>'}).join('')+'</div>';}
  el.innerHTML=h;
  if(pending){$('askY').onclick=()=>{const f=pending.fn;pending=null;f();render()};$('askN').onclick=()=>{pending=null;render()}}
 }
@@ -1331,7 +1375,7 @@ let MAPOK=false;{const im=new Image();im.onload=()=>{MAPOK=true;try{drawMap()}ca
 function drawMap(){
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
  const narrow=W<560;
-const VIEW={syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jibal:[45.5,56,35.5],khor:[56,67,38.2],west:[62.5,79,40.8],tarim:[74.5,95.5,40],east:[91,112.5,37.2]};const RORD=['syria','iraq','jibal','khor','west','tarim','east'];
+const VIEW={rum:[26.9,38.6,39.2],syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jibal:[45.5,56,35.5],khor:[56,67,38.2],west:[62.5,79,40.8],tarim:[74.5,95.5,40],east:[91,112.5,37.2]};const RORD=['rum','syria','iraq','jibal','khor','west','tarim','east'];
  let L0=64.5,L1=111,A0=33.2,A1=44.6;const nav=$('mapnav');
  if(S&&S.maps&&S.screen!=='create'){const own=RORD.filter(r=>S.maps.includes(r)||S.visited.some(c=>regOf(c)===r));const here=regOf(S.trip?S.trip.b:S.city);if(!own.includes(here))own.push(here);own.sort((a,b)=>RORD.indexOf(a)-RORD.indexOf(b));
   let v=S.mapView&&own.includes(S.mapView)?S.mapView:here;const [l0,l1,lc0]=VIEW[v];const cs=Math.cos(lc0*Math.PI/180);let lon=l1-l0,span=lon*(H/W)/cs;if(span>13.5){span=13.5;lon=span*cs*W/H}const mc=(l0+l1)/2;L0=mc-lon/2;L1=mc+lon/2;const lc=Math.min(46-span/2,Math.max(31.5+span/2,lc0));A0=lc-span/2;A1=lc+span/2;
@@ -1344,10 +1388,10 @@ const VIEW={syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jibal:[45.5,56,35.5],kho
  const P=k=>[px(C[k].mlon??C[k].lon),py(C[k].mlat??C[k].lat)];
  let s='<defs><radialGradient id="sd" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#c9a46a" stop-opacity=".55"/><stop offset="1" stop-color="#c9a46a" stop-opacity="0"/></radialGradient><filter id="mk" x="-30%" y="-30%" width="160%" height="160%"><feColorMatrix type="matrix" values="0 0 0 0 0.95  0 0 0 0 0.66  0 0 0 0 0.23  0 0 0 1 0" result="c"/><feMorphology in="SourceAlpha" operator="dilate" radius="1.6" result="d"/><feFlood flood-color="#1d1406"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="c"/></feMerge></filter><filter id="fog" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="14"/></filter><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d3"/><stop offset=".35" stop-color="#5a6f96"/><stop offset="1" stop-color="#3a3644"/></linearGradient></defs>';
  if(MAPOK){const ix=px(MAPL),iy=py(46);s+='<image href="assets/map/map_750_full.webp" x="'+ix+'" y="'+iy+'" width="'+(px(113.5)-ix)+'" height="'+(py(31.5)-iy)+'" preserveAspectRatio="none"/><rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#141217" opacity=".18"/>';
-  if(S&&S.maps){const fog={syria:[[34.5,46],[40.5,46],[40.5,31.5],[34.5,31.5]],iraq:[[40.5,46],[46.3,46],[46.3,31.5],[40.5,31.5]],jibal:[[46.3,46],[54.5,46],[54.5,31.5],[46.3,31.5]],khor:[[54.5,46],[63.9,46],[63.9,31.5],[54.5,31.5]],west:[[63.9,46],[77.5,46],[75.6,41.2],[75.4,31.5],[63.9,31.5]],tarim:[[77.5,46],[93.6,46],[93.6,31.5],[75.4,31.5],[75.6,41.2]],east:[[93.6,46],[113.5,46],[113.5,31.5],[93.6,31.5]]};
+  if(S&&S.maps){const fog={rum:[[MAPL,46],[34.5,46],[34.5,31.5],[MAPL,31.5]],syria:[[34.5,46],[40.5,46],[40.5,31.5],[34.5,31.5]],iraq:[[40.5,46],[46.3,46],[46.3,31.5],[40.5,31.5]],jibal:[[46.3,46],[54.5,46],[54.5,31.5],[46.3,31.5]],khor:[[54.5,46],[63.9,46],[63.9,31.5],[54.5,31.5]],west:[[63.9,46],[77.5,46],[75.6,41.2],[75.4,31.5],[63.9,31.5]],tarim:[[77.5,46],[93.6,46],[93.6,31.5],[75.4,31.5],[75.6,41.2]],east:[[93.6,46],[113.5,46],[113.5,31.5],[93.6,31.5]]};
    Object.keys(fog).filter(r=>!S.maps.includes(r)).forEach(r=>{s+='<polygon points="'+fog[r].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#141217" opacity=".78" filter="url(#fog)"/>'});
-   // Земля VIII ещё не открыта в игре: всегда под туманом
-   s+='<polygon points="'+[[MAPL,46],[34.5,46],[34.5,31.5],[MAPL,31.5]].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#141217" opacity=".86" filter="url(#fog)"/>'}}
+   // все восемь земель открыты; западнее Константинополя рисунка нет
+   }}
  // пока рисунок карты грузится — только тёмный фон, без старой схемы
  const tw=S&&S.trip;
  // Извилистые дороги: точки пути строятся детерминированно от названий городов; в горах — серпантин.
@@ -1658,7 +1702,7 @@ document.addEventListener('click',e=>{
  if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
- if(d.map){const own=regOf(S.city);const p=DF().mapP[d.map===own?0:1];if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта земли '+REG[d.map].r+' '+mapName(d.map)+' ('+REG[d.map].n+'). Путевая записка: «'+REG[d.map].d+'»');toast('Карта '+REG[d.map].r+': '+REG[d.map].t);render();return}
+ if(d.map){const own=regOf(S.city);const p=DF().mapP[d.map===own?0:1]*(RARE[d.map]||1);if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта земли '+REG[d.map].r+' '+mapName(d.map)+' ('+REG[d.map].n+'). Путевая записка: «'+REG[d.map].d+'»');toast('Карта '+REG[d.map].r+': '+REG[d.map].t);render();return}
  if(d.kg){S.kgood=d.kg;render();return}
  if(d.df){prefDiff=d.df;try{localStorage.setItem('sarban_diff',d.df)}catch(e){}render();return}
  if(d.mode){const m=d.mode;const ok=m==='path'?REG.east.c:CK;let c=S.draft.city;if(!ok.includes(c))c=pick(ok);S.draft=Object.assign(c===S.draft.city?S.draft:draftFor(c),{mode:m});S.city=c;render();return}
