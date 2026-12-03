@@ -177,6 +177,7 @@ button.danger{border-color:var(--cin)}
 .scene{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:170px}.scene canvas{display:block;width:100%;height:100%}
 @media(max-width:600px){.scene{height:130px}}
 @media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
+.tag{font-size:.72em;padding:1px 6px;border-radius:8px;margin-left:4px;white-space:nowrap;vertical-align:middle}.tag.own{background:rgba(120,200,120,.22);color:#bfe8b0}.tag.imp{background:rgba(255,255,255,.1);color:#d8cbb6}
 </style>
 </head>
 <body>
@@ -203,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.25.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.0</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -244,24 +245,33 @@ const SELLF=0.85;
 // Сдвиг цены от одной сделки — 2% в обе стороны. Круг «купил→продал» всегда в минус: 0,92×1,02 < 0,98.
 const IMPACT=0.02;
 
+// Товары v0.26: у каждого города свой товар (см. docs/goods-research.md и таблицу «Караван-баши — товары по городам»).
+// src: [город-производитель, множитель, доп. км]. Дешевле всего товар у производителя; дальше цена растёт с расстоянием.
 const G=[
- {id:'silk',n:'Шёлк',col:'#ffd166',base:12,src:[['CA',1],['HT',2.2]]},
+ {id:'silk',n:'Китайский шёлк',col:'#ffd166',base:12,src:[['LZ',1],['CA',1]]}, // Ляньчжоу — по таблице; Чанъань — столичные мастерские
  {id:'paper',n:'Бумага',col:'#f4ecdc',base:6,src:[['CA',1]]},
- {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1],['BK',1.1],['MV',1.15]]}, // Согд славился хлопковыми тканями (Smithsonian, «Sogdians»)
- {id:'naosha',n:'Нашатырь',col:'#b9d3a8',base:8,src:[['KU',1],['TF',1.15]]},
+ {id:'dyes',n:'Красители',col:'#e76f51',base:9,src:[['DH',1]]}, // к проверке: не местное производство
+ {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1]]},
+ {id:'naosha',n:'Нашатырь',col:'#b9d3a8',base:8,src:[['KU',1]]},
  {id:'jade',n:'Нефрит',col:'#6fdc9c',base:14,src:[['HT',1]]},
- {id:'horse',n:'Ферганские кони',col:'#e0a46a',base:24,unit:'head',src:[['OS',1],['SY',1.15]]},
- {id:'silver',n:'Серебряная утварь',col:'#dfe5ee',base:20,src:[['SM',1]]},
- {id:'glass',n:'Стекло',col:'#8fd3ff',base:10,src:[['SM',1,600],['NS',1,150],['DM',0.9]]},
- {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['SM',1,1100],['NS',1,700]]},
- {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]},
- // Земля IV: бирюза из копей у Нишапура (docs/fact-registry.md)
+ {id:'carpet',n:'Ковры и шерстяные ткани',col:'#c08552',base:10,src:[['KS',1],['RY',1]]}, // Кашгар — Сюаньцзан; Рей — к проверке
+ {id:'fur',n:'Меха',col:'#a98467',base:14,src:[['SY',1]]},
+ {id:'horse',n:'Ферганские кони',col:'#e0a46a',base:24,unit:'head',src:[['OS',1]]},
+ {id:'silver',n:'Серебряная утварь',col:'#dfe5ee',base:20,src:[['CH',1]]},
+ {id:'sogsilk',n:'Согдийский узорный шёлк',col:'#ffb703',base:18,src:[['SM',1]]},
+ {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]}, // копи Бадахшана, на рынок попадает через Самарканд
+ {id:'brass',n:'Латунь',col:'#d4a017',base:11,src:[['BK',1]]}, // к проверке
+ {id:'mulham',n:'Мульхам',col:'#cdb4db',base:13,src:[['MV',1]]},
  {id:'turq',n:'Бирюза',col:'#5fe0d2',base:13,src:[['NS',1]]},
- // Земля V: шафран из Рудравара между Хамаданом и Нехавендом (docs/fact-registry.md)
  {id:'saff',n:'Шафран',col:'#ff8c42',base:18,src:[['HM',1]]},
- // Земля VI: финики пальмовых рощ Савада (Нижний Ирак)
+ {id:'dibaj',n:'Диба (парча)',col:'#e9c46a',base:22,src:[['CT',1]]},
  {id:'dates',n:'Финики',col:'#b5651d',base:4,src:[['KF',1]]},
- // Земля VIII: шёлк ромейских мастерских (лучшие сорта вывозить запрещено)
+ {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['KF',1,900]]}, // из Аравии через Куфу
+ {id:'ceramics',n:'Раккская керамика',col:'#7fb7be',base:6,src:[['RQ',1]]}, // мастерские Ракки — с 771 г., чуть позже нашего времени
+ {id:'oil',n:'Оливковое масло',col:'#b5c95a',base:5,src:[['AL',1]]},
+ {id:'papyrus',n:'Папирус',col:'#e8d8a8',base:7,src:[['AT',1]]}, // привозной из Египта, к проверке
+ {id:'glass',n:'Стекло',col:'#8fd3ff',base:10,src:[['DM',1]]},
+ {id:'wine',n:'Вино',col:'#9d0208',base:6,src:[['AMR',1]]},
  {id:'bsilk',n:'Ромейский шёлк',col:'#9b5de5',base:24,src:[['CP',1]]}
 ];
 const GI=Object.fromEntries(G.map(g=>[g.id,g]));
@@ -443,6 +453,18 @@ const NAT={
  // Персы Хорасана. Доли вер — игровая условность; имена вымышленные, в духе эпохи.
  pers:{n:'перс',pl:'персы',lang:'fa',rel:{zor:55,islam:30,christ:15},names:['Бахрам','Михран','Фаррухзад','Хуршид','Азадмард']}
 };
+// Свой товар города и привозное. Привозное подбирается само: ближайшие по дороге товары, в пределах 3 товаров (4 в крупных городах).
+// Транзитные узлы (Амуль, Керманшах, Анбар, Никея) своего не делают и торгуют только привозным.
+const OWN={CA:['paper','silk'],LZ:['silk'],DH:['dyes'],TF:['cotton'],KU:['naosha'],HT:['jade'],KS:['carpet'],SY:['fur'],OS:['horse'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus'],DM:['glass'],AMR:['wine'],NIC:[],CP:['bsilk']};
+const IMP={};
+const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
+CK.forEach(c=>{const own=OWN[c]||[];const lim=C[c].big?4:3;const n=Math.min(lim-own.length,own.length?2:3);
+ IMP[c]=G.map(g=>g.id).filter(g=>!own.includes(g)).sort((x,y)=>gDist(x,c)-gDist(y,c)).slice(0,Math.max(0,n));
+ C[c].own=own;C[c].sells=[...own,...IMP[c]]});
+// Наценка за риск на привозное: 15%, в горах и пустынях 20%
+const RISK={east:0.15,tarim:0.2,west:0.15,khor:0.2,jibal:0.2,iraq:0.15,syria:0.15,rum:0.15};
+const isImp=(c,g)=>IMP[c]&&IMP[c].includes(g);
+const IMPQ=2; // привозного на рынке немного: 2 вьюка (или 2 коня), запас восстанавливается за месяц
 const CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab'],BK:['sog','arab'],AM:['pers','sog'],MV:['pers','arab','sog'],NS:['pers','arab'],RY:['pers','arab'],HM:['pers','arab','jew'],KR:['pers','arab'],CT:['aram','arab','pers'],KF:['arab','aram'],AN:['arab','aram','jew','pers'],RQ:['arab','aram'],AL:['arab','aram','rum'],AT:['rum','aram','arab'],DM:['arab','rum','aram'],AMR:['rum'],NIC:['rum'],CP:['rum','aram']};
 const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar'],BK:['sog','ar'],AM:['fa','sog'],MV:['fa','ar'],NS:['fa','ar'],RY:['fa','ar'],HM:['fa','ar'],KR:['fa','ar'],CT:['syr','ar','fa'],KF:['ar','syr'],AN:['ar','syr','fa'],RQ:['ar','syr'],AL:['ar','syr','gr'],AT:['gr','syr','ar'],DM:['ar','gr','syr'],AMR:['gr'],NIC:['gr'],CP:['gr','syr']};
 const CREL={};for(const c in CNAT){const set=new Set();CNAT[c].forEach(n=>Object.keys(NAT[n].rel).forEach(r=>set.add(r)));if(c==='CA'){set.add('zor');set.add('manich')}if(['SM','CH','OS'].includes(c))set.add('islam');CREL[c]=[...set]}
@@ -538,13 +560,14 @@ const natHere=c=>CNAT[c].includes(S.nat);
 const relHere=c=>CREL[c].includes(S.rel);
 function oMod(city){return (DF().sell+0.03*cityLvl(city)+(natHere(city)?0.03:0)+(relHere(city)?0.02:0))/SELLF}
 function bMod(city){return 1+0.02*(3-cityLvl(city))-(natHere(city)?0.02:0)}
-function buyP(g){const c=S.city;let p=core(c,g)*S.noise[g]*S.adj[g]*bMod(c);return Math.max(1,Math.ceil(p-0.05))}
+function buyP(g){const c=S.city;let p=core(c,g)*S.noise[g]*S.adj[g]*bMod(c);if(isImp(c,g))p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
 function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=city?(mm?mm.n[g]:1):S.noise[g];const a=city?(mm?mm.a[g]:1):S.adj[g];return Math.max(1,Math.floor(core(c,g)*n*a*SELLF*oMod(c)+0.05))}
 function worth(){let w=S.silver+S.camels*8+(S.donkeys||0)*3+(S.yaks||0)*5-S.debt;for(const g in S.cargo)w+=S.cargo[g]*sellP(g,S.city);return fmt(w)}
 function debtLimit(){let l=40+Math.max(0,worth()+S.debt)*0.6;if(natHere(S.city))l*=1.5;return fmt(l)}
 
-function mkGet(c){S.mk=S.mk||{};let m=S.mk[c];if(!m){m={d:S.day,n:{},a:{}};G.forEach(g=>{m.n[g.id]=0.85+rnd()*0.3;m.a[g.id]=1});S.mk[c]=m;return m}
- const steps=(S.day-m.d)/30;if(steps>0){const k=Math.min(1,steps);G.forEach(g=>{let v=m.n[g.id]+(1-m.n[g.id])*0.25*k+(rnd()-0.5)*0.14*k;m.n[g.id]=Math.max(0.75,Math.min(1.25,v));m.a[g.id]=1+(m.a[g.id]-1)*Math.pow(0.5,steps)});m.d=S.day}return m}
+function mkGet(c){S.mk=S.mk||{};let m=S.mk[c];if(!m){m={d:S.day,n:{},a:{},q:{}};G.forEach(g=>{m.n[g.id]=0.85+rnd()*0.3;m.a[g.id]=1});(IMP[c]||[]).forEach(g=>m.q[g]=IMPQ);S.mk[c]=m;return m}
+ m.q=m.q||{};G.forEach(g=>{if(m.n[g.id]===undefined){m.n[g.id]=1;m.a[g.id]=1}});(IMP[c]||[]).forEach(g=>{if(m.q[g]===undefined)m.q[g]=IMPQ});
+ const steps=(S.day-m.d)/30;if(steps>0){const k=Math.min(1,steps);G.forEach(g=>{let v=m.n[g.id]+(1-m.n[g.id])*0.25*k+(rnd()-0.5)*0.14*k;m.n[g.id]=Math.max(0.75,Math.min(1.25,v));m.a[g.id]=1+(m.a[g.id]-1)*Math.pow(0.5,steps)});(IMP[c]||[]).forEach(g=>{m.q[g]=Math.min(IMPQ,m.q[g]+IMPQ*k)});m.d=S.day}return m}
 function learn(c,src,lag){mkGet(c);S.known[c]=S.known[c]||{};G.forEach(g=>{S.known[c][g.id]={p:sellP(g.id,c),day:S.day-(lag||0),src}})}
 function rollRel(nat,city){const w=Object.assign({},NAT[nat].rel);if(nat==='sog'&&SOGISL.includes(city)){w.islam=15;w.zor=(w.zor||0)-15}let tot=0;for(const k in w)tot+=Math.max(0,w[k]);let r=rnd()*tot;for(const k in w){r-=Math.max(0,w[k]);if(r<=0)return k}return Object.keys(w)[0]}
 function draftFor(city,nat){nat=nat||pick(CNAT[city]);return {city,nat,rel:rollRel(nat,city),name:pick(NAT[nat].names),age:ri(16,20)}}
@@ -982,9 +1005,10 @@ function afterEvent(){
 }
 
 /* ---------- city actions ---------- */
-function canBuy(g){return S.silver>=buyP(g)&&(isHead(g)||used()+1<=cap()+1e-9)}
+const impLeft=g=>{const m=S.mk&&S.mk[S.city];return isImp(S.city,g)?Math.floor(((m&&m.q[g])||0)+1e-9):99};
+function canBuy(g){return impLeft(g)>=1&&S.silver>=buyP(g)&&(isHead(g)||used()+1<=cap()+1e-9)}
 function trade(g,n){
- if(n>0){const p=buyP(g);if(!canBuy(g))return;S.silver-=p;addBuy(g,1,p);S.adj[g]*=1+IMPACT;tradeXP(0.5)}
+ if(n>0){const p=buyP(g);if(!canBuy(g))return;S.silver-=p;addBuy(g,1,p);if(isImp(S.city,g))S.mk[S.city].q[g]-=1;S.adj[g]*=1+IMPACT;tradeXP(0.5)}
  else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
  if(worth()>=S.startWorth*3)ach('x3');
 }
@@ -1126,10 +1150,10 @@ function cargoList(){const ks=Object.keys(S.cargo);return ks.length?ks.map(g=>gN
 function tabBazaar(){
  const k=C[S.city];
  // В городе без своего товара (Амуль, Рей, Керманшах) показываем, почём здесь скупают всё привозное
- const goods=k.sells.length?G.filter(g=>k.sells.includes(g.id)||S.cargo[g.id]):G;
- return '<h3 class="bsec first">Купля и продажа</h3>'+(k.sells.length?'':'<p class="now" style="margin:0 0 8px"><i>Своего товара здесь не делают: рынок живёт привозным. В таблице — почём здесь скупают каждый товар.</i></p>')+'<div class="scroll"><table><thead><tr><th>Товар</th><th class="n">Купить</th><th class="n">Продать</th><th class="n">У вас</th><th></th></tr></thead><tbody>'+
- goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;
-  return '<tr><td>'+gN(g.id)+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?' <span class="now">по '+fmt(S.basis[g.id])+'</span>':''):'')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
+ const goods=G.filter(g=>k.sells.includes(g.id)||S.cargo[g.id]);
+ return '<h3 class="bsec first">Купля и продажа</h3>'+'<p class="now" style="margin:0 0 8px"><i>'+(k.own.length?'«Свой» товар здесь делают — дешевле нигде не купить. «Привоз» стоит дороже: дорога и наценка за риск, а запас мал, '+IMPQ+' вьюка в месяц.':'Своего товара здесь не делают: рынок живёт привозным. Его мало и он дороже — дорога и наценка за риск.')+'</i></p>'+'<div class="scroll"><table><thead><tr><th>Товар</th><th class="n">Купить</th><th class="n">Продать</th><th class="n">У вас</th><th></th></tr></thead><tbody>'+
+ goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;const imp=isImp(S.city,g.id);
+  return '<tr><td>'+gN(g.id)+(k.own.includes(g.id)?' <span class="tag own" title="Здесь его делают: дешевле, чем где-либо">свой</span>':imp?' <span class="tag imp" title="Привозной: цена с дорогой и наценкой за риск, запас мал">привоз · '+impLeft(g.id)+'</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?' <span class="now">по '+fmt(S.basis[g.id])+'</span>':''):'')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
   '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+' aria-label="Купить '+g.n+'">+1</button></div></td></tr>'}).join('')+
  '</tbody></table></div><div class="row" style="margin-top:12px"><button data-sellall="1" '+(Object.keys(S.cargo).length?'':'disabled')+'>Продать весь груз</button></div><p class="now" style="margin:10px 0 0">Цены в серебре за вьюк (80 кг'+(C[S.city].tang?', по танским мерам около 120–135 цзиней':'')+'), кони — за голову. Каждая сделка сдвигает цену на 2%; купить и тут же продать на том же рынке всегда убыточно. Сколько везут животные — в караван-сарае; кони идут своим ходом. Торговля учит языку города: +0,5 дня практики за вьюк, не больше 10 за день. Свободно: '+fmtQ('silk',Math.max(0,cap()-used()))+'.</p><h3 class="bsec">Известные цены</h3>'+knownTable()+'<h3 class="bsec">Карты земель</h3>'+mapsHTML();
 }
