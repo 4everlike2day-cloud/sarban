@@ -200,7 +200,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.5</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.6</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -1159,7 +1159,7 @@ let cxTab='all',cxHid=false;
 function renderCodex(){
  const n=Object.keys(cx).length;const tot=CK.length+EV.length+CEV.length+ACH.length;
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
- const CART=['CA','LZ','DH','TF'];
+ const CART=['CA','LZ','DH','TF','SM'];
  const evRow=e=>cx['e_'+e.id]?'<div class="cxr"><div class="cxh"><b>'+e.t+'</b>'+tagHTML(e.tag)+'</div>'+(e.fact?'<p>'+rt(e.fact)+'</p>':'')+'</div>':'<div class="cxr off">Событие ещё не встречено</div>';
  const cityCard=k=>{const open=cx['c_'+k];const r=regOf(k);
   return '<div class="ccard'+(open?'':' off')+(CART.includes(k)?' art':'')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+(open?C[k].n:'Не открыт')+'</b></div><div class="bd">'+
