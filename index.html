@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Караван-баши: Хозяин Шёлкового пути</title>
 <link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="preload" as="image" href="assets/map/map_750_full.webp">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <meta name="theme-color" content="#0e1b33">
@@ -36,8 +37,11 @@ a:hover{text-decoration-color:currentColor}
 i.pers{color:#f6dca6}
 b.g,b.c{font-weight:800}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw)}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:28px;padding-bottom:10px;position:relative}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;padding-top:6px;padding-bottom:6px;position:relative}
+.top h1{margin:0;line-height:0}
 .burger{display:none;min-width:46px;min-height:44px;font-size:22px;padding:0 12px;border-radius:12px}
+.mustop{font-size:19px;margin-left:auto}
+@media(max-width:700px){#musBtn{display:none}}
 @media(max-width:700px){.top{flex-wrap:nowrap}.burger{display:inline-flex;align-items:center;justify-content:center}.hbtns{display:none;position:absolute;right:12px;top:calc(100% - 4px);flex-direction:column;align-items:stretch;gap:6px;min-width:210px;background:#12264a;border:1px solid var(--line);border-radius:14px;padding:10px;z-index:40;box-shadow:0 12px 30px rgba(0,0,0,.45)}.hbtns.open{display:flex}.hbtns .helpbtn{text-align:left;min-height:44px;width:100%}}
 .top p{color:var(--mut);margin:0}
 .hbtns{display:flex;gap:8px;flex-wrap:wrap}
@@ -52,14 +56,14 @@ b.g,b.c{font-weight:800}
 .sc b{font-weight:800;font-size:16px;white-space:nowrap}.sc .ic{vertical-align:-3px;object-fit:contain}.sc em{display:block;font-style:normal;font-size:11px;color:#ffb4a6;line-height:1.2}
 .sc.bad{border-color:var(--cin)}
 .sbar{display:block;height:5px;border-radius:3px;background:#0a1428;margin-top:3px;overflow:hidden}.sbar i{display:block;height:100%}
-@media(max-width:600px){.top h1{font-size:30px}.top h1 .logo{height:56px}.top{padding-top:14px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
+@media(max-width:600px){.top h1{font-size:30px}.top h1 .logo{height:56px}.top{padding-top:4px;padding-bottom:4px}.top p .ver{display:none}.sc b{font-size:15px}.sc{padding:4px 6px}}
 .fig#map{position:relative}.mapnav{position:absolute;left:0;right:0;top:6px;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:0 6px;z-index:2;pointer-events:none}
 .mapnav button{pointer-events:auto;min-height:32px;padding:2px 10px;font-size:13px;background:rgba(11,23,48,.85)}.mapnav button:disabled{opacity:.45}
 .mapnav span{background:rgba(11,23,48,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;text-align:center}.mapnav span small{color:var(--saf);font-family:'Golos Text',sans-serif;font-size:12px;margin-right:4px}
 @media(max-width:600px){.mapnav span{font-size:15px}}
 .acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.acts2 button{min-height:44px;padding:5px 8px;font-size:14px;line-height:1.2}.acts2 small{font-weight:400;color:var(--mut);font-size:12px}
 .mapbar{display:flex;justify-content:center;position:relative;z-index:2;margin-bottom:-6px}.mapbar button{min-height:32px;padding:2px 22px 6px;font-size:14px;border-radius:0 0 16px 16px;border-top:0;background:#12264a;box-shadow:0 6px 14px rgba(0,0,0,.25)}
-.mapband{overflow:hidden;max-height:900px;transition:max-height .4s ease}.mapband.hide{max-height:0}@media(prefers-reduced-motion:reduce){.mapband{transition:none}}
+.mapband{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1),opacity .45s ease}.mapband>.wrap{min-height:0;overflow:hidden}.mapband.hide{grid-template-rows:0fr;opacity:.4}@media(prefers-reduced-motion:reduce){.mapband{transition:none}}
 .mapband{background:linear-gradient(#0b1730,#12264a)}
 .fig{position:relative;height:clamp(250px,36vw,400px)}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -78,6 +82,8 @@ svg text{font-family:'Golos Text',sans-serif;paint-order:stroke;stroke:#0d1c37;s
 .warn{color:#ff9b84;font-size:14px;display:block}
 main{padding-bottom:40px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1px;position:relative;align-items:flex-end}
+.tabwrap{position:relative}.tarr{display:none}
+@media(max-width:600px){.tabwrap{background:rgba(11,23,48,.72);border-radius:14px 14px 0 0;padding:6px 30px 0}.tarr{display:flex;align-items:center;justify-content:center;position:absolute;top:0;bottom:0;width:28px;padding:0;min-height:0;border:0;border-radius:0;background:transparent;color:var(--saf);font-size:26px;z-index:2}.tarr.l{left:0}.tarr.r{right:0}.atl .tarr.l,.atr .tarr.r{opacity:.25;pointer-events:none}}
 .tabs button{display:inline-flex;align-items:center;gap:7px}.tabs .ico{flex:none;opacity:.85}.tsep{width:1px;align-self:stretch;margin:8px 4px 6px;background:var(--line)}
 .tabs button{border-radius:12px 12px 0 0;border-bottom:0;min-height:44px}
 .tabs button[aria-selected=true]{border-color:var(--saf);color:var(--ink);font-weight:800}
@@ -162,7 +168,7 @@ button.danger{border-color:var(--cin)}
 </style>
 </head>
 <body>
-<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
+<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
@@ -185,7 +191,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.2</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.3</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -1068,8 +1074,14 @@ function tabDocs(){
 function renderCity(){
  const tab=S.tab||'city';const t=TABS.find(x=>x[0]===tab);
  const body={city:tabCity,bazaar:tabBazaar,inn:tabInn,lend:tabLend,work:tabWork,docs:tabDocs,people:tabPeople}[tab]();
- $('main').innerHTML='<div class="tabs" role="tablist">'+TABS.map(([id,n,cl,ic])=>id==='|'?'<span class="tsep" aria-hidden="true"></span>':'<button role="tab" class="'+cl+'" aria-selected="'+(id===tab)+'" data-tab="'+id+'" id="tab-'+id+'">'+ico(ic)+'<span>'+n+'</span></button>').join('')+'</div><div class="tabbody '+t[2]+'" role="tabpanel">'+body+'</div>';
+ const ot=document.querySelector('#main>.tabwrap>.tabs'),tx=ot?ot.scrollLeft:0;
+ $('main').innerHTML='<div class="tabwrap"><button class="tarr l" aria-hidden="true" tabindex="-1">‹</button><div class="tabs" role="tablist">'+TABS.map(([id,n,cl,ic])=>id==='|'?'<span class="tsep" aria-hidden="true"></span>':'<button role="tab" class="'+cl+'" aria-selected="'+(id===tab)+'" data-tab="'+id+'" id="tab-'+id+'">'+ico(ic)+'<span>'+n+'</span></button>').join('')+'</div><button class="tarr r" aria-hidden="true" tabindex="-1">›</button></div><div class="tabbody '+t[2]+'" role="tabpanel">'+body+'</div>';
+ tabsFix(tx);
 }
+// Мобильный слайдер вкладок: не сбрасывать прокрутку, держать выбранную вкладку на виду, стрелки
+function tabsFix(tx){const tb=document.querySelector('#main>.tabwrap>.tabs');if(!tb)return;tb.scrollLeft=tx;const sel=tb.querySelector('[aria-selected=true]');if(sel){const a=sel.offsetLeft-tb.offsetLeft,b=a+sel.offsetWidth;if(a<tb.scrollLeft+30)tb.scrollLeft=a-30;else if(b>tb.scrollLeft+tb.clientWidth-30)tb.scrollLeft=b-tb.clientWidth+30}
+ const w=tb.parentNode,upd=()=>{w.classList.toggle('atl',tb.scrollLeft<4);w.classList.toggle('atr',tb.scrollLeft+tb.clientWidth>tb.scrollWidth-4)};upd();tb.onscroll=upd;
+ w.querySelector('.l').onclick=()=>tb.scrollBy({left:-160,behavior:'smooth'});w.querySelector('.r').onclick=()=>tb.scrollBy({left:160,behavior:'smooth'})}
 function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log" style="max-height:340px;overflow:auto">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
 function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'высокие':p>=0.45?'средние':'низкие';
  return '<div class="acts2"><button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Искать воду</b><br><small>+1 день пути</small></button><button id="tb"><b>Повернуть назад</b><br><small>в '+C[t.a].n+'</small></button></div><p class="now" style="margin:6px 0 0">Шансы найти воду здесь: '+lbl+'. Зависят от местности, времени года, подсказок и того, знаете ли вы эти края.</p>'}
@@ -1233,16 +1245,7 @@ const VIEW={jibal:[45.5,56,35.5],khor:[56,67,38.2],west:[62.5,79,40.8],tarim:[74
    Object.keys(fog).filter(r=>!S.maps.includes(r)).forEach(r=>{s+='<polygon points="'+fog[r].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#0b1730" opacity=".78" filter="url(#fog)"/>'});
    // Земли VI–VIII ещё не открыты в игре: всегда под туманом
    s+='<polygon points="'+[[MAPL,46],[45.5,46],[45.5,31.5],[MAPL,31.5]].map(([lo,la])=>px(lo)+','+py(la)).join(' ')+'" fill="#0b1730" opacity=".86" filter="url(#fog)"/>'}}
- else{
- s+='<ellipse cx="'+px(83)+'" cy="'+py(39)+'" rx="'+(px(89)-px(77))/1.6+'" ry="'+(py(37.6)-py(40.4))/1.5+'" fill="url(#sd)"/>';
- s+='<ellipse cx="'+px(99)+'" cy="'+py(41.8)+'" rx="'+(px(105)-px(93))/1.6+'" ry="'+(py(40.5)-py(43))/1.7+'" fill="url(#sd)" opacity=".6"/>';
- const ridge=pts=>{let o='';for(const [lo,la,sc] of pts){const x=px(lo),y=py(la),hh=22*(sc||1)*(narrow?.65:1),ww=hh*1.1;o+='<path d="M'+(x-ww)+' '+y+' L'+x+' '+(y-hh)+' L'+(x+ww)+' '+y+'Z" fill="url(#mt)" opacity=".85"/><path d="M'+x+' '+(y-hh)+' L'+(x+ww)+' '+y+' L'+(x+ww*.35)+' '+y+'Z" fill="#0f1d38" opacity=".35"/>'}return o};
- const line=(a0,a1,b0,b1,n,j,k)=>Array.from({length:n},(_,i)=>{const f=i/(n-1);return [a0+(a1-a0)*f,b0+(b1-b0)*f+(i%2?j:-j),(0.8+((i*37)%5)/10)*(k||1)]});
- s+=ridge(line(70,95,42.2,43.4,narrow?9:16,0.25));
- s+=ridge(line(77,96,36.1,37.4,narrow?8:13,0.2,0.9));
- s+=ridge(line(72.5,75.5,37.6,39.2,4,0.2,1.2));
- s+=ridge(line(97,103,38.6,37.6,5,0.2,0.75));
- }
+ // пока рисунок карты грузится — только тёмный фон, без старой схемы
  const tw=S&&S.trip;
  // Извилистые дороги: точки пути строятся детерминированно от названий городов; в горах — серпантин.
  const road=(a,b,ter)=>{const [x1,y1]=P(a),[x2,y2]=P(b);const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L;
@@ -1290,7 +1293,7 @@ const INFO={
 // Браузер разрешает звук только после действия игрока, поэтому старт — по первому нажатию.
 const MUS={url:'assets/music/theme.ogg',vol:0.4,ctx:null,gain:null,src:null,buf:null,on:true,busy:false};
 try{MUS.on=localStorage.getItem('sarban_mus')!=='0'}catch(e){}
-function musUI(){const b=$('musBtn');b.textContent=MUS.on?'🔊 Музыка':'🔇 Музыка';b.setAttribute('aria-pressed',MUS.on?'true':'false');b.title=MUS.on?'Выключить музыку':'Включить музыку'}
+function musUI(){const b=$('musBtn'),t=$('musTop');b.textContent=MUS.on?'🔊 Музыка':'🔇 Музыка';t.textContent=MUS.on?'🔊':'🔇';for(const x of [b,t]){x.setAttribute('aria-pressed',MUS.on?'true':'false');x.title=MUS.on?'Выключить музыку':'Включить музыку'}}
 // Должна вызываться прямо из обработчика нажатия: мобильные Chrome и Firefox разрешают звук только так.
 function musUnlock(){
  if(!MUS.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;MUS.ctx=new AC();MUS.gain=MUS.ctx.createGain();MUS.gain.gain.value=0;MUS.gain.connect(MUS.ctx.destination)}
@@ -1309,12 +1312,12 @@ async function musStart(){
  }catch(e){}finally{MUS.busy=false}
 }
 function musStop(){if(!MUS.src)return;const sN=MUS.src;MUS.src=null;const t=MUS.ctx.currentTime;MUS.gain.gain.cancelScheduledValues(t);MUS.gain.gain.setValueAtTime(MUS.gain.gain.value,t);MUS.gain.gain.linearRampToValueAtTime(0,t+0.6);setTimeout(()=>{try{sN.stop()}catch(e){}},700)}
-$('musBtn').onclick=e=>{e.stopPropagation();MUS.on=!MUS.on;try{localStorage.setItem('sarban_mus',MUS.on?'1':'0')}catch(e){}musUI();MUS.on?musStart():musStop()};
+$('musBtn').onclick=$('musTop').onclick=e=>{e.stopPropagation();MUS.on=!MUS.on;try{localStorage.setItem('sarban_mus',MUS.on?'1':'0')}catch(e){}musUI();MUS.on?musStart():musStop();$('hmenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')};
 ['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(MUS.on&&!MUS.src)musStart();else if(MUS.ctx&&MUS.ctx.state!=='running')musUnlock()},{passive:true}));
 document.addEventListener('visibilitychange',()=>{if(!MUS.ctx)return;document.hidden?MUS.ctx.suspend():MUS.ctx.resume()});
 musUI();
 $('burger').onclick=e=>{e.stopPropagation();const m=$('hmenu');const o=!m.classList.contains('open');m.classList.toggle('open',o);$('burger').setAttribute('aria-expanded',o)};
-document.addEventListener('click',e=>{const m=$('hmenu');if(m.classList.contains('open')&&!e.target.closest('#hmenu,#burger')){m.classList.remove('open');$('burger').setAttribute('aria-expanded','false')}});
+['click','touchstart'].forEach(ev=>document.addEventListener(ev,e=>{const m=$('hmenu');if(m.classList.contains('open')&&!e.target.closest('#hmenu,#burger')){m.classList.remove('open');$('burger').setAttribute('aria-expanded','false')}},{passive:true}));
 $('hmenu').addEventListener('click',e=>{if(e.target.closest('button')){setTimeout(()=>{$('hmenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')},0)}});
 // Выбор языка — заглушка: игра пока только на русском.
 $('langBtn').onclick=()=>showInfo('Язык игры','<p>Сейчас игра только на русском.</p><p class="now">Готовим: English, Oʻzbekcha. Когда переводы будут готовы, язык можно будет выбрать здесь.</p>');
