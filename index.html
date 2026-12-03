@@ -83,7 +83,8 @@ svg text{font-family:'Golos Text',sans-serif;paint-order:stroke;stroke:#0d1c37;s
 .warn{color:#ff9b84;font-size:14px;display:block}
 main{padding-bottom:40px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1px;position:relative;align-items:flex-end}
-.tabwrap{position:relative}.tarr{display:none}
+.tabwrap{position:relative}.tabwrap>.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabwrap>.tabs::-webkit-scrollbar{display:none}.tabwrap>.tabs button{flex:none}.tarr{display:none}
+.tabwrap.ovf{background:rgba(11,23,48,.72);border-radius:14px 14px 0 0;padding:6px 30px 0}.tabwrap.ovf .tarr{display:flex;align-items:center;justify-content:center;position:absolute;top:0;bottom:0;width:28px;padding:0;min-height:0;border:0;border-radius:0;background:transparent;color:var(--saf);font-size:26px;z-index:2}.tarr.l{left:0}.tarr.r{right:0}.atl .tarr.l,.atr .tarr.r{opacity:.25;pointer-events:none}
 @media(max-width:600px){.tabwrap{background:rgba(11,23,48,.72);border-radius:14px 14px 0 0;padding:6px 30px 0}.tarr{display:flex;align-items:center;justify-content:center;position:absolute;top:0;bottom:0;width:28px;padding:0;min-height:0;border:0;border-radius:0;background:transparent;color:var(--saf);font-size:26px;z-index:2}.tarr.l{left:0}.tarr.r{right:0}.atl .tarr.l,.atr .tarr.r{opacity:.25;pointer-events:none}}
 .tabs button{display:inline-flex;align-items:center;gap:7px}.tabs .ico{flex:none;opacity:.85}.tsep{width:1px;align-self:stretch;margin:8px 4px 6px;background:var(--line)}
 .tabs button{border-radius:12px 12px 0 0;border-bottom:0;min-height:44px}
@@ -107,7 +108,10 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .opt{text-align:left;flex:1 1 200px;padding:12px 16px;line-height:1.4}.opt small{display:block;margin-top:4px;font-weight:400;font-style:italic;color:var(--mut)}.opt.on{border-color:var(--saf);background:var(--panel2)}
 .ibtn{min-height:32px;min-width:32px;padding:0 10px;font-size:13px;border-radius:999px;margin-left:8px;vertical-align:middle}
 #info{border:1px solid var(--line);border-radius:16px;background:#12264a;color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}#info::backdrop{background:rgba(5,10,25,.7)}#info .hbox{padding:22px 26px}
-.prof{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px}.prof h3{font-size:26px;margin-bottom:10px}.prof dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.prof dt{color:var(--mut)}.prof dd{margin:0}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.pgrid div{display:flex;flex-direction:column;min-width:0}.pgrid small{color:var(--mut);font-size:13px}.pgrid b{font-weight:700}
+.plq{margin:0 0 14px}.plq summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-weight:400;color:var(--ink)}.plq summary b{color:var(--saf)}.plq summary small{color:var(--mut)}
+.lgrid{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:4px 12px}.lrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(50px,1fr) auto auto;align-items:center;gap:6px 10px;padding:8px 0;border-top:1px solid var(--line)}.lrow:first-child{border-top:0}.lrow .ln{display:flex;flex-direction:column;min-width:0}.lrow .ln small{color:var(--mut);font-size:13px}.lrow .hb{width:100%}.lrow.full .lxn{grid-column:2/4;justify-self:end;color:#6fd39a}.lrow button{min-height:36px;padding:4px 12px}.lrest{margin-top:8px;font-size:14px}
+.prof{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:16px}.prof h3{font-size:24px;margin:2px 0 10px}.prof dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;margin:0}.prof dt{color:var(--mut)}.prof dd{margin:0}
 .bsec{margin:22px 0 10px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--sand)}.bsec.first{margin-top:0;padding-top:0;border-top:0}
 .kpick{margin:6px 0}.kpick button{min-height:32px;padding:4px 10px;font-size:13px;opacity:.65}.kpick button.on{opacity:1;border-color:var(--saf)}
 td.up{color:var(--tq)}td.dn{color:var(--cin)}.anic{width:30px;height:30px;object-fit:contain;vertical-align:middle;margin-right:8px}.mapic{width:26px;height:26px;vertical-align:middle;margin-right:6px}.lxn{font-size:11px;color:var(--mut);margin-left:6px}
@@ -142,6 +146,10 @@ button.danger{border-color:var(--cin)}
 .cx{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:10px;margin-top:12px}
 .cx>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
 .cx>div.off{color:#8a95ad;border-style:dashed}
+.cxstat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}.cxs{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;flex-direction:column}.cxs b{font-size:28px;line-height:1.1}.cxs small{color:var(--mut)}.cxs .g1{color:#6fd39a}.cxs .g2{color:var(--saf)}.cxs .g3{color:#8ec5e8}
+.cxprog{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.cxprog small{color:var(--mut);font-weight:400}.hb.cxbar{display:block;width:100%;height:8px;margin:6px 0 14px;margin-left:0}
+.cxf{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}.cxf .chip.on{border-color:var(--saf);color:var(--ink);font-weight:800}.cxhid{margin-left:auto;color:var(--mut);font-size:14px;display:flex;gap:6px;align-items:center;cursor:pointer}@media(max-width:600px){.cxhid{margin-left:0;width:100%}}
+.cxl{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:2px 14px}.cxr{padding:10px 0;border-top:1px solid var(--line)}.cxr:first-child{border-top:0}.cxr.off{color:#8a95ad;font-size:14px;padding:6px 0}.cxh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px}.cxh .tag{flex:none}.cxr p{margin:4px 0 0;font-size:14px;color:var(--mut)}.tag.ok{background:rgba(111,211,154,.15);color:#6fd39a}.cxsub{margin:18px 0 8px;font-size:18px}.cxfoot{text-align:center;margin-top:12px;font-size:14px}
 .cx.cities{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}@media(max-width:620px){.cx.cities{grid-template-columns:minmax(0,1fr)}}
 .cx.cities>div.ccard{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .ccard .th{position:relative;height:150px;overflow:hidden}.ccard .th i{position:absolute;inset:0;background-size:cover;background-position:center}
@@ -162,7 +170,7 @@ button.danger{border-color:var(--cin)}
 .disc{margin-top:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:rgba(21,40,71,.6);font-size:13px;line-height:1.5}.copy{font-size:12px;margin-top:10px}
 .foot a{color:var(--tq)}
 @media(max-width:900px){.grid,.start{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none}.tsep{display:none}th,td{padding:6px 4px;font-size:14px}.chip{padding:5px 9px}.hb{width:46px}.tabbody{padding:14px 12px;border-radius:0 0 14px 14px}.tabs button{padding:0 10px;font-size:14px}}
+@media(max-width:600px){.tsep{display:none}th,td{padding:6px 4px;font-size:14px}.chip{padding:5px 9px}.hb{width:46px}.tabbody{padding:14px 12px;border-radius:0 0 14px 14px}.tabs button{padding:0 10px;font-size:14px}}
 .scene{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:170px}.scene canvas{display:block;width:100%;height:100%}
 @media(max-width:600px){.scene{height:130px}}
 @media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
@@ -192,7 +200,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.4</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.20.5</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -1046,24 +1054,27 @@ function tabWork(){
 const age=()=>S.age0+Math.floor((S.day-S.start)/365);
 function langBar(l){const x=Math.min(900,(S.lx&&S.lx[l])||0);const L=lvl(l);const lo=[0,60,300,900][L],hi=[60,300,900,900][L];const f=L>=3?100:Math.round(100*(x-lo)/(hi-lo));return '<span class="hb" style="width:90px" title="'+Math.round(x)+' из '+hi+' дней практики"><i style="width:'+f+'%"></i></span><small class="lxn">'+(L>=3?'':Math.round(x)+'/'+hi)+'</small>'}
 function tabPeople(){
- const c=S.city;const L=cityLvl(c);
- const here=CNAT[c].map(n=>NAT[n].pl).join(', ');
- const langs=Object.keys(LANG).map(l=>'<span>'+up(LANG[l])+(CLANG[c].includes(l)?' <span class="tag typ">здесь говорят</span>':'')+'<small>'+LVLN[lvl(l)]+'</small></span><div class="row">'+langBar(l)+(CLANG[c].includes(l)&&lvl(l)<3?'<button data-study="'+l+'">Учить 10 дней ('+DF().study+')</button>':'')+'</div>').join('');
+ const c=S.city;const L=cityLvl(c);const nl=NAT[S.nat].lang;
  const ip=!FEAT.interp?'':S.interp?'<p>С вами переводчик: знает '+S.interp.langs.map(l=>LANG[l]).join(' и ')+', работает '+(S.interp.q>=2?'хорошо':'так себе')+'; жалованье '+S.interp.wage+' в день. '+(S.interp.langs.some(l=>CLANG[S.city].includes(l))?'Здесь он вам помогает.':'<b>Здесь его языки не в ходу</b>: можно отпустить его и нанять местного.')+' <button data-fire="1">Отпустить</button></p>':'<p>Переводчика нет. <button data-hire="1" '+(S.silver<5?'disabled':'')+'>Нанять переводчика (5 серебра)</button></p><p class="now">Какой попадётся, хороший или плохой, заранее не узнать. Флорентиец Пеголотти около 1340 года советовал купцам не экономить на переводчике.</p>';
- const known=Object.keys(S.lx).filter(l=>lvl(l)>=1&&l!==NAT[S.nat].lang).map(l=>LANG[l]+' ('+LVLN[lvl(l)]+')');
- return '<div class="grid"><div><div class="prof"><div class="lab" style="margin-bottom:4px">Ваш купец</div><h3>'+S.name+'</h3><dl>'+
-  '<dt>Народ</dt><dd>'+up(NAT[S.nat].n)+'</dd>'+
-  '<dt>Возраст</dt><dd>'+pl(age(),'год','года','лет')+'</dd>'+
-  '<dt>Родина</dt><dd>'+cN(S.home)+'</dd>'+
-  '<dt>Вера</dt><dd>'+up(REL[S.rel])+'</dd>'+
-  '<dt>Родной язык</dt><dd>'+up(LANG[NAT[S.nat].lang])+'</dd>'+
-  (known.length?'<dt>Другие языки</dt><dd>'+known.join('<br>')+'</dd>':'')+
-  '<dt>Уровень</dt><dd>'+DF().n+' — '+DF().t+(S.mode==='path'?' · Великий путь':' · Вольный купец')+'</dd>'+
-  '<dt>В пути</dt><dd>'+pl(S.day-S.start,'день','дня','дней')+', '+pl(S.visited.length,'город','города','городов')+'</dd>'+
-  '</dl></div>'+
- '<div class="sec"><div class="lab">'+C[c].n+': кто здесь живёт</div><p>'+here+(natHere(c)?' — здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p></div>'+
- '<div class="sec"><div class="lab">Ваш язык на этом рынке</div><p><b>'+up(LVLN[L])+'</b>. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2?' Согдийский выручает почти везде: на нём говорили купцы по всему пути.':'')+'</p></div>'+ip+'</div>'+
- '<div><h3>Языки</h3><p class="now">Язык меряется в днях живой практики: <b>немного</b> — 60, <b>сносно</b> — 300, <b>свободно</b> — 900 (около двух с половиной лет в среде). Каждый день в городе даёт 1 день практики его языков, торг — до 10 в день, разговор со встречным — 2, 10 дней учёбы — 20 (и ещё 10 за прожитые дни). Полоска показывает путь до следующей ступени.</p><div class="svc">'+langs+'</div></div></div>';
+ // Карточка купца — пары «подпись / значение» в два столбца
+ const pf=(k,v)=>'<div><small>'+k+'</small><b>'+v+'</b></div>';
+ const prof='<div class="prof"><div class="lab">Ваш купец · '+DF().n+' уровень · '+(S.mode==='path'?'Великий путь':'Вольный купец')+'</div><h3>'+S.name+'</h3><div class="pgrid">'+
+  pf('Народ',up(NAT[S.nat].n))+pf('Возраст',pl(age(),'год','года','лет'))+pf('Родина',cN(S.home))+pf('Вера',up(REL[S.rel]))+pf('Родной язык',up(LANG[nl]))+pf('В пути',pl(S.day-S.start,'день','дня','дней')+' · '+pl(S.visited.length,'город','города','городов'))+'</div></div>';
+ // Плашка города: коротко, полный текст по нажатию
+ const bits=[CNAT[c].map(n=>NAT[n].pl).join(' и ')];if(natHere(c))bits.push('ваша община');if(relHere(c))bits.push('ваши единоверцы');bits.push('язык здесь: '+LVLN[L]);
+ const plq='<details class="plq"><summary><b>'+C[c].n+'</b><small>'+bits.join(' · ')+'</small></summary><p>Здесь живут '+CNAT[c].map(n=>NAT[n].pl).join(', ')+(natHere(c)?'. Здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p><p>Ваш язык на этом рынке: <b>'+LVLN[L]+'</b>. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2?' Согдийский выручает почти везде: на нём говорили купцы по всему пути.':'')+'</p></details>';
+ // Языки: родной, здешние, начатые — строками; остальные одной строкой
+ const lx=l=>(S.lx&&S.lx[l])||0;
+ const show=Object.keys(LANG).filter(l=>l===nl||CLANG[c].includes(l)||lx(l)>0);
+ show.sort((a,b)=>(b===nl)-(a===nl)||CLANG[c].includes(b)-CLANG[c].includes(a)||lx(b)-lx(a));
+ const rest=Object.keys(LANG).filter(l=>!show.includes(l));
+ const row=l=>{const x=Math.min(900,lx(l)),Lv=lvl(l),lo=[0,60,300,900][Lv],hi=[60,300,900,900][Lv],f=Lv>=3?100:Math.round(100*(x-lo)/(hi-lo));const can=CLANG[c].includes(l)&&Lv<3;
+  return '<div class="lrow'+(Lv>=3?' full':'')+'"><div class="ln"><b>'+up(LANG[l])+'</b><small>'+LVLN[Lv]+(CLANG[c].includes(l)?' · здесь говорят':'')+'</small></div>'+(Lv>=3?'':'<span class="hb"><i style="width:'+f+'%"></i></span>')+'<small class="lxn">'+Math.round(x)+' / '+hi+'</small>'+(can?'<button data-study="'+l+'" title="10 дней занятий, '+DF().study+' серебра">Учить · '+DF().study+'</button>':'<span></span>')+'</div>'};
+ const nxt=show.filter(l=>lvl(l)<3).map(l=>[1,2,3].map(k=>[0,60,300,900][k]).find(v=>v>lx(l)));const nx=nxt.length?Math.min(...nxt):0;
+ const langs='<h3>Языки</h3><p class="now">Языки учатся общением, торговлей и учёбой.'+(nx?' Ближайшая ступень — '+nx+' дней практики.':'')+'</p><div class="lgrid">'+show.map(row).join('')+'</div>'+
+  (rest.length?'<p class="now lrest">Не изучены: '+rest.map(l=>LANG[l]).join(', ')+'.</p>':'')+
+  '<details><summary>Как изучать языки</summary><p>Язык меряется в днях живой практики: <b>немного</b> — 60, <b>сносно</b> — 300, <b>свободно</b> — 900 (около двух с половиной лет в среде). Каждый день в городе даёт 1 день практики его языков, торг — до 10 в день, разговор со встречным — 2. Кнопка «Учить» — 10 дней занятий с учителем ('+DF().study+' серебра): 20 дней практики и ещё 10 за прожитые дни. Учить можно только языки, на которых говорят в этом городе.</p></details>';
+ return '<div class="grid"><div>'+prof+plq+ip+'</div><div>'+langs+'</div></div>';
 }
 function tabDocs(){
  const tang=C[S.city].tang;const ok=passOK();const fee=S.nat==='han'?0:2;
@@ -1081,7 +1092,7 @@ function renderCity(){
 }
 // Мобильный слайдер вкладок: не сбрасывать прокрутку, держать выбранную вкладку на виду, стрелки
 function tabsFix(tx){const tb=document.querySelector('#main>.tabwrap>.tabs');if(!tb)return;tb.scrollLeft=tx;const sel=tb.querySelector('[aria-selected=true]');if(sel){const a=sel.offsetLeft-tb.offsetLeft,b=a+sel.offsetWidth;if(a<tb.scrollLeft+30)tb.scrollLeft=a-30;else if(b>tb.scrollLeft+tb.clientWidth-30)tb.scrollLeft=b-tb.clientWidth+30}
- const w=tb.parentNode,upd=()=>{w.classList.toggle('atl',tb.scrollLeft<4);w.classList.toggle('atr',tb.scrollLeft+tb.clientWidth>tb.scrollWidth-4)};upd();tb.onscroll=upd;
+ const w=tb.parentNode;w.classList.toggle('ovf',tb.scrollWidth>tb.clientWidth+2);const upd=()=>{w.classList.toggle('atl',tb.scrollLeft<4);w.classList.toggle('atr',tb.scrollLeft+tb.clientWidth>tb.scrollWidth-4)};upd();tb.onscroll=upd;
  w.querySelector('.l').onclick=()=>tb.scrollBy({left:-160,behavior:'smooth'});w.querySelector('.r').onclick=()=>tb.scrollBy({left:160,behavior:'smooth'})}
 function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log" style="max-height:340px;overflow:auto">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
 function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'высокие':p>=0.45?'средние':'низкие';
@@ -1120,7 +1131,7 @@ function renderCreate(){
  const diffBtns=Object.keys(DIFF).map(k=>'<button class="opt'+(prefDiff===k?' on':'')+'" data-df="'+k+'"><b>'+DIFF[k].n+' — '+DIFF[k].t+'</b><small>'+DIFF[k].s+'</small></button>').join('');
  const cityBtns=births.map(k=>'<button data-bc="'+k+'" aria-pressed="'+(d.city===k)+'" style="'+(d.city===k?'border-color:var(--saf);background:var(--panel2)':'')+'">'+cN(k)+'</button>').join('');
  const natBtns=CNAT[d.city].map(n=>'<button data-bn="'+n+'" style="'+(d.nat===n?'border-color:var(--saf);background:var(--panel2)':'')+'">'+up(NAT[n].n)+'</button>').join('');
- $('main').innerHTML='<div class="start"><img class="startlogo" src="assets/icons/logo_big.webp" alt=""><div class="panel"><h2>Новая игра</h2><p class="now">Эпоха: империя Тан, '+dstr(S.day)+'</p>'+
+ $('main').innerHTML='<div class="start"><div class="panel"><h2>Новая игра</h2><p class="now">Эпоха: империя Тан, '+dstr(S.day)+'</p>'+
  (S.daily?'<div class="sec"><div class="lab">Испытание дня</div><p class="now">Одна судьба на всех сегодня, средний уровень.</p></div>':'<div class="sec"><div class="lab">Сложность <button class="ibtn" data-info="diff" aria-label="Подробнее об уровнях">ⓘ подробнее</button></div><div class="row" style="margin-top:8px;align-items:stretch">'+diffBtns+'</div></div>')+'<div class="sec"><div class="lab">Режим <button class="ibtn" data-info="mode" aria-label="Подробнее о режимах">ⓘ подробнее</button></div><div class="row" style="margin-top:8px;align-items:stretch">'+modeBtns+'</div></div><div class="sec"><div class="lab">Место рождения</div><div class="row" style="margin-top:6px">'+cityBtns+'</div><p class="now">'+rt(C[d.city].alt)+'. Здесь живут: '+CNAT[d.city].map(n=>NAT[n].pl).join(', ')+'.</p></div>'+
  '<div class="sec"><div class="lab">Народ</div><div class="row" style="margin-top:6px">'+natBtns+'</div></div>'+
  '<div class="sec"><div class="lab">Вера</div><p>'+up(REL[d.rel])+' <button id="rerel">Другая</button></p><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div>'+
@@ -1144,23 +1155,36 @@ function renderEnd(){
  '<div class="panel"><h3>Что стало с городами вашего пути</h3>'+fut+'</div></div>';
  $('again').onclick=()=>{newGame((Math.random()*4294967296)>>>0);render()};
 }
-let cxTab='ev';
+let cxTab='all',cxHid=false;
 function renderCodex(){
  const n=Object.keys(cx).length;const tot=CK.length+EV.length+CEV.length+ACH.length;
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
- let body='';
- if(cxTab==='ev')body=all.map(e=>'<div class="'+(cx['e_'+e.id]?'':'off')+'">'+(cx['e_'+e.id]?'<b>'+e.t+'</b> '+tagHTML(e.tag)+(e.fact?'<p class="now" style="font-size:14px">'+rt(e.fact)+'</p>':''):'Событие ещё не встречено')+'</div>').join('');
- // Города, для которых уже есть нарисованная обложка (остальные — кусочек карты с меткой).
  const CART=['CA','LZ','DH','TF'];
- if(cxTab==='city')body=CK.map(k=>{const open=cx['c_'+k];const r=regOf(k);
+ const evRow=e=>cx['e_'+e.id]?'<div class="cxr"><div class="cxh"><b>'+e.t+'</b>'+tagHTML(e.tag)+'</div>'+(e.fact?'<p>'+rt(e.fact)+'</p>':'')+'</div>':'<div class="cxr off">Событие ещё не встречено</div>';
+ const cityCard=k=>{const open=cx['c_'+k];const r=regOf(k);
   return '<div class="ccard'+(open?'':' off')+(CART.includes(k)?' art':'')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+(open?C[k].n:'Не открыт')+'</b></div><div class="bd">'+
   (open?'<div class="now">'+rt(C[k].alt)+'</div>'+
-   '<details><summary>Подробнее</summary><dl><dt>Земля</dt><dd>'+REG[r].r+' · '+REG[r].t+'</dd><dt>Говорят</dt><dd>'+CLANG[k].map(l=>LANG[l]).join(', ')+'</dd><dt>Товары</dt><dd>'+C[k].sells.map(g=>GI[g].n.toLowerCase()).join(', ')+'</dd></dl><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>'
-   :'<div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'. Побывайте здесь, чтобы открыть.</div>')+'</div></div>'}).join('');
- if(cxTab==='ach')body=ACH.map(a=>'<div class="'+(cx['a_'+a[0]]?'':'off')+'">'+(cx['a_'+a[0]]?'<b>'+a[1]+'</b>':a[1])+'</div>').join('');
- $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Открыто '+n+' из '+tot+'. Сохраняется между партиями в этом браузере.</p>'+
- '<div class="tabs" role="tablist" style="margin-top:14px">'+[['ev','События и факты · '+evN+'/'+all.length,'tb-city'],['city','Города · '+cN2+'/'+CK.length,'tb-bazaar'],['ach','Достижения · '+aN+'/'+ACH.length,'tb-lend']].map(([id,l,cl])=>'<button role="tab" class="'+cl+'" aria-selected="'+(cxTab===id)+'" data-cx="'+id+'">'+l+'</button>').join('')+'</div>'+
- '<div class="tabbody '+({ev:'tb-city',city:'tb-bazaar',ach:'tb-lend'})[cxTab]+'"><div class="cx'+(cxTab==='city'?' cities':'')+'" style="margin-top:0">'+body+'</div></div>';
+   '<details><summary>Подробнее</summary><dl><dt>Земля</dt><dd>'+REG[r].r+' · '+REG[r].t+'</dd><dt>Говорят</dt><dd>'+CLANG[k].map(l=>LANG[l]).join(', ')+'</dd><dt>Товары</dt><dd>'+(C[k].sells.map(g=>GI[g].n.toLowerCase()).join(', ')||'своего товара нет')+'</dd></dl><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>'
+   :'<div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'. Побывайте здесь, чтобы открыть.</div>')+'</div></div>'};
+ const achRow=a=>'<div class="cxr'+(cx['a_'+a[0]]?'':' off')+'"><div class="cxh"><b>'+a[1]+'</b>'+(cx['a_'+a[0]]?'<span class="tag ok">получено</span>':'')+'</div></div>';
+ const pick=(arr,f)=>cxHid?arr:arr.filter(f);
+ let body='',shown=0,of=0;
+ const evs=t=>{const a=all.filter(e=>!t||e.tag===t);of+=a.length;const v=pick(a,e=>cx['e_'+e.id]);shown+=v.filter(e=>cx['e_'+e.id]).length;return v};
+ if(['all','doc','typ','leg'].includes(cxTab)){const v=evs(cxTab==='all'?null:cxTab);body='<div class="cxl">'+(v.map(evRow).join('')||'<p class="now">Здесь пока ничего не открыто. События открываются в пути и в городах.</p>')+'</div>';
+  if(cxTab==='all'){const cs=pick(CK,k=>cx['c_'+k]);const as=pick(ACH,a=>cx['a_'+a[0]]);
+   if(cs.length)body+='<h3 class="cxsub">Города · '+cN2+' из '+CK.length+'</h3><div class="cx cities">'+cs.map(cityCard).join('')+'</div>';
+   if(as.length)body+='<h3 class="cxsub">Достижения · '+aN+' из '+ACH.length+'</h3><div class="cxl">'+as.map(achRow).join('')+'</div>';}}
+ if(cxTab==='city'){const cs=pick(CK,k=>cx['c_'+k]);shown=cN2;of=CK.length;body='<div class="cx cities">'+cs.map(cityCard).join('')+'</div>'}
+ if(cxTab==='ach'){const as=pick(ACH,a=>cx['a_'+a[0]]);shown=aN;of=ACH.length;body='<div class="cxl">'+(as.map(achRow).join('')||'<p class="now">Достижений пока нет.</p>')+'</div>'}
+ const st=(v,t,cl)=>'<div class="cxs"><b class="'+cl+'">'+v+'</b><small>'+t+'</small></div>';
+ const F=[['all','Все открытые'],['doc','Задокументировано'],['typ','Типично для эпохи'],['leg','Легенды'],['city','Города'],['ach','Достижения']];
+ $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Коллекция открытий вашего путешествия. Сохраняется между партиями в этом браузере.</p>'+
+ '<div class="cxstat">'+st(evN,'событий из '+all.length,'g1')+st(cN2,'городов из '+CK.length,'g2')+st(aN,'достижений из '+ACH.length,'g3')+'</div>'+
+ '<div class="cxprog"><span>Общий прогресс</span><small>'+n+' из '+tot+'</small></div><div class="hb cxbar"><i style="width:'+Math.round(100*n/tot)+'%"></i></div>'+
+ '<div class="cxf" role="group" aria-label="Фильтр">'+F.map(([id,l])=>'<button class="chip'+(cxTab===id?' on':'')+'" aria-pressed="'+(cxTab===id)+'" data-cx="'+id+'">'+l+'</button>').join('')+
+ '<label class="cxhid"><input type="checkbox" id="cxHid"'+(cxHid?' checked':'')+'> Показать неоткрытые</label></div>'+
+ body+'<p class="now cxfoot">Открыто '+shown+' из '+of+'.</p>';
+ $('cxHid').onchange=e=>{cxHid=e.target.checked;renderCodex()};
 }
 $('codex').addEventListener('click',e=>{const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
 
