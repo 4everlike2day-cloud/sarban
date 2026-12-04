@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.1</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.2</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -250,7 +250,7 @@ const IMPACT=0.02;
 const G=[
  {id:'silk',n:'Китайский шёлк',col:'#ffd166',base:12,src:[['LZ',1]]}, // только Ляньчжоу: бумага — на самом краю (Чанъань), шёлк — в предпоследнем городе, чтобы за ними ехали до конца пути
  {id:'paper',n:'Бумага',col:'#f4ecdc',base:6,src:[['CA',1]]},
- {id:'dyes',n:'Красители',col:'#e76f51',base:9,src:[['DH',1]]}, // к проверке: не местное производство
+ {id:'dyes',n:'Красители',col:'#e76f51',base:9,src:[['DH',1]]}, // условность: завозят в Дуньхуан извне, отсюда расходятся по пути
  {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1]]},
  {id:'naosha',n:'Нашатырь',col:'#b9d3a8',base:8,src:[['KU',1]]},
  {id:'jade',n:'Нефрит',col:'#6fdc9c',base:14,src:[['HT',1]]},
@@ -260,7 +260,7 @@ const G=[
  {id:'silver',n:'Серебряная утварь',col:'#dfe5ee',base:20,src:[['CH',1]]},
  {id:'sogsilk',n:'Согдийский узорный шёлк',col:'#ffb703',base:18,src:[['SM',1]]},
  {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]}, // копи Бадахшана, на рынок попадает через Самарканд
- {id:'brass',n:'Латунь',col:'#d4a017',base:11,src:[['BK',1]]}, // к проверке
+ {id:'brass',n:'Медные светильники',col:'#d4a017',base:11,src:[['BK',1]]}, // аль-Мукаддаси (X в.): медные светильники среди вывоза Бухары
  {id:'mulham',n:'Мульхам',col:'#cdb4db',base:13,src:[['MV',1]]},
  {id:'turq',n:'Бирюза',col:'#5fe0d2',base:13,src:[['NS',1]]},
  {id:'saff',n:'Шафран',col:'#ff8c42',base:18,src:[['HM',1]]},
@@ -457,6 +457,8 @@ const NAT={
 // Транзитные узлы (Амуль, Керманшах, Анбар, Никея) своего не делают и торгуют только привозным.
 const OWN={CA:['paper'],LZ:['silk'],DH:['dyes'],TF:['cotton'],KU:['naosha'],HT:['jade'],KS:['carpet'],SY:['fur'],OS:['horse'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus'],DM:['glass'],AMR:['wine'],NIC:[],CP:['bsilk']};
 const IMP={};
+// Товары «с ввоза»: их не делают в городе, но завозят сюда издалека (из-за края карты), и отсюда они расходятся по пути — поэтому здесь дешевле всего.
+const VIA={DH:['dyes'],SM:['lapis'],KF:['incense'],AT:['papyrus']};
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];const lim=C[c].big?4:3;const n=Math.min(lim-own.length,own.length?2:3);
  IMP[c]=G.map(g=>g.id).filter(g=>!own.includes(g)).sort((x,y)=>gDist(x,c)-gDist(y,c)).slice(0,Math.max(0,n));
@@ -1153,7 +1155,7 @@ function tabBazaar(){
  const goods=G.filter(g=>k.sells.includes(g.id)||S.cargo[g.id]);
  return '<h3 class="bsec first">Купля и продажа</h3>'+'<p class="now" style="margin:0 0 8px"><i>'+(k.own.length?'«Свой» товар здесь делают — дешевле нигде не купить. «Привоз» стоит дороже: дорога и наценка за риск, а запас мал, '+IMPQ+' вьюка в месяц.':'Своего товара здесь не делают: рынок живёт привозным. Его мало и он дороже — дорога и наценка за риск.')+'</i></p>'+'<div class="scroll"><table><thead><tr><th>Товар</th><th class="n">Купить</th><th class="n">Продать</th><th class="n">У вас</th><th></th></tr></thead><tbody>'+
  goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;const imp=isImp(S.city,g.id);
-  return '<tr><td>'+gN(g.id)+(k.own.includes(g.id)?' <span class="tag own" title="Здесь его делают: дешевле, чем где-либо">свой</span>':imp?' <span class="tag imp" title="Привозной: цена с дорогой и наценкой за риск, запас мал">привоз · '+impLeft(g.id)+'</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?' <span class="now">по '+fmt(S.basis[g.id])+'</span>':''):'')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
+  return '<tr><td>'+gN(g.id)+((VIA[S.city]||[]).includes(g.id)?' <span class="tag imp" title="Сюда завозят издалека, и отсюда товар расходится по пути: дешевле, чем где-либо">привоз</span>':k.own.includes(g.id)?' <span class="tag own" title="Здесь его делают: дешевле, чем где-либо">свой</span>':imp?' <span class="tag imp" title="Привозной: цена с дорогой и наценкой за риск, запас мал">привоз · '+impLeft(g.id)+'</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?' <span class="now">по '+fmt(S.basis[g.id])+'</span>':''):'')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
   '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+' aria-label="Купить '+g.n+'">+1</button></div></td></tr>'}).join('')+
  '</tbody></table></div><div class="row" style="margin-top:12px"><button data-sellall="1" '+(Object.keys(S.cargo).length?'':'disabled')+'>Продать весь груз</button></div><p class="now" style="margin:10px 0 0">Цены в серебре за вьюк (80 кг'+(C[S.city].tang?', по танским мерам около 120–135 цзиней':'')+'), кони — за голову. Каждая сделка сдвигает цену на 2%; купить и тут же продать на том же рынке всегда убыточно. Сколько везут животные — в караван-сарае; кони идут своим ходом. Торговля учит языку города: +0,5 дня практики за вьюк, не больше 10 за день. Свободно: '+fmtQ('silk',Math.max(0,cap()-used()))+'.</p><h3 class="bsec">Известные цены</h3>'+knownTable()+'<h3 class="bsec">Карты земель</h3>'+mapsHTML();
 }
