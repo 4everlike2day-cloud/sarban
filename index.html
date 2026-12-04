@@ -210,7 +210,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.32.2</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.32.3</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -1620,33 +1620,6 @@ function sceneMode(){
  else if(nightMarch?(f>0.12&&f<0.62):(f>0.7&&f<0.98))k='camp';
  return {k,ter,dir,f,nightMarch};
 }
-function camel0(x,y,s,ph,l,dir,load,lying){
- ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.fillStyle=shade('#8a6338',l);ctx.strokeStyle=shade('#5b3f22',l);ctx.lineWidth=2.2;
- if(lying){ctx.beginPath();ctx.ellipse(0,-7,17,7,0,0,7);ctx.fill();ctx.beginPath();ctx.ellipse(-6,-15,5,6,0,0,7);ctx.ellipse(6,-15,5,6,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(14,-8);ctx.quadraticCurveTo(24,-12,22,-24);ctx.lineWidth=4;ctx.stroke();ctx.beginPath();ctx.ellipse(25,-25,5,3,0,0,7);ctx.fill();ctx.restore();return}
- const sw=Math.sin(ph)*6,sw2=Math.sin(ph+Math.PI)*6;ctx.lineWidth=3;
- [[-10,sw],[-6,sw2],[8,sw2],[12,sw]].forEach(([lx,o])=>{ctx.beginPath();ctx.moveTo(lx,-14);ctx.lineTo(lx+o*0.6,-1);ctx.stroke()});
- ctx.beginPath();ctx.ellipse(0,-19,17,8,0,0,7);ctx.fill();
- ctx.beginPath();ctx.ellipse(-6,-27,5.5,7,0,0,7);ctx.ellipse(6,-27,5.5,7,0,0,7);ctx.fill();
- ctx.beginPath();ctx.moveTo(14,-20);ctx.quadraticCurveTo(26,-20,24,-34);ctx.lineWidth=5;ctx.stroke();ctx.lineWidth=3;
- ctx.beginPath();ctx.ellipse(27,-35,6,3.4,0.1,0,7);ctx.fill();
- if(load){ctx.fillStyle=shade(load,l);ctx.fillRect(-13,-28,9,13);ctx.fillRect(4,-28,9,13);ctx.fillStyle=shade('#d9c7a0',l);ctx.fillRect(-2,-31,5,4)}
- ctx.restore();
-}
-function person0(x,y,s,ph,l,dir,kind){
- ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.strokeStyle=shade(kind==='guard'?'#3a3644':'#4b2f2a',l);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.4;
- const sw=Math.sin(ph)*4;ctx.beginPath();ctx.moveTo(0,-12);ctx.lineTo(sw,0);ctx.moveTo(0,-12);ctx.lineTo(-sw,0);ctx.stroke();
- ctx.beginPath();ctx.moveTo(-4,-12);ctx.lineTo(4,-12);ctx.lineTo(3,-24);ctx.lineTo(-3,-24);ctx.fill();
- ctx.beginPath();ctx.arc(0,-27,3.4,0,7);ctx.fill();
- if(kind==='guard'){ctx.beginPath();ctx.moveTo(6,-4);ctx.lineTo(9,-38);ctx.stroke()}else{ctx.beginPath();ctx.moveTo(-3,-30);ctx.lineTo(0,-36);ctx.lineTo(3,-30);ctx.fill()}
- ctx.restore();
-}
-function horse0(x,y,s,ph,l,dir,rider){
- ctx.save();ctx.translate(x,y);ctx.scale(dir*s,s);ctx.strokeStyle=shade(rider?'#2a2420':'#6b4a2e',l);ctx.fillStyle=ctx.strokeStyle;ctx.lineWidth=2.6;
- const sw=Math.sin(ph*1.4)*7;[[-9,sw],[-5,-sw],[7,-sw],[11,sw]].forEach(([lx,o])=>{ctx.beginPath();ctx.moveTo(lx,-12);ctx.lineTo(lx+o*.6,0);ctx.stroke()});
- ctx.beginPath();ctx.ellipse(1,-15,13,5.5,0,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(10,-17);ctx.lineTo(17,-27);ctx.lineWidth=5;ctx.stroke();ctx.beginPath();ctx.ellipse(19,-27,5,2.6,0.6,0,7);ctx.fill();
- if(rider){ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-1,-20);ctx.lineTo(0,-32);ctx.stroke();ctx.beginPath();ctx.arc(0,-35,3.2,0,7);ctx.fill();ctx.beginPath();ctx.moveTo(-6,-24);ctx.lineTo(14,-38);ctx.stroke()}
- ctx.restore();
-}
 function cityShape(x,y,s,l,city){
  const tang=C[city]&&C[city].tang;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=shade('#b08d62',l);
  ctx.fillRect(-120,-40,240,40);for(let i=-120;i<120;i+=14)ctx.fillRect(i,-46,8,6);
@@ -1716,12 +1689,12 @@ function camel(x,y,s,ph,l,dir,load,lying){
  const H=bH(),ref=H*SPH.camel;
  if(lying){if(sprite('camel_rest',Math.round(ph*10)%2,x,y,ref*SPM.camel_rest[1]/SPM.camel_walk[1],dir,l))return}
  else if(sprite(load?'camel_walk':'camel_walk_empty',Math.floor(ph*1.2),x,y,ref*(load?1:SPM.camel_walk_empty[1]/SPM.camel_walk[1]),dir,l))return;
- camel0(x,y,s,ph,l,dir,load,lying)}
+ /* старые рисованные фигуры больше не показываем: пока спрайт не загрузился, место пустое */}
 function person(x,y,s,ph,l,dir,kind){
  const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];const n=kind==='guard'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';
- if(sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l))return;person0(x,y,s,ph,l,dir,kind)}
+ sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l)}
 function horse(x,y,s,ph,l,dir,rider){
- if(!rider&&sprite('horse_walk',Math.floor(ph*1.2),x,y,bH()*SPH.horse,dir,l))return;horse0(x,y,s,ph,l,dir,rider)}
+ sprite('horse_walk',Math.floor(ph*(rider?2.4:1.2)),x,y,bH()*SPH.horse,dir,l) /* всадники — пока конь без седока, до спрайтов bandit_ride и др. */}
 function gapCamel(s){return sprOK()?bH()*SPH.camel*SPM.camel_walk[0]/SPM.camel_walk[1]*0.78:46*s}
 function drawScene(ts){
  const m=sceneMode();cv.parentElement.style.display=m?'':'none';if(!m)return;
@@ -1781,8 +1754,8 @@ function drawScene(ts){
  for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*(sprOK()?gc*0.45:20*s),gy,s,ph+i*1.3,l,dir,'guard')}}
  /* events */
  if(m.k==='event'){const e=m.ev;
-  if(e==='news'){const ox=W*(dir<0?0.06:0.94);for(let i=0;i<3;i++)camel(ox-dir*-1*i*46*s,gy,s*0.95,0,l,-dir,'#9c8a6a',false);person(ox-dir*30*s,gy,s,0,l,-dir,'lead')}
-  if(e==='bandits'||e==='tibet'||e==='nomads'||e==='gao'){const bx=W*(dir<0?0.85:0.15);for(let i=0;i<4;i++)horse(bx-dir*i*30*s,gy-2-(i%2)*6,s,ts/120+i,l,dir,true)}
+  if(e==='news'){const ox=W*(dir<0?0.06:0.94);for(let i=0;i<3;i++)camel(ox-dir*-1*i*gapCamel(s),gy,s*0.95,0,l,-dir,'#9c8a6a',false);person(ox-dir*30*s,gy,s,0,l,-dir,'lead')}
+  if(e==='bandits'||e==='tibet'||e==='nomads'||e==='gao'){const bx=W*(dir<0?0.85:0.15);for(let i=0;i<4;i++)horse(bx-dir*i*gapCamel(s)*0.8,gy-(i%2)*4,s,ts/120+i,l,dir,true)}
   if(e==='ford'){ctx.fillStyle='rgba(90,140,190,.75)';ctx.fillRect(0,gy-14,W,H-gy+14);ctx.fillStyle='rgba(220,235,250,.5)';for(let i=0;i<20;i++){ctx.fillRect(((hsh(i)*W+ts*0.05*(i%3+1))%W),gy-12+hsh(i+5)*20,14,2)}}
   if(['well','well2','dry'].includes(e)){const wx=W*0.82;ctx.fillStyle=shade('#8f7350',l);ctx.fillRect(wx-14,gy-14,28,14);ctx.strokeStyle=shade('#5b4430',l);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(wx-20,gy-14);ctx.lineTo(wx-20,gy-44);ctx.moveTo(wx-34,gy-48);ctx.lineTo(wx+24,gy-34);ctx.stroke()}
   if(['guosuo','border','post','station','tax'].includes(e)){const tx=W*(dir<0?0.15:0.85);ctx.fillStyle=shade('#a3875f',l);ctx.fillRect(tx-12,gy-60,24,60);ctx.fillStyle=shade('#5a3a2a',l);ctx.beginPath();ctx.moveTo(tx-22,gy-58);ctx.quadraticCurveTo(tx,gy-70,tx+22,gy-58);ctx.fill();ctx.fillStyle=shade('#c8202a',l);ctx.fillRect(tx+12,gy-56,2,22);ctx.fillRect(tx+14,gy-56,12,8)}
