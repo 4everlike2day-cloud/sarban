@@ -177,9 +177,10 @@ button.danger{border-color:var(--cin)}
 .scene{margin:12px 0 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);height:170px}.scene canvas{display:block;width:100%;height:100%}
 @media(max-width:600px){.scene{height:130px}}
 @media(prefers-reduced-motion:reduce){.bar i,.toast{transition:none}}
-.tag{font-size:.72em;padding:1px 6px;border-radius:8px;margin-left:4px;white-space:nowrap;vertical-align:middle}.tag.own{background:rgba(120,200,120,.22);color:#bfe8b0}.tag.imp{background:rgba(255,255,255,.1);color:#d8cbb6}
+.tag{font-size:.72em;padding:1px 6px;border-radius:8px;margin-left:4px;white-space:nowrap;vertical-align:middle}.tag.own{background:rgba(120,200,120,.22);color:#bfe8b0}.tag.via{background:rgba(120,160,220,.22);color:#c8dcff}.tag.imp{background:rgba(255,255,255,.1);color:#d8cbb6}
 .mcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:10px}.mcard{display:flex;flex-direction:column;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px}.mscroll{position:relative}.mscroll img{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45))}.mscroll b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:700 30px/1 'Golos Text',serif;color:#3b2a1a;background:rgba(243,232,208,.82);border-radius:50%;width:54px;height:54px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #8a6a3a}.mtx{display:flex;flex-direction:column;gap:2px}.mtx small{color:var(--mut,#aaa39a);font-size:13px}.mcard button{margin-top:auto}#map .pano{display:none}#map.home #msvg,#map.home .mapnav{display:none}#map.home .pano{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}#map .ptitle{display:none}#map.home .ptitle{display:block;position:absolute;left:0;right:0;top:6%;text-align:center;font:700 clamp(18px,3.2vw,40px)/1.1 'Golos Text',serif;color:#4a3420;opacity:.55;letter-spacing:.06em;pointer-events:none;text-shadow:0 1px 0 rgba(255,240,210,.6)}
 .cstart{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:'a c' 'b c';gap:0 20px;align-items:start}.cstart .ca{grid-area:a}.cstart .cb{grid-area:b}.cstart .cc{grid-area:c;position:sticky;top:12px}.cstart .panel{background:rgba(24,21,28,.94)}.chead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.chead h2{margin:0}.yr{font-size:13px;color:var(--saf);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}.csteps{display:flex;gap:6px;list-style:none;padding:0;margin:12px 0 4px;counter-reset:st;flex-wrap:wrap}.csteps li{counter-increment:st;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}.csteps li:before{content:counter(st);width:20px;height:20px;border-radius:50%;border:1px solid var(--saf);color:var(--saf);display:inline-flex;align-items:center;justify-content:center;font-size:12px}.csteps li+li:after{content:''}.csteps li:not(:last-child):after{content:'→';margin-left:6px;color:var(--line)}.ogrid{display:grid;gap:10px}.ogrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ogrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.ogrid .opt{flex:none}.ogrid .opt small{font-style:normal}.seldesc{margin-top:10px;padding:10px 14px;border-left:3px solid var(--saf);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}.seldesc p{margin:4px 0;font-size:14px;color:var(--mut)}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--saf);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.sub{font-size:13px;color:var(--mut);margin:10px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:38px;padding:6px 14px;border-radius:20px;font-size:15px}.chip.on{border-color:var(--saf);background:var(--panel2);color:var(--saf)}span.chip{display:inline-flex;align-items:center;border:1px solid var(--line)}.nmin{flex:1 1 220px;font:16px 'Golos Text',sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px}.fate{margin-top:16px;display:flex;flex-direction:column;gap:10px}.fate .go.big{width:100%;min-height:52px;font-size:18px}.fate .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--mut)}.fnote .lnk{font-size:13px}.cc h3{margin:12px 0 2px;font-size:24px}.cimg{height:190px;border-radius:10px;background-size:cover;background-position:center;position:relative}.cimg span{position:absolute;left:10px;bottom:10px;background:rgba(20,18,23,.8);border-radius:14px;padding:2px 10px;font-size:13px;color:var(--saf)}.feat{margin:6px 0 0;padding-left:18px}.feat li{margin:3px 0;font-size:15px}.cwel{margin-top:14px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}@media(max-width:900px){.cstart{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'c' 'b'}.cstart .cc{position:static}.ogrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ogrid .opt{padding:10px}.cimg{height:150px}}@media(max-width:480px){.ogrid.g3{grid-template-columns:1fr 1fr 1fr}.ogrid .opt b{font-size:15px}.ogrid .opt small{font-size:12px}.panel{padding:18px 16px}}
+.scene{position:relative}.sban{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(20,18,23,.88);border:1px solid var(--saf);color:var(--ink);border-radius:20px;padding:5px 16px;font-size:14px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s;pointer-events:none}.sban.on{opacity:1}.sban b{color:var(--saf)}.notes{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px))}.note{background:rgba(28,25,32,.97);border:1px solid var(--saf);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:15px;cursor:pointer;animation:nin .25s ease}.note b{display:block;color:var(--saf);margin-bottom:4px}.note small{display:block;margin-top:6px;color:var(--mut);font-size:13px}.note .x{float:right;color:var(--mut);margin-left:8px}@keyframes nin{from{opacity:0;transform:translateY(8px)}to{opacity:1}}@media(max-width:600px){.notes{left:12px;right:12px;bottom:12px;max-width:none}}
 </style>
 </head>
 <body>
@@ -196,9 +197,9 @@ button.danger{border-color:var(--cin)}
 <dt>Языки и люди</dt><dd>Зная язык рынка, вы торгуете выгоднее. Там, где живёт ваш народ и единоверцы, вам больше доверяют. Язык растёт от жизни в городе и от дел: «немного» — около 2 месяцев практики, «свободно» — около 2,5 лет.</dd>
 <dt>История</dt><dd>Города, товары и события — настоящие, факты проверены по источникам. Легенды помечены как легенды. Всё открытое собирается в «Путевых записках» и энциклопедии внизу страницы.</dd>
 </dl></div></dialog>
-<section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><img class="pano" src="assets/scene/bg/home_pano.webp" alt="Шёлковый путь: от Константинополя до Чанъаня"><div class="ptitle">Караван-баши</div><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Константинополя до Чанъаня"></svg></div></div></section>
+<section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><img class="pano" src="assets/scene/bg/home_pano.webp" alt="Шёлковый путь: от Константинополя до Чанъаня"><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Константинополя до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband"><img src="assets/icons/map.webp" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">Скрыть карту</button></div>
-<div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas></div><div class="stats" id="stats"></div><div id="roads"></div></div>
+<div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas><div class="sban" id="sban" aria-live="polite"></div></div><div class="stats" id="stats"></div><div id="roads"></div></div>
 <main class="wrap" id="main"><p>Загрузка…</p></main>
 <section class="wrap codex" id="codex"></section>
 <section class="wrap codex" id="enc"></section>
@@ -206,7 +207,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.30.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.30.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -221,7 +222,7 @@ button.danger{border-color:var(--cin)}
   <p class="disc"><b>Важно.</b> Игра создана в развлекательных и ознакомительных целях. Мы сверяем исторические сведения с источниками и помечаем легенды, но игра — не учебник: цены, расстояния, дни пути, персонажи, диалоги и многие события упрощены или придуманы, а сведения могут расходиться с данными исторической науки. Для учёбы и исследований опирайтесь на научную литературу.</p>
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
 <script>
 {
 const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -565,6 +566,8 @@ function rt(s){
 let cx={};
 try{cx=JSON.parse(localStorage.getItem('silk750')||'{}')}catch(e){cx={}}
 function unlock(k,label){if(cx[k])return;cx[k]=1;try{localStorage.setItem('silk750',JSON.stringify(cx))}catch(e){}if(label)toast('В путевых записках: '+label);renderCodex()}
+function note(t,body,fact){const box=$('notes');if(!box)return;const el=document.createElement('div');el.className='note';el.innerHTML='<span class="x">✕</span><b>'+t+'</b>'+body+(fact?'<small>'+rt(fact)+'</small>':'');el.onclick=e=>{if(e.target.tagName!=='A')el.remove()};box.appendChild(el);while(box.children.length>3)box.firstChild.remove();setTimeout(()=>el.remove(),fact?12000:7000)}
+function sban(t){const b=$('sban');if(!b)return;b.innerHTML=t||'';b.classList.toggle('on',!!t)}
 let tt;function toast(t,ms){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms||2200)}
 
 function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(0.7+0.8*(D[s0][city]+(ex||0))/1000)))}
@@ -1019,7 +1022,7 @@ function tick(){
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0)return DF().soft?softRescue():finish('dead');
  let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev)ev=forced();if(!ev&&rnd()<0.075)ev=roadEvent();
- if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';render();return}
+ if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';sban('Событие в пути: <b>'+ev.t+'</b> — выберите действие ниже');render();setTimeout(()=>{try{document.querySelector('.panel.ev').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return}
  if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back)S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
  renderTravel();renderStats();drawMap();
 }
@@ -1028,11 +1031,11 @@ function choose(k){
  if(ev.id==='talas')ach('talas');
  unlock('e_'+ev.id,ev.t);
  S.food=Math.max(0,S.food);S.silver=Math.max(0,S.silver);
- S.evOut={t:ev.t,out,fact:ev.fact,tag:ev.tag};S.evTxt=null;S.log.push(ev.t+': '+out);
- render();
+ S.evTxt=null;S.log.push(ev.t+': '+out);
+ sban('');note(ev.t,out,ev.fact);if(S.screen==='end'||S.end){render();return}afterEvent();
 }
 function afterEvent(){
- S.ev=null;S.evOut=null;
+ S.ev=null;S.evOut=null;sban('');
  if(S.health<=0)return DF().soft?softRescue():finish('dead');
  if(S.trip){S.screen='travel';render();run()}else{S.screen='city';render()}
 }
@@ -1184,9 +1187,9 @@ function tabBazaar(){
  const k=C[S.city];
  // В городе без своего товара (Амуль, Рей, Керманшах) показываем, почём здесь скупают всё привозное
  const goods=G.filter(g=>k.sells.includes(g.id)||S.cargo[g.id]);
- return '<h3 class="bsec first">Купля и продажа</h3>'+'<p class="now" style="margin:0 0 8px"><i>'+(k.own.length?'«Свой» товар здесь делают — дешевле нигде не купить. «Привоз» стоит дороже: дорога и наценка за риск, а запас мал, '+IMPQ+' вьюка в месяц.':'Своего товара здесь не делают: рынок живёт привозным. Его мало и он дороже — дорога и наценка за риск.')+'</i></p>'+'<div class="scroll"><table><thead><tr><th>Товар</th><th class="n">Купить</th><th class="n">Продать</th><th class="n">У вас</th><th></th></tr></thead><tbody>'+
+ return '<h3 class="bsec first">Купля и продажа</h3>'+'<p class="now" style="margin:0 0 8px"><i>'+(k.own.length?'«Свой» — товар делают здесь. «Издалека» — товар завозят из земель за пределами пути, здесь он дешевле всего. «Привоз» — его привезли купцы из других городов пути: дороже, а запас мал, '+IMPQ+' вьюка в месяц.':'Своего товара здесь не делают: рынок живёт привозным. Его мало и он дороже — дорога и наценка за риск.')+'</i></p>'+'<div class="scroll"><table><thead><tr><th>Товар</th><th class="n">Купить</th><th class="n">Продать</th><th class="n">У вас</th><th></th></tr></thead><tbody>'+
  goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;const imp=isImp(S.city,g.id);
-  return '<tr><td>'+gN(g.id)+((VIA[S.city]||[]).includes(g.id)?' <span class="tag imp" title="Сюда завозят издалека, и отсюда товар расходится по пути: дешевле, чем где-либо">привоз</span>':k.own.includes(g.id)?' <span class="tag own" title="Здесь его делают: дешевле, чем где-либо">свой</span>':imp?' <span class="tag imp" title="Привозной: цена с дорогой и наценкой за риск, запас мал">привоз · '+impLeft(g.id)+'</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?' <span class="now">по '+fmt(S.basis[g.id])+'</span>':''):'')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
+  return '<tr><td>'+gN(g.id)+((VIA[S.city]||[]).includes(g.id)?' <span class="tag via" title="Завозят из земель за пределами пути; отсюда товар расходится по дороге, здесь он дешевле всего">издалека</span>':k.own.includes(g.id)?' <span class="tag own" title="Здесь его делают: дешевле, чем где-либо">свой</span>':imp?' <span class="tag imp" title="Привезли другие купцы из соседних городов пути: цена с дорогой и наценкой за риск, запас мал">привоз · '+impLeft(g.id)+'</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?' <span class="now">по '+fmt(S.basis[g.id])+'</span>':''):'')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
   '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+' aria-label="Купить '+g.n+'">+1</button></div></td></tr>'}).join('')+
  '</tbody></table></div><div class="row" style="margin-top:12px"><button data-sellall="1" '+(Object.keys(S.cargo).length?'':'disabled')+'>Продать весь груз</button></div><p class="now" style="margin:10px 0 0">Цены в серебре за вьюк (80 кг'+(C[S.city].tang?', по танским мерам около 120–135 цзиней':'')+'), кони — за голову. Каждая сделка сдвигает цену на 2%; купить и тут же продать на том же рынке всегда убыточно. Сколько везут животные — в караван-сарае; кони идут своим ходом. Торговля учит языку города: +0,5 дня практики за вьюк, не больше 10 за день. Свободно: '+fmtQ('silk',Math.max(0,cap()-used()))+'.</p><h3 class="bsec">Известные цены</h3>'+knownTable()+'<h3 class="bsec">Карты земель</h3>'+mapsHTML();
 }
