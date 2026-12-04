@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.4</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.5</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -550,7 +550,7 @@ function rt(s){
 let cx={};
 try{cx=JSON.parse(localStorage.getItem('silk750')||'{}')}catch(e){cx={}}
 function unlock(k,label){if(cx[k])return;cx[k]=1;try{localStorage.setItem('silk750',JSON.stringify(cx))}catch(e){}if(label)toast('В путевых записках: '+label);renderCodex()}
-let tt;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),2200)}
+let tt;function toast(t,ms){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms||2200)}
 
 function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(0.7+0.8*(D[s0][city]+(ex||0))/1000)))}
 // Языковой опыт = «дни живой практики». Пороги: немного 60, сносно 300, свободно 900 (≈2,5 года в среде).
@@ -615,6 +615,7 @@ function beginGame(){
  S.maps=[regOf(d.city)];
  S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
  arrive(d.city,true);
+ setTimeout(()=>{try{const sc=document.querySelector('.scene');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},150);
 }
 function genOffers(){
  const c=S.city;S.offers=[];
@@ -951,7 +952,7 @@ function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(regOf(to)==='rum'&&re
 function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
- S.trip={a:from,b:to,len:days,i:0,ter};acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
+ S.trip={a:from,b:to,len:days,i:0,ter};if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
@@ -1676,7 +1677,7 @@ function drawScene(ts){
  const lying=m.k==='camp'||m.k==='city'||(m.k==='event'&&['storm','snow'].includes(m.ev));
  const n=Math.max(1,Math.min(8,S.camels||1)),s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
  const loads=Object.keys(S.cargo).filter(k=>!isHead(k)).map(k=>GI[k].col);
- if(m.k==='camp'){const k=Math.max(1,H/110);tent(head+dir*-1*50*k,gy,l);tent(head+dir*-1*110*k,gy,l);fire(head+dir*-1*150*k,gy,ts)}
+ if(m.k==='camp'){const k=Math.max(1,H/110);tent(head+dir*-1*50*k,gy,l);tent(head+dir*-1*110*k,gy,l);if(!m.nightMarch)fire(head+dir*-1*150*k,gy,ts)}/* днёвка в летней пустыне: костёр в жару не жгут */
  const gc=gapCamel(s),loaded=Math.ceil(used()/2);
  const camp=m.k==='camp';
  // Ночью в лагере люди спят в палатках; у костра — один караульный.
