@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.5</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.27.0</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -248,30 +248,39 @@ const IMPACT=0.02;
 // Товары v0.26: у каждого города свой товар (см. docs/goods-research.md и таблицу «Караван-баши — товары по городам»).
 // src: [город-производитель, множитель, доп. км]. Дешевле всего товар у производителя; дальше цена растёт с расстоянием.
 const G=[
- {id:'silk',n:'Китайский шёлк',col:'#ffd166',base:12,src:[['LZ',1]]}, // только Ляньчжоу: бумага — на самом краю (Чанъань), шёлк — в предпоследнем городе, чтобы за ними ехали до конца пути
  {id:'paper',n:'Бумага',col:'#f4ecdc',base:6,src:[['CA',1]]},
- {id:'dyes',n:'Красители',col:'#e76f51',base:9,src:[['DH',1]]}, // условность: завозят в Дуньхуан извне, отсюда расходятся по пути
- {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1]]},
+ {id:'mirror',n:'Бронзовые зеркала',col:'#c9a227',base:14,src:[['CA',1,300]]}, // привоз в Чанъань из мастерских Янчжоу и др.
+ {id:'tceram',n:'Танская керамика',col:'#e9d8a6',base:8,src:[['CA',1,300]]},
+ {id:'camphor',n:'Камфора',col:'#e0f2f1',base:16,src:[['CA',1,600],['DH',1,600]]}, // морской привоз с юга
+ {id:'silk',n:'Китайский шёлк',col:'#ffd166',base:12,src:[['LZ',1]]}, // только Ляньчжоу: бумага — на самом краю (Чанъань), шёлк — в предпоследнем городе
+ {id:'agar',n:'Агаровое дерево',col:'#8d6e63',base:15,src:[['LZ',1,600]]},
+ {id:'dyes',n:'Красители',col:'#e76f51',base:9,src:[['DH',1]]}, // условность: завозят в Дуньхуан извне
+ {id:'cotton',n:'Ткани',col:'#bcd8f2',base:5,src:[['TF',1]]}, // хлопковые ткани Турфана
+ {id:'wine',n:'Вино',col:'#9d0208',base:6,src:[['TF',1],['OS',1],['AMR',1]]},
  {id:'naosha',n:'Нашатырь',col:'#b9d3a8',base:8,src:[['KU',1]]},
  {id:'jade',n:'Нефрит',col:'#6fdc9c',base:14,src:[['HT',1]]},
- {id:'carpet',n:'Ковры и шерстяные ткани',col:'#c08552',base:10,src:[['KS',1],['RY',1]]}, // Кашгар — Сюаньцзан; Рей — к проверке
- {id:'fur',n:'Меха',col:'#a98467',base:14,src:[['SY',1]]},
+ {id:'musk',n:'Мускус',col:'#a1887f',base:22,src:[['HT',1,400]]}, // из Тибета через Хотан
+ {id:'carpet',n:'Ковры',col:'#c08552',base:10,src:[['KS',1],['RY',1]]},
+ {id:'fur',n:'Меха',col:'#a98467',base:14,src:[['SY',1],['CP',1,400]]}, // Суяб — степь тюрков; Константинополь — пушнина с севера
  {id:'horse',n:'Ферганские кони',col:'#e0a46a',base:24,unit:'head',src:[['OS',1]]},
  {id:'silver',n:'Серебряная утварь',col:'#dfe5ee',base:20,src:[['CH',1]]},
- {id:'sogsilk',n:'Согдийский узорный шёлк',col:'#ffb703',base:18,src:[['SM',1]]},
- {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]}, // копи Бадахшана, на рынок попадает через Самарканд
- {id:'brass',n:'Медные светильники',col:'#d4a017',base:11,src:[['BK',1]]}, // аль-Мукаддаси (X в.): медные светильники среди вывоза Бухары
+ {id:'sogsilk',n:'Согдийский шёлк',col:'#ffb703',base:18,src:[['SM',1]]},
+ {id:'lapis',n:'Лазурит',col:'#8aa2ff',base:16,src:[['SM',1,250]]}, // копи Бадахшана
+ {id:'brass',n:'Медные светильники',col:'#d4a017',base:11,src:[['BK',1]]}, // аль-Мукаддаси (X в.)
  {id:'mulham',n:'Мульхам',col:'#cdb4db',base:13,src:[['MV',1]]},
  {id:'turq',n:'Бирюза',col:'#5fe0d2',base:13,src:[['NS',1]]},
  {id:'saff',n:'Шафран',col:'#ff8c42',base:18,src:[['HM',1]]},
- {id:'dibaj',n:'Диба (парча)',col:'#e9c46a',base:22,src:[['CT',1]]},
+ {id:'dibaj',n:'Диба (парча)',col:'#e9c46a',base:22,src:[['CT',1,300]]}, // привоз из Хузистана
  {id:'dates',n:'Финики',col:'#b5651d',base:4,src:[['KF',1]]},
- {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['KF',1,900]]}, // из Аравии через Куфу
- {id:'ceramics',n:'Раккская керамика',col:'#7fb7be',base:6,src:[['RQ',1]]}, // мастерские Ракки — с 771 г., чуть позже нашего времени
- {id:'oil',n:'Алеппское мыло',col:'#b5c95a',base:7,src:[['AL',1]]}, // условность: оливковое мыло с лавровым маслом, для VIII в. не подтверждено
- {id:'papyrus',n:'Папирус',col:'#e8d8a8',base:7,src:[['AT',1]]}, // привозной из Египта, к проверке
+ {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['KF',1,900]]}, // из Аравии
+ {id:'pearls',n:'Жемчуг',col:'#f1f0ea',base:20,src:[['KF',1,300]]}, // Персидский залив
+ {id:'amber',n:'Амбра',col:'#d7ccc8',base:22,src:[['KF',1,900]]}, // морской привоз
+ {id:'ceramics',n:'Раккская керамика',col:'#7fb7be',base:6,src:[['RQ',1]]}, // мастерские Ракки — с 771 г., условность
+ {id:'oil',n:'Мыло',col:'#b5c95a',base:7,src:[['AL',1]]}, // алеппское мыло, условность
+ {id:'papyrus',n:'Папирус',col:'#e8d8a8',base:7,src:[['AT',1,300]]}, // из Египта
+ {id:'coral',n:'Кораллы',col:'#ff7f6e',base:14,src:[['AT',1,300]]}, // средиземноморский привоз
  {id:'glass',n:'Стекло',col:'#8fd3ff',base:10,src:[['DM',1]]},
- {id:'wine',n:'Вино',col:'#9d0208',base:6,src:[['AMR',1]]},
+ {id:'myrrh',n:'Мирра',col:'#c1666b',base:12,src:[['DM',1,600]]}, // арабские караваны
  {id:'bsilk',n:'Ромейский шёлк',col:'#9b5de5',base:24,src:[['CP',1]]}
 ];
 const GI=Object.fromEntries(G.map(g=>[g.id,g]));
@@ -455,15 +464,20 @@ const NAT={
 };
 // Свой товар города и привозное. Привозное подбирается само: ближайшие по дороге товары, в пределах 3 товаров (4 в крупных городах).
 // Транзитные узлы (Амуль, Керманшах, Анбар, Никея) своего не делают и торгуют только привозным.
-const OWN={CA:['paper'],LZ:['silk'],DH:['dyes'],TF:['cotton'],KU:['naosha'],HT:['jade'],KS:['carpet'],SY:['fur'],OS:['horse'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus'],DM:['glass'],AMR:['wine'],NIC:[],CP:['bsilk']};
+// v0.27 — набор товаров по таблице и доске Miro владельца (4 декабря 2026).
+// OWN — что продаётся дешевле всего: своё производство и «привоз издалека» (VIA: завозят из-за края карты, отсюда расходится по пути).
+// PIMP — что уже привезли другие купцы (ромбики на доске): цена = цена у производителя + дорога + наценка за риск, запас мал.
+// Норма: обычный город — 2 товара, крупный — 3–4, торговый узел — 3. Если не хватает — добирается ближайшим товаром.
+const OWN={CA:['paper','mirror','tceram','camphor'],LZ:['silk','agar'],DH:['dyes','camphor'],TF:['cotton','wine'],KU:['naosha'],HT:['jade','musk'],KS:['carpet'],SY:['fur'],OS:['horse','wine'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense','pearls','amber'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus','coral'],DM:['glass','myrrh'],AMR:['wine'],NIC:[],CP:['bsilk','fur']};
+const VIA={CA:['mirror','tceram','camphor'],LZ:['agar'],DH:['dyes','camphor'],HT:['musk'],SM:['lapis'],CT:['dibaj'],KF:['incense','pearls','amber'],AT:['papyrus','coral'],DM:['myrrh'],CP:['fur']};
+const PIMP={KU:['agar'],KS:['camphor'],SY:['jade'],CH:['fur'],SM:['silver'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil'],CP:['myrrh','incense']};
 const IMP={};
-// Товары «с ввоза»: их не делают в городе, но завозят сюда издалека (из-за края карты), и отсюда они расходятся по пути — поэтому здесь дешевле всего.
-const VIA={DH:['dyes'],SM:['lapis'],KF:['incense'],AT:['papyrus']};
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
-CK.forEach(c=>{const own=OWN[c]||[];const lim=C[c].big?4:3;const n=Math.min(lim-own.length,own.length?2:3);
- IMP[c]=G.map(g=>g.id).filter(g=>!own.includes(g)).sort((x,y)=>gDist(x,c)-gDist(y,c)).slice(0,Math.max(0,n));
- C[c].own=own;C[c].sells=[...own,...IMP[c]]});
-// Наценка за риск на привозное: 15%, в горах и пустынях 20%
+CK.forEach(c=>{const own=OWN[c]||[];const hub=!own.length;const want=hub?3:C[c].big?3:2;
+ const imp=[...(PIMP[c]||[])];
+ const rest=G.map(g=>g.id).filter(g=>!own.includes(g)&&!imp.includes(g)).sort((x,y)=>gDist(x,c)-gDist(y,c));
+ while(own.length+imp.length<want&&rest.length)imp.push(rest.shift());
+ IMP[c]=imp;C[c].own=own;C[c].sells=[...own,...imp]});
 const RISK={east:0.15,tarim:0.2,west:0.15,khor:0.2,jibal:0.2,iraq:0.15,syria:0.15,rum:0.15};
 const isImp=(c,g)=>IMP[c]&&IMP[c].includes(g);
 const IMPQ=2; // привозного на рынке немного: 2 вьюка (или 2 коня), запас восстанавливается за месяц
