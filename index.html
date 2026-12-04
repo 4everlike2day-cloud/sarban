@@ -210,7 +210,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.33.1</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.34</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -677,7 +677,7 @@ function arrive(c,first){
  S.city=c;if(!S.visited.includes(c))S.visited.push(c);
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
- unlock('c_'+c,C[c].n);if(!first)hNews();
+ unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);
  {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=S.diff==='easy'?5:15;S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
@@ -1582,6 +1582,21 @@ async function musStart(){
   const t=MUS.ctx.currentTime;MUS.gain.gain.cancelScheduledValues(t);MUS.gain.gain.setValueAtTime(MUS.gain.gain.value,t);MUS.gain.gain.linearRampToValueAtTime(MUS.vol,t+2.5);
  }catch(e){}finally{MUS.busy=false}
 }
+// Заставки земель: звучат один раз за партию при первом входе в звуковую зону (docs/music-prompts.md, раздел 5)
+const ZONE={east:'tang',tarim:'tang',west:'sogd',khor:'sogd',jibal:'iraq',iraq:'iraq',syria:'iraq',rum:'rum'},STING={};
+async function musSting(z){
+ if(!MUS.on)return;musUnlock();if(!MUS.ctx)return;
+ try{
+  if(!STING[z]){const r=await fetch('assets/music/sting_'+z+'.mp3');STING[z]=await MUS.ctx.decodeAudioData(await r.arrayBuffer())}
+  if(!MUS.on)return;
+  const g=MUS.ctx.createGain();g.gain.value=0.7;g.connect(MUS.ctx.destination);
+  const sN=MUS.ctx.createBufferSource();sN.buffer=STING[z];sN.connect(g);
+  const t=MUS.ctx.currentTime,d=STING[z].duration,mg=MUS.gain.gain;
+  mg.cancelScheduledValues(t);mg.setValueAtTime(mg.value,t);mg.linearRampToValueAtTime(MUS.vol*0.2,t+0.4);
+  sN.start(t+0.3);mg.setValueAtTime(MUS.vol*0.2,t+0.3+d-1);mg.linearRampToValueAtTime(MUS.src?MUS.vol:0,t+0.3+d+1.5);
+ }catch(e){}
+}
+function landSting(c){const z=ZONE[regOf(c)];if(!z)return;S.stung=S.stung||{};if(S.stung[z])return;S.stung[z]=1;musSting(z)}
 function musStop(){if(!MUS.src)return;const sN=MUS.src;MUS.src=null;const t=MUS.ctx.currentTime;MUS.gain.gain.cancelScheduledValues(t);MUS.gain.gain.setValueAtTime(MUS.gain.gain.value,t);MUS.gain.gain.linearRampToValueAtTime(0,t+0.6);setTimeout(()=>{try{sN.stop()}catch(e){}},700)}
 $('musBtn').onclick=$('musTop').onclick=e=>{e.stopPropagation();MUS.on=!MUS.on;try{localStorage.setItem('sarban_mus',MUS.on?'1':'0')}catch(e){}musUI();MUS.on?musStart():musStop();$('hmenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')};
 ['click','touchend','keydown'].forEach(ev=>document.addEventListener(ev,()=>{if(MUS.on&&!MUS.src)musStart();else if(MUS.ctx&&MUS.ctx.state!=='running')musUnlock()},{passive:true}));
