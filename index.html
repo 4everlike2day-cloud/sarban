@@ -182,6 +182,7 @@ button.danger{border-color:var(--cin)}
 .cstart{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-areas:'a c' 'b c';gap:0 20px;align-items:start}.cstart .ca{grid-area:a}.cstart .cb{grid-area:b}.cstart .cc{grid-area:c;position:sticky;top:12px}.cstart .panel{background:rgba(24,21,28,.94)}.chead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.chead h2{margin:0}.yr{font-size:13px;color:var(--saf);border:1px solid var(--line);border-radius:20px;padding:2px 10px;white-space:nowrap}.csteps{display:flex;gap:6px;list-style:none;padding:0;margin:12px 0 4px;counter-reset:st;flex-wrap:wrap}.csteps li{counter-increment:st;font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}.csteps li:before{content:counter(st);width:20px;height:20px;border-radius:50%;border:1px solid var(--saf);color:var(--saf);display:inline-flex;align-items:center;justify-content:center;font-size:12px}.csteps li+li:after{content:''}.csteps li:not(:last-child):after{content:'→';margin-left:6px;color:var(--line)}.ogrid{display:grid;gap:10px}.ogrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ogrid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.ogrid .opt{flex:none}.ogrid .opt small{font-style:normal}.seldesc{margin-top:10px;padding:10px 14px;border-left:3px solid var(--saf);background:rgba(255,255,255,.03);border-radius:0 10px 10px 0}.seldesc p{margin:4px 0;font-size:14px;color:var(--mut)}.lnk{background:none;border:0;padding:0;min-height:0;color:var(--saf);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.sub{font-size:13px;color:var(--mut);margin:10px 0 6px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{min-height:38px;padding:6px 14px;border-radius:20px;font-size:15px}.chip.on{border-color:var(--saf);background:var(--panel2);color:var(--saf)}span.chip{display:inline-flex;align-items:center;border:1px solid var(--line)}.nmin{flex:1 1 220px;font:16px 'Golos Text',sans-serif;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);min-height:44px}.fate{margin-top:16px;display:flex;flex-direction:column;gap:10px}.fate .go.big{width:100%;min-height:52px;font-size:18px}.fate .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fnote{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--mut)}.fnote .lnk{font-size:13px}.cc h3{margin:12px 0 2px;font-size:24px}.cimg{height:190px;border-radius:10px;background-size:cover;background-position:center;position:relative}.cimg span{position:absolute;left:10px;bottom:10px;background:rgba(20,18,23,.8);border-radius:14px;padding:2px 10px;font-size:13px;color:var(--saf)}.feat{margin:6px 0 0;padding-left:18px}.feat li{margin:3px 0;font-size:15px}.cwel{margin-top:14px;font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:10px}@media(max-width:900px){.cstart{grid-template-columns:minmax(0,1fr);grid-template-areas:'a' 'c' 'b'}.cstart .cc{position:static}.ogrid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.ogrid .opt{padding:10px}.cimg{height:150px}}@media(max-width:480px){.ogrid.g3{grid-template-columns:1fr 1fr 1fr}.ogrid .opt b{font-size:15px}.ogrid .opt small{font-size:12px}.panel{padding:18px 16px}}
 .scene{position:relative}.sban{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:rgba(20,18,23,.88);border:1px solid var(--saf);color:var(--ink);border-radius:20px;padding:5px 16px;font-size:14px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .3s;pointer-events:none}.sban.on{opacity:1}.sban b{color:var(--saf)}.notes{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px;max-width:min(380px,calc(100vw - 32px))}.note{background:rgba(28,25,32,.97);border:1px solid var(--saf);border-radius:12px;padding:12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.45);font-size:15px;cursor:pointer;animation:nin .25s ease}.note b{display:block;color:var(--saf);margin-bottom:4px}.note small{display:block;margin-top:6px;color:var(--mut);font-size:13px}.note .x{float:right;color:var(--mut);margin-left:8px}@keyframes nin{from{opacity:0;transform:translateY(8px)}to{opacity:1}}@media(max-width:600px){.notes{left:12px;right:12px;bottom:12px;max-width:none}}
 .bztabs{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}.bztabs button{min-height:38px;border-radius:20px;padding:6px 16px;font-size:15px}.bztabs button.on{border-color:var(--saf);color:var(--saf);background:var(--panel2)}.bzsum{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:var(--mut);margin:0 0 8px}.bzsum b{color:var(--ink)}.bzt th small{font-weight:400;color:var(--mut);font-size:11px}.bzt tr.have td{background:rgba(242,169,59,.06)}.pf{font-size:12px;font-weight:700;white-space:nowrap}.pf.up{color:#7fd08a}.pf.dn{color:#ff8b7a}.ksearch{width:100%;max-width:320px;margin:4px 0 8px;font:15px 'Golos Text',sans-serif;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--ink)}.fr{font-size:11px;border-radius:10px;padding:1px 7px;margin-right:4px;font-style:normal}.fr.f1{background:rgba(127,208,138,.18);color:#9fe0a8}.fr.f2{background:rgba(242,169,59,.16);color:#f2c27a}.fr.f3{background:rgba(255,255,255,.08);color:#9a948c}
+.hst{margin:0 0 14px;padding:10px 14px;border-radius:10px;border:1px solid;font-size:15px}.hst b{margin-right:6px}.hst.st-war{border-color:#c8553d;background:rgba(200,85,61,.12)}.hst.st-war b{color:#ff8b7a}.hst.st-siege{border-color:#e05a47;background:rgba(224,90,71,.18)}.hst.st-siege b{color:#ff8b7a}.hst.st-ruins{border-color:#8a7f73;background:rgba(138,127,115,.15)}.hst.st-ruins b{color:#d8cbb6}.hst.st-unrest{border-color:#d9a441;background:rgba(217,164,65,.12)}.hst.st-unrest b{color:#f2c27a}
 </style>
 </head>
 <body>
@@ -208,7 +209,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.31.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.32.0</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -581,8 +582,8 @@ const natHere=c=>CNAT[c].includes(S.nat);
 const relHere=c=>CREL[c].includes(S.rel);
 function oMod(city){return (DF().sell+0.03*cityLvl(city)+(natHere(city)?0.03:0)+(relHere(city)?0.02:0))/SELLF}
 function bMod(city){return 1+0.02*(3-cityLvl(city))-(natHere(city)?0.02:0)}
-function buyP(g){const c=S.city;let p=core(c,g)*S.noise[g]*S.adj[g]*bMod(c);if(isImp(c,g))p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
-function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=city?(mm?mm.n[g]:1):S.noise[g];const a=city?(mm?mm.a[g]:1):S.adj[g];return Math.max(1,Math.floor(core(c,g)*n*a*SELLF*oMod(c)+0.05))}
+function buyP(g){const c=S.city;let p=core(c,g)*S.noise[g]*S.adj[g]*bMod(c)*hMod(c,'b');if(isImp(c,g))p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
+function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=city?(mm?mm.n[g]:1):S.noise[g];const a=city?(mm?mm.a[g]:1):S.adj[g];return Math.max(1,Math.floor(core(c,g)*n*a*SELLF*oMod(c)*(c===S.city?hMod(c,'s'):1)+0.05))}
 function worth(){let w=S.silver+S.camels*8+(S.donkeys||0)*3+(S.yaks||0)*5-S.debt;for(const g in S.cargo)w+=S.cargo[g]*sellP(g,S.city);return fmt(w)}
 function debtLimit(){let l=40+Math.max(0,worth()+S.debt)*0.6;if(natHere(S.city))l*=1.5;return fmt(l)}
 
@@ -649,11 +650,29 @@ function genOffers(){
   S.offers.push({to,u,pay,due:S.day+days,g,id:i});
  }
 }
+
+/* ---------- Живая хронология: состояние городов по дате (docs/timeline-720-780.md) ---------- */
+const HD=(y,m,d)=>(y-750)*365+[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d-1;
+const HST={war:{n:'Война рядом',b:1.15,s:1.05},siege:{n:'Осада',b:1.35,s:0.85},ruins:{n:'Город разорён',b:1.2,s:0.8},unrest:{n:'Смута',b:1.1,s:1}};
+const HIST=[
+ {id:'suyab',c:['SY'],a:HD(748,1,1),z:HD(766,12,31),st:'ruins',t:'В 748 году Суяб разорили танские войска. Торгуют среди руин, у монастыря.'},
+ {id:'damascus',c:['DM'],a:HD(750,4,26),z:HD(750,8,31),st:'war',t:'Аббасиды взяли Дамаск в апреле 750 года. Сторонников Омейядов ищут и казнят, базар полупустой.'},
+ {id:'chach',c:['CH'],a:270,z:364,st:'siege',t:'Танский полководец Гао Сяньчжи осаждает Чач. Ворота открывают неохотно.'},
+ {id:'talas',c:['SY','CH','OS'],a:515,z:615,st:'war',t:'Войска Гао Сяньчжи и армия Аббасидов сходятся у реки Талас. Дороги полны солдат.'},
+ {id:'abdallah',c:['RQ','AL'],a:HD(754,7,1),z:HD(754,11,30),st:'war',t:'Абдаллах ибн Али, дядя халифа, поднял Сирию против аль-Мансура. Против него идёт Абу Муслим.'},
+ {id:'sunpad',c:['NS','RY'],a:HD(755,6,1),z:HD(755,9,10),st:'war',t:'После убийства Абу Муслима в Хорасане поднял восстание Сунпад; его люди взяли Нишапур и дошли до Рея.'},
+ {id:'anlushan',c:['CA','LZ'],a:HD(755,12,16),z:HD(756,7,13),st:'unrest',t:'На северо-востоке империи восстал Ань Лушань. Войска уходят на восток, цены растут.'},
+ {id:'anlushan2',c:['CA'],a:HD(756,7,14),z:HD(757,11,13),st:'siege',t:'Чанъань в руках мятежников Ань Лушаня. Император бежал на запад.'}];
+const hNow=(c,d)=>HIST.find(h=>h.c.includes(c)&&d>=h.a&&d<=h.z);
+function hMod(c,k){const h=hNow(c,S.day);if(!h)return 1;const m=HST[h.st][k];return S.diff==='easy'?1+(m-1)/2:m}
+function hNews(){S.news=S.news||{};const out=[];HIST.forEach(h=>{if(S.news[h.id])return;const now=S.day>=h.a&&S.day<=h.z,soon=S.day<h.a&&h.a-S.day<=45;if(!now&&!soon)return;S.news[h.id]=1;out.push((soon?'Говорят, скоро: ':'')+h.t+' ('+h.c.map(k=>C[k].n).join(', ')+')')});
+ out.forEach(t=>{S.log.push('<b>Вести</b> '+t);note('Вести с дороги',t)})}
+function hBanner(){const h=hNow(S.city,S.day);if(!h)return '';return '<div class="hst st-'+h.st+'"><b>'+HST[h.st].n+'</b> '+h.t+(S.diff==='easy'?'':' Цены здесь сейчас выше обычного.')+'</div>'}
 function arrive(c,first){
  S.city=c;if(!S.visited.includes(c))S.visited.push(c);
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
- unlock('c_'+c,C[c].n);
+ unlock('c_'+c,C[c].n);if(!first)hNews();
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
  done.forEach(f=>{const late=S.day>f.due;const p=late?fmt(f.pay/2):f.pay;S.silver+=p;S.frDone++;S.log.push('Фрахт доставлен в '+C[c].n+': +'+p+' серебра'+(late?' (опоздание, половина платы)':'')+'.')});
@@ -1022,7 +1041,7 @@ function tick(){
  {const left=t.len-t.i,need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0)return DF().soft?softRescue():finish('dead');
- let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev)ev=forced();if(!ev&&rnd()<0.075)ev=roadEvent();
+ let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
  if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';sban('Событие в пути: <b>'+ev.t+'</b> — выберите действие ниже');render();setTimeout(()=>{try{document.querySelector('.panel.ev').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return}
  if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back)S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
  renderTravel();renderStats();drawMap();
@@ -1151,6 +1170,7 @@ function renderRoads(){
   if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push('летний зной');
   if(maxFood()<e[2])ws.push('мало верблюдов для воды');
   else if(S.food<e[2])ws.push('запасов меньше, чем дней пути');
+  {const h=hNow(to,S.day+e[2]);if(h&&(S.news&&S.news[h.id]||S.visited.includes(to)))ws.push(HST[h.st].n.toLowerCase()+' в '+cP(to))}
   if(C[c].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает');
   const fr=S.freight.some(f=>f.to===to);
   // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
@@ -1278,7 +1298,7 @@ function renderCity(){
  const tab=S.tab||'city';const t=TABS.find(x=>x[0]===tab);
  const body={city:tabCity,bazaar:tabBazaar,inn:tabInn,lend:tabLend,work:tabWork,docs:tabDocs,people:tabPeople}[tab]();
  const ot=document.querySelector('#main>.tabwrap>.tabs'),tx=ot?ot.scrollLeft:0;
- $('main').innerHTML='<div class="tabwrap"><button class="tarr l" aria-hidden="true" tabindex="-1">‹</button><div class="tabs" role="tablist">'+TABS.map(([id,n,cl,ic])=>id==='|'?'<span class="tsep" aria-hidden="true"></span>':'<button role="tab" class="'+cl+'" aria-selected="'+(id===tab)+'" data-tab="'+id+'" id="tab-'+id+'">'+ico(ic)+'<span>'+n+'</span></button>').join('')+'</div><button class="tarr r" aria-hidden="true" tabindex="-1">›</button></div><div class="tabbody '+t[2]+'" role="tabpanel">'+body+'</div>';
+ $('main').innerHTML='<div class="tabwrap"><button class="tarr l" aria-hidden="true" tabindex="-1">‹</button><div class="tabs" role="tablist">'+TABS.map(([id,n,cl,ic])=>id==='|'?'<span class="tsep" aria-hidden="true"></span>':'<button role="tab" class="'+cl+'" aria-selected="'+(id===tab)+'" data-tab="'+id+'" id="tab-'+id+'">'+ico(ic)+'<span>'+n+'</span></button>').join('')+'</div><button class="tarr r" aria-hidden="true" tabindex="-1">›</button></div><div class="tabbody '+t[2]+'" role="tabpanel">'+hBanner()+body+'</div>';
  tabsFix(tx);
 }
 // Мобильный слайдер вкладок: не сбрасывать прокрутку, держать выбранную вкладку на виду, стрелки
