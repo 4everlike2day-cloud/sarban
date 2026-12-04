@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.27.3</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.28.0</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -471,7 +471,7 @@ const NAT={
 // Норма: обычный город — 2 товара, крупный — 3–4, торговый узел — 3. Ромейский шёлк — эксклюзив Константинополя, в привоз не попадает.
 const OWN={CA:['paper','mirror','tceram','camphor'],LZ:['silk','agar'],DH:['dyes','camphor'],TF:['cotton','wine'],KU:['naosha'],HT:['jade','musk'],KS:['carpet'],SY:['fur'],OS:['horse','wine'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense','pearls','amber'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus','coral'],DM:['glass','linen','myrrh'],AMR:['wine'],NIC:[],CP:['bsilk','fur']};
 const VIA={CA:['mirror','tceram','camphor'],LZ:['agar'],DH:['dyes','camphor'],HT:['musk'],SM:['lapis'],CT:['dibaj'],KF:['incense','pearls','amber'],AT:['papyrus','coral'],DM:['myrrh'],CP:['fur']};
-const PIMP={KU:['agar'],KS:['camphor'],SY:['jade'],CH:['fur'],SM:['silver'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus','mulham'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil','dibaj'],CP:['myrrh','incense']};
+const PIMP={AMR:['linen'],KU:['agar'],KS:['mirror'],SY:['jade'],CH:['fur'],SM:['silver','dyes'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil','camphor'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus','mulham'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil','dibaj'],CP:['myrrh','incense']};
 const IMP={};
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];
@@ -683,6 +683,9 @@ function onEdge(...ks){const t=S.trip;return t&&ks.some(k=>t.a===k||t.b===k)}
 
 /* ---------- events: [label, effect, warning hint] ---------- */
 const EV=[
+ {id:'chinacar',t:'Караван из Чанъаня',tag:'leg',ter:['any'],w:3,rep:1,cond:()=>tripIn('tarim')&&(S.flags.firecloth||S.flags.phoenix),
+  txt:()=>'Навстречу идёт караван танского вельможи. Слуги замечают '+(S.flags.firecloth?'вашу огненную ткань':'ваше яйцо')+' и зовут хозяина. Тот ахает: «'+(S.flags.firecloth?'Ткань, очищаемая огнём, из страны Дацинь!':'Яйцо фэнхуана! Знак добродетельного правителя!')+'»',
+  ch:()=>{const f=S.flags.firecloth?'firecloth':'phoenix';const p=f==='firecloth'?120:80;return [['Продать за '+p+' серебра',()=>{S.silver+=p;delete S.flags[f];S.flags[f+'Done']=1;S.log.push(f==='firecloth'?'Огненная ткань продана танскому вельможе вдвое дороже.':'Яйцо феникса продано танскому вельможе вдвое дороже.');return 'Вас обманули в пути, а вы вернули своё с прибылью. Вельможа счастлив.'},'+'+p+' серебра'],['Не продавать',()=>'Вельможа долго оглядывается на ваш караван.']]}},
  {id:'storm',t:'Песчаная буря',tag:'typ',ter:['desert'],w:3,rep:1,
   txt:()=>'Небо на западе желтеет, ветер несёт песок. Проводник говорит, что буря продлится день или два.',
   ch:[['Переждать, уложив верблюдов кругом',()=>{S.food-=2;S.trip.len+=2;return 'Два дня вы лежите под войлоком. Буря уходит, все целы, но запасы тают.'},'−2 дня запасов'],
@@ -828,6 +831,18 @@ const EV=[
   fact:'Коммеркион — византийская пошлина в размере 10% стоимости товара. Её собирали чиновники-коммеркиарии и вешали на тюки свинцовые печати; тысячи таких печатей сохранились до наших дней.'}
 ];
 const CEV=[
+ /* Пасхалки: товары-обманки. Везде продаются в минус, кроме редкого встречного каравана из Китая в Тариме (×2). */
+ {id:'firecloth',t:'Ткань, которая не горит',tag:'leg',city:['CT'],w:3,cond:()=>!S.flags.firecloth&&!S.flags.fireclothDone,
+  txt:()=>'Торговец из Сирии бросает лоскут белой ткани в жаровню и через минуту достаёт его чистым. «Шерсть саламандры! Огонь её только моет». Просит 60 серебра.',
+  ch:[['Купить за 60 серебра',()=>{S.silver-=60;S.flags.firecloth=1;return 'Огненная ткань у вас в поясе. Торговец что-то слишком быстро ушёл.'},'−60 серебра, пасхалка',60],['Посмотреть и уйти',()=>'Чудо чудом, а серебро дороже.']],
+  fact:'Это асбест — минерал, который можно прясть. В Китае такую ткань звали «очищаемой огнём» и считали шерстью огненной крысы; на Западе асбестом торговали мошенники, выдавая его за святыни.'},
+ {id:'phoenix',t:'Яйцо феникса',tag:'leg',city:['KF'],w:3,cond:()=>!S.flags.phoenix&&!S.flags.phoenixDone,
+  txt:()=>'Бедуин разворачивает войлок: в нём огромное желтоватое яйцо. «Яйцо феникса! Птица сгорает и рождается вновь». Просит 40 серебра.',
+  ch:[['Купить за 40 серебра',()=>{S.silver-=40;S.flags.phoenix=1;return 'Яйцо бережно уложено в тюк с ватой.'},'−40 серебра, пасхалка',40],['Не верить',()=>'Бедуин усмехается и прячет яйцо.']],
+  fact:'Это страусиное яйцо: в аравийских пустынях страус — обычная дичь. А в Китае страус — диковина: в 650 году одного прислали ко двору из Тохаристана.'},
+ {id:'fakesell',t:'Чудо на продажу',tag:'leg',city:CK,w:2,rep:1,cond:()=>(S.flags.firecloth&&S.city!=='CT')||(S.flags.phoenix&&S.city!=='KF'),
+  txt:()=>{const f=S.flags.firecloth&&S.city!=='CT';S.fakeG=f?'firecloth':'phoenix';return f?'Купец на базаре вертит в руках вашу огненную ткань: «Ткань, которую нельзя сжечь? А зачем она мне?» Даёт 20 серебра.':'Здешний купец смеётся над вашим «яйцом феникса»: «Страус! У нас их едят». Даёт 12 серебра.'},
+  ch:[['Продать в убыток',()=>{const f=S.fakeG==='firecloth';S.silver+=f?20:12;delete S.flags[S.fakeG];S.flags[S.fakeG+'Done']=1;return 'Чудо ушло за бесценок.'}],['Оставить себе',()=>'Может, найдётся тот, кто поверит.']]},
  {id:'letter',t:'Письмо домой',tag:'typ',city:['LZ','DH','TF'],w:5,cond:()=>!S.flags.letter,
   txt:()=>'Согдийка из местной общины просит отвезти письмо семье в '+cP('SM')+'. За доставку там заплатят.',
   ch:[['Взять письмо',()=>{S.flags.letter=1;return 'Письмо зашито в ваш пояс.'}],['Отказаться',()=>'Она ищет другого купца.']],
@@ -945,7 +960,7 @@ function npcTalk(n){const t=S.trip;const out=[];
 function roadEvent(){const ter=S.trip.ter;const L=EV.filter(e=>e.w>0&&(e.ter.includes(ter)||e.ter.includes('any'))&&(e.rep||!S.seen[e.id])&&(!e.cond||e.cond()));if(!L.length)return null;
  const W=L.map(e=>e.w*(e.id==='bandits'&&dangerHere()?3:1));let r=rnd()*W.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i]}return L[L.length-1]}
 function forced(){return EV.find(e=>e.w>=20&&!S.seen[e.id]&&e.ter.includes(S.trip.ter)&&e.cond&&e.cond())}
-function cityEvent(){const L=CEV.filter(e=>e.city.includes(S.city)&&!S.seen[e.id]&&(!e.cond||e.cond()));const f=L.find(e=>e.w>=30);if(f)return f;if(!L.length||rnd()>0.6)return null;return pickW(L)}
+function cityEvent(){const L=CEV.filter(e=>e.city.includes(S.city)&&(!S.seen[e.id]||e.rep)&&(!e.cond||e.cond()));const f=L.find(e=>e.w>=30);if(f)return f;if(!L.length||rnd()>0.6)return null;return pickW(L)}
 
 /* ---------- confirm ---------- */
 let pending=null;
