@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.0</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -248,7 +248,7 @@ const IMPACT=0.02;
 // Товары v0.26: у каждого города свой товар (см. docs/goods-research.md и таблицу «Караван-баши — товары по городам»).
 // src: [город-производитель, множитель, доп. км]. Дешевле всего товар у производителя; дальше цена растёт с расстоянием.
 const G=[
- {id:'silk',n:'Китайский шёлк',col:'#ffd166',base:12,src:[['LZ',1],['CA',1]]}, // Ляньчжоу — по таблице; Чанъань — столичные мастерские
+ {id:'silk',n:'Китайский шёлк',col:'#ffd166',base:12,src:[['LZ',1]]}, // только Ляньчжоу: бумага — на самом краю (Чанъань), шёлк — в предпоследнем городе, чтобы за ними ехали до конца пути
  {id:'paper',n:'Бумага',col:'#f4ecdc',base:6,src:[['CA',1]]},
  {id:'dyes',n:'Красители',col:'#e76f51',base:9,src:[['DH',1]]}, // к проверке: не местное производство
  {id:'cotton',n:'Хлопковая ткань',col:'#bcd8f2',base:5,src:[['TF',1]]},
@@ -455,7 +455,7 @@ const NAT={
 };
 // Свой товар города и привозное. Привозное подбирается само: ближайшие по дороге товары, в пределах 3 товаров (4 в крупных городах).
 // Транзитные узлы (Амуль, Керманшах, Анбар, Никея) своего не делают и торгуют только привозным.
-const OWN={CA:['paper','silk'],LZ:['silk'],DH:['dyes'],TF:['cotton'],KU:['naosha'],HT:['jade'],KS:['carpet'],SY:['fur'],OS:['horse'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus'],DM:['glass'],AMR:['wine'],NIC:[],CP:['bsilk']};
+const OWN={CA:['paper'],LZ:['silk'],DH:['dyes'],TF:['cotton'],KU:['naosha'],HT:['jade'],KS:['carpet'],SY:['fur'],OS:['horse'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus'],DM:['glass'],AMR:['wine'],NIC:[],CP:['bsilk']};
 const IMP={};
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];const lim=C[c].big?4:3;const n=Math.min(lim-own.length,own.length?2:3);
