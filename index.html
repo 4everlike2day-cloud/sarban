@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.27.1</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.27.2</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -470,7 +470,7 @@ const NAT={
 // Норма: обычный город — 2 товара, крупный — 3–4, торговый узел — 3. Ромейский шёлк — эксклюзив Константинополя, в привоз не попадает.
 const OWN={CA:['paper','mirror','tceram','camphor'],LZ:['silk','agar'],DH:['dyes','camphor'],TF:['cotton','wine'],KU:['naosha'],HT:['jade','musk'],KS:['carpet'],SY:['fur'],OS:['horse','wine'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense','pearls','amber'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus','coral'],DM:['glass','myrrh'],AMR:['wine'],NIC:[],CP:['bsilk','fur']};
 const VIA={CA:['mirror','tceram','camphor'],LZ:['agar'],DH:['dyes','camphor'],HT:['musk'],SM:['lapis'],CT:['dibaj'],KF:['incense','pearls','amber'],AT:['papyrus','coral'],DM:['myrrh'],CP:['fur']};
-const PIMP={KU:['agar'],KS:['camphor'],SY:['jade'],CH:['fur'],SM:['silver'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil'],CP:['myrrh','incense']};
+const PIMP={KU:['agar'],KS:['camphor'],SY:['jade'],CH:['fur'],SM:['silver'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus','mulham'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil','dibaj'],CP:['myrrh','incense']};
 const IMP={};
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];
