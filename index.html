@@ -204,7 +204,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.3</span>.</p>
+      <p>Обучающая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.26.4</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия. Подчёркнутые имена и места ведут в Википедию.</p>
     </div>
     <div>
@@ -538,7 +538,7 @@ const cP=k=>'<b class="c" style="color:'+C[k].col+'">'+PREP[k]+'</b>';
 const cL=k=>'<a href="'+wl(C[k].w)+'" target="_blank" rel="noopener"><b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b></a>';
 // Иконки из единого набора (assets/icons/set, исходники в assets/source/icons/set)
 const IC=(n,sz)=>'<img class="ic" src="assets/icons/set/'+n+'.webp" width="'+(sz||18)+'" height="'+(sz||18)+'" alt="">';
-const GICON={silk:'silk',paper:'paper',cotton:'cotton',naosha:'naosha',jade:'jade',horse:'horse',silver:'silver',glass:'glass',incense:'incense',lapis:'lapis',saff:'herbs'};
+const GICON={silk:'silk',paper:'paper',cotton:'cotton',naosha:'naosha',jade:'jade',horse:'horse',silver:'silver',glass:'glass',incense:'incense',lapis:'lapis',saff:'herbs',brass:'lamp'};
 const gN=g=>'<b class="g" style="color:'+GI[g].col+'">'+(GICON[g]?IC(GICON[g],16)+' ':'')+GI[g].n+'</b>';
 const gl=g=>'<b class="g" style="color:'+GI[g].col+'">'+GI[g].n.toLowerCase()+'</b>';
 function rt(s){
@@ -1606,7 +1606,7 @@ function artBG(ter,W,H,hz,l,dir,f){
 }
 
 /* ---- painted sprites (assets/scene/sprites): [cell w, cell h, frames] ---- */
-const SPM={camel_walk:[177,134,8],camel_walk_empty:[182,139,8],camel_rest:[177,100,2],bale:[102,79,7],horse_walk:[201,143,7],merchant_walk:[80,179,5],guard_walk:[80,191,5],monk_walk:[95,173,5]};
+const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[80,191,5],monk_walk:[95,173,5]};
 const SPR={};Object.keys(SPM).forEach(n=>{const im=new Image();im.onload=()=>{SPR[n]=im};im.src='assets/scene/sprites/'+n+'.webp'});
 const SPH={camel:0.34,horse:0.31,person:0.27};/* display height as share of banner height, for the family's reference cell */
 let tcv=null,tcx=null;
