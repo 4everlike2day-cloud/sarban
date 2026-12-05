@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.44</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.44.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -674,9 +674,11 @@ function genOffers(){
  if(!C[c].sells.length)return; // переправа без своих товаров (Амуль) — фрахта нет
  const n=ri(1,2);
  for(let i=0;i<n;i++){
-  const targets=CK.filter(k=>k!==c&&D[c][k]<1700);
+  let targets=CK.filter(k=>k!==c&&D[c][k]<1700);
+  // два заказа идут в разные стороны: второй — по другую сторону от города, чем первый
+  if(i===1){const f=S.offers[0];const dir=(C[f.to].x-C[c].x)>0;targets=targets.filter(k=>((C[k].x-C[c].x)>0)!==dir);if(!targets.length)break}
   const to=pick(targets);const dist=D[c][to];
-  const u=ri(1,3);const days=Math.round(dist/27*1.6+15);
+  const u=ri(1,3);const days=Math.round(dist/27*2+20);
   const g=pick(C[c].sells);
   const pay=fmt(u*(isHead(g)?4+dist/120:3+dist/170)*1.6);
   S.offers.push({to,u,pay,due:S.day+days,g,id:i});
