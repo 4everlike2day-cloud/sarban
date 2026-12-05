@@ -219,7 +219,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.38</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.39</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1917,7 +1917,7 @@ function artBG(ter,W,H,hz,l,dir,f){
 }
 
 /* ---- painted sprites (assets/scene/sprites): [cell w, cell h, frames] ---- */
-const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[95,173,5],yak_walk:[181,150,8],fire:[124,130,6],
+const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[95,173,5],yak_walk:[181,150,8],drom_walk:[161,152,8],priest_walk:[100,186,8],donkey_walk:[117,120,8],fire:[124,130,6],
  donkey_rest:[138,110,1],yak_rest:[157,100,1],tent:[150,130,1],yurt:[182,130,1],well:[149,140,1],watchpost:[160,200,1],beacon:[131,180,1],ruins:[216,120,1],ferry:[187,110,1]};
 /* высота неподвижных деталей — доля высоты сцены */
 const SPS={donkey_rest:0.2,yak_rest:0.2,tent:0.3,yurt:0.3,well:0.3,watchpost:0.5,beacon:0.42,ruins:0.26,ferry:0.24,fire:0.17};
@@ -1936,9 +1936,10 @@ function sprite(n,fr,x,y,hpx,dir,l){
 }
 const sprOK=()=>SPR.camel_walk&&SPR.camel_walk_empty&&SPR.merchant_walk;
 const bH=()=>cv.clientHeight||170;
-function camel(x,y,s,ph,l,dir,load,lying){
+function camel(x,y,s,ph,l,dir,load,lying,drom){
  const H=bH(),ref=H*SPH.camel;
  if(lying){if(sprite('camel_rest',Math.round(ph*10)%2,x,y,ref*SPM.camel_rest[1]/SPM.camel_walk[1],dir,l))return}
+ else if(drom&&sprite('drom_walk',Math.floor(ph*1.2),x,y,ref*SPM.drom_walk[1]/SPM.camel_walk[1],dir,l))return;
  else if(sprite(load?'camel_walk':'camel_walk_empty',Math.floor(ph*1.2),x,y,ref*(load?1:SPM.camel_walk_empty[1]/SPM.camel_walk[1]),dir,l))return;
  /* старые рисованные фигуры больше не показываем: пока спрайт не загрузился, место пустое */}
 function person(x,y,s,ph,l,dir,kind){
@@ -1999,12 +2000,13 @@ function drawScene(ts){
  const camp=m.k==='camp';
  // Ночью в лагере люди спят в палатках; у костра — один караульный.
  if(!camp)person(head+dir*(sprOK()?gc*0.75:32*s),gy,s,ph,l,dir,'lead');
- for(let i=n-1;i>=0;i--){const x=head-dir*i*gc;camel(x,gy,s,ph+i*2.7,l,dir,lying?null:(i<loaded?(loads[i%loads.length]||'#ccc'):null),lying)}
+ for(let i=n-1;i>=0;i--){const x=head-dir*i*gc;camel(x,gy,s,ph+i*2.7,l,dir,lying?null:(i<loaded?(loads[i%loads.length]||'#ccc'):null),lying,i>=Math.min(S.camels,n))}
  let tail=head-dir*n*gc;
  const hc=Math.min(4,(S.cargo.horse||0)+frH()+nA('phorse'));for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
  {const ny=Math.min(3,S.yaks||0),nd=Math.min(3,S.donkeys||0);
   if(lying){/* на отдыхе яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*(camp?0.6:1.1);for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
-  else for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}}
+  else{for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}
+   for(let i=0;i<nd;i++){sprite('donkey_walk',Math.floor((ph+i*1.6)*1.2),tail,gy,bH()*SPH.camel*0.62,dir,l);tail-=dir*gc*0.72}}}
  if(camp){if(S.guards)person(head+dir*-1*Math.max(1,H/110)*172,gy,s,0,l,-dir,'guard')}
  else{
  if(S.comp){person(tail,gy,s,ph+1.7,l,dir,'comp');tail-=dir*(sprOK()?gc*0.45:20*s)}
