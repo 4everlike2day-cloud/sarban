@@ -110,6 +110,14 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .now{font-size:13px;color:var(--mut);font-style:italic}
 .opt{text-align:left;flex:1 1 200px;padding:12px 16px;line-height:1.4}.opt small{display:block;margin-top:4px;font-weight:400;font-style:italic;color:var(--mut)}.opt.on{border-color:var(--saf);background:var(--panel2)}
 .ibtn{min-height:32px;min-width:32px;padding:0 10px;font-size:13px;border-radius:999px;margin-left:8px;vertical-align:middle}
+#scroll{border:0;background:transparent;padding:0;max-width:620px;width:calc(100% - 24px);overflow:visible}#scroll::backdrop{background:rgba(5,10,25,.72)}
+.scr{position:relative;padding:22px 0;transform:scaleY(.15);opacity:0;transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s}#scroll.open .scr{transform:none;opacity:1}
+.scr:before,.scr:after{content:'';position:absolute;left:-10px;right:-10px;height:22px;border-radius:11px;background:linear-gradient(#a27a4a,#6e4a26 55%,#4a3018);box-shadow:0 3px 6px rgba(0,0,0,.45)}.scr:before{top:0}.scr:after{bottom:0}
+.scr-in{background:radial-gradient(ellipse at 30% 20%,rgba(255,250,230,.55),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(150,110,60,.25),transparent 55%),#ead8b0;color:#3a2814;padding:22px 30px 18px;max-height:72vh;overflow:auto;box-shadow:inset 0 0 40px rgba(120,80,30,.35);font-family:Georgia,'Times New Roman',serif}
+.scr-w{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a5a32;margin-bottom:4px}.scr-in h2{margin:0 0 12px;font-size:24px;color:#4a2c10}.scr-in p{font-size:17px;line-height:1.6;margin:0 0 12px}.scr-in a{color:#7a3b12}.scr-in b.c{color:#5a2e0e!important}.scr-in .pers{font-style:normal}
+.scr-f{text-align:center;margin-top:6px}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
+@media (max-width:600px){.scr-in{padding:18px 18px 14px}.scr-in p{font-size:16px}.scr-in h2{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.scr{transition:none}}
 #info{border:1px solid var(--line);border-radius:16px;background:#211e26;color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}#info::backdrop{background:rgba(5,10,25,.7)}#info .hbox{padding:22px 26px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.pgrid div{display:flex;flex-direction:column;min-width:0}.pgrid small{color:var(--mut);font-size:13px}.pgrid b{font-weight:700}
 .plq{margin:0 0 14px}.plq summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-weight:400;color:var(--ink)}.plq summary b{color:var(--saf)}.plq summary small{color:var(--mut)}
@@ -188,6 +196,7 @@ button.danger{border-color:var(--cin)}
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
+<dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div><div class="scr-f"><button id="scrX">Свернуть свиток</button></div></div></div></dialog>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
@@ -210,7 +219,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.35</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.36</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -492,6 +501,7 @@ const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch
 const CREL={};for(const c in CNAT){const set=new Set();CNAT[c].forEach(n=>Object.keys(NAT[n].rel).forEach(r=>set.add(r)));if(c==='CA'){set.add('zor');set.add('manich')}if(['SM','CH','OS'].includes(c))set.add('islam');CREL[c]=[...set]}
 const SOGISL=['SM','CH','OS'];
 const ACH=[
+ ['comp','Добрый спутник: довести попутчика до его цели'],['faiths','Пять вер: довести до цели попутчиков всех пяти вер'],
  ['path','Пройти Великий путь: от Врат Поднебесной до Константинополя'],['sm','Дойти до Самарканда'],['ca','Дойти до Чанъаня'],['poly','Знать три языка на уровне «свободно»'],['south','Пройти южным путём через Хотан'],['suyab','Перейти перевал Бедель к Суябу'],
  ['tamer','Укротитель верблюдов: собрать караван из 10 верблюдов'], ['x3','Утроить капитал'],['silk4','Продать шёлк в 4 раза дороже, чем купили'],['talas','Пережить лето Таласа'],
  ['letter','Доставить согдийское письмо'],['noguard','Дойти до Самарканда без охраны'],['freight','Выполнить три фрахта'],['debtfree','Дойти до Самарканда без долгов, взяв заём'],
@@ -677,7 +687,7 @@ function arrive(c,first){
  S.city=c;if(!S.visited.includes(c))S.visited.push(c);
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
- unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);
+ unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);if(!first)compArrive(c);
  {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=S.diff==='easy'?5:15;S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
@@ -713,6 +723,11 @@ function hurt(n){S.health=Math.max(0,S.health-n)}
 function onEdge(...ks){const t=S.trip;return t&&ks.some(k=>t.a===k||t.b===k)}
 
 /* ---------- events: [label, effect, warning hint] ---------- */
+const FACTC={buddh:'Буддийские монахи шли по Шёлковому пути в обе стороны: из Индии и Средней Азии в Китай — с сутрами, из Китая на запад — за подлинными текстами. Монастыри стояли во всех оазисах Тарима.',
+ christ:'Церковь Востока говорила и писала по-сирийски. Её общины шли от Месопотамии через Мерв и Самарканд до Чанъаня, где первую церковь построили в 638 году.',
+ manich:'Манихеи делились на «избранных», которые не работали и не готовили пищу, и «слушателей», которые их кормили. Среди согдийских купцов манихеев было много.',
+ zor:'Зороастризм был главной верой Согда и старого Ирана. Жрецы-мобеды хранили священный огонь и закрывали рот повязкой-падамом, чтобы не осквернить его дыханием.',
+ islam:'В VIII веке учёные ездили из города в город, чтобы услышать хадисы — предания о Пророке — от их хранителей. Такое путешествие за знанием называли рихлой.'};
 const EV=[
  {id:'chinacar',t:'Караван из Чанъаня',tag:'leg',ter:['any'],w:3,rep:1,cond:()=>tripIn('tarim')&&(S.flags.firecloth||S.flags.phoenix),
   txt:()=>'Навстречу идёт караван танского вельможи. Слуги замечают '+(S.flags.firecloth?'вашу огненную ткань':'ваше яйцо')+' и зовут хозяина. Тот ахает: «'+(S.flags.firecloth?'Ткань, очищаемая огнём, из страны Дацинь!':'Яйцо фэнхуана! Знак добродетельного правителя!')+'»',
@@ -758,9 +773,26 @@ const EV=[
  {id:'ford',t:'Разлив реки',tag:'typ',ter:['mountain','oasis'],w:2,cond:()=>[4,5,6].includes(mon(S.day)),
   txt:()=>'Ледники тают, горная река несёт камни.',
   ch:[['Переправляться сейчас',()=>rnd()<0.4?loseCamel():'Переправились, промокнув до нитки.','риск 40%: потеря верблюда с грузом'],['Ждать утра, когда вода спадёт',()=>{S.trip.len+=1;S.food-=1;return 'К утру вода спала, переправа спокойная.'}]]},
- {id:'monk',t:'Буддийский паломник',tag:'typ',ter:['any'],w:2,cond:()=>tripIn('east','tarim','west'),
-  txt:()=>'Монах с котомкой сутр просит взять его с караваном.',
-  ch:[['Взять с собой',()=>{S.flags.monk=1;S.food-=2;return 'Монах идёт с вами. В монастырях вас теперь принимают как своих: отдых дешевле.'},'−2 дня запасов'],['Отказать',()=>'Монах кланяется и идёт один.']]},
+ {id:'monk',t:'Буддийский паломник',tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['buddh']&&tripIn(...COMP['buddh'].rg)&&!!compGoal('buddh'),gen:()=>{S._cg=compGoal('buddh')},
+  txt:()=>COMP['buddh'].meet+' Идёт он в '+cA(S._cg)+'.',
+  fact:FACTC['buddh'],
+  ch:[['Взять с собой',()=>{const g=S._cg||compGoal('buddh');if(!g)return 'Путник передумал и остался ждать другой караван.';S.comp={rel:'buddh',goal:g,tk:-1,told:[]};return 'Попутчик идёт с вами до '+cG(g)+'. '+COMP['buddh'].help+' Ест он, как один человек. Если караван свернёт в сторону, он уйдёт своим путём. Ночью у костра его можно расспросить.'},'попутчик до '+'цели; ест каждый день'],['Отказать',()=>'Путник кланяется и остаётся ждать другой караван.']]},
+ {id:'priest',t:'Священник Церкви Востока',tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['christ']&&tripIn(...COMP['christ'].rg)&&!!compGoal('christ'),gen:()=>{S._cg=compGoal('christ')},
+  txt:()=>COMP['christ'].meet+' Идёт он в '+cA(S._cg)+'.',
+  fact:FACTC['christ'],
+  ch:[['Взять с собой',()=>{const g=S._cg||compGoal('christ');if(!g)return 'Путник передумал и остался ждать другой караван.';S.comp={rel:'christ',goal:g,tk:-1,told:[]};return 'Попутчик идёт с вами до '+cG(g)+'. '+COMP['christ'].help+' Ест он, как один человек. Если караван свернёт в сторону, он уйдёт своим путём. Ночью у костра его можно расспросить.'},'попутчик до '+'цели; ест каждый день'],['Отказать',()=>'Путник кланяется и остаётся ждать другой караван.']]},
+ {id:'elect',t:'Манихейский «избранный»',tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['manich']&&tripIn(...COMP['manich'].rg)&&!!compGoal('manich'),gen:()=>{S._cg=compGoal('manich')},
+  txt:()=>COMP['manich'].meet+' Идёт он в '+cA(S._cg)+'.',
+  fact:FACTC['manich'],
+  ch:[['Взять с собой',()=>{const g=S._cg||compGoal('manich');if(!g)return 'Путник передумал и остался ждать другой караван.';S.comp={rel:'manich',goal:g,tk:-1,told:[]};return 'Попутчик идёт с вами до '+cG(g)+'. '+COMP['manich'].help+' Ест он, как один человек. Если караван свернёт в сторону, он уйдёт своим путём. Ночью у костра его можно расспросить.'},'попутчик до '+'цели; ест каждый день'],['Отказать',()=>'Путник кланяется и остаётся ждать другой караван.']]},
+ {id:'mobed',t:'Мобед у дороги',tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['zor']&&tripIn(...COMP['zor'].rg)&&!!compGoal('zor'),gen:()=>{S._cg=compGoal('zor')},
+  txt:()=>COMP['zor'].meet+' Идёт он в '+cA(S._cg)+'.',
+  fact:FACTC['zor'],
+  ch:[['Взять с собой',()=>{const g=S._cg||compGoal('zor');if(!g)return 'Путник передумал и остался ждать другой караван.';S.comp={rel:'zor',goal:g,tk:-1,told:[]};return 'Попутчик идёт с вами до '+cG(g)+'. '+COMP['zor'].help+' Ест он, как один человек. Если караван свернёт в сторону, он уйдёт своим путём. Ночью у костра его можно расспросить.'},'попутчик до '+'цели; ест каждый день'],['Отказать',()=>'Путник кланяется и остаётся ждать другой караван.']]},
+ {id:'scholar',t:'Искатель хадисов',tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['islam']&&tripIn(...COMP['islam'].rg)&&!!compGoal('islam'),gen:()=>{S._cg=compGoal('islam')},
+  txt:()=>COMP['islam'].meet+' Идёт он в '+cA(S._cg)+'.',
+  fact:FACTC['islam'],
+  ch:[['Взять с собой',()=>{const g=S._cg||compGoal('islam');if(!g)return 'Путник передумал и остался ждать другой караван.';S.comp={rel:'islam',goal:g,tk:-1,told:[]};return 'Попутчик идёт с вами до '+cG(g)+'. '+COMP['islam'].help+' Ест он, как один человек. Если караван свернёт в сторону, он уйдёт своим путём. Ночью у костра его можно расспросить.'},'попутчик до '+'цели; ест каждый день'],['Отказать',()=>'Путник кланяется и остаётся ждать другой караван.']]},
  {id:'rescue',t:'Спасение в пустыне',tag:'typ',ter:['any'],w:0,rep:1,cond:()=>false,
   gen:()=>{S.resc=rnd()<0.65?'caravan':'bandits'},
   txt:()=>S.resc==='caravan'?'Когда надежды почти не осталось, на горизонте показываются верблюды: чужой караван идёт к воде. У них полные бурдюки.':'К вашей стоянке подъезжают всадники. Это разбойники, но у них есть вода, а у вас её нет.',
@@ -1005,6 +1037,106 @@ function cityEvent(){const L=CEV.filter(e=>e.city.includes(S.city)&&(!S.seen[e.i
 let pending=null;
 function ask(text,fn){pending={text,fn};render();window.scrollTo({top:$('roads').offsetTop-10,behavior:'smooth'})}
 
+/* ---------- попутчики разных вер и истории у костра (v0.36) ---------- */
+const COMP={
+ buddh:{n:'буддийский монах',w:'Монах',spr:'monk_walk',rg:['east','tarim','west'],eat:0.15,
+  meet:'У дороги сидит монах в выцветшей рясе, с котомкой сутр за спиной. Он кланяется и просит взять его с караваном.',
+  help:'Монах знает травы: в землях, где сильна его вера, люди в караване понемногу выздоравливают.'},
+ christ:{n:'священник Церкви Востока',w:'Священник',spr:'priest_walk',rg:['east','tarim','west','khor','jibal','iraq','syria'],eat:0.15,
+  meet:'Человек в тёмной одежде, с деревянным крестом на шее и сумкой книг на сирийском, просит разрешения идти с вами.',
+  help:'Священник грамотен и знает языки: в землях его веры вы быстрее учите местный язык.'},
+ manich:{n:'манихейский «избранный»',w:'Избранный',spr:'elect_walk',rg:['east','tarim','west'],eat:0.25,
+  meet:'Человек в белых одеждах, худой и тихий, просит взять его с караваном. Сам он не работает и не готовит еды: по его вере «избранного» кормят миряне.',
+  help:'«Избранный» поёт гимны света: в землях его веры дух каравана крепнет. Ест он больше обычного спутника.'},
+ zor:{n:'мобед, зороастрийский жрец',w:'Мобед',spr:'mobed_walk',rg:['west','khor','jibal'],eat:0.15,
+  meet:'Жрец в белом, с повязкой-падамом у пояса, идёт к храму огня и просит взять его с караваном.',
+  help:'Мобед знает колодцы и дома огня, где принимают путников: в землях его веры караван меньше устаёт.'},
+ islam:{n:'учёный, собирающий хадисы',w:'Учёный',spr:'scholar_walk',rg:['khor','jibal','iraq','syria'],eat:0.15,
+  meet:'Молодой учёный с чернильницей у пояса и связкой записей идёт от учителя к учителю, собирая предания о Пророке. Он просит взять его с караваном.',
+  help:'Учёный знает арабский и обычаи халифата: в землях его веры вы быстрее учите арабский.'}};
+/* p — абзацы; ссылки в двойных круглых скобках — как везде в игре. Источники — docs/fact-registry.md, раздел «Истории у костра». */
+const STORY={
+ buddh:[
+  {id:'b_kuma',t:'Пленник Ляньчжоу',p:['«Слышал ли ты о ((Кумарадживе|Кумараджива))? Он родился в Куче, сын кучанской царевны, и ещё юношей прославился учёностью.',
+   'Правитель Чанъаня послал за ним войско. Полководец ((Люй Гуан)) взял Кучу, но государь его к тому времени погиб, и Люй Гуан объявил себя владыкой в Ляньчжоу. Учёного монаха он держал при себе как добычу — больше пятнадцати лет.',
+   'Только в 401 году Кумараджива попал в Чанъань. Там он с учениками перевёл на китайский множество сутр, и по его переводам читают до сих пор. Видишь: даже плен может стать временем учения — за эти годы он выучил китайский.»']},
+  {id:'b_xz',t:'Монах, ушедший на Запад',p:['«Сто двадцать лет назад монах ((Сюаньцзан)) тайком ушёл из Чанъаня: границу тогда закрыли, а он хотел прочесть сутры в подлинниках.',
+   'Царь Гаочана, что у Турфана, так полюбил его, что не хотел отпускать. Сюаньцзан отказался от еды, и царь сдался — дал ему письма, коней и людей до самой Индии.',
+   'Шестнадцать лет спустя он вернулся с сотнями книг. Император встретил его с почётом, а для книг потом поставили ((Большую пагоду диких гусей|Большая пагода диких гусей)). Его записки о западных странах читают и купцы: там сказано, где какие города и дороги.»']},
+  {id:'b_shibi',t:'Царь Шиби и голубь',p:['«Это ((джатака|Джатаки)) — рассказ о прошлой жизни Будды. Он был тогда царём Шиби.',
+   'Однажды к нему на колени упал голубь, спасаясь от ястреба. Ястреб сказал: «Голубь — моя пища. Отдашь его — я умру с голоду». Царь велел принести весы и стал отрезать мясо от своего тела, чтобы отдать ястребу столько же, сколько весит голубь.',
+   'Но голубь всё перевешивал, пока царь сам не встал на чашу весов. Тогда ястреб и голубь приняли свой настоящий облик — это были боги, испытывавшие его. Эту историю рисуют на стенах пещерных храмов Дуньхуана.»']}],
+ christ:[
+  {id:'c_alopen',t:'Алобэнь в Чанъане',p:['«В девятый год Тайцзуна, в 635 году, в Чанъань пришёл наш монах ((Алобэнь|Несторианская стела)) со священными книгами и образами.',
+   'Император принял его, велел перевести книги в своей библиотеке, а через три года, в 638-м, издал указ: учение светлое и полезное, пусть живёт. На казённые деньги в столице построили монастырь для двадцати одного монаха.',
+   'С тех пор наши общины есть во многих городах Тан. Китайцы называют нашу веру «светлым учением».»']},
+  {id:'c_peroz',t:'Персидский храм',p:['«Когда арабы взяли Персию, царевич ((Пероз|Пероз III)), сын последнего шаханшаха, бежал на восток и дошёл до танского двора.',
+   'Император дал ему титулы, а в 677 году Пероз попросил разрешения построить в Чанъане «персидский храм». Наши говорят, что это и была церковь: при персидских царях наша Церковь была большой и сильной.',
+   'Пероз так и не вернул себе трон и умер на чужбине. А храм остался — как и многие персы, что живут теперь в Чанъане.»']},
+  {id:'c_abgar',t:'Письмо царя Авгаря',p:['«Есть у нас древнее предание. ((Авгарь|Авгарь V)), царь Эдессы, тяжело болел и услышал о Христе, который исцеляет. Он написал Ему письмо и просил прийти.',
+   'По преданию, Христос ответил, что придёт не Сам, а пошлёт ученика. После Вознесения в Эдессу пришёл Аддай, исцелил царя, и город принял веру.',
+   'Это легенда, но Эдесса и вправду рано стала христианской, а от неё наш сирийский язык и наши книги пошли на восток — до Мерва, Самарканда и Чанъаня.»']}],
+ manich:[
+  {id:'m_mani',t:'Мани, посланник Света',p:['«((Мани)) родился в Месопотамии, недалеко от Ктесифона, пятьсот с лишним лет назад. Он говорил, что приходили и Будда, и Заратустра, и Иисус, а он — последний посланник, «печать».',
+   'Мани сам записывал своё учение, чтобы его не исказили, и украшал книги рисунками. Он путешествовал до Индии, а его ученики пошли и на запад, и на восток.',
+   'При персидском царе ((Бахраме|Бахрам I)) его бросили в темницу, где он и умер. Но его общины живут — от Египта до Согда и Чанъаня.»']},
+  {id:'m_light',t:'Две природы и частицы света',p:['«Мы учим, что есть два начала — Свет и Тьма. В начале они были разделены, потом Тьма напала на Свет и поглотила его частицы. Теперь они рассеяны в мире — в людях, растениях, плодах.',
+   'Поэтому мы, «избранные», не рубим деревьев, не жнём хлеб и не готовим пищи: это ранит свет. Миряне-«слушатели» приносят нам еду, а мы, вкушая дыни и огурцы, в которых много света, освобождаем его молитвой.',
+   'Когда весь свет вернётся к своему источнику, мир закончится. Вот почему я ем то, что ты даёшь, и пою за тебя гимны.»']},
+  {id:'m_edict',t:'Указ сына Неба',p:['«В 731 году наш епископ по велению танского двора написал краткое изложение веры Мани. Учёные мужи читали его и решили, что это ложное учение, похожее на буддийское.',
+   'На следующий год вышел указ: ханьцам запрещено принимать нашу веру, но иноземцам — согдийцам и другим западным людям — можно молиться по-своему.',
+   'Так мы и живём в Тан: в согдийских кварталах, среди своих. Но слушай: на севере растёт держава уйгуров. Кто знает, чью сторону примут их ханы.»']}],
+ zor:[
+  {id:'z_chinvat',t:'Мост Чинвад',p:['«Когда человек умирает, на рассвете четвёртого дня его душа приходит к ((мосту Чинвад|Мост Чинват)). Там взвешивают её добрые и злые дела.',
+   'Для праведника мост широк, как дорога, и навстречу ему выходит прекрасная дева — его собственная совесть. Для злодея мост становится узким, как лезвие, и он падает во тьму.',
+   'Поэтому мы говорим: добрые мысли, добрые слова, добрые дела. Это три шага, которыми проходят мост.»']},
+  {id:'z_ossuary',t:'Кости в глиняном ларце',p:['«Ты видел в Согде глиняные ящики с росписью? Это ((оссуарии|Оссуарий)).',
+   'Огонь, земля и вода священны, их нельзя осквернять мёртвым телом. Поэтому тело оставляют на открытом месте, а когда птицы и солнце очистят кости, их собирают в такой ларец.',
+   'На ларцах рисуют жрецов у огня в повязках на лице — чтобы дыхание не коснулось пламени. Как моя повязка-падам.»']},
+  {id:'z_yima',t:'Йима и великая зима',p:['«В древних книгах рассказывают о царе ((Йиме|Йима)). При нём не было ни голода, ни болезней, ни старости.',
+   'Но бог мудрости предупредил его: придёт великая зима, снег покроет даже вершины гор. Йима построил огороженный сад-убежище — вар — и собрал туда лучших людей, животных и семена растений.',
+   'Когда льды сошли, жизнь вышла из вара и снова заселила землю. Помни об этом на зимнем перевале: кто запасся заранее, тот переживёт любую зиму.»']}],
+ islam:[
+  {id:'i_hijra',t:'Хиджра и счёт лет',p:['«Ты считаешь годы от своего начала, а мы — от ((хиджры|Хиджра)), переселения Пророка из Мекки в Медину. По вашему счёту это был 622 год.',
+   'Халиф Умар велел считать годы от этого события, потому что с него началась община верующих. Наш год лунный — на одиннадцать дней короче вашего, поэтому месяцы гуляют по временам года.',
+   'Ваш 750 год — это сто тридцать второй и сто тридцать третий годы хиджры. Запомни: если будешь писать договор с купцом в Куфе, ставь дату по-нашему.»']},
+  {id:'i_isnad',t:'Цепь передатчиков',p:['«Знаешь, почему я хожу из города в город? Я собираю ((хадисы|Хадис)) — рассказы о словах и делах Пророка.',
+   'Но рассказ без опоры ничего не стоит. Каждый хадис мы записываем с ((иснадом|Иснад)) — цепью: «мне рассказал такой-то, ему — такой-то...» до самого сподвижника. Если в цепи есть лжец или разрыв, хадис слаб.',
+   'Поэтому учёные едут за тысячу фарсахов, чтобы услышать предание прямо от того, кто его хранит. Это называют ((рихлой|Рихла)) — путешествием за знанием.»']},
+  {id:'i_abbasid',t:'Чёрные знамёна',p:['«Ты живёшь во время великих перемен. В 747 году в Мерве ((Абу Муслим)) поднял чёрные знамёна против халифов из рода Омейя.',
+   'Войска Хорасана прошли на запад. В Куфе присягнули ((Абу-ль-Аббасу|Абу-ль-Аббас ас-Саффах)) из рода Аббаса, дяди Пророка, а в начале 750 года на реке ((Заб|Битва при Забе)) войско последнего Омейяда было разбито.',
+   'Теперь власть у Аббасидов. Купцам это важно: новые наместники, новые пошлины, и, говорят, новые халифы смотрят на восток — на Хорасан и Ирак, а не на Сирию.»']}]};
+const STN=Object.values(STORY).reduce((a,v)=>a+v.length,0);
+function gdist(src){const d={[src]:0},q=[src];while(q.length){const c=q.shift();for(const [a,b] of E){const n=a===c?b:b===c?a:null;if(n&&d[n]==null){d[n]=d[c]+1;q.push(n)}}}return d}
+function compGoal(rel){const t=S.trip;if(!t)return null;const dA=gdist(t.a),dB=gdist(t.b),cm=COMP[rel];
+ const cand=CK.filter(c=>dB[c]>=1&&dB[c]<=2&&dA[c]===dB[c]+1&&regOf(c)!=='rum');
+ const good=cand.filter(c=>CREL[c].includes(rel)&&cm.rg.includes(regOf(c)));
+ return good.length?pick(good):cand.length?pick(cand):null}
+function compStrong(){const c=S.comp,t=S.trip;if(!c||!t)return false;const r=COMP[c.rel].rg;return [t.a,t.b].some(k=>CREL[k].includes(c.rel)&&r.includes(regOf(k)))}
+function compTick(){const c=S.comp;if(!c)return;const cm=COMP[c.rel];S.food-=cm.eat;if(!compStrong())return;
+ if(c.rel==='buddh'&&S.health<100)S.health=Math.min(100,S.health+0.4);
+ if(c.rel==='christ'){const l=CLANG[S.trip.b][0];S.lx[l]=(S.lx[l]||0)+0.4}
+ if(c.rel==='islam')S.lx.ar=(S.lx.ar||0)+0.4;
+ if(c.rel==='manich')spirit(0,1);
+ if(c.rel==='zor')spirit(-0.6,0)}
+function compLeave(why){const c=S.comp;if(!c)return;const cm=COMP[c.rel];S.comp=null;const tx=up(cm.n)+' '+why+' Он благодарит за дорогу и уходит своим путём в '+cA(c.goal)+'.';S.log.push(tx);note('Попутчик ушёл',tx)}
+function compCheckRoute(to){const c=S.comp;if(!c)return;const d=gdist(c.goal);if(d[to]>=d[S.city])compLeave('видит, что караван сворачивает в сторону от '+cG(c.goal)+'.')}
+function compArrive(c){const p=S.comp;if(!p||p.goal!==c)return;const cm=COMP[p.rel];S.comp=null;
+ const opts=CK.filter(k=>CREL[k].includes(p.rel)&&k!==c&&regOf(k)!=='rum'&&!(S.letters||{})[k]);const lc=opts.length?pick(opts):c;
+ S.letters=S.letters||{};S.letters[lc]=p.rel;S.compDone=S.compDone||{};S.compDone[p.rel]=1;
+ ach('comp');if(Object.keys(COMP).every(r=>S.compDone[r]))ach('faiths');unlock('p_'+p.rel,'попутчик: '+cm.n);
+ S.log.push(up(cm.n)+' дошёл с вами до '+cG(c)+' и дал письмо к единоверцам в '+cP(lc)+': ночлег там будет дешевле.');
+ showScroll('Письмо к общине',[cm.w+' прощается у ворот '+cG(c)+'. «Ты довёл меня, куда я шёл. Возьми это письмо: в '+cP(lc)+' наши люди примут тебя как своего».','Ночлег в '+cP(lc)+' теперь стоит вдвое дешевле — до конца этого путешествия.'],cm.w+' — '+C[c].n)}
+function compTalkOK(){return !!(S.comp&&S.trip&&S.comp.tk!==S.path.length)}
+function compTalk(){if(!compTalkOK())return;const c=S.comp,arr=STORY[c.rel];c.tk=S.path.length;
+ let st=arr.find(s=>!cx['s_'+s.id]&&!(c.told||[]).includes(s.id))||arr.find(s=>!(c.told||[]).includes(s.id));
+ spirit(-2,5);if(!st){S.log.push('Ночью у костра '+COMP[c.rel].n+' молча смотрит на огонь: все свои истории он уже рассказал.');toast('Истории закончились');renderTravel();return}
+ c.told=(c.told||[]).concat(st.id);unlock('s_'+st.id,'история «'+st.t+'»');S.log.push('Ночью у костра '+COMP[c.rel].n+' рассказал историю «'+st.t+'».');
+ showScroll(st.t,st.p,'Рассказывает '+COMP[c.rel].n);renderTravel();renderStats()}
+function storyById(id){for(const r in STORY){const s=STORY[r].find(x=>x.id===id);if(s)return [s,r]}return [null]}
+/* свиток для больших текстов: легенды, истории, путевые записки */
+function showScroll(t,paras,who){$('scrW').textContent=who||'';$('scrT').textContent=t;$('scrB').innerHTML=(Array.isArray(paras)?paras:[paras]).map(x=>'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.remove('open');d.showModal();requestAnimationFrame(()=>d.classList.add('open'));$('scrB').scrollTop=0}
+
 /* ---------- travel ---------- */
 let timer=null,speed=1;
 function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
@@ -1018,6 +1150,7 @@ function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(regOf(to)==='rum'&&re
 }
 function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
+ compCheckRoute(to);
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
  S.trip={a:from,b:to,len:days,i:0,ter};if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
@@ -1047,6 +1180,7 @@ function tick(){
  if(nA('yak')&&(t.ter==='desert'||t.ter==='oasis')&&summer(S.day)&&rnd()<0.03){setA('yak',nA('yak')-1);S.food=Math.min(S.food,maxFood());S.log.push('Як не вынес жары и пал.'+fitCargo())}
  if(t.ter==='desert'&&S.nat!=='saka'&&summer(S.day))hurt(0.3);
  if(S.cargo.horse||frH())S.food-=0.1*((S.cargo.horse||0)+frH());
+ compTick();
  {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
   if(S.fat>=70)hurt(0.3);
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
@@ -1105,7 +1239,7 @@ function svc(k){
  S.silver=+S.silver.toFixed(2);
  render();
 }
-function restCost(){return (S.rel==='buddh'&&CREL[S.city].includes('buddh'))||S.flags.monk?1.5:3}
+function restCost(){let c=(S.rel==='buddh'&&CREL[S.city].includes('buddh'))?1.5:3;if((S.letters||{})[S.city])c/=2;return c}
 function xp(l,n){if(!l)return;S.lx[l]=(S.lx[l]||0)+n*DF().lx;checkPoly()}
 function cityXP(n){CLANG[S.city].forEach(l=>xp(l,n))}
 // Торговый опыт: не больше 10 «дней практики» за один день на рынке — болтовнёй с одним продавцом язык не выучить.
@@ -1331,7 +1465,8 @@ function tabsFix(tx){const tb=document.querySelector('#main>.tabwrap>.tabs');if(
  w.querySelector('.l').onclick=()=>tb.scrollBy({left:-160,behavior:'smooth'});w.querySelector('.r').onclick=()=>tb.scrollBy({left:160,behavior:'smooth'})}
 function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log" style="max-height:340px;overflow:auto">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
 function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'высокие':p>=0.45?'средние':'низкие';
- return '<div class="acts2"><button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Искать воду</b><br><small>+1 день пути</small></button><button id="tb"><b>Повернуть назад</b><br><small>в '+C[t.a].n+'</small></button></div><p class="now" style="margin:6px 0 0">Шансы найти воду здесь: '+lbl+'. Зависят от местности, времени года, подсказок и того, знаете ли вы эти края.</p>'}
+ const tk=S.comp?'<button id="talk" '+(compTalkOK()?'':'disabled')+'><b>Беседа у костра</b><br><small>'+(compTalkOK()?COMP[S.comp.rel].w.toLowerCase()+' расскажет историю':'уже говорили на этом переходе')+'</small></button>':'';
+ return '<div class="acts2">'+tk+'<button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Искать воду</b><br><small>+1 день пути</small></button><button id="tb"><b>Повернуть назад</b><br><small>в '+C[t.a].n+'</small></button></div><p class="now" style="margin:6px 0 0">Шансы найти воду здесь: '+lbl+'. Зависят от местности, времени года, подсказок и того, знаете ли вы эти края.</p>'}
 function waterChance(){const t=S.trip;let p={oasis:.85,corridor:.55,steppe:.6,mountain:.7,desert:.25}[t.ter]||.5;
  if(summer(S.day))p*=t.ter==='mountain'?1.1:0.6;if(winter(S.day)&&t.ter==='mountain')p=Math.max(p,0.9);if([2,3,4].includes(mon(S.day)))p*=1.15;
  if(S.flags.wellHint)p+=0.25;if(natHere(t.a)||natHere(t.b))p+=0.1;return Math.min(0.95,p)}
@@ -1340,14 +1475,15 @@ function searchWater(){const t=S.trip;if(!t||S.flags.sw===S.day)return;S.flags.s
  else{spirit(4,-5);S.log.push('<b>'+dstr(S.day)+'</b> Искали воду целый день, но не нашли.');toast('Воды не нашли')}
  renderTravel();renderStats()}
 function turnBack(){const t=S.trip;if(!t)return;stop();renderTravel();ask('Повернуть назад в '+cA(t.a)+'? Обратный путь займёт около '+pl(Math.max(1,t.i),'дня','дней','дней')+'.',()=>{
+ compLeave('видит, что караван повернул назад.');
  S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1};acc=0;S.log.push('<b>'+dstr(S.day)+'</b> Повернули назад в '+cA(t.a)+'.');
  if(S.trip.i>=S.trip.len){S.trip.i=S.trip.len-1}S.screen='travel';render();run()})}
 function renderTravel(){
  const t=S.trip;if(!t)return;
  const pct=Math.min(100,t.i/t.len*100);
- $('main').innerHTML=tourTip()+'<div class="grid"><div class="panel"><h2>'+cN(t.a)+' → '+cN(t.b)+'</h2><p class="now">'+TER[t.ter]+'; день '+t.i+' из '+t.len+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>'+(timer?'':'<p class="now" style="margin:8px 0 0">Пауза. Нажмите ▶ вверху, чтобы идти дальше.</p>')+travelActs()+'<p style="margin-top:12px">'+cargoList()+'</p></div>'+
+ $('main').innerHTML=tourTip()+'<div class="grid"><div class="panel"><h2>'+cN(t.a)+' → '+cN(t.b)+'</h2><p class="now">'+TER[t.ter]+'; день '+t.i+' из '+t.len+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>'+(timer?'':'<p class="now" style="margin:8px 0 0">Пауза. Нажмите ▶ вверху, чтобы идти дальше.</p>')+travelActs()+(S.comp?'<p class="now" style="margin:8px 0 0">С вами '+COMP[S.comp.rel].n+', идёт до '+cG(S.comp.goal)+'. '+(compStrong()?COMP[S.comp.rel].help:'Здесь его вера не сильна: помощи от него мало, а ест он как обычно.')+'</p>':'')+'<p style="margin-top:12px">'+cargoList()+'</p></div>'+
  '<div class="panel"><h3>Журнал</h3>'+logHTML()+'</div></div>';
- $('sw').onclick=searchWater;$('tb').onclick=turnBack;
+ $('sw').onclick=searchWater;$('tb').onclick=turnBack;if($('talk'))$('talk').onclick=compTalk;
 }
 function tagHTML(t){return '<span class="tag '+t+'">'+({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[t]+'</span>'}
 function renderEvent(){
@@ -1404,7 +1540,8 @@ function renderEnd(){
 }
 let cxTab='all',cxHid=false;
 function renderCodex(){
- const n=Object.keys(cx).length;const tot=CK.length+EV.length+CEV.length+ACH.length;
+ const n=Object.keys(cx).length;const tot=CK.length+EV.length+CEV.length+ACH.length+STN+Object.keys(COMP).length;
+ const sN=Object.values(STORY).flat().filter(x=>cx['s_'+x.id]).length;
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
  const CART=['CA','LZ','DH','TF','SM'];
  const evRow=e=>cx['e_'+e.id]?'<div class="cxr"><div class="cxh"><b>'+e.t+'</b>'+tagHTML(e.tag)+'</div>'+(e.fact?'<p>'+rt(e.fact)+'</p>':'')+'</div>':'<div class="cxr off">Событие ещё не встречено</div>';
@@ -1422,18 +1559,19 @@ function renderCodex(){
    if(cs.length)body+='<h3 class="cxsub">Города · '+cN2+' из '+CK.length+'</h3><div class="cx cities">'+cs.map(cityCard).join('')+'</div>';
    if(as.length)body+='<h3 class="cxsub">Достижения · '+aN+' из '+ACH.length+'</h3><div class="cxl">'+as.map(achRow).join('')+'</div>';}}
  if(cxTab==='city'){const cs=pick(CK,k=>cx['c_'+k]);shown=cN2;of=CK.length;body='<div class="cx cities">'+cs.map(cityCard).join('')+'</div>'}
+ if(cxTab==='story'){shown=sN;of=STN;body='<div class="cxl">'+Object.keys(STORY).map(r=>{const a=pick(STORY[r],x=>cx['s_'+x.id]);return a.length?'<h3 class="cxsub">'+up(COMP[r].n)+(cx['p_'+r]?' <span class="tag ok">доведён до цели</span>':'')+'</h3>'+a.map(x=>cx['s_'+x.id]?'<div class="cxr"><div class="cxh"><b>'+x.t+'</b><button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>':'<div class="cxr off">История ещё не рассказана</div>').join(''):''}).join('')+'</div>';if(!sN&&!cxHid)body='<p class="now">Историй пока нет. Возьмите в караван попутчика — паломника или учёного — и расспросите его ночью у костра.</p>'}
  if(cxTab==='ach'){const as=pick(ACH,a=>cx['a_'+a[0]]);shown=aN;of=ACH.length;body='<div class="cxl">'+(as.map(achRow).join('')||'<p class="now">Достижений пока нет.</p>')+'</div>'}
  const st=(v,t,cl)=>'<div class="cxs"><b class="'+cl+'">'+v+'</b><small>'+t+'</small></div>';
- const F=[['all','Все открытые'],['doc','Задокументировано'],['typ','Типично для эпохи'],['leg','Легенды'],['city','Города'],['ach','Достижения']];
+ const F=[['all','Все открытые'],['doc','Задокументировано'],['typ','Типично для эпохи'],['leg','Легенды'],['city','Города'],['story','Истории'],['ach','Достижения']];
  $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Коллекция открытий вашего путешествия. Сохраняется между партиями в этом браузере.</p>'+
- '<div class="cxstat">'+st(evN,'событий из '+all.length,'g1')+st(cN2,'городов из '+CK.length,'g2')+st(aN,'достижений из '+ACH.length,'g3')+'</div>'+
+ '<div class="cxstat">'+st(evN,'событий из '+all.length,'g1')+st(cN2,'городов из '+CK.length,'g2')+st(aN,'достижений из '+ACH.length,'g3')+st(sN,'историй из '+STN,'g1')+'</div>'+
  '<div class="cxprog"><span>Общий прогресс</span><small>'+n+' из '+tot+'</small></div><div class="hb cxbar"><i style="width:'+Math.round(100*n/tot)+'%"></i></div>'+
  '<div class="cxf" role="group" aria-label="Фильтр">'+F.map(([id,l])=>'<button class="chip'+(cxTab===id?' on':'')+'" aria-pressed="'+(cxTab===id)+'" data-cx="'+id+'">'+l+'</button>').join('')+
  '<label class="cxhid"><input type="checkbox" id="cxHid"'+(cxHid?' checked':'')+'> Показать неоткрытые</label></div>'+
  body+'<p class="now cxfoot">Открыто '+shown+' из '+of+'.</p>';
  $('cxHid').onchange=e=>{cxHid=e.target.checked;renderCodex()};
 }
-$('codex').addEventListener('click',e=>{const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
+$('codex').addEventListener('click',e=>{const sb=e.target.closest('button[data-story]');if(sb){const [st,r]=storyById(sb.dataset.story);if(st)showScroll(st.t,st.p,'Рассказывал '+COMP[r].n);return}const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
 
 
 /* ---------- encyclopedia ---------- */
@@ -1552,6 +1690,7 @@ $('newBtn').onclick=()=>ask('Начать новую партию? Текуще�
 // Контакты и соцсети в подвале. Пустые ссылки не показываются — впишите адреса, когда они будут.
 const SOCIAL=[['Telegram',''],['Instagram',''],['YouTube',''],['Почта','']];
 SOCIAL.filter(x=>x[1]).forEach(([n,u])=>{const li=document.createElement('li');const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent=n;li.appendChild(a);$('flinks').appendChild(li)});
+$('scrX').onclick=()=>$('scroll').close();$('scroll').addEventListener('click',e=>{if(e.target.id==='scroll')$('scroll').close()});
 $('infoX').onclick=()=>$('info').close();$('info').addEventListener('click',e=>{if(e.target.id==='info')$('info').close()});
 function showInfo(t,h){$('infoT').textContent=t;$('infoB').innerHTML=h;$('info').showModal()}
 const INFO={
@@ -1715,7 +1854,7 @@ function camel(x,y,s,ph,l,dir,load,lying){
  else if(sprite(load?'camel_walk':'camel_walk_empty',Math.floor(ph*1.2),x,y,ref*(load?1:SPM.camel_walk_empty[1]/SPM.camel_walk[1]),dir,l))return;
  /* старые рисованные фигуры больше не показываем: пока спрайт не загрузился, место пустое */}
 function person(x,y,s,ph,l,dir,kind){
- const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];const n=kind==='guard'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';
+ const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='guard'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}
  sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l)}
 function horse(x,y,s,ph,l,dir,rider){
  sprite('horse_walk',Math.floor(ph*(rider?2.4:1.2)),x,y,bH()*SPH.horse,dir,l) /* всадники — пока конь без седока, до спрайтов bandit_ride и др. */}
@@ -1780,7 +1919,7 @@ function drawScene(ts){
   else for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}}
  if(camp){if(S.guards)person(head+dir*-1*Math.max(1,H/110)*172,gy,s,0,l,-dir,'guard')}
  else{
- if(S.flags.monk){person(tail,gy,s,ph+1.7,l,dir,'monk');tail-=dir*(sprOK()?gc*0.45:20*s)}
+ if(S.comp){person(tail,gy,s,ph+1.7,l,dir,'comp');tail-=dir*(sprOK()?gc*0.45:20*s)}
  for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*(sprOK()?gc*0.45:20*s),gy,s,ph+i*1.3,l,dir,'guard')}}
  /* events */
  if(m.k==='event'){const e=m.ev;
@@ -1823,7 +1962,7 @@ document.addEventListener('click',e=>{
  if(d.help){$('help').showModal();return}
  if(d.info&&INFO[d.info]){const [t,h]=INFO[d.info]();showInfo(t,h);return}
  // Путевая записка земли — по нажатию на её название над картой
- if(d.note){const r=REG[d.note];showInfo(r.r+' · '+r.t,'<p>'+r.d+'</p><p class="now">'+r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.</p>');return}
+ if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r);return}
  if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
