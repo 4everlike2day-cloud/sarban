@@ -219,7 +219,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.37</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.38</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -246,14 +246,14 @@ const FEAT={interp:false,seed:false}; // seed: код судьбы — вклю�
 // Все различия уровней — только здесь; в коде читаем через DF().
 const DIFF={
  easy:{n:'Лёгкий',t:'Путешествие',s:'История и спокойное исследование. Погибнуть нельзя.',w:'Для тех, кто хочет больше узнать об истории Шёлкового пути и спокойно исследовать его земли.',
-  d:'Запасы и здоровье каравана всегда на виду. Усталость и дух каравана не влияют на путешествие. Если караван погибнет, встречные путники придут на помощь, но весь груз будет потерян. Языки изучаются вдвое быстрее, а слухи почти всегда оказываются правдивыми.',
-  fat:false,mood:false,soft:true,rumor:0.9,sell:0.81,lx:2,mapP:[6,9],study:2},
+  d:'Запасы и здоровье каравана всегда на виду. Усталость и дух каравана не влияют на путешествие. Если караван погибнет, встречные путники придут на помощь, но весь груз будет потерян. Языки изучаются вдвое быстрее, а слухи почти всегда оказываются правдивыми. Вьючные животные — только верблюды-бактрианы.',
+  fat:false,mood:false,soft:true,rumor:0.9,sell:0.81,lx:2,mapP:[6,9],study:2,an:['camel']},
  normal:{n:'Средний',t:'Испытание',s:'Равновесие истории, исследования и испытаний.',w:'Для тех, кто ищет равновесие между историей, исследованием и игровыми испытаниями.',
-  d:'Помимо запасов и здоровья, учитывается усталость каравана. Она замедляет движение и постепенно ухудшает здоровье спутников. Ошибки в пути могут привести к гибели каравана и потере груза.',
-  fat:true,mood:false,soft:false,rumor:0.75,sell:0.78,lx:1,mapP:[8,12],study:4},
+  d:'Помимо запасов и здоровья, учитывается усталость каравана. Она замедляет движение и постепенно ухудшает здоровье спутников. Ошибки в пути могут привести к гибели каравана и потере груза. Вьючные животные — бактрианы, дромадеры и ослы; в непривычной местности они замедляют караван.',
+  fat:true,mood:false,soft:false,rumor:0.75,sell:0.78,lx:1,mapP:[8,12],study:4,an:['camel','drom','donkey']},
  hard:{n:'Тяжёлый',t:'Выживание',s:'Продумывать каждый шаг. Любая ошибка может стать роковой.',w:'Для тех, кто предпочитает продумывать каждый шаг и готов к серьёзным испытаниям.',
-  d:'Учитываются усталость и дух каравана: уныние, обиды, страх. Недовольные спутники могут покинуть отряд, а усталость осложняет путешествие. Слухи не всегда достоверны, поэтому решения придётся принимать с осторожностью. Любая ошибка может стать роковой.',
-  fat:true,mood:true,soft:false,rumor:0.6,sell:0.78,lx:1,mapP:[10,15],study:4}};
+  d:'Учитываются усталость и дух каравана: уныние, обиды, страх. Недовольные спутники могут покинуть отряд, а усталость осложняет путешествие. Слухи не всегда достоверны, поэтому решения придётся принимать с осторожностью. Любая ошибка может стать роковой. Пять видов вьючных животных — бактрианы, дромадеры, ослы, кони и яки; в непривычной местности животные могут пасть.',
+  fat:true,mood:true,soft:false,rumor:0.6,sell:0.78,lx:1,mapP:[10,15],study:4,an:['camel','drom','donkey','phorse','yak']}};
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
 const SELLF=0.85;
 // Спред рынка: лучший продавец (свой язык, свой народ, единоверцы) продаёт по 0,92 от «ядра», а покупает не дешевле 0,98.
@@ -538,17 +538,27 @@ function addQ(g,a){S.cargo[g]=(S.cargo[g]||0)+a}
 function addBuy(g,a,unitP){const h=S.cargo[g]||0;addQ(g,a);S.basis[g]=((S.basis[g]||0)*h+unitP*a)/(h+a)}
 // Вьючные животные. cap — вьюков (80 кг), wat — дней воды и корма, eat — доля в расходе провианта.
 // Ослы и яки: грузоподъёмность и жара — по источникам в docs/fact-registry.md; цены и доли расхода — игровые.
-const AN={camel:{n:'верблюд',f:['верблюд','верблюда','верблюдов'],cap:2,wat:6,eat:0.04,note:'Везёт 2 вьюка и 6 дней воды. Терпит пустыню.'},
+const AN={camel:{n:'бактриан',f:['бактриан','бактриана','бактрианов'],cap:2,wat:6,eat:0.04,note:'Двугорбый верблюд. Везёт 2 вьюка и 6 дней воды. Терпит пустыню, холод и горы; в летнем зное Ирака и Сирии страдает.'},
+ drom:{n:'дромадер',f:['дромадер','дромадера','дромадеров'],cap:2,wat:7,eat:0.04,note:'Одногорбый верблюд. Везёт 2 вьюка и 7 дней воды, зной переносит лучше всех. Мёрзнет зимой и в горах.'},
  donkey:{n:'осёл',f:['осёл','осла','ослов'],cap:0.75,wat:1,eat:0.02,note:'Дёшев, везёт около 60 кг. Неприхотлив, но в жару пьёт много: в летней пустыне тратит лишнюю воду.'},
+ phorse:{n:'вьючный конь',f:['вьючный конь','вьючных коня','вьючных коней'],cap:1,wat:1,eat:0.08,note:'Везёт один вьюк. Самый быстрый: караван из одних коней идёт на 15% быстрее. Ест зерно, в пустыне страдает.'},
  yak:{n:'як',f:['як','яка','яков'],cap:1,wat:2,eat:0.03,note:'Везёт около 80 кг. На горных перевалах бережёт людей; жару пустыни не выносит.'}};
 const ANK=Object.keys(AN);
 const nA=k=>k==='camel'?S.camels:(S[k+'s']||0);
 const setA=(k,v)=>{if(k==='camel')S.camels=v;else S[k+'s']=v};
 const herd=()=>ANK.reduce((a,k)=>a+nA(k),0);
+const camN=()=>S.camels+nA('drom'); // верблюды обоих видов — для гуосо и сцены
+const anOK=k=>DF().an.includes(k);
 // Цены по краям: ослы везде; яков продают у гор (Ганьсу, Хотан, Кашгар, Фергана, Семиречье).
 const YAKC=['LZ','HT','KS','OS','SY'];
-function anPrice(k,c){c=c||S.city;const cm=C[c].camel;if(k==='camel')return cm;if(k==='donkey')return Math.max(3,Math.round(cm*0.35));return YAKC.includes(c)?Math.round(cm*0.6):null}
-const anSell=(k,c)=>Math.round((anPrice(k,c)||Math.round(C[c||S.city].camel*0.9))*0.6);
+const DROMR=['khor','jibal','iraq','syria','rum'],HORSEC=['OS','SY','CH','KS'];
+function anPrice(k,c){c=c||S.city;if(!anOK(k))return null;const cm=C[c].camel,r=regOf(c),west=['iraq','syria','rum'].includes(r);
+ if(k==='camel')return west?Math.round(cm*1.4):cm;
+ if(k==='drom')return DROMR.includes(r)?Math.round(cm*(west?0.85:1.15)):null;
+ if(k==='donkey')return Math.max(3,Math.round(cm*0.35));
+ if(k==='phorse')return Math.max(4,Math.round(cm*(HORSEC.includes(c)?0.4:0.5)));
+ return YAKC.includes(c)?Math.round(cm*0.6):null}
+const anSell=(k,c)=>{const p=anPrice(k,c);if(p)return Math.round(p*0.6);const cm=C[c||S.city].camel;return Math.round(cm*({camel:1,drom:1,donkey:0.35,phorse:0.5,yak:0.6}[k])*0.5)};
 const cap=()=>ANK.reduce((a,k)=>a+nA(k)*AN[k].cap,0);
 const maxFood=()=>12+ANK.reduce((a,k)=>a+nA(k)*AN[k].wat,0);
 const foodPrice=()=>+(0.15+0.04*S.guards+ANK.reduce((a,k)=>a+nA(k)*AN[k].eat,0)).toFixed(2);
@@ -597,7 +607,7 @@ function oMod(city){return (DF().sell+0.03*cityLvl(city)+(natHere(city)?0.03:0)+
 function bMod(city){return 1+0.02*(3-cityLvl(city))-(natHere(city)?0.02:0)}
 function buyP(g){const c=S.city;let p=core(c,g)*(S.noise[g]||1)*(S.adj[g]||1)*bMod(c)*hMod(c,'b');if(isImp(c,g))p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
 function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=(city?(mm?mm.n[g]:1):S.noise[g])||1;const a=(city?(mm?mm.a[g]:1):S.adj[g])||1;return Math.max(1,Math.floor(core(c,g)*n*a*SELLF*oMod(c)*(c===S.city?hMod(c,'s'):1)+0.05))}
-function worth(){let w=S.silver+S.camels*8+(S.donkeys||0)*3+(S.yaks||0)*5-S.debt;for(const g in S.cargo)w+=S.cargo[g]*sellP(g,S.city);return fmt(w)}
+function worth(){let w=S.silver+S.camels*8+nA('drom')*8+nA('donkey')*3+nA('phorse')*4+nA('yak')*5-S.debt;for(const g in S.cargo)w+=S.cargo[g]*sellP(g,S.city);return fmt(w)}
 function debtLimit(){let l=40+Math.max(0,worth()+S.debt)*0.6;if(natHere(S.city))l*=1.5;return fmt(l)}
 
 function mkGet(c){S.mk=S.mk||{};let m=S.mk[c];if(!m){m={d:S.day,n:{},a:{},q:{}};G.forEach(g=>{m.n[g.id]=0.85+rnd()*0.3;m.a[g.id]=1});(IMP[c]||[]).forEach(g=>m.q[g]=IMPQ);S.mk[c]=m;return m}
@@ -644,7 +654,7 @@ function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own)].fi
 function beginGame(){
  const d=S.draft;S.mode=d.mode||'free';S.diff=S.daily?'normal':prefDiff;S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
  S.lx={};S.lx[NAT[d.nat].lang]=900;
- if(C[d.city].tang)S.pass={camels:S.camels,guards:S.guards,city:d.city};
+ if(C[d.city].tang)S.pass={camels:camN(),guards:S.guards,city:d.city};
  S.maps=[regOf(d.city)];
  S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
  arrive(d.city,true);
@@ -707,14 +717,14 @@ function ach(k){if(S.ach[k])return;S.ach[k]=1;const a=ACH.find(x=>x[0]===k);unlo
 
 function loseCargo(n,balesOnly){const out=[];for(let i=0;i<n;i++){const ks=Object.keys(S.cargo).filter(k=>S.cargo[k]>0&&!(balesOnly&&isHead(k)));if(!ks.length)break;const k=pick(ks);const t=takeQ(k,1);out.push(gl(k)+' ('+fmtQ(k,t)+')')}return out.length?'Потеряно: '+out.join(', ')+'.':'Своего груза не было, терять нечего.'}
 function fitCargo(){let t='';while(used()>cap()+1e-9){if(Object.keys(S.cargo).some(k=>!isHead(k)))t+=' Пришлось бросить: '+loseCargo(1,true).replace('Потеряно: ','');else{const i=S.freight.map(f=>!isHead(f.g)).lastIndexOf(true);if(i<0)break;const f=S.freight[i];f.u--;if(f.u<=0)S.freight.splice(i,1);t+=' Пришлось бросить чужой фрахт.'}}return t}
-function loseCamel(){if(S.camels<=0)return 'Пал последний верблюд.';S.camels--;S.food=Math.min(S.food,maxFood());return 'Пал верблюд.'+fitCargo()}
+function loseCamel(){if(camN()<=0)return 'Пал последний верблюд.';if(S.camels>0&&(!nA('drom')||rnd()<0.5))S.camels--;else setA('drom',nA('drom')-1);S.food=Math.min(S.food,maxFood());return 'Пал верблюд.'+fitCargo()}
 function pay(n){n=fmt(n);if(S.silver>=n){S.silver-=n;return ''}const had=fmt(S.silver);S.silver=0;if(Object.keys(S.cargo).length)return ' Серебра не хватило ('+had+'), забрали товар: '+loseCargo(1).replace('Потеряно: ','');if(S.trip){S.trip.len+=3;S.food-=3}return ' Серебра не хватило, три дня отрабатывали долг.'}
-const passOK=()=>S.pass&&S.pass.camels===S.camels&&S.pass.guards===S.guards;
+const passOK=()=>S.pass&&S.pass.camels===camN()&&S.pass.guards===S.guards;
 const passDesc=()=>!S.pass?'гуосо у вас нет':'выдан в '+cP(S.pass.city)+', записано '+pl(S.pass.camels,'верблюд','верблюда','верблюдов')+' и '+pl(S.pass.guards,'охранник','охранника','охранников');
 function postCh(){
  if(passOK())return [['Получить печать и идти дальше',()=>'Печать поставлена. С новой отметкой бумаги примут на следующем посту.']];
- if(!S.pass)return [['Купить временную бумагу (8 серебра)',()=>{S.silver-=8;S.pass={camels:S.camels,guards:S.guards,city:S.trip.b};return 'Офицер переписывает ваш караван и выдаёт бумагу до ближайшей префектуры.'},'',8],
-  ['Ждать, пока запросят префектуру',()=>{S.trip.len+=5;S.food-=5;S.pass={camels:S.camels,guards:S.guards,city:S.trip.b};return 'Пять дней ожидания. Наконец из префектуры приходит разрешение, и вам выписывают гуосо.'},'−5 дней запасов']];
+ if(!S.pass)return [['Купить временную бумагу (8 серебра)',()=>{S.silver-=8;S.pass={camels:camN(),guards:S.guards,city:S.trip.b};return 'Офицер переписывает ваш караван и выдаёт бумагу до ближайшей префектуры.'},'',8],
+  ['Ждать, пока запросят префектуру',()=>{S.trip.len+=5;S.food-=5;S.pass={camels:camN(),guards:S.guards,city:S.trip.b};return 'Пять дней ожидания. Наконец из префектуры приходит разрешение, и вам выписывают гуосо.'},'−5 дней запасов']];
  const fine=S.nat==='han'?5:10;
  return [['Заплатить штраф '+fine,()=>'Офицер записывает штраф в книгу.'+pay(fine),'бумаги так и не совпадут, на следующей заставе снова спросят',fine],
   ['Поднести «подарок» (5)',()=>{S.silver-=5;if(rnd()<0.6)return 'Офицер не стал пересчитывать верблюдов.';return 'Подарок взяли, но штраф всё равно выписали.'+pay(fine)},'риск: подарок и штраф',5],
@@ -835,7 +845,7 @@ const EV=[
  {id:'sick',t:'Лихорадка',tag:'typ',ter:['any'],w:2,rep:1,
   txt:()=>'Несколько погонщиков в жару и бреду.',
   ch:[['Стоять 3 дня',()=>{S.trip.len+=3;S.food-=3;hurt(5);return 'Отлежались.'},'−3 дня запасов'],['Идти, привязав больных к седлам',()=>{hurt(20);return 'Шли, но люди ослабли.'},'−20 здоровья'],['Дать нашатырь, как советуют лекари',()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},'−1 цзинь нашатыря (≈0,6 кг)']]},
- {id:'lame',t:'Захромал верблюд',tag:'typ',ter:['any'],w:2,rep:1,cond:()=>S.camels>0,
+ {id:'lame',t:'Захромал верблюд',tag:'typ',ter:['any'],w:2,rep:1,cond:()=>camN()>0,
   txt:()=>'Лучший верблюд сбил ногу о камни.',
   ch:[['Бросить его',()=>loseCamel(),'−1 верблюд; лишний груз придётся бросить'],['Замедлиться',()=>{S.trip.len+=2;S.food-=2;return 'Два лишних дня, но верблюд поправился.'},'−2 дня запасов']]},
  {id:'guosuo',t:'Проверка гуосо',tag:'doc',ter:['desert'],w:20,cond:()=>onEdge('DH')&&S.trip.a==='DH',
@@ -843,11 +853,11 @@ const EV=[
   ch:()=>postCh().concat([['Обойти заставу ночью',()=>{if(rnd()<0.35)return 'Поймали.'+pay(20)+' За обход заставы по танским законам грозит каторга, но вас отпустили за штраф.';hurt(5);return 'Прошли тайком.'},'риск: штраф 20']]),
   fact:'Пропуск согдийского купца ((Ши Жаньдяня|)) 732 года, найденный в Турфане, склеен из трёх листов. На нём печати Гуачжоу, четырёх постов под Дуньхуаном за три дня, самого Дуньхуана и Хами: в танских землях бумаги проверяли на каждом посту, а в префектурах переоформляли, подклеивая старые.'},
  {id:'border',t:'Застава на границе Тан',tag:'doc',ter:['oasis','mountain','steppe','desert'],w:25,rep:1,cond:()=>S.trip&&!C[S.trip.a].tang&&C[S.trip.b].tang&&!S.flags.post,
-  txt:()=>{S.flags.post=1;return 'Вы входите в земли империи Тан. На заставе требуют гуосо: '+passDesc()+'.'+(S.pass&&!passOK()?' Но в караване сейчас '+pl(S.camels,'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'.':'')},
+  txt:()=>{S.flags.post=1;return 'Вы входите в земли империи Тан. На заставе требуют гуосо: '+passDesc()+'.'+(S.pass&&!passOK()?' Но в караване сейчас '+pl(camN(),'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'.':'')},
   ch:()=>postCh(),
   fact:'Чужеземный купец, у которого был гуосо, выданный в Средней Азии, мог свободно добраться до Чанъаня; без пропуска ездить по танским землям запрещалось.'},
  {id:'post',t:'Сторожевой пост',tag:'doc',ter:['corridor','desert','oasis'],w:5,rep:1,cond:()=>C[S.trip.a].tang&&C[S.trip.b].tang&&!S.flags.post,
-  txt:()=>{S.flags.post=1;return 'Танский пост у дороги. Офицер сверяет ваш гуосо: '+passDesc()+'. '+(passOK()?'Всё совпадает.':'А в караване сейчас '+pl(S.camels,'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+': бумаги не сходятся.')},
+  txt:()=>{S.flags.post=1;return 'Танский пост у дороги. Офицер сверяет ваш гуосо: '+passDesc()+'. '+(passOK()?'Всё совпадает.':'А в караване сейчас '+pl(camN(),'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+': бумаги не сходятся.')},
   ch:()=>postCh(),
   fact:'В пропуске-гуосо записывали людей и животных каравана. Без пропуска по танским землям ездить запрещалось, за это грозила каторга. Выдавали его в столице или в префектуре.'},
  {id:'gao',t:'Армия Гао Сяньчжи',tag:'typ',ter:['oasis','mountain'],w:20,cond:()=>onEdge('KU')&&S.day<270,
@@ -1129,6 +1139,16 @@ function compGoal(rel){const t=S.trip;if(!t)return null;const dA=gdist(t.a),dB=g
  const good=cand.filter(c=>CREL[c].includes(rel)&&cm.rg.includes(regOf(c)));
  return good.length?pick(good):cand.length?pick(cand):null}
 function compStrong(){const c=S.comp,t=S.trip;if(!c||!t)return false;const r=COMP[c.rel].rg;return [t.a,t.b].some(k=>CREL[k].includes(c.rel)&&r.includes(regOf(k)))}
+/* вьючные животные в «чужой» местности: на среднем уровне караван замедляется, на тяжёлом животное может пасть */
+function anBad(k,t){const r=[regOf(t.a),regOf(t.b)],hot=summer(S.day),cold=winter(S.day);
+ if(k==='camel')return hot&&r.some(x=>x==='iraq'||x==='syria');
+ if(k==='drom')return t.ter==='mountain'||(cold&&!r.some(x=>x==='iraq'||x==='syria'));
+ if(k==='donkey')return t.ter==='desert'&&hot;
+ if(k==='phorse')return t.ter==='desert';
+ return false}
+function animalTick(t){if(S.diff==='easy')return;const bad=ANK.filter(k=>k!=='yak'&&nA(k)>0&&anBad(k,t));if(!bad.length)return;
+ t.len+=0.15;spirit(0.4,0);if(nA('phorse')&&t.ter==='desert')S.food-=0.04*nA('phorse');
+ if(S.diff==='hard')bad.forEach(k=>{if(rnd()<0.02){setA(k,nA(k)-1);S.food=Math.min(S.food,maxFood());S.log.push('Пал '+AN[k].f[0]+': '+({camel:'бактриан не вынес зноя',drom:'дромадер не вынес холода',donkey:'ослу не хватило воды в жару',phorse:'коню не хватило травы и воды в пустыне'}[k])+'.'+fitCargo())}})}
 function compTick(){const c=S.comp;if(!c)return;const cm=COMP[c.rel];S.food-=cm.eat;if(!compStrong())return;
  if(c.rel==='buddh'&&S.health<100)S.health=Math.min(100,S.health+0.4);
  if(c.rel==='christ'){const l=CLANG[S.trip.b][0];S.lx[l]=(S.lx[l]||0)+0.4}
@@ -1168,7 +1188,8 @@ function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
  compCheckRoute(to);
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
- S.trip={a:from,b:to,len:days,i:0,ter};if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
+ const fast=nA('phorse')>0&&ANK.every(k=>k==='phorse'||!nA(k));
+ S.trip={a:from,b:to,len:fast?Math.max(1,Math.round(days*0.87)):days,i:0,ter};if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
@@ -1196,7 +1217,7 @@ function tick(){
  if(nA('yak')&&(t.ter==='desert'||t.ter==='oasis')&&summer(S.day)&&rnd()<0.03){setA('yak',nA('yak')-1);S.food=Math.min(S.food,maxFood());S.log.push('Як не вынес жары и пал.'+fitCargo())}
  if(t.ter==='desert'&&S.nat!=='saka'&&summer(S.day))hurt(0.3);
  if(S.cargo.horse||frH())S.food-=0.1*((S.cargo.horse||0)+frH());
- compTick();
+ compTick();animalTick(t);
  {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
   if(S.fat>=70)hurt(0.3);
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
@@ -1237,12 +1258,12 @@ function svc(k){
  const c=C[S.city];
  if(k==='food5'){const n=Math.min(5,maxFood()-Math.floor(S.food));const p=n*foodPrice();if(n<=0||S.silver<p)return;S.silver-=p;S.food+=n}
  if(k==='foodmax'){const n=maxFood()-Math.floor(S.food);const can=Math.min(n,Math.floor(S.silver/foodPrice()));if(can<=0)return;S.silver-=can*foodPrice();S.food+=can}
- if(k==='camel+'){if(S.silver<c.camel)return;S.silver-=c.camel;S.camels++;if(S.camels>=10)ach('tamer')}
+ if(k==='camel+'){const cp=anPrice('camel');if(!cp||S.silver<cp)return;S.silver-=cp;S.camels++;if(S.camels>=10)ach('tamer')}
  if(k==='camel-'){if(S.camels<=0)return;
-  const over=used()>(S.camels-1)*2;const foodOver=S.food>12+(S.camels-1)*6;
-  if((over||foodOver)&&!S._ok){const ws=[];if(over)ws.push('верблюд везёт груз: '+(used()-(S.camels-1)*2)+' вьюк(а) придётся бросить');if(foodOver)ws.push('часть провианта и воды пропадёт');ask('Продать верблюда? '+up(ws.join('; '))+'.',()=>{S._ok=1;svc('camel-');S._ok=0});return}
-  S.camels--;S.silver+=Math.round(c.camel*0.6);S.food=Math.min(S.food,maxFood());const t=fitCargo();if(t)S.log.push(t)}
- for(const a of ['donkey','yak']){
+  const over=used()>cap()-2+1e-9;const foodOver=S.food>maxFood()-6;
+  if((over||foodOver)&&!S._ok){const ws=[];if(over)ws.push('часть груза придётся бросить');if(foodOver)ws.push('часть провианта и воды пропадёт');ask('Продать бактриана? '+up(ws.join('; '))+'.',()=>{S._ok=1;svc('camel-');S._ok=0});return}
+  S.camels--;S.silver+=anSell('camel');S.food=Math.min(S.food,maxFood());const t=fitCargo();if(t)S.log.push(t)}
+ for(const a of ['drom','donkey','phorse','yak']){
   if(k===a+'+'){const p=anPrice(a);if(!p||S.silver<p)return;S.silver-=p;setA(a,nA(a)+1)}
   if(k===a+'-'){if(nA(a)<=0)return;const over=used()>cap()-AN[a].cap+1e-9;const foodOver=S.food>maxFood()-AN[a].wat;
    if((over||foodOver)&&!S._ok){const ws=[];if(over)ws.push('часть груза придётся бросить');if(foodOver)ws.push('часть провианта и воды пропадёт');ask('Продать: '+AN[a].n+'? '+up(ws.join('; '))+'.',()=>{S._ok=1;svc(a+'-');S._ok=0});return}
@@ -1306,15 +1327,15 @@ function jobIncident(id){
    if(g){S.comp={rel:r,goal:g,tk:-1,told:[]};jobNote('Попутчик','Один из паломников, '+COMP[r].n+', просит взять его с вашим караваном до '+cG(g)+'. Вы соглашаетесь. '+COMP[r].help+' Ест он, как один человек; если свернёте в сторону, уйдёт своим путём.');return true}}}
   if(S.guards>0){spirit(8,3);jobNote('Разбойники у тропы','У монастырской тропы вас поджидали разбойники, но увидели вашу охрану и ушли в скалы. Паломники благодарят.');return true}
   const l=Math.min(fmt(S.silver),ri(3,8));S.silver-=l;hurt(5);jobNote('Разбойники у тропы','У монастырской тропы разбойники отняли '+l+' серебра. Охраны с вами не было.');return true}
- if(id==='camels'){const k=pick(['lame','bonus','lost']);
-  if(k==='bonus'){const b=ri(3,6);S.silver+=b;jobNote('Довольный арендатор','Арендатор вернул верблюдов сытыми и доплатил '+b+' серебра.');return true}
-  if(k==='lost'&&S.camels>1){S.camels--;S.silver+=4;const f=fitCargo();jobNote('Верблюд не вернулся','Один верблюд пал в чужом караване. Арендатор возместил половину цены: +4 серебра.'+f);return true}
-  const p=Math.min(fmt(S.silver),3);S.silver-=p;jobNote('Хромой верблюд','Один верблюд вернулся хромым, пришлось заплатить коновалу '+p+' серебра.');return true}
+ if(id==='camels'){const k=pick(['lame','bonus','lost']);const ks=ANK.filter(a=>nA(a)>0);if(!ks.length)return false;const a=pick(ks),f=AN[a].f;
+  if(k==='bonus'){const b=ri(3,6);S.silver+=b;jobNote('Довольный арендатор','Арендатор вернул животных сытыми и доплатил '+b+' серебра.');return true}
+  if(k==='lost'&&herd()>1){setA(a,nA(a)-1);const h=Math.max(1,Math.round(anSell(a)*0.8));S.silver+=h;S.food=Math.min(S.food,maxFood());const fc=fitCargo();jobNote('Не вернулся','Один '+f[0]+' пал в чужом караване. Арендатор возместил половину цены: +'+h+' серебра.'+fc);return true}
+  const p=Math.min(fmt(S.silver),a==='donkey'?1:3);S.silver-=p;jobNote('Хромой '+f[0],'Один '+f[0]+' вернулся хромым, пришлось заплатить коновалу '+p+' серебра.');return true}
  return false}
 const JOBS=[
  {id:'stall',n:'Торговать за прилавком у местного купца',d:10,pay:()=>ri(7,12)+(C[S.city].big?4:0),note:'Надёжно, но медленно и скучно.',eff:{silver:'7–16',hp:10,fat:-15,mood:-5,xp:10}},
  {id:'scribe',n:'Писарь и переводчик на базаре',d:8,pay:()=>ri(5,9)+4*Math.min(cityLvl(S.city),Math.max(...Object.keys(LANG).filter(l=>l!==CLANG[S.city][0]).map(lvl))),note:'Платят тем больше, чем лучше вы знаете язык рынка и ещё какой-нибудь язык.',cond:()=>cityLvl(S.city)>=2,eff:{silver:'5–21',fat:-10,xp:12,xp2:6}},
- {id:'camels',n:'Сдать верблюдов внаём',d:10,pay:()=>Math.round(S.camels*1.3),note:'Чем больше верблюдов, тем больше доход. Верблюды вернутся уставшими, зато люди отдохнут.',cond:()=>S.camels>0,eff:{silver:'1,3 за верблюда',hp:5,fat:20,mood:5}},
+ {id:'camels',n:'Сдать вьючных животных внаём',d:10,pay:()=>Math.round(cap()*0.65),note:'Чем больше груза могут нести ваши животные, тем больше доход. Животные вернутся уставшими, зато люди отдохнут.',cond:()=>herd()>0,eff:{silver:'0,65 за вьюк груза',hp:5,fat:20,mood:5}},
  {id:'guide',n:'Проводник для паломников до соседнего монастыря',d:12,pay:()=>ri(10,18),note:'Работа на неделю с лишним, иногда платят щедро. Паломники рассказывают истории в пути.',cond:()=>S.visited.length>=3,eff:{silver:'10–18',fat:15,mood:8,xp:6}}
 ];
 function work(id){
@@ -1451,10 +1472,10 @@ function tabInn(){
  const k=C[S.city];const rp=restCost();
  return '<div class="svc">'+
  '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; животные везут до '+maxFood()+' дней</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
- '<span><img class="anic" src="assets/icons/camel.webp" alt="">Верблюд <small>у вас: '+S.camels+'</small><small>купить '+k.camel+', продать '+Math.round(k.camel*0.6)+'. '+AN.camel.note+'</small></span><div class="row"><button data-s="camel-">−1</button><button data-s="camel+">+1</button></div>'+
- ['donkey','yak'].map(a=>{const p=anPrice(a);if(!p&&!nA(a))return '';return '<span><img class="anic" src="assets/icons/'+a+'.webp" alt="">'+up(AN[a].n)+' <small>у вас: '+nA(a)+'</small><small>'+(p?'купить '+p+', ':'здесь не продают; ')+'продать '+anSell(a)+'. '+AN[a].note+'</small></span><div class="row"><button data-s="'+a+'-" '+(nA(a)?'':'disabled')+'>−1</button><button data-s="'+a+'+" '+(p?'':'disabled')+'>+1</button></div>'}).join('')+
+ '<span><img class="anic" src="assets/icons/camel.webp" alt="">'+(anOK('drom')?'Бактриан':'Верблюд-бактриан')+' <small>у вас: '+S.camels+'</small><small>купить '+anPrice('camel')+', продать '+anSell('camel')+'. '+AN.camel.note+'</small></span><div class="row"><button data-s="camel-">−1</button><button data-s="camel+">+1</button></div>'+
+ ['drom','donkey','phorse','yak'].map(a=>{const p=anPrice(a);if(!p&&!nA(a))return '';return '<span><img class="anic" src="assets/icons/'+({drom:'camel',phorse:'set/horse'}[a]||a)+'.webp" alt="">'+up(AN[a].n)+' <small>у вас: '+nA(a)+'</small><small>'+(p?'купить '+p+', ':'здесь не продают; ')+'продать '+anSell(a)+'. '+AN[a].note+'</small></span><div class="row"><button data-s="'+a+'-" '+(nA(a)?'':'disabled')+'>−1</button><button data-s="'+a+'+" '+(p?'':'disabled')+'>+1</button></div>'}).join('')+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
- '<span>Отдохнуть 5 дней<small>'+rp+' серебра</small><small class="effs">'+effHTML({hp:30,fat:-45,mood:15,xp:'+'+10*DF().lx})+'</small></span><div class="row"><button data-s="rest">Отдыхать</button></div>'+
+ '<span>Отдохнуть 5 дней<small>'+rp+' серебра</small><small class="effs">'+effHTML({hp:30,fat:-45,mood:15,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest">Отдыхать</button></div>'+
  '<span>Переждать 15 дней<small>ждать сезона; цены и фрахты обновятся; 3 серебра</small><small class="effs">'+effHTML({hp:20,fat:-60,mood:15,xp:'+'+15*DF().lx})+'</small></span><div class="row"><button data-s="wait">Ждать</button></div>'+
  '<span>Собирать слухи на базаре<small>'+(S.rumor||'Слухи о ценах в других городах. Верить им можно не всегда.')+'</small><small class="effs">'+effHTML({xp:'+'+DF().lx})+'</small></span><div class="row"><button data-s="rumor" '+(S.heard?'disabled':'')+'>Расспросить</button></div>'+
  '</div>';
@@ -1506,7 +1527,7 @@ function tabDocs(){
  const info='<details><summary>Как работал гуосо</summary><p>Гуосо (过所) — танский пропуск. В нём записывали купца, его спутников и животных. Выдавали его в столице или в префектуре. На каждом посту и заставе бумаги сверяли и ставили печать, а в префектурах переоформляли на следующий отрезок пути, подклеивая старые листы. Без пропуска ездить по танским землям запрещалось, за это грозила каторга.</p><p>В игре бумаги проверяют на заставах при выходе из '+cG('DH')+' и на постах по дорогам между танскими городами ('+['CA','LZ','DH','TF','KU','HT','KS'].map(cN).join(', ')+'). Купили или продали верблюда, наняли охранника? Переоформите гуосо, иначе на посту бумаги не сойдутся.</p></details>';
  if(tang&&!S.pass)return '<h3>У вас нет гуосо</h3><p>Без пропуска по танским землям ездить нельзя: на постах будут штрафы и задержки. Получите его в префектуре.</p><div class="row" style="margin-top:10px"><button data-reissue="1" '+(S.silver<(S.nat==='han'?0:5)?'disabled':'')+'>Получить гуосо ('+(S.nat==='han'?'бесплатно для ханьца':'5 серебра')+', 1 день)</button></div>'+info;
  if(!tang)return '<h3>Здесь танский гуосо не действует</h3><p>'+cN(S.city)+' лежит за пределами власти Тан. Пропуска здесь не спрашивают, зато местные правители берут пошлины у ворот. Ваш гуосо пригодится, если повернёте обратно на восток.</p><p class="now">Ваш гуосо: '+passDesc()+'.</p>'+info;
- return '<h3>Ваш гуосо</h3><p>'+up(passDesc())+'.</p><p>В караване сейчас '+pl(S.camels,'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'. '+(ok?'<b style="color:var(--tq)">Бумаги в порядке.</b>':'<b style="color:#ff9b84">Бумаги не совпадают с караваном.</b>')+'</p><div class="row" style="margin-top:10px"><button data-reissue="1" '+(ok||S.silver<fee?'disabled':'')+'>Переоформить в префектуре ('+(fee?fee+' серебра, ':'бесплатно для ханьца, ')+'1 день)</button></div>'+info;
+ return '<h3>Ваш гуосо</h3><p>'+up(passDesc())+'.</p><p>В караване сейчас '+pl(camN(),'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'. '+(ok?'<b style="color:var(--tq)">Бумаги в порядке.</b>':'<b style="color:#ff9b84">Бумаги не совпадают с караваном.</b>')+'</p><div class="row" style="margin-top:10px"><button data-reissue="1" '+(ok||S.silver<fee?'disabled':'')+'>Переоформить в префектуре ('+(fee?fee+' серебра, ':'бесплатно для ханьца, ')+'1 день)</button></div>'+info;
 }
 const TOUR=[
  [()=>S.screen==='city','Вы в городе','Вкладки сверху — места города. <b>Базар</b> — купить и продать, <b>Караван-сарай</b> — отдых и слухи, <b>Канцелярия</b> — пропуск-гуосо. Начните с базара.'],
@@ -1971,7 +1992,7 @@ function drawScene(ts){
  /* caravan */
  const moving=(m.k==='walk'||m.k==='depart'||m.k==='arrive')&&!!timer&&!RM;const ph=moving?ts/170:0;
  const lying=m.k==='camp'||m.k==='city'||(m.k==='event'&&['storm','snow'].includes(m.ev));
- const n=Math.max(1,Math.min(8,S.camels||1)),s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
+ const n=camN()>0?Math.min(8,camN()):(herd()?0:1),s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
  const loads=Object.keys(S.cargo).filter(k=>!isHead(k)).map(k=>GI[k].col);
  if(m.k==='camp'){const k=Math.max(1,H/110),yu=ter==='steppe';tent(head+dir*-1*50*k,gy,l,yu);tent(head+dir*-1*(yu?120:110)*k,gy,l);if(!m.nightMarch)fire(head+dir*-1*150*k,gy,ts)}/* днёвка в летней пустыне: костёр в жару не жгут */
  const gc=gapCamel(s),loaded=Math.ceil(used()/2);
@@ -1980,7 +2001,7 @@ function drawScene(ts){
  if(!camp)person(head+dir*(sprOK()?gc*0.75:32*s),gy,s,ph,l,dir,'lead');
  for(let i=n-1;i>=0;i--){const x=head-dir*i*gc;camel(x,gy,s,ph+i*2.7,l,dir,lying?null:(i<loaded?(loads[i%loads.length]||'#ccc'):null),lying)}
  let tail=head-dir*n*gc;
- const hc=Math.min(4,(S.cargo.horse||0)+frH());for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
+ const hc=Math.min(4,(S.cargo.horse||0)+frH()+nA('phorse'));for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
  {const ny=Math.min(3,S.yaks||0),nd=Math.min(3,S.donkeys||0);
   if(lying){/* на отдыхе яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*(camp?0.6:1.1);for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
   else for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}}
@@ -2044,7 +2065,7 @@ document.addEventListener('click',e=>{
  if(d.study){const sp=DF().study;if(S.silver<sp)return;S.silver-=sp;S.lx[d.study]=(S.lx[d.study]||0)+20*DF().lx;passDays(10,true,true);checkPoly();S.log.push('Десять дней учили '+LANG[d.study]+'.');render();return}
  if(d.hire&&FEAT.interp){if(S.silver<5)return;S.silver-=5;const ls=[...new Set([...CLANG[S.city],'sog'])].filter(l=>l!==NAT[S.nat].lang).slice(0,2);S.interp={langs:ls.length?ls:['sog'],q:rnd()<0.6?2:1,wage:0.2};S.log.push('Нанят переводчик.');render();return}
  if(d.fire){S.interp=null;render();return}
- if(d.reissue){const fee=S.nat==='han'?0:(S.pass?2:5);if(S.silver<fee)return;S.silver-=fee;passDays(1);S.pass={camels:S.camels,guards:S.guards,city:S.city};S.log.push('Гуосо переоформлен в '+cP(S.city)+'.');render();return}
+ if(d.reissue){const fee=S.nat==='han'?0:(S.pass?2:5);if(S.silver<fee)return;S.silver-=fee;passDays(1);S.pass={camels:camN(),guards:S.guards,city:S.city};S.log.push('Гуосо переоформлен в '+cP(S.city)+'.');render();return}
  if(d.tab){S.tab=d.tab;render()}
  else if(d.buy){trade(d.buy,1);render()}
  else if(d.sell){trade(d.sell,-1);render()}
