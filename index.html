@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.43.2</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.44</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -597,7 +597,14 @@ function note(t,body,fact){const box=$('notes');if(!box)return;const el=document
 function sban(t){const b=$('sban');if(!b)return;b.innerHTML=t||'';b.classList.toggle('on',!!t)}
 let tt;function toast(t,ms){const el=$('toast');el.textContent=t;el.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('on'),ms||2200)}
 
-function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(0.7+0.8*(D[s0][city]+(ex||0))/1000)))}
+const IMPM={};
+// Накидка перекупщика (PIMP): товар, прошедший через пункт-перекупщик X, дальше по дороге от источника дорожает на ту же накидку, что и в самом X.
+// X «на пути» к городу, если крюк через X не больше 15% длины прямой дороги от источника. Накидки разных пунктов не складываются: берётся наибольшая.
+function impMark(city,g){const k=g+city;if(IMPM[k]!==undefined)return IMPM[k];let m=1;
+ const src=GI[g].src;for(const x of CK){if(x===city||!isImp(x,g))continue;
+  for(const [s0,,ex] of src){const dx=D[s0][x]+(ex||0),dc=D[s0][city]+(ex||0);if(dc>dx&&dx+D[x][city]<=dc*1.15)m=Math.max(m,1+RISK[regOf(x)])}}
+ return IMPM[k]=m}
+function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(0.7+0.8*(D[s0][city]+(ex||0))/1000)))*impMark(city,g)}
 // Языковой опыт = «дни живой практики». Пороги: немного 60, сносно 300, свободно 900 (≈2,5 года в среде).
 const LXT=[60,300,900];
 const lvl=l=>{const x=(S.lx&&S.lx[l])||0;return x>=900?3:x>=300?2:x>=60?1:0};
