@@ -115,7 +115,9 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .scr:before,.scr:after{content:'';position:absolute;left:-10px;right:-10px;height:22px;border-radius:11px;background:linear-gradient(#a27a4a,#6e4a26 55%,#4a3018);box-shadow:0 3px 6px rgba(0,0,0,.45)}.scr:before{top:0}.scr:after{bottom:0}
 .scr-in{background:radial-gradient(ellipse at 30% 20%,rgba(255,250,230,.55),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(150,110,60,.25),transparent 55%),#ead8b0;color:#3a2814;padding:22px 30px 18px;max-height:72vh;overflow:auto;box-shadow:inset 0 0 40px rgba(120,80,30,.35);font-family:Georgia,'Times New Roman',serif}
 .scr-w{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a5a32;margin-bottom:4px}.scr-in h2{margin:0 0 12px;font-size:24px;color:#4a2c10}.scr-in p{font-size:17px;line-height:1.6;margin:0 0 12px}.scr-in a{color:#7a3b12}.scr-in b.c{color:#5a2e0e!important}.scr-in .pers{font-style:normal}
-.scr-f{text-align:center;margin-top:6px}span.scr-fact{display:block;font-size:15px;line-height:1.5;color:#5a4426;border-top:1px solid rgba(90,60,30,.3);padding-top:10px;margin-top:4px}ul.lxh{margin:4px 0 10px;padding-left:20px}ul.lxh li{margin:2px 0}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
+.scr-f{text-align:center;margin-top:6px}.bag{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bag>small{color:var(--mut);font-size:12px;display:inline-flex;align-items:center;gap:4px}.bagh{width:18px;height:18px}.bagl{display:flex;flex-wrap:wrap;gap:6px}
+.bagi{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 10px 3px 6px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;cursor:pointer}.bagi:hover{border-color:var(--saf)}.bagi img{width:22px;height:22px;object-fit:contain}
+span.scr-fact{display:block;font-size:15px;line-height:1.5;color:#5a4426;border-top:1px solid rgba(90,60,30,.3);padding-top:10px;margin-top:4px}ul.lxh{margin:4px 0 10px;padding-left:20px}ul.lxh li{margin:2px 0}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
 @media (max-width:600px){.scr-in{padding:18px 18px 14px}.scr-in p{font-size:16px}.scr-in h2{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.scr{transition:none}}
 #info{border:1px solid var(--line);border-radius:16px;background:#211e26;color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}#info::backdrop{background:rgba(5,10,25,.7)}#info .hbox{padding:22px 26px}
@@ -219,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.40</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.41</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1374,6 +1376,15 @@ function foodChip(){
   if(f<need)return ['Запас',f+' дн. · не хватит '+(need-f),true];
   return ['Запас',f+' дн. · до цели '+left,f-need<2]}
  return ['Запас',f+' / '+maxFood()+' дн.',f<5]}
+/* дорожная сумка: гуосо, карты земель, письма к общинам, диковинки */
+function bagItems(){const it=[];
+ if(S.pass)it.push({k:'pass',n:'Гуосо',ic:'guosuo',t:'Гуосо — танский пропуск',d:'<p>'+up(passDesc())+'.</p><p>'+(passOK()?'Бумаги совпадают с караваном.':'<b style="color:#ff9b84">Бумаги не совпадают:</b> сейчас в караване '+pl(camN(),'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'. Переоформить можно в канцелярии танского города.')+'</p>'});
+ if(S.maps&&S.maps.length)it.push({k:'maps',n:'Карты · '+S.maps.length,ic:'map',t:'Фрагменты карт',d:'<p>Куски большой карты Шёлкового пути. На них видны города и дороги этих земель:</p><ul class="lxh">'+Object.keys(REG).filter(r=>S.maps.includes(r)).map(r=>'<li><b>'+REG[r].r+'</b> '+mapName(r)+'</li>').join('')+'</ul><p class="now">Другие куски продают в караван-сараях, обычно ближайших земель.</p>'});
+ Object.keys(S.letters||{}).forEach(c=>it.push({k:'l_'+c,n:'Письмо · '+C[c].n,ic:'letter',t:'Письмо к общине',d:'<p>Письмо к единоверцам в '+cP(c)+' от попутчика, которого вы довели до цели ('+COMP[S.letters[c]].n+').</p><p>Ночлег в '+cP(c)+' на 12% дешевле — до конца путешествия.</p>'}));
+ if(S.flags.firecloth)it.push({k:'fc',n:'Огненная ткань',ic:'firecloth',t:'Огненная ткань',d:'<p>Ткань, которую, по словам торговца, очищает огонь. Куплена в Ктесифоне за 60 серебра.</p><p class="now">Говорят, в Китае за такие чудеса платят щедро.</p>'});
+ if(S.flags.phoenix)it.push({k:'ph',n:'Яйцо феникса',ic:'phoenix',t:'Яйцо феникса',d:'<p>Огромное пёстрое яйцо, уложенное в вату. Куплено в Куфе за 40 серебра.</p><p class="now">Бедуин клялся, что это яйцо птицы феникс. Кто-нибудь да поверит.</p>'});
+ return it}
+function bagHTML(){const it=bagItems();if(!it.length)return '';return '<div class="bag"><small><img src="assets/icons/set/pouch.webp" alt="" class="bagh">Дорожная сумка</small><div class="bagl">'+it.map(x=>'<button class="bagi" data-bag="'+x.k+'" title="'+x.t+'"><img src="assets/icons/set/'+x.ic+'.webp" alt="" onerror="if(this.dataset.f)this.remove();else{this.dataset.f=1;this.src=\'assets/icons/set/scroll.webp\'}">'+x.n+'</button>').join('')+'</div></div>'}
 function renderStats(){
  if(!S||S.screen==='create'||S.screen==='end'){$('stats').innerHTML='';$('stats').classList.remove('on');return}
  $('stats').classList.add('on');
@@ -1387,7 +1398,7 @@ function renderStats(){
  const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
  $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+'</span>'+ctr+'</div>'+
  '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(herd()+(S.cargo.horse||0)))+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
- '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+(DF().fat?bar('Усталость',f,f,'#d9a441',f>=70):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',m<30):'')+'</div>';
+ '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+(DF().fat?bar('Усталость',f,f,'#d9a441',f>=70):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',m<30):'')+'</div>'+bagHTML();
 }
 function renderRoads(){
  const el=$('roads');
@@ -2056,6 +2067,7 @@ document.addEventListener('click',e=>{
  // Путевая записка земли — по нажатию на её название над картой
  if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r);return}
  if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
+ if(d.bag){const x=bagItems().find(i=>i.k===d.bag);if(x)showInfo(x.t,x.d);return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
  if(d.map){const own=regOf(S.city);const p=DF().mapP[d.map===own?0:1]*(RARE[d.map]||1);if(S.silver<p||S.maps.includes(d.map))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта земли '+REG[d.map].r+' '+mapName(d.map)+' ('+REG[d.map].n+'). Путевая записка: «'+REG[d.map].d+'»');toast('Карта '+REG[d.map].r+': '+REG[d.map].t);render();return}
