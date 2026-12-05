@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.41.2</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.42</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1177,6 +1177,8 @@ function showScroll(t,paras,who){$('scrW').textContent=who||'';$('scrT').textCon
 
 /* ---------- travel ---------- */
 let timer=null,speed=1;
+/* дорога без карты: в незнакомую землю без её карты караван через 2–3 дня сбивается с пути и возвращается */
+function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
 function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=E[i];const to=S.city===a?b:a;const ws=[];
  if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
@@ -1191,7 +1193,7 @@ function startTrip(i){
  compCheckRoute(to);
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
  const fast=nA('phorse')>0&&ANK.every(k=>k==='phorse'||!nA(k));
- S.trip={a:from,b:to,len:fast?Math.max(1,Math.round(days*0.87)):days,i:0,ter};if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
+ S.trip={a:from,b:to,len:fast?Math.max(1,Math.round(days*0.87)):days,i:0,ter};if(!roadKnown(from,to))S.trip.nomap=Math.min(ri(2,3),Math.max(1,S.trip.len-1));if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
@@ -1200,6 +1202,7 @@ function stop(){timer=null}
 function tick(){
  const t=S.trip;if(!t||S.screen!=='travel'){stop();return}
  S.day++;t.i++;saveGame();
+ if(t.nomap&&!t.back&&t.i>=t.nomap){const tx='Без карты '+REG[regOf(t.b)].r+' '+mapName(regOf(t.b))+' проводники путаются в развилках. На '+(['','первый','второй','третий'][t.i]||t.i+'-й')+' день пути караван сбился с дороги — придётся возвращаться в '+cA(t.a)+'.';compLeave('видит, что караван повернул назад.');S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1,lost:1};S.km+=Math.round((2*t.i-t.len)*27);S.log.push('<b>'+dstr(S.day)+'</b> '+tx);note('Сбились с пути',tx+' Карту этой земли можно купить в караван-сарае.');renderStats();renderTravel();return}
  let eat=1;if(summer(S.day)&&t.ter==='desert')eat=1.5;
  S.food-=eat;
  if(S.debt>0)S.debt*=1.001;
@@ -1414,6 +1417,7 @@ function renderRoads(){
   else if(S.food<e[2])ws.push('запасов меньше, чем дней пути');
   {const h=hNow(to,S.day+e[2]);if(h&&(S.news&&S.news[h.id]||S.visited.includes(to)))ws.push(HST[h.st].n.toLowerCase()+' в '+cP(to))}
   if(C[c].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает');
+  if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push('нет карты земли '+REG[regOf(to)].r+': через 2–3 дня караван собьётся с пути и вернётся');
   const fr=S.freight.some(f=>f.to===to);
   // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
   const lock=regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum');
