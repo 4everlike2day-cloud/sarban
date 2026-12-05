@@ -115,7 +115,7 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .scr:before,.scr:after{content:'';position:absolute;left:-10px;right:-10px;height:22px;border-radius:11px;background:linear-gradient(#a27a4a,#6e4a26 55%,#4a3018);box-shadow:0 3px 6px rgba(0,0,0,.45)}.scr:before{top:0}.scr:after{bottom:0}
 .scr-in{background:radial-gradient(ellipse at 30% 20%,rgba(255,250,230,.55),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(150,110,60,.25),transparent 55%),#ead8b0;color:#3a2814;padding:22px 30px 18px;max-height:72vh;overflow:auto;box-shadow:inset 0 0 40px rgba(120,80,30,.35);font-family:Georgia,'Times New Roman',serif}
 .scr-w{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a5a32;margin-bottom:4px}.scr-in h2{margin:0 0 12px;font-size:24px;color:#4a2c10}.scr-in p{font-size:17px;line-height:1.6;margin:0 0 12px}.scr-in a{color:#7a3b12}.scr-in b.c{color:#5a2e0e!important}.scr-in .pers{font-style:normal}
-.scr-f{text-align:center;margin-top:6px}ul.lxh{margin:4px 0 10px;padding-left:20px}ul.lxh li{margin:2px 0}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
+.scr-f{text-align:center;margin-top:6px}span.scr-fact{display:block;font-size:15px;line-height:1.5;color:#5a4426;border-top:1px solid rgba(90,60,30,.3);padding-top:10px;margin-top:4px}ul.lxh{margin:4px 0 10px;padding-left:20px}ul.lxh li{margin:2px 0}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
 @media (max-width:600px){.scr-in{padding:18px 18px 14px}.scr-in p{font-size:16px}.scr-in h2{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.scr{transition:none}}
 #info{border:1px solid var(--line);border-radius:16px;background:#211e26;color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}#info::backdrop{background:rgba(5,10,25,.7)}#info .hbox{padding:22px 26px}
@@ -219,7 +219,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.39</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.40</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1237,7 +1237,9 @@ function choose(k){
  unlock('e_'+ev.id,ev.t);
  S.food=Math.max(0,S.food);S.silver=Math.max(0,S.silver);
  S.evTxt=null;S.log.push(ev.t+': '+out);
- sban('');note(ev.t,out,ev.fact);if(S.screen==='end'||S.end){render();return}afterEvent();
+ sban('');{const plain=x=>(x||'').replace(/<[^>]+>/g,'').replace(/\(\(([^)|]*)\|?[^)]*\)\)/g,'$1');const fct=typeof ev.fact==='string'?ev.fact:'';
+  /* большие тексты и легенды — в свитке, короткие — в уведомлении */
+  if(ev.tag==='leg'||plain(out).length+plain(fct).length>300)showScroll(ev.t,[out].concat(fct?['<span class="scr-fact">'+fct+'</span>']:[]),'Событие · '+(({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[ev.tag]||''));else note(ev.t,out,ev.fact)}if(S.screen==='end'||S.end){render();return}afterEvent();
 }
 function afterEvent(){
  S.ev=null;S.evOut=null;sban('');
