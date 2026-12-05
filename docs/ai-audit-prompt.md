@@ -1,6 +1,6 @@
 # Промт для проверки торговой экономики игры «Караван-баши: Хозяин Шёлкового пути»
 
-Скопируйте всё ниже в другой ИИ (лучше с кодом или таблицами). Данные выгружены из версии v0.44, цены без случайных колебаний.
+Скопируйте всё ниже в другой ИИ (лучше с кодом или таблицами). Данные выгружены из версии v0.44.2. Цены нейтральные: без случайных колебаний, без языковых бонусов и скидок игрока, без праздников.
 
 ---
 
@@ -8,35 +8,42 @@
 Ты аудитор экономики браузерной торговой игры про Шёлковый путь (VIII век, 744–750 гг.). Найди просчёты в модели цен и товаров: тупики, где товар нигде не выгодно продать; пары городов, где цена в дальнем городе ниже, чем в ближнем без причины; нереальные прибыли и убытки; противоречия с историей; слабые места правил. Проверь всё программно (Python), не на глаз. По каждой находке дай: где, цифры, почему это плохо, как исправить. В конце — сводка по приоритету.
 
 ## Как устроена игра
-Игрок — купец с караваном (верблюды, вьюки по 80 кг, ёмкость ограничена). Покупает товары в городе, везёт в другой, продаёт. Города на карте соединены дорогами; путь занимает дни. Единица товара — вьюк (80 кг). Цены в серебре за вьюк.
+Игрок — купец с караваном (верблюды, вьюки по 80 кг, ёмкость ограничена). Покупает товары в городе, везёт в другой, продаёт. Города на карте соединены дорогами; путь занимает дни, 1 день ≈ 27 км. Единица большинства товаров — вьюк (80 кг). Животные (например, ферганские кони) считаются поголовьем, помечены «голова»; они продаются в любом городе, как и остальные товары. Цены в серебре за вьюк или за голову. Серебро — условная игровая монета.
 
 ## Формулы цен
-- Источник товара: город (или несколько), у каждого коэффициент m и добавка расстояния ex (км). `base` — базовая цена товара.
-- core(город, товар) = min по источникам из base·m·(0,7 + 0,8·(расстояние_по_дороге(источник→город)+ex)/1000), затем умножается на накидку перекупщика, если она есть (см. ниже).
-- Накидка перекупщика (с v0.44): в городе-перекупщике (список «Перекупает» ниже) покупка стоит дороже на RISK земли (15–20%). Города дальше по дороге от источника, если крюк через перекупщика не больше 15% прямой дороги, получают ту же накидку в core. Накидки не складываются: берётся наибольшая.
-- Цена покупки у торговца: core·шум·(1+0,02·(3−уровень_языка_в_городе)−0,02 если здесь своя нация)·(1+RISK, если товар перекупается в этом городе). Шум — случайно 0,85…1,15 на город и товар, раз в 15 дней.
-- Цена продажи: core·шум·SELLF·oMod, где SELLF = 0,85 (разница между покупкой и продажей — «спред»), oMod ≈ 1 на среднем уровне (зависит от сложности, языка, нации, веры).
+- Источник товара: город (или несколько), у каждого коэффициент m и добавка расстояния ex (км). `base` — базовая цена.
+- core(город, товар) = min по источникам из base·m·(0,7 + 0,8·(расстояние_по_дороге(источник→город)+ex)/1000) · накидка_пути.
+- «Перекупщик» — город, где товар продают не из своего производства, а завозной (колонка «Перекупает»). Покупка там дороже на RISK земли (15–20%). Города дальше по дороге от источника, если крюк через перекупщика не больше 15% прямой дороги, получают в core ту же накидку. Накидки не складываются: берётся наибольшая. В самом перекупщике накидка применяется один раз.
+- Цена покупки у торговца: core · шум · (1 + 0,02·(3 − уровень_языка) − 0,02 если здесь своя нация). Шум 0,85…1,15 на город и товар, обновляется раз в 15 дней.
+- Цена продажи: core · шум · SELLF · oMod, где SELLF = 0,85 (зазор между покупкой и продажей), oMod ≈ 0,9–1,0 в зависимости от сложности, языка, нации, веры.
 - Каждая покупка поднимает цену на 2% (IMPACT), каждая продажа опускает.
-- Перекупщики дают ограниченный запас (по несколько вьюков), своё производство без лимита.
-- Спроса по городам нет: любой город покупает любой товар, цена задаётся только расстоянием от источника.
-- Города в землях ромеев и Тарима и т. д. имеют региональный риск RISK (в таблице земель).
+- Перекупщики дают ограниченный запас вьюков, свой товар — без лимита.
+- Спроса по городам нет: любой город покупает любой товар, цена задаётся только расстоянием от источника (это решение обсуждается: возможно, нужен региональный спрос).
+- Города делятся на земли (регионы) со своим RISK.
 
 ## Что считать просчётом (чек-лист)
 1. Есть ли пара «купил в A — продал в B», где при любых колебаниях прибыль ≤ 0 для всех B? (тупиковые товары)
 2. Есть ли замкнутая петля (A→B→A) с гарантированной прибылью (арбитраж)?
-3. Нарушена ли монотонность: товар, прошедший через перекупщика, должен стоить дальше не дешевле, чем у перекупщика.
-4. Неправдоподобные коэффициенты: сколько стоит шёлк, перец, жемчуг, лошади в разных городах против исторических соотношений.
-5. Баланс прибыли на 1000 км: должна ли быть прибыль за вьюк сопоставима с расходами пути (еда, охрана, ~1 день = 27 км).
+3. Нарушена ли монотонность: товар, прошедший через перекупщика, должен стоить дальше не дешевле, чем у перекупщика (с учётом зазора).
+4. Неправдоподобные коэффициенты: шёлк, перец, жемчуг, лошади в разных городах против исторических соотношений.
+5. Баланс прибыли на 1000 км: прибыль за вьюк против расходов пути.
 6. Товары, которые есть только у перекупщиков в одном городе, без реального рынка сбыта.
-7. Города-тупики на карте (одна дорога) и узкие места.
-8. Любые другие логические дыры.
+7. Города-тупики на карте и узкие места.
+8. Историческая достоверность происхождения товаров (датировки до 750 г.).
+9. Любые другие логические дыры.
+
+## Уже известные и закрытые находки (не повторять)
+- Двойная накидка в перекупщиках: исправлена в v0.44.2.
+- Вино из Керманшаха: известный тупик, решение открыто.
+- Цены в других аудитах считались с языком игрока, поэтому давали ложные «нарушения» монотонности: здесь цены нейтральные.
+- Раккская керамика (с 771 г.) и жемчуг Куфы: помечены как условность.
 
 ## Формат ответа
 Таблица находок: № | где | цифры | вред | исправление. Затем 3–5 самых важных. Если нужна ещё информация, перечисли что именно.
 
 ---
 
-## Земли (регионы) и риск перекупки
+## Земли и риск перекупки
 
 | № | Название | Города | RISK |
 |---|---|---|---|
@@ -61,7 +68,7 @@
 | HT | Хотан | II | да | Нефрит, Мускус | — | Мускус |
 | KS | Кашгар | II | да | Ковры | Бронзовые зеркала | — |
 | SY | Суяб | III | нет | Меха | Нефрит | — |
-| OS | Фергана | III | нет | Ферганские кони, Вино | — | — |
+| OS | Фергана | III | нет | Ферганские кони (гол.), Вино | — | — |
 | CH | Чач | III | нет | Серебряная утварь | Меха | — |
 | SM | Самарканд | III | нет | Согдийский шёлк, Лазурит | Серебряная утварь, Красители | Лазурит |
 | BK | Бухара | III | нет | Медные светильники | Ковры | — |
@@ -82,53 +89,51 @@
 | NIC | Никея | VIII | нет | — | Стекло, Мыло, Диба (парча) | — |
 | CP | Константинополь | VIII | нет | Ромейский шёлк, Меха | Мирра, Ладан | Меха |
 
-## Дороги (код A — код B — дни пути)
+## Дороги (код A-код B: дни пути)
 
 CA-LZ:28, LZ-DH:32, DH-TF:22, DH-HT:45, TF-KU:24, KU-KS:25, KU-SY:20, HT-KS:18, KS-OS:18, SY-CH:22, OS-SM:18, OS-CH:16, CH-SM:12, SM-BK:9, BK-AM:7, AM-MV:8, MV-NS:14, NS-RY:26, RY-HM:11, HM-KR:7, KR-CT:13, CT-KF:6, CT-AN:4, AN-RQ:16, RQ-AL:6, AL-AT:4, AL-DM:13, AT-AMR:24, AMR-NIC:12, NIC-CP:4
 
-(дней: 1 день ≈ 27 км по расчёту игры.)
-
 ## Товары: базовая цена и источники
 
-| Код | Товар | base | Источники (город, m, ex км) |
-|---|---|---|---|
-| paper | Бумага | 6 | CA, 1 |
-| mirror | Бронзовые зеркала | 14 | CA, 1, +300 |
-| tceram | Танская керамика | 8 | CA, 1, +300 |
-| camphor | Камфора | 16 | CA, 1, +600; DH, 1, +600 |
-| silk | Китайский шёлк | 12 | LZ, 1 |
-| agar | Агаровое дерево | 15 | LZ, 1, +600 |
-| dyes | Красители | 9 | DH, 1 |
-| cotton | Ткани | 5 | TF, 1 |
-| wine | Вино | 6 | TF, 1; OS, 1; AMR, 1 |
-| naosha | Нашатырь | 8 | KU, 1 |
-| jade | Нефрит | 14 | HT, 1 |
-| musk | Мускус | 22 | HT, 1, +400 |
-| carpet | Ковры | 10 | KS, 1; RY, 1 |
-| fur | Меха | 14 | SY, 1; CP, 1, +400 |
-| horse | Ферганские кони | 24 | OS, 1 |
-| silver | Серебряная утварь | 20 | CH, 1 |
-| sogsilk | Согдийский шёлк | 18 | SM, 1 |
-| lapis | Лазурит | 16 | SM, 1, +250 |
-| brass | Медные светильники | 11 | BK, 1 |
-| mulham | Мульхам | 13 | MV, 1 |
-| turq | Бирюза | 13 | NS, 1 |
-| saff | Шафран | 18 | HM, 1 |
-| dibaj | Диба (парча) | 22 | CT, 1, +300 |
-| dates | Финики | 4 | KF, 1 |
-| incense | Ладан | 9 | KF, 1, +900 |
-| pearls | Жемчуг | 20 | KF, 1, +300 |
-| amber | Амбра | 22 | KF, 1, +900 |
-| ceramics | Раккская керамика | 6 | RQ, 1 |
-| oil | Мыло | 7 | AL, 1 |
-| papyrus | Папирус | 7 | AT, 1, +300 |
-| coral | Кораллы | 14 | AT, 1, +300 |
-| glass | Стекло | 10 | DM, 1 |
-| linen | Льняные ткани | 8 | DM, 1 |
-| myrrh | Мирра | 12 | DM, 1, +600 |
-| bsilk | Ромейский шёлк | 24 | CP, 1 |
+| Код | Товар | Единица | base | Источники (город, m, +ex км) |
+|---|---|---|---|---|
+| paper | Бумага | вьюк | 6 | CA, 1 |
+| mirror | Бронзовые зеркала | вьюк | 14 | CA, 1, +300 |
+| tceram | Танская керамика | вьюк | 8 | CA, 1, +300 |
+| camphor | Камфора | вьюк | 16 | CA, 1, +600; DH, 1, +600 |
+| silk | Китайский шёлк | вьюк | 12 | LZ, 1 |
+| agar | Агаровое дерево | вьюк | 15 | LZ, 1, +600 |
+| dyes | Красители | вьюк | 9 | DH, 1 |
+| cotton | Ткани | вьюк | 5 | TF, 1 |
+| wine | Вино | вьюк | 6 | TF, 1; OS, 1; AMR, 1 |
+| naosha | Нашатырь | вьюк | 8 | KU, 1 |
+| jade | Нефрит | вьюк | 14 | HT, 1 |
+| musk | Мускус | вьюк | 22 | HT, 1, +400 |
+| carpet | Ковры | вьюк | 10 | KS, 1; RY, 1 |
+| fur | Меха | вьюк | 14 | SY, 1; CP, 1, +400 |
+| horse | Ферганские кони | голова | 24 | OS, 1 |
+| silver | Серебряная утварь | вьюк | 20 | CH, 1 |
+| sogsilk | Согдийский шёлк | вьюк | 18 | SM, 1 |
+| lapis | Лазурит | вьюк | 16 | SM, 1, +250 |
+| brass | Медные светильники | вьюк | 11 | BK, 1 |
+| mulham | Мульхам | вьюк | 13 | MV, 1 |
+| turq | Бирюза | вьюк | 13 | NS, 1 |
+| saff | Шафран | вьюк | 18 | HM, 1 |
+| dibaj | Диба (парча) | вьюк | 22 | CT, 1, +300 |
+| dates | Финики | вьюк | 4 | KF, 1 |
+| incense | Ладан | вьюк | 9 | KF, 1, +900 |
+| pearls | Жемчуг | вьюк | 20 | KF, 1, +300 |
+| amber | Амбра | вьюк | 22 | KF, 1, +900 |
+| ceramics | Раккская керамика | вьюк | 6 | RQ, 1 |
+| oil | Мыло | вьюк | 7 | AL, 1 |
+| papyrus | Папирус | вьюк | 7 | AT, 1, +300 |
+| coral | Кораллы | вьюк | 14 | AT, 1, +300 |
+| glass | Стекло | вьюк | 10 | DM, 1 |
+| linen | Льняные ткани | вьюк | 8 | DM, 1 |
+| myrrh | Мирра | вьюк | 12 | DM, 1, +600 |
+| bsilk | Ромейский шёлк | вьюк | 24 | CP, 1 |
 
-## Расстояния по дорогам между городами (км), порядок кодов: CA,LZ,DH,TF,KU,HT,KS,SY,OS,CH,SM,BK,AM,MV,NS,RY,HM,KR,CT,KF,AN,RQ,AL,AT,DM,AMR,NIC,CP
+## Расстояния по дорогам (км)
 ```csv
 код,CA,LZ,DH,TF,KU,HT,KS,SY,OS,CH,SM,BK,AM,MV,NS,RY,HM,KR,CT,KF,AN,RQ,AL,AT,DM,AMR,NIC,CP
 CA,0,756,1620,2214,2862,2835,3321,3402,3807,3996,4293,4536,4725,4941,5319,6021,6318,6507,6858,7020,6966,7398,7560,7668,7911,8316,8640,8748
@@ -161,34 +166,34 @@ NIC,8640,7884,7020,6453,5805,5805,5319,5265,4833,4671,4347,4104,3915,3699,3321,2
 CP,8748,7992,7128,6561,5913,5913,5427,5373,4941,4779,4455,4212,4023,3807,3429,2727,2430,2241,1890,2052,1782,1350,1188,1080,1539,432,108,0
 ```
 
-## Цены без шума (покупка/продажа) в каждом городе
-Формат: город: товар покупка/продажа. «—» вместо покупки значит, что город этот товар не продаёт, только покупает.
+## Цены без шума (покупка/продажа)
+Формат: товар покупка/продажа. «—» вместо покупки: город этот товар не продаёт, только покупает.
 
-- **CA Чанъань**: paper 5/4; mirror 13/12; tceram 8/7; camphor 19/17; silk —/14; agar —/25; dyes —/17; cotton —/11; wine —/16; naosha —/22; jade —/39; musk —/68; carpet —/36; fur —/52; silver —/74; sogsilk —/70; lapis —/65; brass —/45; mulham —/57; turq —/61; saff —/118; dibaj —/134; dates —/27; incense —/60; pearls —/149; amber —/176; ceramics —/37; oil —/53; papyrus —/54; coral —/108; glass —/80; linen —/53; myrrh —/85; bsilk —/175
-- **LZ Ляньчжоу**: paper —/7; mirror —/20; tceram —/11; camphor —/27; silk 9/8; agar 18/16; dyes —/11; cotton —/8; wine —/12; naosha —/18; jade —/31; musk —/56; carpet —/30; fur —/43; silver —/62; sogsilk —/60; lapis —/56; brass —/38; mulham —/50; turq —/53; saff —/105; dibaj —/121; dates —/25; incense —/55; pearls —/135; amber —/161; ceramics —/34; oil —/49; papyrus —/49; coral —/99; glass —/73; linen —/48; myrrh —/78; bsilk —/161
-- **DH Дуньхуан**: paper —/10; mirror —/28; tceram —/17; camphor 19/16; silk —/17; agar —/24; dyes 7/6; cotton —/6; wine —/8; naosha —/11; jade —/24; musk —/42; carpet —/24; fur —/29; silver —/55; sogsilk —/47; lapis —/52; brass —/33; mulham —/45; turq —/47; saff —/104; dibaj —/103; dates —/23; incense —/53; pearls —/112; amber —/125; ceramics —/33; oil —/40; papyrus —/48; coral —/83; glass —/60; linen —/48; myrrh —/66; bsilk —/131
-- **TF Турфан**: paper —/14; mirror —/36; tceram —/20; camphor —/25; silk —/21; agar —/33; dyes —/10; cotton 4/3; wine 5/4; naosha —/9; jade —/28; musk —/51; carpet —/19; fur —/25; silver —/40; sogsilk —/40; lapis —/39; brass —/27; mulham —/35; turq —/39; saff —/82; dibaj —/97; dates —/20; incense —/45; pearls —/109; amber —/132; ceramics —/27; oil —/39; papyrus —/40; coral —/81; glass —/60; linen —/40; myrrh —/65; bsilk —/135
-- **KU Куча**: paper —/17; mirror —/43; tceram —/24; camphor —/33; silk —/27; agar 51/40; dyes —/14; cotton —/5; wine —/8; naosha 6/5; jade —/21; musk —/40; carpet —/13; fur —/17; silver —/30; sogsilk —/31; lapis —/31; brass —/21; mulham —/29; turq —/33; saff —/71; dibaj —/86; dates —/17; incense —/40; pearls —/97; amber —/119; ceramics —/24; oil —/35; papyrus —/36; coral —/73; glass —/54; linen —/36; myrrh —/59; bsilk —/123
-- **HT Хотан**: paper —/16; mirror —/42; tceram —/24; camphor —/32; silk —/26; agar —/40; dyes —/14; cotton —/10; wine —/10; naosha —/12; jade 10/9; musk 22/21; carpet —/11; fur —/31; silver —/34; sogsilk —/31; lapis —/31; brass —/21; mulham —/29; turq —/33; saff —/71; dibaj —/86; dates —/17; incense —/40; pearls —/97; amber —/119; ceramics —/24; oil —/35; papyrus —/36; coral —/73; glass —/54; linen —/36; myrrh —/59; bsilk —/123
-- **KS Кашгар**: paper —/19; mirror 60/47; tceram —/27; camphor —/38; silk —/31; agar —/55; dyes —/17; cotton —/8; wine —/7; naosha —/9; jade —/14; musk —/29; carpet 8/7; fur —/25; silver —/27; sogsilk —/25; lapis —/25; brass —/17; mulham —/24; turq —/28; saff —/63; dibaj —/78; dates —/16; incense —/37; pearls —/88; amber —/109; ceramics —/22; oil —/32; papyrus —/33; coral —/67; glass —/49; linen —/33; myrrh —/55; bsilk —/114
-- **SY Суяб**: paper —/15; mirror —/38; tceram —/21; camphor —/31; silk —/25; agar —/44; dyes —/14; cotton —/6; wine —/8; naosha —/6; jade 39/21; musk —/39; carpet —/14; fur 14/8; silver —/17; sogsilk —/19; lapis —/19; brass —/13; mulham —/19; turq —/21; saff —/49; dibaj —/61; dates —/12; incense —/29; pearls —/69; amber —/85; ceramics —/17; oil —/25; papyrus —/26; coral —/52; glass —/38; linen —/25; myrrh —/43; bsilk —/89
-- **OS Фергана**: paper —/18; mirror —/55; tceram —/26; camphor —/38; silk —/31; agar —/54; dyes —/18; cotton —/8; wine 6/4; naosha —/10; jade —/17; musk —/32; carpet —/10; fur —/20; silver —/17; sogsilk —/16; lapis —/17; brass —/11; mulham —/17; turq —/20; saff —/48; dibaj —/61; dates —/12; incense —/29; pearls —/69; amber —/87; ceramics —/17; oil —/25; papyrus —/26; coral —/53; glass —/39; linen —/26; myrrh —/44; bsilk —/92
-- **CH Чач**: paper —/19; mirror —/57; tceram —/27; camphor —/40; silk —/32; agar —/56; dyes —/19; cotton —/8; wine —/6; naosha —/10; jade —/21; musk —/39; carpet —/13; fur 21/13; silver 15/11; sogsilk —/14; lapis —/15; brass —/10; mulham —/15; turq —/19; saff —/46; dibaj —/59; dates —/12; incense —/28; pearls —/67; amber —/84; ceramics —/17; oil —/24; papyrus —/26; coral —/52; glass —/38; linen —/25; myrrh —/43; bsilk —/90
-- **SM Самарканд**: paper —/20; mirror —/61; tceram —/29; camphor —/44; silk —/35; agar —/59; dyes 32/21; cotton —/9; wine —/6; naosha —/12; jade —/21; musk —/39; carpet —/14; fur —/19; silver 24/15; sogsilk 14/10; lapis 16/12; brass —/8; mulham —/13; turq —/16; saff —/41; dibaj —/54; dates —/11; incense —/26; pearls —/62; amber —/78; ceramics —/15; oil —/23; papyrus —/24; coral —/48; glass —/35; linen —/23; myrrh —/40; bsilk —/84
-- **BK Бухара**: paper —/21; mirror —/63; tceram —/30; camphor —/46; silk —/37; agar —/62; dyes —/26; cotton —/10; wine —/7; naosha —/13; jade —/23; musk —/43; carpet 21/13; fur —/21; silver —/22; sogsilk —/13; lapis —/14; brass 9/6; mulham —/11; turq —/14; saff —/38; dibaj —/51; dates —/10; incense —/25; pearls —/58; amber —/74; ceramics —/14; oil —/21; papyrus —/23; coral —/46; glass —/33; linen —/22; myrrh —/38; bsilk —/81
-- **AM Амуль**: paper —/22; mirror —/65; tceram —/31; camphor —/48; silk —/38; agar —/65; dyes —/27; cotton —/11; wine —/8; naosha 23/14; jade —/25; musk —/46; carpet —/16; fur —/23; silver —/24; sogsilk —/15; lapis —/16; brass —/7; mulham —/9; turq —/12; saff 46/29; dibaj —/48; dates —/9; incense —/24; pearls 71/46; amber —/71; ceramics —/14; oil —/20; papyrus —/22; coral —/44; glass —/32; linen —/21; myrrh —/37; bsilk —/78
-- **MV Мерв**: paper —/23; mirror —/68; tceram —/32; camphor 79/51; silk —/40; agar —/67; dyes —/28; cotton 19/12; wine —/9; naosha —/19; jade —/27; musk —/49; carpet —/14; fur —/26; silver —/28; sogsilk —/18; lapis —/18; brass —/9; mulham 10/7; turq —/10; saff —/26; dibaj —/45; dates —/9; incense —/23; pearls —/43; amber —/67; ceramics —/13; oil 25/16; papyrus —/20; coral —/41; glass —/30; linen —/20; myrrh —/35; bsilk —/74
-- **NS Нишапур**: paper —/24; mirror —/70; tceram —/33; camphor —/64; silk —/42; agar —/70; dyes —/30; cotton —/15; wine —/11; naosha —/20; jade —/30; musk 85/53; carpet —/11; fur —/29; silver —/33; sogsilk —/22; lapis —/22; brass —/11; mulham —/10; turq 10/7; saff —/21; dibaj —/38; dates —/7; incense —/20; pearls —/37; amber —/59; ceramics —/11; oil —/14; papyrus —/18; coral —/36; glass —/27; linen —/18; myrrh —/31; bsilk —/66
-- **RY Рей**: paper —/26; mirror —/78; tceram —/37; camphor —/73; silk —/47; agar —/78; dyes —/35; cotton —/18; wine —/14; naosha —/25; jade —/36; musk —/76; carpet 9/6; fur —/36; silver —/43; sogsilk 48/30; lapis —/29; brass —/16; mulham —/16; turq —/13; saff —/13; dibaj —/28; dates —/4; incense —/16; pearls —/28; amber 63/39; ceramics —/8; oil —/10; papyrus —/14; coral —/29; glass —/21; linen —/14; myrrh —/26; bsilk —/56
-- **HM Хамадан**: paper —/28; mirror —/81; tceram —/38; camphor —/76; silk —/50; agar —/82; dyes —/37; cotton —/19; wine —/13; naosha —/27; jade —/39; musk —/81; carpet —/8; fur —/38; silver —/48; sogsilk —/40; lapis —/32; brass 30/18; mulham —/19; turq —/15; saff 14/10; dibaj —/24; dates —/4; incense —/14; pearls —/24; amber —/35; ceramics —/7; oil —/9; papyrus —/13; coral —/26; glass —/19; linen —/12; myrrh —/23; bsilk —/51
-- **KR Керманшах**: paper —/28; mirror —/83; tceram —/39; camphor —/79; silk —/51; agar —/84; dyes —/38; cotton —/20; wine 17/10; naosha —/28; jade —/41; musk —/84; carpet —/10; fur —/36; silver —/50; sogsilk —/43; lapis 55/34; brass —/24; mulham —/20; turq —/17; saff —/12; dibaj —/21; dates —/3; incense —/13; pearls —/21; amber —/32; ceramics —/6; oil —/8; papyrus —/12; coral —/24; glass 24/14; linen —/11; myrrh —/22; bsilk —/48
-- **CT Ктесифон**: paper —/30; mirror —/87; tceram —/41; camphor —/83; silk —/54; agar —/88; dyes —/41; cotton —/21; wine —/10; naosha —/30; jade —/44; musk —/90; carpet —/12; fur —/33; silver —/56; sogsilk —/48; lapis —/45; brass —/27; mulham 36/23; turq —/20; saff —/16; dibaj 22/16; dates —/2; incense —/11; pearls —/17; amber —/27; ceramics —/5; oil —/7; papyrus 14/9; coral —/20; glass —/12; linen —/10; myrrh —/19; bsilk —/43
-- **KF Куфа**: paper —/30; mirror —/89; tceram —/42; camphor —/85; silk —/55; agar —/90; dyes —/42; cotton —/22; wine —/11; naosha —/31; jade —/45; musk —/93; carpet —/14; fur —/34; silver —/58; sogsilk —/50; lapis —/47; brass —/28; mulham —/28; turq —/21; saff —/18; dibaj —/19; dates 3/2; incense 14/10; pearls 20/15; amber 34/25; ceramics —/6; oil —/7; papyrus —/11; coral —/22; glass —/13; linen —/10; myrrh —/20; bsilk —/45
-- **AN Анбар**: paper —/30; mirror —/88; tceram —/42; camphor —/84; silk —/55; agar —/89; dyes —/41; cotton —/22; wine —/10; naosha —/31; jade —/45; musk —/92; carpet —/13; fur —/31; silver —/57; sogsilk —/49; lapis —/47; brass —/28; mulham —/28; turq —/21; saff —/17; dibaj —/18; dates 5/3; incense —/11; pearls —/18; amber —/29; ceramics —/5; oil —/6; papyrus —/8; coral 26/17; glass —/11; linen —/9; myrrh —/18; bsilk —/41
-- **RQ Ракка**: paper —/32; mirror —/93; tceram —/44; camphor —/90; silk —/58; agar —/94; dyes —/44; cotton —/23; wine —/8; naosha —/33; jade —/49; musk —/99; carpet —/16; fur —/27; silver —/64; sogsilk —/55; lapis —/52; brass —/32; mulham —/32; turq 38/24; saff —/22; dibaj —/24; dates —/4; incense —/14; pearls —/24; amber —/35; ceramics 5/3; oil —/4; papyrus —/6; coral —/13; glass —/9; linen —/7; myrrh —/15; bsilk —/34
-- **AL Халеб**: paper —/32; mirror —/95; tceram —/45; camphor —/92; silk —/59; agar —/96; dyes —/45; cotton —/24; wine —/7; naosha —/34; jade —/50; musk —/102; carpet 28/18; fur —/25; silver —/66; sogsilk —/58; lapis —/54; brass —/33; mulham —/33; turq —/30; saff —/24; dibaj —/26; dates —/5; incense —/15; pearls —/26; amber —/37; ceramics —/4; oil 6/4; papyrus —/5; coral —/11; glass —/7; linen —/6; myrrh —/14; bsilk —/32
-- **AT Антиохия**: paper —/33; mirror —/96; tceram —/45; camphor —/93; silk —/60; agar —/97; dyes —/46; cotton —/24; wine —/7; naosha —/35; jade —/51; musk —/104; carpet —/18; fur —/24; silver —/68; sogsilk —/59; lapis —/56; brass —/34; mulham —/34; turq —/31; saff —/26; dibaj —/28; dates —/5; incense —/16; pearls —/27; amber —/39; ceramics —/4; oil —/4; papyrus 7/5; coral 14/10; glass —/8; linen —/6; myrrh —/15; bsilk —/30
-- **DM Дамаск**: paper —/35; mirror —/101; tceram —/48; camphor —/99; silk —/64; agar —/103; dyes —/49; cotton —/26; wine —/9; naosha —/37; jade —/55; musk —/111; carpet —/21; fur —/30; silver —/73; sogsilk —/64; lapis —/60; brass —/37; mulham —/38; turq —/34; saff 47/29; dibaj —/32; dates —/6; incense —/17; pearls —/31; amber —/43; ceramics —/5; oil —/5; papyrus —/7; coral —/15; glass 8/5; linen 7/4; myrrh 17/11; bsilk —/38
-- **AMR Аморий**: paper —/35; mirror —/103; tceram —/49; camphor —/101; silk —/65; agar —/105; dyes —/50; cotton —/27; wine 6/4; naosha —/39; jade —/57; musk —/115; carpet —/23; fur —/17; silver —/77; sogsilk —/68; lapis —/64; brass —/39; mulham —/41; turq —/37; saff —/33; dibaj —/37; dates —/7; incense —/19; pearls —/36; amber —/48; ceramics —/7; oil —/7; papyrus —/8; coral —/16; glass —/12; linen 16/10; myrrh —/20; bsilk —/20
-- **NIC Никея**: paper —/37; mirror —/106; tceram —/50; camphor —/105; silk —/68; agar —/109; dyes —/53; cotton —/28; wine —/5; naosha —/41; jade —/60; musk —/121; carpet —/26; fur —/14; silver —/82; sogsilk —/73; lapis —/68; brass —/42; mulham —/44; turq —/40; saff —/37; dibaj 64/42; dates —/8; incense —/21; pearls —/40; amber —/53; ceramics —/8; oil 14/8; papyrus —/9; coral —/19; glass 23/14; linen —/13; myrrh —/22; bsilk —/15
-- **CP Константинополь**: paper —/37; mirror —/108; tceram —/51; camphor —/107; silk —/68; agar —/110; dyes —/53; cotton —/28; wine —/6; naosha —/42; jade —/61; musk —/123; carpet —/26; fur 18/13; silver —/84; sogsilk —/74; lapis —/69; brass —/43; mulham —/45; turq —/41; saff —/38; dibaj —/50; dates —/8; incense 34/22; pearls —/41; amber —/54; ceramics —/8; oil —/10; papyrus —/10; coral —/20; glass —/18; linen —/14; myrrh 36/23; bsilk 18/13
+- **CA Чанъань**: paper 5/3; mirror 14/9; tceram 8/5; camphor 19/13; silk —/11; agar —/21; dyes —/14; cotton —/11; wine —/13; naosha —/22; jade —/35; musk —/58; carpet —/32; fur —/44; horse —/67; silver —/65; sogsilk —/69; lapis —/56; brass —/33; mulham —/48; turq —/53; saff —/95; dibaj —/131; dates —/23; incense —/54; pearls —/144; amber —/143; ceramics —/32; oil —/41; papyrus —/50; coral —/87; glass —/64; linen —/45; myrrh —/71; bsilk —/142
+- **LZ Ляньчжоу**: paper —/6; mirror —/17; tceram —/10; camphor —/23; silk 9/6; agar 18/14; dyes —/10; cotton —/7; wine —/10; naosha —/15; jade —/26; musk —/47; carpet —/25; fur —/36; horse —/61; silver —/53; sogsilk —/51; lapis —/48; brass —/33; mulham —/42; turq —/45; saff —/90; dibaj —/103; dates —/21; incense —/46; pearls —/115; amber —/137; ceramics —/29; oil —/41; papyrus —/42; coral —/84; glass —/62; linen —/41; myrrh —/67; bsilk —/137
+- **DH Дуньхуан**: paper —/9; mirror —/25; tceram —/14; camphor 19/15; silk —/13; agar —/22; dyes 7/5; cotton —/4; wine —/6; naosha —/11; jade —/19; musk —/35; carpet —/19; fur —/27; horse —/47; silver —/42; sogsilk —/41; lapis —/39; brass —/27; mulham —/35; turq —/38; saff —/78; dibaj —/91; dates —/18; incense —/41; pearls —/102; amber —/122; ceramics —/25; oil —/37; papyrus —/37; coral —/75; glass —/55; linen —/37; myrrh —/60; bsilk —/124
+- **TF Турфан**: paper —/12; mirror —/30; tceram —/17; camphor —/21; silk —/18; agar —/28; dyes —/8; cotton 4/2; wine 5/4; naosha —/7; jade —/24; musk —/44; carpet —/16; fur —/21; horse —/41; silver —/34; sogsilk —/34; lapis —/33; brass —/23; mulham —/30; turq —/33; saff —/70; dibaj —/83; dates —/17; incense —/38; pearls —/93; amber —/113; ceramics —/23; oil —/34; papyrus —/34; coral —/69; glass —/51; linen —/34; myrrh —/56; bsilk —/115
+- **KU Куча**: paper —/14; mirror —/36; tceram —/20; camphor —/28; silk —/23; agar 52/34; dyes —/12; cotton —/4; wine —/7; naosha 6/4; jade —/18; musk —/34; carpet —/11; fur —/14; horse —/31; silver —/26; sogsilk —/27; lapis —/26; brass —/18; mulham —/25; turq —/28; saff —/61; dibaj —/74; dates —/15; incense —/34; pearls —/83; amber —/102; ceramics —/21; oil —/30; papyrus —/31; coral —/62; glass —/46; linen —/30; myrrh —/50; bsilk —/105
+- **HT Хотан**: paper —/14; mirror —/36; tceram —/20; camphor —/27; silk —/23; agar —/34; dyes —/12; cotton —/8; wine —/8; naosha —/10; jade 10/7; musk 23/18; carpet —/10; fur —/26; horse —/28; silver —/29; sogsilk —/27; lapis —/26; brass —/18; mulham —/25; turq —/28; saff —/61; dibaj —/74; dates —/15; incense —/34; pearls —/83; amber —/102; ceramics —/21; oil —/30; papyrus —/31; coral —/62; glass —/46; linen —/30; myrrh —/50; bsilk —/105
+- **KS Кашгар**: paper —/16; mirror 61/40; tceram —/23; camphor —/32; silk —/26; agar —/47; dyes —/15; cotton —/7; wine —/6; naosha —/8; jade —/12; musk —/25; carpet 8/6; fur —/21; horse —/21; silver —/23; sogsilk —/21; lapis —/21; brass —/14; mulham —/21; turq —/24; saff —/54; dibaj —/67; dates —/13; incense —/31; pearls —/75; amber —/93; ceramics —/19; oil —/27; papyrus —/28; coral —/57; glass —/42; linen —/28; myrrh —/47; bsilk —/98
+- **SY Суяб**: paper —/16; mirror —/41; tceram —/23; camphor —/33; silk —/27; agar —/48; dyes —/15; cotton —/6; wine —/8; naosha —/7; jade 34/23; musk —/42; carpet —/15; fur 12/9; horse —/29; silver —/19; sogsilk —/20; lapis —/21; brass —/14; mulham —/20; turq —/23; saff —/53; dibaj —/66; dates —/13; incense —/31; pearls —/75; amber —/92; ceramics —/19; oil —/27; papyrus —/28; coral —/57; glass —/42; linen —/28; myrrh —/46; bsilk —/97
+- **OS Фергана**: paper —/18; mirror —/54; tceram —/25; camphor —/38; silk —/30; agar —/52; dyes —/17; cotton —/8; wine 5/4; naosha —/10; jade —/16; musk —/32; carpet —/10; fur —/19; horse 17/13; silver —/16; sogsilk —/15; lapis —/16; brass —/11; mulham —/16; turq —/20; saff —/47; dibaj —/60; dates —/12; incense —/29; pearls —/68; amber —/85; ceramics —/17; oil —/25; papyrus —/26; coral —/52; glass —/38; linen —/25; myrrh —/43; bsilk —/90
+- **CH Чач**: paper —/18; mirror —/56; tceram —/26; camphor —/39; silk —/32; agar —/55; dyes —/19; cotton —/8; wine —/6; naosha —/10; jade —/20; musk —/38; carpet —/13; fur 19/13; horse —/20; silver 14/11; sogsilk —/14; lapis —/15; brass —/10; mulham —/15; turq —/18; saff —/45; dibaj —/57; dates —/11; incense —/28; pearls —/65; amber —/82; ceramics —/16; oil —/24; papyrus —/25; coral —/50; glass —/37; linen —/25; myrrh —/42; bsilk —/87
+- **SM Самарканд**: paper —/20; mirror —/59; tceram —/28; camphor —/43; silk —/34; agar —/58; dyes 30/20; cotton —/9; wine —/6; naosha —/12; jade —/21; musk —/39; carpet —/13; fur —/18; horse —/21; silver 23/15; sogsilk 13/10; lapis 15/11; brass —/8; mulham —/12; turq —/16; saff —/40; dibaj —/53; dates —/10; incense —/26; pearls —/60; amber —/77; ceramics —/15; oil —/22; papyrus —/23; coral —/47; glass —/34; linen —/23; myrrh —/39; bsilk —/82
+- **BK Бухара**: paper —/21; mirror —/62; tceram —/29; camphor —/45; silk —/36; agar —/61; dyes —/25; cotton —/10; wine —/7; naosha —/13; jade —/23; musk —/42; carpet 20/13; fur —/21; horse —/24; silver —/21; sogsilk —/13; lapis —/14; brass 8/6; mulham —/10; turq —/14; saff —/37; dibaj —/49; dates —/10; incense —/24; pearls —/56; amber —/72; ceramics —/14; oil —/21; papyrus —/22; coral —/44; glass —/33; linen —/22; myrrh —/37; bsilk —/79
+- **AM Амуль**: paper —/21; mirror —/64; tceram —/30; camphor —/47; silk —/37; agar —/63; dyes —/26; cotton —/11; wine —/8; naosha 22/14; jade —/25; musk —/45; carpet —/16; fur —/23; horse —/27; silver —/24; sogsilk —/15; lapis —/16; brass —/7; mulham —/9; turq —/12; saff 43/28; dibaj —/47; dates —/9; incense —/23; pearls 67/45; amber —/69; ceramics —/13; oil —/20; papyrus —/21; coral —/43; glass —/31; linen —/21; myrrh —/36; bsilk —/76
+- **MV Мерв**: paper —/22; mirror —/66; tceram —/31; camphor 74/49; silk —/39; agar —/66; dyes —/28; cotton 18/11; wine —/9; naosha —/18; jade —/27; musk —/48; carpet —/14; fur —/25; horse —/31; silver —/27; sogsilk —/17; lapis —/18; brass —/9; mulham 10/7; turq —/10; saff —/26; dibaj —/44; dates —/8; incense —/22; pearls —/42; amber —/65; ceramics —/13; oil 24/15; papyrus —/20; coral —/40; glass —/29; linen —/19; myrrh —/34; bsilk —/72
+- **NS Нишапур**: paper —/24; mirror —/70; tceram —/33; camphor —/64; silk —/42; agar —/70; dyes —/30; cotton —/15; wine —/11; naosha —/20; jade —/30; musk 80/53; carpet —/11; fur —/29; horse —/37; silver —/33; sogsilk —/22; lapis —/22; brass —/11; mulham —/10; turq 10/7; saff —/21; dibaj —/38; dates —/7; incense —/20; pearls —/37; amber —/59; ceramics —/11; oil —/14; papyrus —/18; coral —/36; glass —/27; linen —/18; myrrh —/31; bsilk —/66
+- **RY Рей**: paper —/26; mirror —/78; tceram —/37; camphor —/73; silk —/47; agar —/78; dyes —/35; cotton —/18; wine —/14; naosha —/25; jade —/36; musk —/76; carpet 8/6; fur —/36; horse —/48; silver —/43; sogsilk 45/30; lapis —/29; brass —/16; mulham —/16; turq —/13; saff —/13; dibaj —/28; dates —/4; incense —/16; pearls —/28; amber 59/39; ceramics —/8; oil —/10; papyrus —/14; coral —/29; glass —/21; linen —/14; myrrh —/26; bsilk —/56
+- **HM Хамадан**: paper —/28; mirror —/81; tceram —/38; camphor —/76; silk —/50; agar —/82; dyes —/37; cotton —/19; wine —/13; naosha —/27; jade —/39; musk —/81; carpet —/8; fur —/38; horse —/52; silver —/48; sogsilk —/40; lapis —/32; brass 29/18; mulham —/19; turq —/15; saff 13/10; dibaj —/24; dates —/4; incense —/14; pearls —/24; amber —/35; ceramics —/7; oil —/9; papyrus —/13; coral —/26; glass —/19; linen —/12; myrrh —/23; bsilk —/51
+- **KR Керманшах**: paper —/28; mirror —/83; tceram —/39; camphor —/79; silk —/51; agar —/84; dyes —/38; cotton —/20; wine 16/10; naosha —/28; jade —/41; musk —/84; carpet —/10; fur —/36; horse —/55; silver —/50; sogsilk —/43; lapis 52/34; brass —/24; mulham —/20; turq —/17; saff —/12; dibaj —/21; dates —/3; incense —/13; pearls —/21; amber —/32; ceramics —/6; oil —/8; papyrus —/12; coral —/24; glass 22/14; linen —/11; myrrh —/22; bsilk —/48
+- **CT Ктесифон**: paper —/30; mirror —/87; tceram —/41; camphor —/83; silk —/54; agar —/88; dyes —/41; cotton —/21; wine —/10; naosha —/30; jade —/44; musk —/90; carpet —/12; fur —/33; horse —/61; silver —/56; sogsilk —/48; lapis —/45; brass —/27; mulham 34/23; turq —/20; saff —/16; dibaj 21/16; dates —/2; incense —/11; pearls —/17; amber —/27; ceramics —/5; oil —/7; papyrus 13/9; coral —/20; glass —/12; linen —/10; myrrh —/19; bsilk —/43
+- **KF Куфа**: paper —/30; mirror —/89; tceram —/42; camphor —/85; silk —/55; agar —/90; dyes —/42; cotton —/22; wine —/11; naosha —/31; jade —/45; musk —/93; carpet —/14; fur —/34; horse —/63; silver —/58; sogsilk —/50; lapis —/47; brass —/28; mulham —/28; turq —/21; saff —/18; dibaj —/19; dates 3/2; incense 13/10; pearls 19/15; amber 32/25; ceramics —/6; oil —/7; papyrus —/11; coral —/22; glass —/13; linen —/10; myrrh —/20; bsilk —/45
+- **AN Анбар**: paper —/30; mirror —/88; tceram —/42; camphor —/84; silk —/55; agar —/89; dyes —/41; cotton —/22; wine —/10; naosha —/31; jade —/45; musk —/92; carpet —/13; fur —/31; horse —/62; silver —/57; sogsilk —/49; lapis —/47; brass —/28; mulham —/28; turq —/21; saff —/17; dibaj —/18; dates 5/3; incense —/11; pearls —/18; amber —/29; ceramics —/5; oil —/6; papyrus —/8; coral 25/17; glass —/11; linen —/9; myrrh —/18; bsilk —/41
+- **RQ Ракка**: paper —/32; mirror —/93; tceram —/44; camphor —/90; silk —/58; agar —/94; dyes —/44; cotton —/23; wine —/8; naosha —/33; jade —/49; musk —/99; carpet —/16; fur —/27; horse —/69; silver —/64; sogsilk —/55; lapis —/52; brass —/32; mulham —/32; turq 36/24; saff —/22; dibaj —/24; dates —/4; incense —/14; pearls —/24; amber —/35; ceramics 5/3; oil —/4; papyrus —/6; coral —/13; glass —/9; linen —/7; myrrh —/15; bsilk —/34
+- **AL Халеб**: paper —/32; mirror —/95; tceram —/45; camphor —/92; silk —/59; agar —/96; dyes —/45; cotton —/24; wine —/7; naosha —/34; jade —/50; musk —/102; carpet 23/18; fur —/25; horse —/72; silver —/66; sogsilk —/58; lapis —/54; brass —/33; mulham —/33; turq —/30; saff —/24; dibaj —/26; dates —/5; incense —/15; pearls —/26; amber —/37; ceramics —/4; oil 5/4; papyrus —/5; coral —/11; glass —/7; linen —/6; myrrh —/14; bsilk —/32
+- **AT Антиохия**: paper —/33; mirror —/96; tceram —/45; camphor —/93; silk —/60; agar —/97; dyes —/46; cotton —/24; wine —/7; naosha —/35; jade —/51; musk —/104; carpet —/18; fur —/24; horse —/73; silver —/68; sogsilk —/59; lapis —/56; brass —/34; mulham —/34; turq —/31; saff —/26; dibaj —/28; dates —/5; incense —/16; pearls —/27; amber —/39; ceramics —/4; oil —/4; papyrus 7/5; coral 14/10; glass —/8; linen —/6; myrrh —/15; bsilk —/30
+- **DM Дамаск**: paper —/34; mirror —/98; tceram —/47; camphor —/96; silk —/62; agar —/100; dyes —/48; cotton —/25; wine —/9; naosha —/37; jade —/54; musk —/108; carpet —/20; fur —/29; horse —/77; silver —/71; sogsilk —/62; lapis —/59; brass —/36; mulham —/37; turq —/33; saff 41/28; dibaj —/31; dates —/6; incense —/17; pearls —/31; amber —/42; ceramics —/5; oil —/5; papyrus —/7; coral —/14; glass 7/5; linen 6/4; myrrh 15/11; bsilk —/37
+- **AMR Аморий**: paper —/35; mirror —/103; tceram —/49; camphor —/101; silk —/65; agar —/105; dyes —/50; cotton —/27; wine 5/4; naosha —/39; jade —/57; musk —/115; carpet —/23; fur —/17; horse —/83; silver —/77; sogsilk —/68; lapis —/64; brass —/39; mulham —/41; turq —/37; saff —/33; dibaj —/37; dates —/7; incense —/19; pearls —/36; amber —/48; ceramics —/7; oil —/7; papyrus —/8; coral —/16; glass —/12; linen 15/10; myrrh —/20; bsilk —/20
+- **NIC Никея**: paper —/37; mirror —/106; tceram —/50; camphor —/105; silk —/68; agar —/109; dyes —/53; cotton —/28; wine —/5; naosha —/41; jade —/60; musk —/121; carpet —/26; fur —/14; horse —/88; silver —/82; sogsilk —/73; lapis —/68; brass —/42; mulham —/44; turq —/40; saff —/37; dibaj 60/42; dates —/8; incense —/21; pearls —/40; amber —/53; ceramics —/8; oil 13/8; papyrus —/9; coral —/19; glass 22/14; linen —/13; myrrh —/22; bsilk —/15
+- **CP Константинополь**: paper —/37; mirror —/108; tceram —/51; camphor —/107; silk —/68; agar —/110; dyes —/53; cotton —/28; wine —/6; naosha —/42; jade —/61; musk —/123; carpet —/26; fur 17/13; horse —/90; silver —/84; sogsilk —/74; lapis —/69; brass —/43; mulham —/45; turq —/41; saff —/38; dibaj —/50; dates —/8; incense 32/22; pearls —/41; amber —/54; ceramics —/8; oil —/10; papyrus —/10; coral —/20; glass —/18; linen —/14; myrrh 34/23; bsilk 17/13

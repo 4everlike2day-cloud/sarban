@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.44.1</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.44.2</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -614,7 +614,7 @@ const natHere=c=>CNAT[c].includes(S.nat);
 const relHere=c=>CREL[c].includes(S.rel);
 function oMod(city){return (DF().sell+0.03*cityLvl(city)+(natHere(city)?0.03:0)+(relHere(city)?0.02:0))/SELLF}
 function bMod(city){return 1+0.02*(3-cityLvl(city))-(natHere(city)?0.02:0)}
-function buyP(g){const c=S.city;let p=core(c,g)*(S.noise[g]||1)*(S.adj[g]||1)*bMod(c)*hMod(c,'b');if(isImp(c,g))p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
+function buyP(g){const c=S.city;let p=core(c,g)*(S.noise[g]||1)*(S.adj[g]||1)*bMod(c)*hMod(c,'b');if(isImp(c,g)&&impMark(c,g)<=1)p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
 function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=(city?(mm?mm.n[g]:1):S.noise[g])||1;const a=(city?(mm?mm.a[g]:1):S.adj[g])||1;return Math.max(1,Math.floor(core(c,g)*n*a*SELLF*oMod(c)*(c===S.city?hMod(c,'s'):1)+0.05))}
 function worth(){let w=S.silver+S.camels*8+nA('drom')*8+nA('donkey')*3+nA('phorse')*4+nA('yak')*5-S.debt;for(const g in S.cargo)w+=S.cargo[g]*sellP(g,S.city);return fmt(w)}
 function debtLimit(){let l=40+Math.max(0,worth()+S.debt)*0.6;if(natHere(S.city))l*=1.5;return fmt(l)}
