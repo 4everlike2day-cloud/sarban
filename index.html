@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.44.2</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.45</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1917,15 +1917,18 @@ function fire(x,y,ts){if(SPR.fire){const fl=Math.sin(ts/90)*2,cy=y-bH()*0.06,r=b
 
 /* ---- painted backgrounds (assets/scene/bg) ---- */
 const ART={};
-['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near','steppe_near'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
+['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near','steppe_near','steppe_far','steppe_mid','steppe_ground','plateau_far','plateau_mid','plateau_ground','khorasan'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
 /* layer: [name, bottom (fraction of H), height (fraction of H), parallax] */
 function artLayers(ter){
  const t=S.trip;const v=t&&((t.a.charCodeAt(0)+t.b.charCodeAt(0))%2)?'desertB':'desertA';const w=S.trip&&winter(S.day)?'winter':'summer';
+ const rg=t?[regOf(t.a),regOf(t.b)]:[];
+ if(ter==='desert'&&rg.includes('jibal'))return {L:[['plateau_far',0.62,0.30,0.08],['plateau_ground',1.0,0.44,1.0],['plateau_mid',0.80,0.42,0.5]]};
+ if(ter==='desert'&&rg.includes('khor'))return {L:[['khorasan',0.97,0.68,0.5]],fill:'khorasan',fillFrom:0.9};
  if(ter==='desert')return {L:[[v+'_far',0.62,0.32,0.08],[v+'_ground',1.0,0.44,1.0],[v+'_mid',0.80,0.36,0.5]]};
  if(ter==='corridor')return {L:[['corridor_far',0.62,0.40,0.06],['corridor_ground',1.0,0.44,1.0],['corridor_mid',0.80,0.38,0.5]]};
  if(ter==='mountain')return {L:[['mountain_far_'+w,0.66,0.56,0.06],['mountain_mid_'+w,0.94,0.42,0.6]],fill:'mountain_mid_'+w,fillFrom:0.92};
  if(ter==='oasis')return {L:[['oasis_far',0.64,0.36,0.1],['oasis_near',1.02,0.80,0.6]]};
- if(ter==='steppe')return {L:[['steppe_near',0.97,0.74,0.5]],fill:'steppe_near',fillFrom:0.9};
+ if(ter==='steppe')return {L:[['steppe_far',0.62,0.30,0.08],['steppe_ground',1.0,0.44,1.0],['steppe_mid',0.80,0.41,0.5]]};
  if(ter==='city')return {L:[['oasis_far',0.64,0.36,0],['desertB_ground',1.0,0.44,0]]};
  return null;
 }
@@ -1950,7 +1953,7 @@ function artBG(ter,W,H,hz,l,dir,f){
 
 /* ---- painted sprites (assets/scene/sprites): [cell w, cell h, frames] ---- */
 const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[95,173,5],yak_walk:[181,150,8],drom_walk:[161,152,8],priest_walk:[100,186,8],donkey_walk:[117,120,8],fire:[124,130,6],
- donkey_rest:[138,110,1],yak_rest:[157,100,1],tent:[150,130,1],yurt:[182,130,1],well:[149,140,1],watchpost:[160,200,1],beacon:[131,180,1],ruins:[216,120,1],ferry:[187,110,1]};
+ donkey_rest:[138,110,1],yak_rest:[157,100,1],tent:[150,130,1],yurt:[182,130,1],well:[149,140,1],watchpost:[160,200,1],beacon:[131,180,1],ruins:[216,120,1],ferry:[187,110,1],bandit_ride:[182,146,6],guard_watch:[99,191,4],elect_walk:[82,186,8],mobed_walk:[88,186,8]};
 /* высота неподвижных деталей — доля высоты сцены */
 const SPS={donkey_rest:0.2,yak_rest:0.2,tent:0.3,yurt:0.3,well:0.3,watchpost:0.5,beacon:0.42,ruins:0.26,ferry:0.24,fire:0.17};
 function prop(n,x,y,l,dir,k){return sprite(n,0,x,y,bH()*SPS[n]*(k||1),dir||1,l)}
@@ -1975,10 +1978,11 @@ function camel(x,y,s,ph,l,dir,load,lying,drom){
  else if(sprite(load?'camel_walk':'camel_walk_empty',Math.floor(ph*1.2),x,y,ref*(load?1:SPM.camel_walk_empty[1]/SPM.camel_walk[1]),dir,l))return;
  /* старые рисованные фигуры больше не показываем: пока спрайт не загрузился, место пустое */}
 function person(x,y,s,ph,l,dir,kind){
- const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='guard'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}
+ const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='watch'&&SPR.guard_watch?'guard_watch':kind==='guard'||kind==='watch'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}
  sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l)}
 function horse(x,y,s,ph,l,dir,rider){
- sprite('horse_walk',Math.floor(ph*(rider?2.4:1.2)),x,y,bH()*SPH.horse,dir,l) /* всадники — пока конь без седока, до спрайтов bandit_ride и др. */}
+ if(rider&&SPR.bandit_ride){sprite('bandit_ride',Math.floor(ph*2.4),x,y,bH()*SPH.horse*1.3,dir,l);return}
+ sprite('horse_walk',Math.floor(ph*(rider?2.4:1.2)),x,y,bH()*SPH.horse,dir,l) /* всадники — разбойник со своим спрайтом, остальные пока на коне без седока */}
 function gapCamel(s){return sprOK()?bH()*SPH.camel*SPM.camel_walk[0]/SPM.camel_walk[1]*0.78:46*s}
 function drawScene(ts){
  const m=sceneMode();cv.parentElement.style.display=m?'':'none';if(!m)return;
@@ -2039,7 +2043,7 @@ function drawScene(ts){
   if(lying){/* на отдыхе яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*(camp?0.6:1.1);for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
   else{for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}
    for(let i=0;i<nd;i++){sprite('donkey_walk',Math.floor((ph+i*1.6)*1.2),tail,gy,bH()*SPH.camel*0.62,dir,l);tail-=dir*gc*0.72}}}
- if(camp){if(S.guards)person(head+dir*-1*Math.max(1,H/110)*172,gy,s,0,l,-dir,'guard')}
+ if(camp){if(S.guards)person(head+dir*-1*Math.max(1,H/110)*172,gy,s,ts/380,l,-dir,'watch')}
  else{
  if(S.comp){person(tail,gy,s,ph+1.7,l,dir,'comp');tail-=dir*(sprOK()?gc*0.45:20*s)}
  for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*(sprOK()?gc*0.45:20*s),gy,s,ph+i*1.3,l,dir,'guard')}}

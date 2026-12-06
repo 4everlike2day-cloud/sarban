@@ -378,7 +378,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `elect_walk.png` — Манихейский «избранный» идёт
-Кадр в игре: 56×110 · Статус: ✅ готов (6 дек 2026, лист в inbox, нарезать)
+Кадр в игре: 56×110 · Статус: ✅ в игре (v0.45)
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Manichaean Elect: thin ascetic man dressed entirely in white - long white robe and a tall white cap, long dark hair and beard, barefoot or in simple sandals, holding a small bound book against his chest with both hands. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -399,7 +399,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `mobed_walk.png` — Мобед, зороастрийский жрец, идёт
-Кадр в игре: 56×110 · Статус: ✅ готов (6 дек 2026, лист в inbox, нарезать)
+Кадр в игре: 56×110 · Статус: ✅ в игре (v0.45)
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Zoroastrian priest (mobed): long white robe, white cap, a white cloth mask (padam) covering mouth and nose, a white cord girdle (kusti) tied three times around the waist, holding a small bundle of thin metal or tamarisk rods (barsom) in the front hand. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -506,7 +506,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `guard_watch.png` — Караульный стоит у костра
-Кадр в игре: 70×110 · Статус: ✅ готов (6 дек 2026, 4 кадра, лист в inbox, нарезать)
+Кадр в игре: 70×110 · Статус: ✅ в игре (v0.45)
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 4 animation frames of the SAME caravan guard standing still, wrapped in a cloak, leaning on a spear. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -550,7 +550,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ### 6. События: всадники и объекты
 
 #### `bandit_ride.png` — Разбойник скачет
-Кадр в игре: 150×130 · Статус: ✅ готов (6 дек 2026, 6 кадров, лист в inbox, нарезать)
+Кадр в игре: 150×130 · Статус: ✅ в игре (v0.45)
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME mounted raider with a bow, simple padded clothes, on a lean horse. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
