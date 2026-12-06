@@ -123,16 +123,16 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 
 **Где живут:** экран создания купца (карточка города справа), «Путевые записки» и окно города. **Замеры:** 2:1, лучше 1792 × 896. Главное — в средней горизонтальной полосе, нижняя треть спокойная и темнее (туда ложится подпись).
 
-**Состояние (6 декабря 2026, вечер):** готовы 18 обложек: CA, DH, TF, HT, KS, SY, OS, CH, SM, BK, AM, NS, HM, AT, DM, AMR, NIC, CP. Куча (KU), Мерв (MV), Рей (RY) пришли с нарисованной клеткой «прозрачности» вместо настоящей: вырезать плохо, лучше перегенерировать с однотонным фоном `#00ff00`. Ляньчжоу (LZ) перерисовать из-за одногорбых верблюдов. Не сделаны: KR, CT, KF, AN, RQ, AL. Один промт = одна картинка. Готовое — в `assets/scene/inbox/`, имя с кодом города.
+**Состояние (6 декабря 2026, 15:50):** готовы 25 из 28 обложек (на семи фон зелёный `#00ff00`, вырежу сам): все города, кроме Кучи (KU), Мерва (MV) и Рея (RY). Эти три пришли с нарисованной клеткой «прозрачности» вместо настоящей: вырезать плохо, перегенерируйте их с однотонным фоном `#00ff00`. Один промт = одна картинка. Готовое — в `assets/scene/inbox/`, имя с кодом города.
 
-Порядок по важности: Ляньчжоу, затем Куча, Мерв, Рей (с зелёным фоном), потом Ктесифон, Керманшах, Куфа, Анбар, Ракка, Халеб.
+Осталось перегенерировать только Кучу, Мерв и Рей (с зелёным фоном).
 
 | Код | Город | Земля | Статус |
 |---|---|---|---|
 | CA | Чанъань | I | ✅ |
 | DH | Дуньхуан | I | ✅ |
 | TF | Турфан | II | ✅ |
-| LZ | Ляньчжоу | I | 🔁 перерисовать |
+| LZ | Ляньчжоу | I | ✅ (зелёный фон, вырежу) |
 | KU | Куча | II | ⚠ клетка вместо прозрачности |
 | HT | Хотан | II | ✅ |
 | KS | Кашгар | II | ✅ |
@@ -146,19 +146,19 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 | NS | Нишапур | IV | ✅ |
 | RY | Рей | V | ⚠ клетка вместо прозрачности |
 | HM | Хамадан | V | ✅ |
-| KR | Керманшах | V | нужна |
-| CT | Ктесифон | VI | нужна |
-| KF | Куфа | VI | нужна |
-| AN | Анбар | VI | нужна |
-| RQ | Ракка | VII | нужна |
-| AL | Халеб | VII | нужна |
+| KR | Керманшах | V | ✅ (зелёный фон, вырежу) |
+| CT | Ктесифон | VI | ✅ (зелёный фон, вырежу) |
+| KF | Куфа | VI | ✅ (зелёный фон, вырежу) |
+| AN | Анбар | VI | ✅ (зелёный фон, вырежу) |
+| RQ | Ракка | VII | ✅ (зелёный фон, вырежу) |
+| AL | Халеб | VII | ✅ (зелёный фон, вырежу) |
 | AT | Антиохия | VII | ✅ |
 | DM | Дамаск | VII | ✅ |
 | AMR | Аморий | VIII | ✅ |
 | NIC | Никея | VIII | ✅ |
 | CP | Константинополь | VIII | ✅ |
 
-### LZ — Ляньчжоу (земля I) — перерисовать: на старой обложке одногорбые верблюды
+### LZ — Ляньчжоу (земля I) — ✅ готово (перерисован, верблюды двугорбые)
 ```
 Painterly gouache vignette of the rammed-earth fortress town of Liangzhou at the foot of the snowy Qilian mountains, a caravan of Bactrian two-humped camels at the gate, Tang banners on the wall. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
