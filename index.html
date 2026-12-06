@@ -222,7 +222,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.50.4</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.51</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -692,7 +692,7 @@ function beginGame(){
  S.lx={};S.lx[NAT[d.nat].lang]=900;
  if(C[d.city].tang)S.pass={camels:camN(),guards:S.guards,city:d.city};
  S.maps=[regOf(d.city)];
- S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
+ S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.dieAge=ri(50,60);S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
  arrive(d.city,true);
  setTimeout(()=>{try{const sc=document.querySelector('.scene');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},150);
 }
@@ -1412,7 +1412,8 @@ function immerse(n){if(S.trip)return;cityXP(n)}
 function checkPoly(){if(Object.keys(LANG).filter(l=>lvl(l)>=3).length>=3)ach('poly')}
 const clamp=v=>Math.max(0,Math.min(100,v));
 function spirit(f,m){if(f&&DF().fat)S.fat=clamp((S.fat||0)+f);if(m&&DF().mood)S.mood=clamp((S.mood==null?70:S.mood)+m)}
-function passDays(n,restful,noImm){if(!noImm)immerse(n);S.day+=n;if(S.debt>0)S.debt*=Math.pow(1.001,n);if(restful!==false)spirit(-4*n,1*n)}
+const RITE={islam:'Его омыли, завернули в саван и похоронили в земле лицом к Мекке, без гроба.',christ:'Священник отслужил над ним молитву, и его предали земле.',buddh:'Его тело сожгли по обычаю, а прах опустили в реку или оставили у ступы.',jud:'Его омыли, завернули в саван и похоронили в земле, не откладывая.',zor:'Его тело отнесли на «башню молчания», чтобы не осквернить землю и огонь.',manich:'Единоверцы прочли над ним молитвы и предали его земле.',dao:'Его похоронили в простом гробу, с поминальными подношениями.',tengri:'Его похоронили с оружием и снаряжением, а коня помянули.'};
+function passDays(n,restful,noImm){if(!noImm)immerse(n);S.day+=n;if(S.dieAge&&!S.end&&age()>=S.dieAge&&S.screen!=='end'){S.oldAge=true;finish('dead');return}if(S.debt>0)S.debt*=Math.pow(1.001,n);if(restful!==false)spirit(-4*n,1*n)}
 const EFFN={silver:'серебро',hp:'здоровье',fat:'усталость',mood:'настроение',xp:'языки города',xp2:'другие ваши языки'};
 function effHTML(e){return Object.keys(e).filter(k=>!(k==='fat'&&!DF().fat)&&!(k==='mood'&&!DF().mood)).map(k=>{const v=e[k];const good=typeof v==='string'?k!=='fat':k==='fat'?v<0:v>0;return '<span class="eff '+(good?'up':'dn')+'">'+EFFN[k]+' '+(typeof v==='string'?v:(v>0?'+':'')+v)+'</span>'}).join(' ')}
 /* work */
@@ -1777,7 +1778,7 @@ function renderEnd(){
  const eu=encodeURIComponent(url),et=encodeURIComponent(txt);
  const share='<div class="eshare"><a href="https://t.me/share/url?url='+eu+'&text='+et+'" target="_blank" rel="noopener">Telegram</a><a href="https://vk.com/share.php?url='+eu+'&title='+et+'" target="_blank" rel="noopener">ВКонтакте</a><a href="https://wa.me/?text='+encodeURIComponent(txt+' '+url)+'" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.threads.net/intent/post?text='+encodeURIComponent(txt+' '+url)+'" target="_blank" rel="noopener">Threads</a><a href="https://twitter.com/intent/tweet?text='+et+'&url='+eu+'" target="_blank" rel="noopener">X</a><a href="https://www.facebook.com/sharer/sharer.php?u='+eu+'&quote='+et+'" target="_blank" rel="noopener">Facebook</a><button id="shCopy">Скопировать</button>'+(navigator.share?'<button id="shNat">Поделиться…</button>':'')+'</div>';
  const hints=left.slice(0,4).map(a=>'<li>'+a[1]+'</li>').join('');
- $('main').innerHTML='<div class="grid"><div class="panel"><p class="now">Биография</p><p class="big"><i>'+S.name+'</i></p><p>'+up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+'</p>'+
+ $('main').innerHTML='<div class="grid"><div class="panel"><p class="now">Биография</p><p class="big"><i>'+S.name+'</i></p><p>'+up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?(S.oldAge?'Умер от старости в '+pl(age(),'год','года','лет')+' '+(S.trip?'в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', '):('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+(S.oldAge?' '+(RITE[S.rel]||''):'')+'</p>'+
  '<h3>Ваши титулы</h3><div class="etitles">'+TT.map(t=>'<div class="etitle"><b>'+t[1]+'</b><small>'+t[2]+'</small></div>').join('')+'</div>'+
  '<h3>Итоги пути</h3><div class="estats">'+st.map(x=>'<div class="est"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>'+
  (S.debt>0?'<p class="now">Долг учтён в капитале: '+fmt(S.debt)+'.</p>':'')+'<p>'+fate+'</p>'+
