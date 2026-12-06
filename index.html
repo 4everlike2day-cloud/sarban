@@ -222,7 +222,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.50</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.50.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -690,8 +690,8 @@ const NOBLES={
  east:{n:'танский чиновник, бегущий от мятежников',bio:'Выдаёт себя за торговца шёлком, но руки у него не торговца.'},
  rum:{n:'ромейский вельможа, попавший в немилость при дворе',bio:'Говорит по-гречески с придворным выговором.'}};
 function genPax(c){S.pax=S.pax||[];const h=hNow(c,S.day);const r=regOf(c);
- if(C[c].big&&h&&['war','siege'].includes(h.st)&&rnd()<0.45&&!S.pax.some(p=>p.k==='noble')&&NOBLES[r]){
-  const ts=CK.filter(k=>k!==c&&D[c][k]>=500&&D[c][k]<2200);if(ts.length){const to=pick(ts);S.offers.push({pax:'noble',who:NOBLES[r],to,pay:fmt(90+D[c][to]/7),due:S.day+Math.round(D[c][to]/27*1.8+12),id:20})}}
+ if(C[c].big&&h&&['war','siege'].includes(h.st)&&rnd()<0.45&&!S.pax.some(p=>p.k==='noble')&&nobleFor(r)){
+  const ts=CK.filter(k=>k!==c&&D[c][k]>=500&&D[c][k]<2200);if(ts.length){const to=pick(ts);S.offers.push({pax:'noble',who:nobleFor(r),to,pay:fmt(90+D[c][to]/7),due:S.day+Math.round(D[c][to]/27*1.8+12),id:20})}}
  if((C[c].big||cityClass(c)==='node')&&rnd()<0.25&&!S.pax.some(p=>p.k==='envoy')){
   const ts=CK.filter(k=>k!==c&&D[c][k]>=400&&D[c][k]<2000);if(ts.length){const to=pick(ts);S.offers.push({pax:'envoy',to,pay:fmt(45+D[c][to]/9),due:S.day+Math.round(D[c][to]/27*1.6+10),id:21})}}}
 function genOffers(){
@@ -716,6 +716,11 @@ function genOffers(){
 /* ---------- Живая хронология: состояние городов по дате (docs/timeline-720-780.md) ---------- */
 const HD=(y,m,d)=>(y-750)*365+[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d-1;
 const closedRoad=(a,b)=>S&&S.diff==='hard'&&S.day>=HD(764,1,1)&&a==='DH'&&b==='LZ';
+/* «Что будет потом»: оставляем только то, что для даты старта ещё впереди */
+function futOf(c){const t=C[c].fut||'';const y0=yr(S&&S.start!=null?S.start:0);
+ const ps=t.split('. ').filter(x=>{const m=x.match(/\b(\d{3,4})\b/);return !m||+m[1]>=y0});
+ return (ps.length?ps:[t.split('. ').pop()]).join('. ')}
+const nobleFor=(r)=>{const n=NOBLES[r];if(r==='syria'&&S.day>=HD(755,7,1))return {n:'омейядский вельможа, потерявший всё при Аббасидах и ищущий убежища на западе',bio:'Прячет перстни под рукавом и вздрагивает от каждого окрика.'};return n};
 const HST={war:{n:'Война рядом',b:1.15,s:1.05},siege:{n:'Осада',b:1.35,s:0.85},ruins:{n:'Город разорён',b:1.2,s:0.8},unrest:{n:'Смута',b:1.1,s:1},plague:{n:'Мор',b:1.1,s:0.8}};
 const HIST=[
  /* До 750 года: сработают, когда у среднего и тяжёлого уровня появится старт 744–750 */
@@ -1544,7 +1549,7 @@ function cardHTML(c){
  '<div class="sec"><div class="lab">Сейчас</div><p>'+rt(k.now)+'</p></div>'+
  '<div class="sec"><div class="lab">Что вы видите</div><p>'+rt(k.see)+'</p></div>'+
  '<div class="know"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(k.know)+'</p></div>'+
- '<details><summary>Что будет потом</summary><p>'+rt(k.fut)+'</p></details>';
+ '<details><summary>Что будет потом</summary><p>'+rt(futOf(c))+'</p></details>';
 }
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
@@ -1742,7 +1747,7 @@ function renderEnd(){
  const o={n:NAT[S.nat].n};const w=worth();const mult=(w/S.startWorth).toFixed(1);
  const dead=S.end==='dead';
  const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Ктесифон, а может быть, и в Константинополь.':(S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
- const fut=S.visited.map(c=>'<p>'+cL(c)+'. '+rt(C[c].fut.split('. ')[0])+'.</p>').join('');
+ const fut=S.visited.map(c=>'<p>'+cL(c)+'. '+rt(futOf(c).split('. ')[0])+'.</p>').join('');
  /* итоговая сводка: цифры, титулы, чего ещё не сделано */
  const nC=S.visited.length,tC=Object.keys(C).length,lgs=Object.keys(S.lx||{}).filter(l=>lvl(l)>=1&&LANG[l]).map(l=>LANG[l].replace(/ \(.*\)/,''));
  const letter=S.flags.letter===2?1:0,nEv=Object.keys(S.seen||{}).length,earned=ACH.filter(a=>S.ach[a[0]]),left=ACH.filter(a=>!S.ach[a[0]]);
