@@ -437,6 +437,66 @@ Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan ar
 
 Для Константинополя (лист VIII) и Дамаска (лист VII) — без минаретов: купол Святой Софии без башен, Омейядская мечеть с двускатным залом и куполом.
 
+## 4б. Фоны входа в город — «внутри» и «у города» (новое, v0.46)
+
+**Зачем.** Сейчас в городе над карточками висит та же полоса пути, и не всегда понятно, где ты. Нужны полосы, которые игра подставит по ситуации: пока ты в городе — внутренние виды (двор караван-сарая, базар, площадь, улица с воротами); на выходе и при прибытии — виды «у города» (стена с башнями, ворота с дорогой, руины, окраина). Рисуйте по очереди; игра подхватит, как только файлы появятся (имена см. ниже), код ещё не подключён.
+
+**Один промт — один холст**, на холсте несколько полос друг под другом, как в разделе 1. Каждая полоса самостоятельна, повторяется по горизонтали без шва. Людей и животных не рисовать: караван на сцене рисует игра.
+
+**Общий хвост для холстов 4б.1–4б.2** (вписан в промты):
+```
+One game asset sheet 1536x1024 with FOUR separate horizontal strips stacked top to bottom, each strip about 1536x230,
+separated by 40 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps).
+Each strip is a 2D side-view game background, flat orthographic side view, seamless tileable horizontally
+(left edge continues the right edge), content fills the strip width evenly, buildings stand on one common ground line
+near the bottom of the strip, a pale dirt road runs along the bottom third, no sky, no sun, no moon, no cast shadows,
+no people, no animals, no text, no letters, no frame. Painterly gouache, soft brush texture, muted warm palette.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 4б.1 Холст «внутри города» → `in_caravanserai`, `in_bazaar`, `in_square`, `in_street`
+```
+Four strips, top to bottom:
+1. in_caravanserai: inner courtyard of a Silk Road caravanserai, 8th century. Long two-storey arcade of mud brick
+   with round arches along the back, wooden gallery, empty stone water trough, a few stacked empty bales and wooden
+   hitching posts, a well with a low stone rim.
+2. in_bazaar: covered market street, 8th century. Rows of wooden stalls with striped cloth awnings in faded red, ochre
+   and indigo, empty counters with baskets, pots and cloth rolls, hanging lamps, mud brick walls behind.
+3. in_square: town square in front of a congregational hall, 8th century. Low wide hall with a flat roof and a tall
+   arched entrance, a few trees, a stone basin with water, packed earth floor.
+4. in_street: narrow city street with a gate arch, 8th century. Mud brick walls with wooden doors, a large arch in the
+   middle of the strip, wooden lattice windows, climbing vine, small lanterns.
+Common tail: (вставить общий хвост выше).
+```
+
+### 4б.2 Холст «у города» → `out_wall`, `out_gate`, `out_ruins`, `out_outskirts`
+```
+Four strips, top to bottom:
+1. out_wall: long city wall of rammed earth and brick, 8th century, square towers every few hundred px, crenellations,
+   weathered, a few dry shrubs at the foot.
+2. out_gate: one large city gate in the wall, 8th century, tall arched passage with a double wooden door half open,
+   two flanking towers, a pale road leading into the opening. Gate centred; left and right edges only plain wall so it tiles.
+3. out_ruins: ruined ancient town, collapsed mud brick walls, broken arch, half-buried columns, sand drifts, dry weeds.
+4. out_outskirts: outskirts of an oasis city, mud brick farm walls, small watchtower, irrigation channel, poplars and
+   orchards, haystacks, low fences.
+Common tail: (вставить общий хвост выше).
+```
+
+### 4б.3 Стили по землям (необязательно, делать после базовых листов)
+Повторить 4б.1–4б.2 с заменой слов в первой строке каждой полосы; в игре выбирается по `regOf(город)`:
+
+| Земля | Что поменять в промте |
+|---|---|
+| Тан (Чанъань, Ляньчжоу, Дуньхуан) | wooden pillars, grey-tile curved roofs, red lacquer, white plaster walls; **no** domes |
+| Согд и Мавераннахр (Самарканд, Бухара) | mud brick, carved wooden pillars, flat roofs, courtyards with vines |
+| Иран и Хорасан (Мерв, Нишапур, Рей, Хамадан) | rammed earth, round arches, wind-catcher towers on roofs, vaulted ceilings |
+| Арабский запад (Багдад, Дамаск) | stone and brick arcades, arched windows, flat roofs, courtyards with palms; **no** minarets |
+| Византия (Константинополь) | stone and brick, red tile roofs, round arches in alternating courses, wooden balconies |
+
+**Проверка до отправки:** нет людей, животных, подписей; здания на одной линии у низа полосы; левый и правый край стыкуются; в полосе «ворота» ворота одни и по центру.
+
+**Именование файлов:** кладите листы в `assets/source/scene/` как `in_sheet.png`, `out_sheet.png` (и по землям `in_sheet_tang.png` и т. д.). Нарезку и подключение сделаю сам.
+
 ## 5. Карта
 
 ### 5.1 Общая карта-основа — ✅ в игре (`assets/map/map_750_full.webp`)

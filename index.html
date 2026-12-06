@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.45.4</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.46</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1410,7 +1410,7 @@ function renderStats(){
  const cell=(a,b,bad)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+b+'</b></div>';
  const bar=(a,v,pct,col,bad,note)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+v+'</b><span class="sbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(bad?'var(--cin)':col)+'"></i></span>'+(note?'<em>'+note+'</em>':'')+'</div>';
  const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
- $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+'</span>'+ctr+'</div>'+
+ $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+(S.trip?' · идёт в '+cA(S.trip.b):S.screen==='city'?' · находится в '+cP(S.city):'')+'</span>'+ctr+'</div>'+
  '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(herd()+(S.cargo.horse||0)))+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
  '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+(DF().fat?bar('Усталость',f,f,'#d9a441',f>=70):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',m<30):'')+'</div>'+bagHTML();
 }
@@ -1420,7 +1420,7 @@ function renderRoads(){
  let h='';
  if(pending)h+='<div class="ask"><p style="margin-top:0">'+pending.text+'</p><div class="row"><button class="go" id="askY">Да</button><button id="askN">Отмена</button></div></div>';
  if(S.screen==='city'){const c=S.city;
-  h+='<div class="roads">'+E.map((e,i)=>[e,i]).filter(([e])=>e[0]===c||e[1]===c).map(([e,i])=>{
+  h+='<div class="roads">'+E.map((e,i)=>[e,i]).filter(([e])=>e[0]===c||e[1]===c).sort((p,q)=>C[p[0][0]===c?p[0][1]:p[0][0]].lon-C[q[0][0]===c?q[0][1]:q[0][0]].lon).map(([e,i])=>{
   const to=e[0]===c?e[1]:e[0];const ws=[];
   if(e[3]==='mountain'&&(winter(S.day)||winter(S.day+e[2])))ws.push('зима на перевале');
   if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push('летний зной');
@@ -1752,6 +1752,8 @@ const svg=$('msvg');
 // Карта 750 года от Средиземного моря до Китая: долготы 26.87–113.5, широты 31.5–46 (линейно).
 const MAPL=26.867;
 let MAPOK=false;{const im=new Image();im.onload=()=>{MAPOK=true;try{drawMap()}catch(e){}};im.src='assets/map/map_750_full.webp'}
+function pinCar(x,y,dw,narrow,up){const r=narrow?12:14,cy=y-r-8-up;
+ return '<g class="mk"><ellipse cx="'+x+'" cy="'+(y+1)+'" rx="5" ry="2" fill="#000" opacity=".35"/><path d="M'+(x-5)+' '+(cy+r-3)+' L'+x+' '+(y-1)+' L'+(x+5)+' '+(cy+r-3)+'Z" fill="#f2a93b"/><circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="#16141a" stroke="#f2a93b" stroke-width="2.5"/><image href="assets/icons/camel.webp" x="'+(x-r*0.8)+'" y="'+(cy-r*0.8)+'" width="'+(r*1.6)+'" height="'+(r*1.6)+'" transform="translate('+(dw<0?2*x:0)+',0) scale('+(dw<0?-1:1)+',1)"/></g>'}
 function drawMap(){
  {const home=!S||S.screen==='create';$('map').classList.toggle('home',home);const mb=document.querySelector('.mapbar');if(mb)mb.style.display=home?'none':'';if(home){$('mapband').classList.remove('hide');return}else if(S.mapPref===undefined){try{S.mapPref=localStorage.getItem('sarban_map')}catch(e){}if(S.mapPref==='0')setMap(false)}}
  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
@@ -1797,8 +1799,8 @@ const VIEW={rum:[26.9,38.6,39.2],syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jib
   if(show){const below=['HT','KS','OS','SM','CA','DH'].includes(k);s+='<text x="'+x+'" y="'+(below?y+20:y-11)+'" text-anchor="middle" font-size="'+(narrow?12:14)+'" paint-order="stroke" stroke="#16141a" stroke-width="3" stroke-opacity=".55" fill="'+C[k].col+'" font-weight="'+(cur?800:600)+'" opacity="'+(v||cur?1:.75)+'">'+C[k].n+'</text>'}});
  if(tw){const f=Math.min(1,tw.i/tw.len);const [x,y]=twPts?along(twPts,f):(()=>{const [x1,y1]=P(tw.a),[x2,y2]=P(tw.b);return [x1+(x2-x1)*f,y1+(y2-y1)*f]})();
   // Метка каравана: круглый значок с иконкой верблюда и «хвостиком» к точке на дороге.
-  const dw=C[tw.b].lon<C[tw.a].lon?-1:1,r=narrow?12:14,cy=y-r-8;
-  s+='<g class="mk"><ellipse cx="'+x+'" cy="'+(y+1)+'" rx="5" ry="2" fill="#000" opacity=".35"/><path d="M'+(x-5)+' '+(cy+r-3)+' L'+x+' '+(y-1)+' L'+(x+5)+' '+(cy+r-3)+'Z" fill="#f2a93b"/><circle cx="'+x+'" cy="'+cy+'" r="'+r+'" fill="#16141a" stroke="#f2a93b" stroke-width="2.5"/><image href="assets/icons/camel.webp" x="'+(x-r*0.8)+'" y="'+(cy-r*0.8)+'" width="'+(r*1.6)+'" height="'+(r*1.6)+'" transform="translate('+(dw<0?2*x:0)+',0) scale('+(dw<0?-1:1)+',1)"/></g>'}
+  const dw=C[tw.b].lon<C[tw.a].lon?-1:1;s+=pinCar(x,y,dw,narrow,0)}
+ else if(S&&S.screen!=='create'&&S.city&&knownC(S.city)){const [x,y]=P(S.city);s+=pinCar(x,y,1,narrow,['HT','KS','OS','SM','CA','DH'].includes(S.city)?0:36)}
  if(!S||S.screen==='create')s+='<text x="16" y="20" font-size="13" fill="#c2b89f">← запад</text><text x="'+(W-16)+'" y="20" font-size="13" fill="#c2b89f" text-anchor="end">восток →</text>';
  if(!narrow)s+='<text x="'+px(83)+'" y="'+(py(39)+4)+'" text-anchor="middle" font-size="14" fill="#e3cc9d" font-style="italic">Такла-Макан</text><text x="'+px(82)+'" y="'+(py(43.9))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Тянь-Шань</text><text x="'+px(87)+'" y="'+(py(35.5))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Куньлунь</text><text x="'+px(73.2)+'" y="'+(py(36.9))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Памир</text>';
  if(S&&S.maps&&S.maps.length<Object.keys(REG).length)s+='<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#c2b89f" opacity=".85">Карта неполная: карты земель продаются в канцелярии</text>';
