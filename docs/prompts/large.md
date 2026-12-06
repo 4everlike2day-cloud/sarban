@@ -125,14 +125,14 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 
 **Состояние (6 декабря 2026, вечер, v0.45):** все 28 обложек в игре. У Кучи, Дамаска и Хамадана была нарисована клетка вместо прозрачности, я вырезал её автоматически: если на каком-то краю заметна кайма, перегенерируйте с фоном `#00ff00`. Один промт = одна картинка.
 
-Перегенерировать нужно только если заметна кайма у Кучи, Дамаска или Хамадана.
+Перегенерировать: Дуньхуан и Турфан (рисовал другой ИИ, выбиваются по стилю), Ляньчжоу (похож на Чанъань); кайма у Кучи, Дамаска, Хамадана — по желанию.
 
 | Код | Город | Земля | Статус |
 |---|---|---|---|
 | CA | Чанъань | I | ✅ |
-| DH | Дуньхуан | I | ✅ |
-| TF | Турфан | II | ✅ |
-| LZ | Ляньчжоу | I | ✅ (зелёный фон, вырежу) |
+| DH | Дуньхуан | I | 🔁 перегенерировать (другой ИИ) |
+| TF | Турфан | II | 🔁 перегенерировать (другой ИИ) |
+| LZ | Ляньчжоу | I | 🔁 перегенерировать (похож на Чанъань) |
 | KU | Куча | II | ✅ (клетку вырезал автоматически, проверить) |
 | HT | Хотан | II | ✅ |
 | KS | Кашгар | II | ✅ |
@@ -158,9 +158,28 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 | NIC | Никея | VIII | ✅ |
 | CP | Константинополь | VIII | ✅ |
 
-### LZ — Ляньчжоу (земля I) — ✅ готово (перерисован, верблюды двугорбые)
+### CA — Чанъань (земля I) — ✅ в игре; промт для сравнения с Ляньчжоу (столица — величие, а не застава)
 ```
-Painterly gouache vignette of the rammed-earth fortress town of Liangzhou at the foot of the snowy Qilian mountains, a caravan of Bactrian two-humped camels at the gate, Tang banners on the wall. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Painterly gouache vignette of Chang'an, the grand imperial capital of Tang China: a monumental symmetrical view of the city's huge rammed-earth wall with a brick facing and a vast multi-bay gate tower with a double tiled roof, behind it the tall seven-storey brick Big Wild Goose Pagoda and rows of grey-tiled roofs, a broad straight avenue leading to the gate, willows along a canal, Sogdian merchants' stalls by the wall. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### DH — Дуньхуан (земля I) — 🔁 перегенерировать: нарисован другим ИИ, выбивается по стилю
+```
+Painterly gouache vignette of the desert oasis town of Dunhuang: low whitewashed-clay town walls with a small gate, a plain rammed-earth beacon tower on the edge, a row of poplars along a stream, and behind the town a long cliff of the Mogao caves with many small cave entrances and a tall wooden temple facade built against the rock, sand dunes of the Singing Sands behind the cliff. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### TF — Турфан (земля II) — 🔁 перегенерировать: нарисован другим ИИ, выбивается по стилю
+```
+Painterly gouache vignette of the oasis town of Turfan (Gaochang): mud-brick town walls with square towers and a plain arched gate, flat roofs, drying houses with latticed walls for grapes, green vineyards in front, an irrigation channel, and behind the town the red-brown Flaming Mountains with wind-carved furrows. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### LZ — Ляньчжоу (земля I) — 🔁 перегенерировать: слишком похож на Чанъань (та же воротная башня и красные знамёна)
+Отличия от Чанъани: **заставный город**, а не столица: низкие глинобитные стены, без большой башни с двойной крышей, без красных знамён; рядом с городом буддийская ступа и загон для верблюдов и лошадей; горы Цилянь стоят близко.
+```
+Painterly gouache vignette of the rammed-earth frontier garrison town of Liangzhou at the foot of the snowy Qilian mountains: low plain rammed-earth walls with square corner bastions and a small flat-roofed gate house without banners, a white Buddhist stupa and a small temple outside the walls, a wooden corral with Bactrian two-humped camels and horses, a few felt tents of travellers, poplars along an irrigation ditch, the snowy mountains rising very close behind the town. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
