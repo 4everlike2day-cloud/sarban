@@ -33,10 +33,10 @@ Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no T
 | Коридор Хэси | ✅ готово | `corridor_*` |
 | Горы (лето, зима) | ✅ готово | `mountain_far`, `mountain_mid_summer/winter` |
 | Оазис | ✅ готово (земля общая с пустыней) | `oasis_far`, `oasis_near` |
-| Степь | 🔁 лучше перегенерировать: сейчас один слой | `steppe_near` |
+| Степь | ✅ три полосы в inbox (`Steppe.png`), нарезать | — |
 | Хорасан | ✅ картинка в inbox (`khorasan.png`), осталось нарезать | — |
-| Иранское нагорье | нужен | — |
-| Река (переправа) | нужен, небольшой | — |
+| Иранское нагорье | ✅ в inbox (`Iranian plateau.png`, новая версия), нарезать | — |
+| Река (переправа) | ✅ в inbox, нарезать | — |
 
 ### 1.1 Пустыня — ✅ готово (для справки и новых вариантов)
 ```
@@ -71,7 +71,7 @@ BOTTOM GROUND: packed earth with grass edges and a trodden track through the mid
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.5 Степь — 🔁 перегенерировать тремя полосами
+### 1.5 Степь — ✅ готово
 ```
 Steppe, three strips. TOP FAR: rolling green-gold steppe hills, a few distant plain felt tents of Turkic nomads without ornament,
 very small. MIDDLE MID: feather grass tufts, wildflowers, a lone standing stone, a low stack of firewood, on one baseline.
@@ -87,7 +87,7 @@ an irrigation canal, on one baseline. BOTTOM GROUND: dry cracked clay and sand w
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.7 Иранское нагорье — нужен
+### 1.7 Иранское нагорье — ✅ готово
 ```
 Iranian plateau, three strips. TOP FAR: bare brown and violet mountain ranges of the Iranian plateau (Alborz, Zagros) with snow on
 the highest ridges, a wide dry valley in front. MIDDLE MID: rocky slopes, thorny shrubs, a ruined Sasanian stone arch without
@@ -96,7 +96,7 @@ the middle.
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.8 Река (переправа через Джейхун) и дорисовка — нужен, на одном холсте
+### 1.8 Река (переправа через Джейхун) и дорисовка — ✅ готово
 ```
 Utility sheet, three strips. TOP: shallow muddy brown river water band with gentle current and small ripples, seen from the side
 at ground level, 1536x220. MIDDLE: the same river with a low reed-covered bank at its upper edge. BOTTOM: a plain wooden pier edge
@@ -123,9 +123,9 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 
 **Где живут:** экран создания купца (карточка города справа), «Путевые записки» и окно города. **Замеры:** 2:1, лучше 1792 × 896. Главное — в средней горизонтальной полосе, нижняя треть спокойная и темнее (туда ложится подпись).
 
-**Состояние (6 декабря 2026):** готовы 7 обложек — Чанъань, Дуньхуан, Турфан, Аморий, Никея, Антиохия, Константинополь (файлы в inbox, нарезать). Перегенерировать: Ляньчжоу (одногорбые верблюды), Самарканд (тимуридские купола), Дамаск (на картинке башня-минарет). У остальных городов временные заглушки. Один промт = одна картинка: копируйте блок целиком. Готовое — в `assets/scene/inbox/`, имя файла любое, но с кодом города.
+**Состояние (6 декабря 2026, вечер):** готовы 18 обложек: CA, DH, TF, HT, KS, SY, OS, CH, SM, BK, AM, NS, HM, AT, DM, AMR, NIC, CP. Куча (KU), Мерв (MV), Рей (RY) пришли с нарисованной клеткой «прозрачности» вместо настоящей: вырезать плохо, лучше перегенерировать с однотонным фоном `#00ff00`. Ляньчжоу (LZ) перерисовать из-за одногорбых верблюдов. Не сделаны: KR, CT, KF, AN, RQ, AL. Один промт = одна картинка. Готовое — в `assets/scene/inbox/`, имя с кодом города.
 
-Порядок по важности: Самарканд, Ляньчжоу, Дамаск (перегенерировать), потом Мерв, Ктесифон, остальные.
+Порядок по важности: Ляньчжоу, затем Куча, Мерв, Рей (с зелёным фоном), потом Ктесифон, Керманшах, Куфа, Анбар, Ракка, Халеб.
 
 | Код | Город | Земля | Статус |
 |---|---|---|---|
@@ -133,19 +133,19 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 | DH | Дуньхуан | I | ✅ |
 | TF | Турфан | II | ✅ |
 | LZ | Ляньчжоу | I | 🔁 перерисовать |
-| KU | Куча | II | нужна |
-| HT | Хотан | II | нужна |
-| KS | Кашгар | II | нужна |
-| SY | Суяб | III | нужна |
-| OS | Фергана | III | нужна |
-| CH | Чач | III | нужна |
-| SM | Самарканд | III | 🔁 перерисовать |
-| BK | Бухара | III | нужна |
-| AM | Амуль | IV | нужна |
-| MV | Мерв | IV | нужна |
-| NS | Нишапур | IV | нужна |
-| RY | Рей | V | нужна |
-| HM | Хамадан | V | нужна |
+| KU | Куча | II | ⚠ клетка вместо прозрачности |
+| HT | Хотан | II | ✅ |
+| KS | Кашгар | II | ✅ |
+| SY | Суяб | III | ✅ |
+| OS | Фергана | III | ✅ |
+| CH | Чач | III | ✅ |
+| SM | Самарканд | III | ✅ |
+| BK | Бухара | III | ✅ |
+| AM | Амуль | IV | ✅ |
+| MV | Мерв | IV | ⚠ клетка вместо прозрачности |
+| NS | Нишапур | IV | ✅ |
+| RY | Рей | V | ⚠ клетка вместо прозрачности |
+| HM | Хамадан | V | ✅ |
 | KR | Керманшах | V | нужна |
 | CT | Ктесифон | VI | нужна |
 | KF | Куфа | VI | нужна |
@@ -153,7 +153,7 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 | RQ | Ракка | VII | нужна |
 | AL | Халеб | VII | нужна |
 | AT | Антиохия | VII | ✅ |
-| DM | Дамаск | VII | 🔁 убрать башню-минарет |
+| DM | Дамаск | VII | ✅ |
 | AMR | Аморий | VIII | ✅ |
 | NIC | Никея | VIII | ✅ |
 | CP | Константинополь | VIII | ✅ |
@@ -201,7 +201,7 @@ Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at mo
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### SM — Самарканд (земля III) — перегенерировать: на старой обложке тимуридские купола
+### SM — Самарканд (земля III)
 ```
 Painterly gouache vignette of Sogdian Samarkand on the Afrasiab plateau: mud-brick walls and a citadel on a hill, flat-roofed houses with carved wooden columns, a Zoroastrian fire temple, irrigation canals, a market by the gate. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
 Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
@@ -293,7 +293,7 @@ Painterly gouache vignette of the city of Antioch on the Orontes: old Roman wall
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### DM — Дамаск (земля VII) — 🔁 перегенерировать: на готовой картинке башня-минарет; минареты Омейядской мечети не рисуем (поздние надстройки)
+### DM — Дамаск (земля VII) — ✅ готово; минареты Омейядской мечети не рисуем (поздние надстройки)
 ```
 Painterly gouache vignette of the city of Damascus: the great Umayyad mosque with a gabled prayer hall and a central dome in a walled courtyard, the Barada river, green orchards of the Ghouta, glassblowers' furnaces. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
