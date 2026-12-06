@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.46.1</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.46.2</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1484,9 +1484,9 @@ function knownTable(){
  const order=[...new Set([...Object.keys(S.cargo),...G.map(x=>x.id)])].filter(g=>GI[g]&&has(g));
  const cats=[['cargo','В грузе',x=>S.cargo[x]],...GCAT.map(([id,n,l])=>[id,n,x=>l.includes(x)])].filter(([,,f])=>order.some(f));
  if(!S.kcat||!cats.some(c=>c[0]===S.kcat))S.kcat=cats[0][0];const cf=cats.find(c=>c[0]===S.kcat)[2];const shown=order.filter(cf);
- if(!S.kgood||!has(S.kgood))S.kgood=shown[0];const g=S.kgood;
+ if(!S.kgood||!has(S.kgood)||!shown.includes(S.kgood))S.kgood=shown[0];const g=S.kgood;
  const ctabs='<div class="kcats">'+cats.map(([id,n,f])=>'<button data-kc="'+id+'" class="'+(id===S.kcat?'on':'')+'">'+n+' <small>'+order.filter(f).length+'</small></button>').join('')+'</div>';
- const pickr=ctabs+'<input class="ksearch" type="search" placeholder="Найти товар…" oninput="const q=this.value.toLowerCase();this.nextElementSibling.querySelectorAll(\'button\').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?\'\':\'none\')"><div class="row kpick">'+order.map(x=>'<button data-kg="'+x+'" class="'+(x===g?'on':'')+'">'+GI[x].n+(S.cargo[x]?' •':'')+'</button>').join('')+'</div>';
+ const pickr=ctabs+'<input class="ksearch" type="search" placeholder="Найти товар…" oninput="const q=this.value.toLowerCase();this.nextElementSibling.querySelectorAll(\'button\').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(q)?\'\':\'none\')"><div class="row kpick">'+shown.map(x=>'<button data-kg="'+x+'" class="'+(x===g?'on':'')+'">'+GI[x].n+(S.cargo[x]?' •':'')+'</button>').join('')+'</div>';
  const rows=cs.filter(c=>S.known[c][g]).map(c=>({c,...S.known[c][g]})).sort((a,b)=>b.p-a.p);
  const here=C[S.city].sells.includes(g)?buyP(g):null;const bs=S.basis[g];
  const ref=bs||here;
@@ -1797,11 +1797,11 @@ const VIEW={rum:[26.9,38.6,39.2],syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jib
  CK.forEach(k=>{if(!knownC(k))return;const [x,y]=P(k);const v=S&&S.visited.includes(k);const cur=S&&S.city===k&&!tw;
   s+='<circle cx="'+x+'" cy="'+y+'" r="'+(cur?8:5.5)+'" fill="'+(v?C[k].col:'#16141a')+'" stroke="'+(v?'#f3e8d0':'#8ea2c8')+'" stroke-width="2"/>';
   const show=true;
-  if(show){const below=['HT','KS','OS','SM','CA','DH'].includes(k);s+='<text x="'+x+'" y="'+(below?y+20:y-11)+'" text-anchor="middle" font-size="'+(narrow?12:14)+'" paint-order="stroke" stroke="#16141a" stroke-width="3" stroke-opacity=".55" fill="'+C[k].col+'" font-weight="'+(cur?800:600)+'" opacity="'+(v||cur?1:.75)+'">'+C[k].n+'</text>'}});
+  if(show){const below=true;s+='<text x="'+x+'" y="'+(below?y+20:y-11)+'" text-anchor="middle" font-size="'+(narrow?12:14)+'" paint-order="stroke" stroke="#16141a" stroke-width="3" stroke-opacity=".55" fill="'+C[k].col+'" font-weight="'+(cur?800:600)+'" opacity="'+(v||cur?1:.75)+'">'+C[k].n+'</text>'}});
  if(tw){const f=Math.min(1,tw.i/tw.len);const [x,y]=twPts?along(twPts,f):(()=>{const [x1,y1]=P(tw.a),[x2,y2]=P(tw.b);return [x1+(x2-x1)*f,y1+(y2-y1)*f]})();
   // Метка каравана: круглый значок с иконкой верблюда и «хвостиком» к точке на дороге.
   const dw=C[tw.b].lon<C[tw.a].lon?-1:1;s+=pinCar(x,y,dw,narrow,0)}
- else if(S&&S.screen!=='create'&&S.city&&knownC(S.city)){const [x,y]=P(S.city);s+=pinCar(x,y,1,narrow,['HT','KS','OS','SM','CA','DH'].includes(S.city)?0:36)}
+ else if(S&&S.screen!=='create'&&S.city&&knownC(S.city)){const [x,y]=P(S.city);s+=pinCar(x,y,1,narrow,0)}
  if(!S||S.screen==='create')s+='<text x="16" y="20" font-size="13" fill="#c2b89f">← запад</text><text x="'+(W-16)+'" y="20" font-size="13" fill="#c2b89f" text-anchor="end">восток →</text>';
  if(!narrow)s+='<text x="'+px(83)+'" y="'+(py(39)+4)+'" text-anchor="middle" font-size="14" fill="#e3cc9d" font-style="italic">Такла-Макан</text><text x="'+px(82)+'" y="'+(py(43.9))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Тянь-Шань</text><text x="'+px(87)+'" y="'+(py(35.5))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Куньлунь</text><text x="'+px(73.2)+'" y="'+(py(36.9))+'" text-anchor="middle" font-size="13" fill="#9fb0d0">Памир</text>';
  if(S&&S.maps&&S.maps.length<Object.keys(REG).length)s+='<text x="'+(W/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="12" fill="#c2b89f" opacity=".85">Карта неполная: карты земель продаются в канцелярии</text>';
