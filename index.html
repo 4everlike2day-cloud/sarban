@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.45</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.45.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1917,7 +1917,7 @@ function fire(x,y,ts){if(SPR.fire){const fl=Math.sin(ts/90)*2,cy=y-bH()*0.06,r=b
 
 /* ---- painted backgrounds (assets/scene/bg) ---- */
 const ART={};
-['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near','steppe_near','steppe_far','steppe_mid','steppe_ground','plateau_far','plateau_mid','plateau_ground','khorasan'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
+['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near','steppe_near','steppe_far','steppe_mid','steppe_ground','plateau_far','plateau_mid','plateau_ground','khorasan','river_water'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
 /* layer: [name, bottom (fraction of H), height (fraction of H), parallax] */
 function artLayers(ter){
  const t=S.trip;const v=t&&((t.a.charCodeAt(0)+t.b.charCodeAt(0))%2)?'desertB':'desertA';const w=S.trip&&winter(S.day)?'winter':'summer';
@@ -2051,7 +2051,9 @@ function drawScene(ts){
  if(m.k==='event'){const e=m.ev;
   if(e==='news'){const ox=W*(dir<0?0.06:0.94);for(let i=0;i<3;i++)camel(ox-dir*-1*i*gapCamel(s),gy,s*0.95,0,l,-dir,'#9c8a6a',false);person(ox-dir*30*s,gy,s,0,l,-dir,'lead')}
   if(e==='bandits'||e==='tibet'||e==='nomads'||e==='gao'){const bx=W*(dir<0?0.85:0.15);for(let i=0;i<4;i++)horse(bx-dir*i*gapCamel(s)*0.8,gy-(i%2)*4,s,ts/120+i,l,dir,true)}
-  if(e==='ford'){ctx.fillStyle='rgba(90,140,190,.75)';ctx.fillRect(0,gy-14,W,H-gy+14);prop('ferry',W*(dir<0?0.86:0.14)+Math.sin(ts/900)*6,gy+bH()*0.03,l,-dir);ctx.fillStyle='rgba(220,235,250,.5)';for(let i=0;i<20;i++){ctx.fillRect(((hsh(i)*W+ts*0.05*(i%3+1))%W),gy-12+hsh(i+5)*20,14,2)}}
+  if(e==='ford'){if(ART.river_water){const rw=ART.river_water.im,wh=H-gy+18,ww=rw.width*wh/rw.height,o1=(ts*0.02)%ww;
+   ctx.save();try{if(l<1)ctx.filter='brightness('+(0.25+0.75*l).toFixed(2)+')'}catch(x){}
+   for(let x=-o1;x<W;x+=ww)ctx.drawImage(rw,Math.floor(x),gy-18,Math.ceil(ww)+1,wh);ctx.restore()}else{ctx.fillStyle='rgba(90,140,190,.75)';ctx.fillRect(0,gy-14,W,H-gy+14)};prop('ferry',W*(dir<0?0.86:0.14)+Math.sin(ts/900)*6,gy+bH()*0.03,l,-dir);if(!ART.river_water){ctx.fillStyle='rgba(220,235,250,.5)';for(let i=0;i<20;i++){ctx.fillRect(((hsh(i)*W+ts*0.05*(i%3+1))%W),gy-12+hsh(i+5)*20,14,2)}}}
   if(['well','well2','dry'].includes(e)&&prop('well',W*(dir<0?0.14:0.86),gy,l,-dir)){}else if(['well','well2','dry'].includes(e)){const wx=W*0.82;ctx.fillStyle=shade('#8f7350',l);ctx.fillRect(wx-14,gy-14,28,14);ctx.strokeStyle=shade('#5b4430',l);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(wx-20,gy-14);ctx.lineTo(wx-20,gy-44);ctx.moveTo(wx-34,gy-48);ctx.lineTo(wx+24,gy-34);ctx.stroke()}
   if(['guosuo','border','post','station','tax'].includes(e)&&prop('watchpost',W*(dir<0?0.13:0.87),gy,l,1)){}else if(['guosuo','border','post','station','tax'].includes(e)){const tx=W*(dir<0?0.15:0.85);ctx.fillStyle=shade('#a3875f',l);ctx.fillRect(tx-12,gy-60,24,60);ctx.fillStyle=shade('#5a3a2a',l);ctx.beginPath();ctx.moveTo(tx-22,gy-58);ctx.quadraticCurveTo(tx,gy-70,tx+22,gy-58);ctx.fill();ctx.fillStyle=shade('#c8202a',l);ctx.fillRect(tx+12,gy-56,2,22);ctx.fillRect(tx+14,gy-56,12,8)}
   if(e==='ruins'&&SPR.ruins){prop('ruins',W*0.12,gy,l,1);prop('ruins',W*0.88,gy,l,-1,0.75)}else if(e==='ruins'){ctx.fillStyle=shade('#b09266',l*0.9);[[0.12,40],[0.2,24],[0.82,34],[0.9,18]].forEach(([p,h])=>ctx.fillRect(W*p,gy-h,20,h))}
