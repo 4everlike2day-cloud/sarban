@@ -547,6 +547,36 @@ BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, u
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
 
+### 5б. Новые ночлеги по землям — одним холстом 3×2 (новое, v0.48)
+
+Сейчас на стоянке стоят палатка и юрта (только в степи). Нужны ночлеги по землям, чтобы стоянка в пустыне, горах и на нагорье не выглядела одинаково. Один холст на все шесть, каждая фигурка отдельно в своей ячейке. Кадр в игре: около 150×130 · Статус: нужен · Файлы: `awning_tarim`, `windbreak_mtn`, `blacktent_iran`, `station_hexi`, `reedhut_iraq`, `stonefold_rum`. Подключу по землям, когда придут.
+
+| Ячейка | Файл | Где в игре | Что нарисовать |
+|---|---|---|---|
+| 1 (верх слева) | `awning_tarim` | Тарим, пустыня | навес из серой кошмы на трёх жердях, под ним расстелены ковёр и подушки |
+| 2 (верх по центру) | `windbreak_mtn` | горы, перевалы | маленькая палатка из шкур, позади неё низкая стенка из сложенных камней |
+| 3 (верх справа) | `blacktent_iran` | Хорасан, Иран, Ирак | длинный низкий шатёр из чёрной козьей шерсти на кольях, один край поднят |
+| 4 (низ слева) | `station_hexi` | коридор Хэси, земли Тан | низкая глинобитная почтовая станция, плоская крыша, навес с коновязью |
+| 5 (низ по центру) | `reedhut_iraq` | Двуречье | шалаш из связанного тростника, рядом стопка мешков и кувшин |
+| 6 (низ справа) | `stonefold_rum` | Анатолия | каменный загон с навесом из красной черепицы, у стены сложены вязанки хвороста |
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains SIX different standalone camp props, one per cell. This is not a scene and not an illustration: it is a set of separate sprites that I will cut apart myself.
+
+LAYOUT: 6 props in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each prop sits in its own invisible cell of equal size, with clear empty space around it; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+Props: (1) a felt awning on three poles with a rug and cushions under it; (2) a small tent of animal hides with a low wall of stacked stones behind it; (3) a long low tent of black goat-hair cloth on stakes with one side lifted; (4) a low mud-brick post station with a flat roof and an awning with a hitching rail; (5) a hut of bound reeds with a stack of sacks and a jug beside it; (6) a stone sheepfold with a red clay-tile lean-to roof and bundles of brushwood stacked at the wall.
+
+VIEW: strict side view, flat orthographic, full object, nothing cropped, no people, no animals.
+
+SAME FOR ALL: similar scale (each prop about 150 px wide by 130 px high at game size), the base of each prop on the same invisible baseline near the bottom of its cell, horizontally centred in the cell.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the props - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows, fire. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
 ### 6. События: всадники и объекты
 
 #### `bandit_ride.png` — Разбойник скачет
