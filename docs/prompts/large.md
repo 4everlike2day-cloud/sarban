@@ -533,6 +533,24 @@ Avoid: no blue tiled domes, no minarets, no Timurid or Registan architecture, no
 
 **Файлы:** листы в `assets/source/scene/ins_<земля>.png` (`ins_I.png`… `ins_VIII.png`, `ins_desert.png`). Нарезку и подключение сделаю сам: появятся «вставки» в коде, на путь выпадает 1–3 штуки.
 
+## 4г. Свиток для окон событий, справок и записок (новое, v0.47)
+
+**Зачем.** Свиток теперь открывается чаще: все события с исторической справкой, справки из подсказок, путевые записки и истории. Сейчас он нарисован кодом (бумага и две палки). Хочется настоящую картинку. Игра растягивает среднюю часть по высоте, а верхний и нижний край ставит как есть, поэтому нужны три файла: **верх, низ и бумага**. Один промт на один холст, три полосы друг под другом.
+
+```
+One game UI asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, separated by 60 px of empty transparent gap
+(if transparency is impossible use flat #00ff00 in the gaps).
+Strip 1 (scroll_top, 1536x200): the top end of an old parchment scroll seen straight from the front, flat orthographic view:
+a dark carved wooden rod with rounded knobs on both ends, the paper rolled around it forming a thick curl, slightly darker aged edges.
+Strip 2 (scroll_paper, 1536x300): plain aged parchment texture, warm cream with faint fibres and soft stains, darker toward the left and right
+edges, no text, no pattern; seamless tileable vertically (top edge continues the bottom edge).
+Strip 3 (scroll_bottom, 1536x200): the bottom end of the same scroll: wooden rod with rounded knobs, paper rolled around it, a small shadow of the curl onto the paper above.
+Painterly gouache, soft brush texture, muted warm palette matching an 8th-century Silk Road storybook. All three strips share the same width
+and the same paper edges, so they join without a seam. No text, no letters, no seal, no frame, no ornament on the paper, no people.
+```
+
+**Проверка до отправки:** края бумаги у трёх полос на одних и тех же позициях, палки симметричны, в середине бумаги нет пятен и рисунка (на нём будет лежать текст). Файлы: `assets/ui/scroll_top.webp`, `scroll_paper.webp`, `scroll_bottom.webp`. Подключу, когда придут.
+
 ## 5. Карта
 
 ### 5.1 Общая карта-основа — ✅ в игре (`assets/map/map_750_full.webp`)
