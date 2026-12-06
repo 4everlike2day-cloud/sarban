@@ -222,7 +222,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.49</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.50</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -675,7 +675,7 @@ function beginGame(){
  S.lx={};S.lx[NAT[d.nat].lang]=900;
  if(C[d.city].tang)S.pass={camels:camN(),guards:S.guards,city:d.city};
  S.maps=[regOf(d.city)];
- S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
+ S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
  arrive(d.city,true);
  setTimeout(()=>{try{const sc=document.querySelector('.scene');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},150);
 }
@@ -715,6 +715,7 @@ function genOffers(){
 
 /* ---------- Живая хронология: состояние городов по дате (docs/timeline-720-780.md) ---------- */
 const HD=(y,m,d)=>(y-750)*365+[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d-1;
+const closedRoad=(a,b)=>S&&S.diff==='hard'&&S.day>=HD(764,1,1)&&a==='DH'&&b==='LZ';
 const HST={war:{n:'Война рядом',b:1.15,s:1.05},siege:{n:'Осада',b:1.35,s:0.85},ruins:{n:'Город разорён',b:1.2,s:0.8},unrest:{n:'Смута',b:1.1,s:1},plague:{n:'Мор',b:1.1,s:0.8}};
 const HIST=[
  /* До 750 года: сработают, когда у среднего и тяжёлого уровня появится старт 744–750 */
@@ -727,6 +728,9 @@ const HIST=[
  {id:'abdallah',c:['RQ','AL'],a:HD(754,7,1),z:HD(754,11,30),st:'war',t:'Абдаллах ибн Али, дядя халифа, поднял Сирию против аль-Мансура. Против него идёт Абу Муслим.'},
  {id:'sunpad',c:['NS','RY'],a:HD(755,6,1),z:HD(755,9,10),st:'war',t:'После убийства Абу Муслима в Хорасане поднял восстание Сунпад; его люди взяли Нишапур и дошли до Рея.'},
  {id:'anlushan',c:['CA','LZ'],a:HD(755,12,16),z:HD(756,7,13),st:'unrest',t:'На северо-востоке империи восстал Ань Лушань. Войска уходят на восток, цены растут.'},
+ {id:'yangzhou760',c:['CA','LZ'],a:HD(760,1,1),z:HD(760,12,31),st:'unrest',t:'Из южных земель идут вести: в Янчжоу при подавлении мятежа перебили тысячи арабских и персидских купцов. К чужеземцам в городах стали относиться хуже.'},
+ {id:'changan763',c:['CA'],a:HD(763,11,18),z:HD(763,12,31),st:'siege',t:'Тибетцы вошли в Чанъань и грабят город. Император бежал.'},
+ {id:'liangzhou764',c:['LZ'],a:HD(764,1,1),z:HD(766,12,31),st:'war',t:'Тибетские войска взяли Ляньчжоу и идут вдоль коридора. Дорога из Дуньхуана на восток перерезана.'},
  {id:'anlushan2',c:['CA'],a:HD(756,7,14),z:HD(757,11,13),st:'siege',t:'Чанъань в руках мятежников Ань Лушаня. Император бежал на запад.'}];
 const hNow=(c,d)=>HIST.find(h=>h.c.includes(c)&&d>=h.a&&d<=h.z);
 function hMod(c,k){const h=hNow(c,S.day);if(!h)return 1;const m=HST[h.st][k];return S.diff==='easy'?1+(m-1)/2:m}
@@ -1254,6 +1258,7 @@ function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.da
 }
 function startTrip(i){
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
+ if(closedRoad(from,to))return;
  compCheckRoute(to);
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
  const fast=nA('phorse')>0&&ANK.every(k=>k==='phorse'||!nA(k));
@@ -1515,7 +1520,8 @@ function renderRoads(){
   if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push('нет карты земли '+REG[regOf(to)].r+': караван заблудится и вернётся');
   const fr=S.freight.some(f=>f.to===to);
   // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
-  const lock=regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum');
+  const closed=closedRoad(c,to);if(closed)ws.push('дорога на восток перерезана тибетцами');
+  const lock=closed||(regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum'));
   if(lock)ws.push('нужна карта ромейской земли (продаётся в Антиохии)');
   return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(ws.length?'<span class="warn">'+ws.join('; ')+'</span>':'')+'</span><button class="go" data-go="'+i+'"'+(lock?' disabled':'')+'>В путь</button></div>'}).join('')+'</div>';}
  el.innerHTML=h;
@@ -1722,7 +1728,7 @@ function renderCreate(){
  '<div class="fate"><button class="go big" id="begin">Начать путь</button><div class="row2"><button id="reroll">Случайная судьба</button><button id="daily">Испытание дня</button></div><div class="fnote"><button class="lnk" data-info="fate">Что такое судьба и испытание дня?</button>'+(FEAT.seed?'<span class="seedw" id="seedw"><button class="lnk" id="seedBtn" title="Ввести код судьбы">Код судьбы: '+S.seed+'</button></span>':'')+'</div></div></div>';
  const Cc='<aside class="panel cc"><div class="cimg" style="background-image:url(assets/cities/thumb_'+d.city+'.webp)"><span>'+rg.r+' · '+rg.t+'</span></div><h3>'+cN(d.city)+'</h3><p class="now">'+rt(c.alt)+' · империя Тан · 750 год</p><p>'+rt(c.now)+'</p>'+
  '<div class="lab" style="margin-top:12px">Особенности происхождения</div><ul class="feat"><li>Родной язык — '+LANG[NAT[d.nat].lang]+'</li><li>Здесь живут '+peoples.join(', ')+'</li><li>Дороги ведут в '+nb.map(k=>cN(k)).join(', ')+'</li>'+(c.own&&c.own.length?'<li>Здесь дешевле всего: '+c.own.map(g=>GI[g].n.toLowerCase()).join(', ')+'</li>':'')+'</ul>'+
- '<p class="cwel">750 год. Станьте купцом и сколотите состояние на Шёлковом пути. <button class="lnk" data-help="1">Правила и подсказки →</button></p></aside>';
+ '<p class="cwel">'+(prefDiff==='hard'?'764':prefDiff==='normal'?'757':'750')+' год. Станьте купцом и сколотите состояние на Шёлковом пути. <button class="lnk" data-help="1">Правила и подсказки →</button></p></aside>';
  $('main').innerHTML='<div class="cstart">'+A+Cc+B+'</div>';
  const nm=$('nm');nm.oninput=()=>{S.draft.name=nm.value.trim()||S.draft.name};
  $('rerel').onclick=()=>{S.draft.rel=rollRel(d.nat,d.city);render()};
