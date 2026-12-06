@@ -112,10 +112,10 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .ibtn{min-height:32px;min-width:32px;padding:0 10px;font-size:13px;border-radius:999px;margin-left:8px;vertical-align:middle}
 #scroll{border:0;background:transparent;padding:0;max-width:680px;width:calc(100% - 16px);overflow:visible}#scroll::backdrop{background:rgba(5,10,25,.72)}
 .scr{position:relative;padding:0;filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));transform:scaleY(.15);opacity:0;transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .25s}#scroll.open .scr{transform:none;opacity:1}
-.scr-top,.scr-bot{width:100%;background-size:100% 100%;background-repeat:no-repeat;position:relative;z-index:1}.scr-top{background-image:url(assets/ui/scroll_top.webp);aspect-ratio:1225/123;margin-bottom:-2px}.scr-bot{background-image:url(assets/ui/scroll_bottom.webp);aspect-ratio:1227/131;margin-top:-2px}
-.scr-in{background:url(assets/ui/scroll_paper.webp) center/100% 100% no-repeat,#e0c188;margin:0 9.4% 0 9.3%;color:#3a2814;padding:14px 26px 12px;max-height:calc(76vh - 120px);overflow:auto;font-family:Georgia,'Times New Roman',serif}
+.scr-top,.scr-bot{width:100%;background-size:100% 100%;background-repeat:no-repeat;position:relative;z-index:1}.scr-top{background-image:url(assets/ui/scroll_top.webp);aspect-ratio:1400/133;margin-bottom:-2px}.scr-bot{background-image:url(assets/ui/scroll_bottom.webp);aspect-ratio:1400/134;margin-top:-2px}
+.scr-mid{background:url(assets/ui/scroll_paper.webp) center/108% 104% no-repeat,#e0c188;overflow:hidden;margin:0 7.7% 0 8%}.scr-in{color:#3a2814;padding:14px 34px 6px;max-height:calc(76vh - 170px);overflow:auto;font-family:Georgia,'Times New Roman',serif}
 .scr-w{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#7a5a32;margin-bottom:4px}.scr-in h2{margin:0 0 12px;font-size:24px;color:#4a2c10}.scr-in p{font-size:17px;line-height:1.6;margin:0 0 12px}.scr-in a{color:#7a3b12}.scr-in b.c{color:#3a2410!important}.scr-in b.g{color:#8a2f0c!important;text-decoration:underline dotted rgba(138,47,12,.55);text-underline-offset:3px}.scr-in [style*=color]:not(b.g):not(b.c){color:inherit!important}.scr-in b,.scr-in strong{color:#2a1a0c}.scr-in small,.scr-in .now{color:#5a4426!important}.scr-in .pers{font-style:normal}
-.scr-f{text-align:center;margin-top:6px;position:sticky;bottom:-12px;padding:14px 0 4px;background:linear-gradient(rgba(224,193,136,0),#e0c188 55%)}.bag{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bag>small{color:var(--mut);font-size:12px;display:inline-flex;align-items:center;gap:4px}.bagh{width:18px;height:18px}.bagl{display:flex;flex-wrap:wrap;gap:6px}
+.scr-f{text-align:center;padding:4px 0 12px}.bag{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bag>small{color:var(--mut);font-size:12px;display:inline-flex;align-items:center;gap:4px}.bagh{width:18px;height:18px}.bagl{display:flex;flex-wrap:wrap;gap:6px}
 .bagi{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 10px 3px 6px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;cursor:pointer}.bagi:hover{border-color:var(--saf)}.bagi img{width:22px;height:22px;object-fit:contain}
 span.scr-fact{display:block;font-size:15px;line-height:1.5;color:#5a4426;border-top:1px solid rgba(90,60,30,.3);padding-top:10px;margin-top:4px}ul.lxh{margin:4px 0 10px;padding-left:20px}ul.lxh li{margin:2px 0}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
 @media (max-width:600px){.scr-in{padding:18px 18px 14px}.scr-in p{font-size:16px}.scr-in h2{font-size:21px}}
@@ -199,7 +199,7 @@ button.danger{border-color:var(--cin)}
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
-<dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-top"></div><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div><div class="scr-f"><button id="scrX">Свернуть свиток</button></div></div><div class="scr-bot"></div></div></dialog>
+<dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-top"></div><div class="scr-mid"><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div></div><div class="scr-f"><button id="scrX">Свернуть свиток</button></div></div><div class="scr-bot"></div></div></dialog>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
@@ -222,7 +222,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.48.1</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.48.2</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
