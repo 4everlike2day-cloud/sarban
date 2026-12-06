@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.45.3</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.45.4</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1899,16 +1899,6 @@ function sceneMode(){
  else if(nightMarch?(f>0.12&&f<0.62):(f>0.7&&f<0.98))k='camp';
  return {k,ter,dir,f,nightMarch};
 }
-function cityShape(x,y,s,l,city){
- const tang=C[city]&&C[city].tang;ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.fillStyle=shade('#b08d62',l);
- ctx.fillRect(-120,-40,240,40);for(let i=-120;i<120;i+=14)ctx.fillRect(i,-46,8,6);
- ctx.fillStyle=shade('#9a7a52',l);ctx.fillRect(-22,-62,44,62);ctx.fillStyle=shade('#2b1e12',l);ctx.beginPath();ctx.moveTo(-10,0);ctx.lineTo(-10,-22);ctx.arc(0,-22,10,Math.PI,0);ctx.lineTo(10,0);ctx.fill();
- if(tang){ctx.fillStyle=shade('#5a3a2a',l);ctx.beginPath();ctx.moveTo(-34,-62);ctx.quadraticCurveTo(0,-74,34,-62);ctx.lineTo(24,-70);ctx.lineTo(-24,-70);ctx.fill();ctx.fillStyle=shade('#9a7a52',l);ctx.fillRect(-16,-80,32,10);ctx.fillStyle=shade('#5a3a2a',l);ctx.beginPath();ctx.moveTo(-28,-80);ctx.quadraticCurveTo(0,-90,28,-80);ctx.lineTo(18,-88);ctx.lineTo(-18,-88);ctx.fill()}
- else{ctx.fillStyle=shade('#9a7a52',l);[-110,96].forEach(px=>{ctx.fillRect(px,-58,14,58)});ctx.fillRect(-60,-76,30,36)}
- if(city==='CA'){ctx.fillStyle=shade('#8f7350',l);for(let i=0;i<7;i++){const w=22-i*2.4;ctx.fillRect(70-w/2,-50-i*11,w,9);ctx.fillRect(70-w/2-3,-52-i*11,w+6,2)}}
- ctx.fillStyle=shade('#3f6b3a',l);[-150,-136,138,152].forEach(px=>{ctx.beginPath();ctx.ellipse(px,-30,7,22,0,0,7);ctx.fill()});
- ctx.restore();
-}
 function tent(x,y,l,yurt){prop(yurt?'yurt':'tent',x,y,l,1)}
 function fire(x,y,ts){if(SPR.fire){const fl=Math.sin(ts/90)*2,cy=y-bH()*0.06,r=bH()*0.2+fl,gr=ctx.createRadialGradient(x,cy,0,x,cy,r);gr.addColorStop(0,'rgba(255,170,60,.38)');gr.addColorStop(1,'rgba(255,150,50,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,cy,r,0,7);ctx.fill();sprite('fire',Math.floor(ts/110),x,y,bH()*SPS.fire,1,1)}}
 
@@ -1974,6 +1964,14 @@ function camel(x,y,s,ph,l,dir,load,lying,drom){
  else if(drom&&sprite('drom_walk',Math.floor(ph*1.2),x,y,ref*SPM.drom_walk[1]/SPM.camel_walk[1],dir,l))return;
  else if(sprite(load?'camel_walk':'camel_walk_empty',Math.floor(ph*1.2),x,y,ref*(load?1:SPM.camel_walk_empty[1]/SPM.camel_walk[1]),dir,l))return;
  /* старые рисованные фигуры больше не показываем: пока спрайт не загрузился, место пустое */}
+/* условный караван на сцене: cap животных, каждому виду по одному, остальное верблюды */
+function sceneHerd(rest){
+ const real={camel:S.camels||0,drom:nA('drom'),horse:(S.cargo.horse||0)+frH()+nA('phorse'),yak:S.yaks||0,donkey:S.donkeys||0};
+ const T=rest?3:6,o=['camel','drom','horse','yak','donkey'],r={camel:0,drom:0,horse:0,yak:0,donkey:0};let left=T;
+ for(const k of o)if(real[k]>0&&left>0){r[k]=1;left--}
+ for(const k of o)while(left>0&&r[k]<real[k]){r[k]++;left--}
+ if(!o.some(k=>r[k])&&!herd())r.camel=1;
+ return r}
 function person(x,y,s,ph,l,dir,kind){
  const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='watch'&&SPR.guard_watch?'guard_watch':kind==='guard'||kind==='watch'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}
  sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l)}
@@ -1994,53 +1992,35 @@ function drawScene(ts){
  if(f<0.62){const a=f/0.6;const sx=W*(east?0.92-0.84*a:0.08+0.84*a),sy=hz-Math.sin(Math.PI*a)*hz*0.85;ctx.fillStyle='rgba(255,220,140,.25)';ctx.beginPath();ctx.arc(sx,sy,20,0,7);ctx.fill();ctx.fillStyle='#ffe09a';ctx.beginPath();ctx.arc(sx,sy,11,0,7);ctx.fill()}
  else{const a=(f-0.62)/0.38;const sx=W*(east?0.9-0.8*a:0.1+0.8*a),sy=hz-Math.sin(Math.PI*a)*hz*0.7;ctx.fillStyle='#e9eef7';ctx.beginPath();ctx.arc(sx,sy,8,0,7);ctx.fill();ctx.fillStyle=st;ctx.beginPath();ctx.arc(sx+3,sy-2,7,0,7);ctx.fill()}
  const [c0,c1,c2]=TERC[ter]||TERC.desert;const X=camX;
- if(!artBG(ter,W,H,hz,l,dir,f)){
- /* far layer */
- ctx.fillStyle=shade(ter==='mountain'?'#6c6f86':ter==='corridor'?'#7b7a8c':c1,l*0.85);ctx.beginPath();ctx.moveTo(0,hz);
- const far=ter==='mountain'||ter==='corridor';
- for(let x=0;x<=W;x+=6){const wx=x+X*0.1*dir;const y=far?hz-(28+22*Math.abs(Math.sin(wx*0.011))+16*Math.sin(wx*0.031)+(ter==='mountain'?30:0)):hz-(8+7*Math.sin(wx*0.017)+5*Math.sin(wx*0.043));ctx.lineTo(x,y)}ctx.lineTo(W,hz);ctx.fill();
- if(ter==='mountain'&&winter(S.day)){ctx.fillStyle=shade('#eef2f7',l);const R=[];for(let x=0;x<=W;x+=6){const wx=x+X*0.1*dir;R.push([x,hz-(28+22*Math.abs(Math.sin(wx*0.011))+16*Math.sin(wx*0.031)+30)])}ctx.beginPath();R.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));for(let i=R.length-1;i>=0;i--){const [x,y]=R[i];ctx.lineTo(x,y+Math.max(0,(hz-58-y)*0.7))}ctx.fill()}
- /* ground */
+ if(!artBG(ter,W,H,hz,l,dir,f)){/* пока фоны не загрузились: только земля */
  const gg=ctx.createLinearGradient(0,hz,0,H);gg.addColorStop(0,shade(c2,l));gg.addColorStop(1,shade(c0,l*0.9));ctx.fillStyle=gg;ctx.fillRect(0,hz,W,H-hz);
- if(ter==='desert'){ctx.fillStyle=shade(c1,l*0.95);ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=W;x+=8){const wx=x+X*0.35*dir;ctx.lineTo(x,hz+14-10*Math.sin(wx*0.012)-6*Math.sin(wx*0.029))}ctx.lineTo(W,H);ctx.fill()}
- /* mid props */
- const par=0.55,sp=70,off=X*par*dir;const i0=Math.floor(off/sp)-1,i1=i0+Math.ceil(W/sp)+2;
- for(let i=i0;i<=i1;i++){const h=hsh(i),x=i*sp-off+hsh(i+7)*30,y=hz+12+hsh(i+3)*10;ctx.fillStyle=shade(c1,l*0.7);
-  if(ter==='oasis'||ter==='city'){if(h<0.45){ctx.fillStyle=shade('#4f7a3c',l);ctx.beginPath();ctx.ellipse(x,y-20,6,20,0,0,7);ctx.fill()}else if(h<0.6){ctx.fillStyle=shade('#b39168',l);ctx.fillRect(x-14,y-14,28,14)}}
-  else if(ter==='steppe'){if(h<0.08){ctx.fillStyle=shade('#e6dcc6',l);ctx.beginPath();ctx.arc(x,y,9,Math.PI,0);ctx.fill()}else if(h<0.6){ctx.strokeStyle=shade('#6f7d40',l);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3,y-8);ctx.moveTo(x,y);ctx.lineTo(x+3,y-9);ctx.stroke()}}
-  else if(ter==='corridor'){if(h<0.07){ctx.fillStyle=shade('#a3875f',l);ctx.fillRect(x-6,y-30,12,30);ctx.fillRect(x-8,y-32,16,3)}else if(h<0.4){ctx.beginPath();ctx.ellipse(x,y,6,3,0,0,7);ctx.fill()}}
-  else if(ter==='mountain'){if(h<0.5){ctx.beginPath();ctx.moveTo(x-12,y);ctx.lineTo(x-3,y-14);ctx.lineTo(x+10,y);ctx.fill()}}
-  else{if(h<0.12){ctx.strokeStyle=shade('#7a5e3c',l);ctx.lineWidth=1.5;ctx.beginPath();for(let k=0;k<5;k++){ctx.moveTo(x,y);ctx.lineTo(x+(k-2)*4,y-8-k%2*3)}ctx.stroke()}else if(h<0.16){ctx.fillStyle=shade('#efe6d2',l);ctx.fillRect(x,y,10,2);ctx.fillRect(x+3,y-2,2,6)}}
- }
- /* path */
- ctx.fillStyle=shade(c0,l*0.82);ctx.fillRect(0,gy-3,W,6);
  }
  /* редкие сигнальные башни вдали в Хэсийском коридоре */
  if(m.k!=='city'){const pn=ter==='corridor'?'beacon':null;/* юрты и руины уже нарисованы на фонах степи и пустыни */
   if(pn&&SPR[pn]){const sp=W*1.3,off2=X*0.5*dir,i0=Math.floor(off2/sp)-1;for(let i=i0;i<=i0+2;i++){if(hsh(i*7+3)>(pn==='beacon'?0.55:0.35))continue;const x=i*sp-off2+hsh(i)*W*0.6;prop(pn,x,H*0.79,l*0.8,1,0.55)}}}
  /* city at start/end */
  const head0=W*(dir<0?0.36:0.64);
- if(m.k==='city')cityShape(W*0.62,gy-4,Math.min(1.1,H/170),l,S.city);
- if(m.k==='depart'){const p=Math.min(1,f/0.3);cityShape(head0-dir*W*0.25-dir*p*W*0.8,gy-4,Math.min(1.1,H/170),l,S.trip.a)}
- if(m.k==='arrive'){const p=Math.min(1,(f-0.2)/0.4);cityShape(W*(dir<0?0.12:0.88)+dir*W*0.7*(1-p),gy-4,Math.min(1.1,H/170),l,S.trip.b)}
  /* caravan */
  const moving=(m.k==='walk'||m.k==='depart'||m.k==='arrive')&&!!timer&&!RM;const ph=moving?ts/170:0;
  const lying=m.k==='camp'||m.k==='city'||(m.k==='event'&&['storm','snow'].includes(m.ev));
- const n=camN()>0?Math.min(8,camN()):(herd()?0:1),s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
+ /* на сцене условный караван, а не точная копия: до 6 животных на ходу и до 3 на стоянке, каждому виду по одному, остальное верблюды */
+ const SH=sceneHerd(m.k==='camp'||m.k==='city'),n=SH.camel+SH.drom,s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
  const loads=Object.keys(S.cargo).filter(k=>!isHead(k)).map(k=>GI[k].col);
- if(m.k==='camp'){const k=Math.max(1,H/110),yu=ter==='steppe';tent(head+dir*-1*50*k,gy,l,yu);tent(head+dir*-1*(yu?120:110)*k,gy,l);if(!m.nightMarch)fire(head+dir*-1*150*k,gy,ts)}/* днёвка в летней пустыне: костёр в жару не жгут */
- const gc=gapCamel(s),loaded=Math.ceil(used()/2);
+ const gc=gapCamel(s);
+ if(m.k==='camp'){const k=Math.max(1,H/110),yu=ter==='steppe',nb=n+SH.horse,bx=nb*gc+34*k,fit=Math.min(1,(W*0.64-24)/(bx+175*k));/* палатки и костёр — за караваном, не под животными */
+  tent(head-dir*(bx+42*k)*fit,gy,l,yu);tent(head-dir*(bx+(yu?112:102)*k)*fit,gy,l);if(!m.nightMarch)fire(head-dir*(bx+142*k)*fit,gy,ts);m._cx=head-dir*(bx+168*k)*fit}/* днёвка в летней пустыне: костёр в жару не жгут */
+ const loaded=Math.min(n,Math.ceil(n*Math.min(1,Math.ceil(used()/2)/Math.max(1,camN()))));
  const camp=m.k==='camp';
  // Ночью в лагере люди спят в палатках; у костра — один караульный.
  if(!camp)person(head+dir*(sprOK()?gc*0.75:32*s),gy,s,ph,l,dir,'lead');
- for(let i=n-1;i>=0;i--){const x=head-dir*i*gc;camel(x,gy,s,ph+i*2.7,l,dir,lying?null:(i<loaded?(loads[i%loads.length]||'#ccc'):null),lying,i>=Math.min(S.camels,n))}
+ for(let i=n-1;i>=0;i--){const x=head-dir*i*gc;camel(x,gy,s,ph+i*2.7,l,dir,lying?null:(i<loaded?(loads[i%loads.length]||'#ccc'):null),lying,i>=SH.camel)}
  let tail=head-dir*n*gc;
- const hc=Math.min(4,(S.cargo.horse||0)+frH()+nA('phorse'));for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
- {const ny=Math.min(3,S.yaks||0),nd=Math.min(3,S.donkeys||0);
+ const hc=SH.horse;for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
+ {const ny=SH.yak,nd=SH.donkey;
   if(lying){/* на отдыхе яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*(camp?0.6:1.1);for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
   else{for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}
    for(let i=0;i<nd;i++){sprite('donkey_walk',Math.floor((ph+i*1.6)*1.2),tail,gy,bH()*SPH.camel*0.62,dir,l);tail-=dir*gc*0.72}}}
- if(camp){if(S.guards)person(head+dir*-1*Math.max(1,H/110)*172,gy,s,ts/380,l,-dir,'watch')}
+ if(camp){if(S.guards)person(m._cx,gy,s,ts/380,l,-dir,'watch')}
  else{
  if(S.comp){person(tail,gy,s,ph+1.7,l,dir,'comp');tail-=dir*(sprOK()?gc*0.45:20*s)}
  for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*(sprOK()?gc*0.45:20*s),gy,s,ph+i*1.3,l,dir,'guard')}}
