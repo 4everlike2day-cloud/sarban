@@ -221,7 +221,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.46</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.46.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -288,6 +288,7 @@ const G=[
  {id:'turq',n:'Бирюза',col:'#5fe0d2',base:13,src:[['NS',1]]},
  {id:'saff',n:'Шафран',col:'#ff8c42',base:18,src:[['HM',1]]},
  {id:'dibaj',n:'Диба (парча)',col:'#e9c46a',base:22,src:[['CT',1,300]]}, // привоз из Хузистана
+ {id:'pepper',n:'Чёрный перец',col:'#b8a98f',base:20,src:[['CT',1,600]]}, // с Малабара морем через Персидский залив; Ктесифон — «издалека», к проверке
  {id:'dates',n:'Финики',col:'#b5651d',base:4,src:[['KF',1]]},
  {id:'incense',n:'Ладан',col:'#f6a8a0',base:9,src:[['KF',1,900]]}, // из Аравии
  {id:'pearls',n:'Жемчуг',col:'#f1f0ea',base:20,src:[['KF',1,300]]}, // Персидский залив
@@ -486,11 +487,11 @@ const NAT={
 // OWN — что продаётся дешевле всего: своё производство и «привоз издалека» (VIA: завозят из-за края карты, отсюда расходится по пути).
 // PIMP — что уже привезли другие купцы (ромбики на доске): цена = цена у производителя + дорога + наценка за риск, запас мал.
 // Норма: обычный город — 2 товара, крупный — 3–4, торговый узел — 3. Ромейский шёлк — эксклюзив Константинополя, в привоз не попадает.
-const OWN={CA:['paper','mirror','tceram','camphor'],LZ:['silk','agar'],DH:['dyes','camphor'],TF:['cotton','wine'],KU:['naosha'],HT:['jade','musk'],KS:['carpet'],SY:['fur'],OS:['horse','wine'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj'],KF:['dates','incense','pearls','amber'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus','coral'],DM:['glass','linen','myrrh'],AMR:['wine'],NIC:[],CP:['bsilk','fur']};
-const VIA={CA:['mirror','tceram','camphor'],LZ:['agar'],DH:['dyes','camphor'],HT:['musk'],SM:['lapis'],CT:['dibaj'],KF:['incense','pearls','amber'],AT:['papyrus','coral'],DM:['myrrh'],CP:['fur']};
+const OWN={CA:['paper','mirror','tceram','camphor'],LZ:['silk','agar'],DH:['dyes','camphor'],TF:['cotton','wine'],KU:['naosha'],HT:['jade','musk'],KS:['carpet'],SY:['fur'],OS:['horse','wine'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj','pepper'],KF:['dates','incense','pearls','amber'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus','coral'],DM:['glass','linen','myrrh'],AMR:['wine'],NIC:[],CP:['bsilk','fur']};
+const VIA={CA:['mirror','tceram','camphor'],LZ:['agar'],DH:['dyes','camphor'],HT:['musk'],SM:['lapis'],CT:['dibaj','pepper'],KF:['incense','pearls','amber'],AT:['papyrus','coral'],DM:['myrrh'],CP:['fur']};
 const PIMP={AMR:['linen'],KU:['agar'],KS:['mirror'],SY:['jade'],CH:['fur'],SM:['silver','dyes'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil','camphor'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus','mulham'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil','dibaj'],CP:['myrrh','incense']};
 const IMP={};
-const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','wine','horse']]];
+const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff','pepper']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','wine','horse']]];
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];
  const imp=[...(PIMP[c]||[])]; // недобор не заполняется автоматически: набор задаёт владелец
@@ -581,7 +582,7 @@ const cP=k=>'<b class="c" style="color:'+C[k].col+'">'+PREP[k]+'</b>';
 const cL=k=>'<a href="'+wl(C[k].w)+'" target="_blank" rel="noopener"><b class="c" style="color:'+C[k].col+'">'+C[k].n+'</b></a>';
 // Иконки из единого набора (assets/icons/set, исходники в assets/source/icons/set)
 const IC=(n,sz)=>'<img class="ic" src="assets/icons/set/'+n+'.webp" width="'+(sz||18)+'" height="'+(sz||18)+'" alt="">';
-const GICON={silk:'silk',paper:'paper',cotton:'cotton',naosha:'naosha',jade:'jade',horse:'horse',silver:'silver',glass:'glass',incense:'incense',lapis:'lapis',saff:'herbs',brass:'lamp',mirror:'mirror',tceram:'tceram',camphor:'camphor',agar:'agar',dyes:'dyes',wine:'wine',musk:'musk',carpet:'carpet',fur:'fur',sogsilk:'sogsilk',mulham:'mulham',turq:'turq',dibaj:'dibaj',dates:'dates',pearls:'pearls',amber:'amber',ceramics:'ceramics',oil:'oil',papyrus:'papyrus',coral:'coral',linen:'linen',myrrh:'myrrh',bsilk:'bsilk'};
+const GICON={silk:'silk',paper:'paper',cotton:'cotton',naosha:'naosha',jade:'jade',horse:'horse',silver:'silver',glass:'glass',incense:'incense',lapis:'lapis',saff:'herbs',brass:'lamp',mirror:'mirror',tceram:'tceram',camphor:'camphor',agar:'agar',dyes:'dyes',wine:'wine',musk:'musk',carpet:'carpet',fur:'fur',sogsilk:'sogsilk',mulham:'mulham',turq:'turq',dibaj:'dibaj',dates:'dates',pearls:'pearls',amber:'amber',ceramics:'ceramics',oil:'oil',papyrus:'papyrus',coral:'coral',linen:'linen',myrrh:'myrrh',bsilk:'bsilk',pepper:'herbs'};
 const gN=g=>'<b class="g" style="color:'+GI[g].col+'">'+(GICON[g]?IC(GICON[g],16)+' ':'')+GI[g].n+'</b>';
 const gl=g=>'<b class="g" style="color:'+GI[g].col+'">'+GI[g].n.toLowerCase()+'</b>';
 function rt(s){
