@@ -222,7 +222,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.52</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.53</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -807,6 +807,7 @@ function postCh(){
   ['Ждать разбирательства',()=>{S.trip.len+=4;S.food-=4;return 'Четыре дня вас держат у поста, пока пишут в префектуру. Наконец отпускают.'},'−4 дня запасов']];
 }
 function hurt(n){S.health=Math.max(0,S.health-n)}
+function starveCause(){if(S.cause||S.oldAge||S.food>0||!S.trip)return;const d=S.trip.ter==='desert';S.cause={title:d?'Умер от жажды':'Умер от голода',sub:d?'в пустыне кончилась вода':'кончились запасы',bio:d?'Умер от жажды в пустыне':'Умер от голода в дороге'}}
 /* гибель на сложном уровне (v0.52): причина попадает в биографию и титулы итога */
 const HARD=()=>S&&S.diff==='hard';
 function doom(title,sub,bio){S.cause={title,sub,bio};S.health=0}
@@ -1001,6 +1002,17 @@ const EV=[
   fact:'Коммеркион — византийская пошлина в размере 10% стоимости товара. Её собирали чиновники-коммеркиарии и вешали на тюки свинцовые печати; тысячи таких печатей сохранились до наших дней.'}
 ];
 const CEV=[
+ {id:'k_uyghur',t:'Уйгурские лошади за шёлк',tag:'doc',city:['CA','LZ','DH','TF'],w:6,rep:0,cond:()=>S.diff!=='easy'&&S.day>=HD(758,1,1),
+  txt:()=>'После того как уйгуры помогли Тан против мятежников, в город приходят их торговцы с табуном. Они требуют за каждого коня шёлка, как за двух. Цена называется «дружеской», но выбора у чиновников нет.',
+  ch:[['Купить вьючного коня за 30 серебра',()=>{if(S.silver<30)return 'Серебра не хватает, и торговец отворачивается.';S.silver-=30;S.phorses=(S.phorses||0)+1;return 'Вы платите втридорога. Конь крепкий, но торговец смеётся вам вслед.'},'−30 серебра, +1 вьючный конь',30],
+      ['Торговаться до заката',()=>{if(rnd()<0.5&&S.silver>=18){S.silver-=18;S.phorses=(S.phorses||0)+1;return 'К закату торговец сбавил цену почти вдвое. Конь ваш за 18 серебра.'}return 'Торговец оказывается упрямее вас, и вы уходите ни с чем.'},'шанс сторговаться 50%'],
+      ['Отказаться',()=>'Вы смотрите, как чиновники отдают шёлк. Табун уходит на север.','—']],
+  fact:'После подавления мятежа Ань Лушаня Тан платила уйгурам шёлком за лошадей, и уйгуры жаловались на цену шёлка. Точный курс — к проверке.'},
+ {id:'k_ushr',t:'Пошлина для иноверцев',tag:'doc',city:['SM','BK','MV','NS'],w:30,rep:0,cond:()=>S.diff!=='easy'&&S.rel!=='islam'&&S.day>=HD(751,1,1),
+  txt:()=>'Арабский сборщик у ворот сообщает, что купцы-немусульмане платят пошлину выше, чем правоверные. Он называет сумму и достаёт писчую дощечку.',
+  ch:[['Заплатить',()=>{const p=Math.max(4,fmt(S.silver*0.05));S.silver-=Math.min(S.silver,p);return 'Вы платите '+p+' серебра, и сборщик ставит на пропуск печать.'},'5% серебра, не меньше 4'],
+      ['Спрятать часть товара',()=>{if(rnd()<0.55)return 'Сборщик ничего не заметил, и вы прошли без платы.';const p=Math.max(8,fmt(S.silver*0.12));S.silver-=Math.min(S.silver,p);S.rep=(S.rep||0)-1;return 'Хитрость раскрыта: штраф '+p+' серебра, а сборщик запомнил ваше лицо.'},'риск штрафа и репутации']],
+  fact:'При арабах немусульмане платили подушную подать (джизью), а торговая пошлина (ушр) для них была выше, чем для мусульман. Размеры в VIII веке менялись, точные ставки — к проверке.'},
  {id:'k_assassin',t:'Тень у ночлега',tag:'typ',city:CK,w:5,rep:1,cond:()=>HARD()&&(S.rep||0)<=-2&&C[S.city].big,
   txt:()=>'У вас слишком много недоброжелателей. Хозяин ночлега шепчет: на заднем дворе двое задают вопросы о вас и о количестве ваших охранников.',
   ch:[['Нанять охрану на ночь (10 серебра)',()=>{if(S.silver<10)return 'Серебра не хватает, и вы просто запираете дверь изнутри.';S.silver-=10;return 'Ночью во дворе что-то падает. Утром двоих уже нет.'},'−10 серебра'],
@@ -1352,7 +1364,7 @@ function tick(){
  if(S.food<0)S.food=0;
  {const left=t.len-t.i,need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
- if(S.health<=0)return DF().soft?softRescue():finish('dead');
+ if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
  let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
  if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';sban('Событие в пути: <b>'+ev.t+'</b> — выберите действие ниже');render();setTimeout(()=>{try{document.querySelector('.panel.ev').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return}
  if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back)S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
@@ -1370,7 +1382,7 @@ function choose(k){
 }
 function afterEvent(){
  S.ev=null;S.evOut=null;sban('');
- if(S.health<=0)return DF().soft?softRescue():finish('dead');
+ if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
  if(S.trip){S.screen='travel';render();run()}else{S.screen='city';render()}
 }
 
