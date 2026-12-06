@@ -1,0 +1,507 @@
+# Промты: крупная графика — фоны, обложки городов, карта
+
+Обновлено 3 декабря 2026. Общие куски (`CONTEXT`, `STYLE A`, `NEGATIVE`) — в `README.md`.
+
+
+## 1. Фоны полосы пути — один промт = один холст
+
+**Где живут:** узкая полоса над картой, вид сбоку; фон медленно прокручивается. Небо, солнце, луну и звёзды рисует код; день и ночь код тонирует сам.
+
+**Как устроен холст.** Генераторы дают до 1536 × 1024, поэтому на **одном холсте — одна местность, три полосы друг под другом**: дальний план, средний план (в нём же постройки), земля. Между полосами пустой зазор. Так три слоя стоят три картинки лимита, а не девять. Нарезаю и растягиваю до 2400 × 340 сам; стык по горизонтали подгоняю сам (перекрёстное смешение краёв).
+
+| Полоса на холсте | Что в ней | Скорость в игре |
+|---|---|---|
+| верхняя `far` | дальний план: горы, дюны, ряд деревьев; всё в нижней половине полосы | 0,1 |
+| средняя `mid` | предметы и **фоновые постройки**, основания на одной линии у нижнего края полосы | 0,55 |
+| нижняя `ground` | земля и светлая тропа посередине высоты полосы | 1,0 |
+
+**Общий хвост для любого холста** (в промтах ниже он уже вписан, этот блок — для своих вариантов):
+```
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220,
+separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps).
+Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally
+(left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows.
+Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+**Состояние (6 декабря 2026):**
+
+| Холст | Состояние | Файлы в игре |
+|---|---|---|
+| Пустыня A и B | ✅ готово | `desertA_*`, `desertB_*` |
+| Коридор Хэси | ✅ готово | `corridor_*` |
+| Горы (лето, зима) | ✅ готово | `mountain_far`, `mountain_mid_summer/winter` |
+| Оазис | ✅ готово (земля общая с пустыней) | `oasis_far`, `oasis_near` |
+| Степь | 🔁 лучше перегенерировать: сейчас один слой | `steppe_near` |
+| Хорасан | ✅ картинка в inbox (`khorasan.png`), осталось нарезать | — |
+| Иранское нагорье | нужен | — |
+| Река (переправа) | нужен, небольшой | — |
+
+### 1.1 Пустыня — ✅ готово (для справки и новых вариантов)
+```
+Desert, three strips. TOP strip FAR: distant low sand dunes, soft ochre ridges, gentle repeating rhythm, content only in the
+lower half of the strip. MIDDLE strip MID: scattered dry tamarisk shrubs, small rocks, rare camel bones half buried in sand,
+sparse, all standing on one baseline near the bottom of the strip. BOTTOM strip GROUND: flat sand ground with small ripples
+and a lighter packed caravan track along the middle of the strip.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.2 Коридор Хэси — ✅ готово
+```
+Gansu corridor, three strips. TOP FAR: distant snow-capped Qilian mountain range, bluish-grey, long horizontal ridge.
+MIDDLE MID: one plain Tang rammed-earth beacon tower (tapered block of pounded earth, no bricks, no battlements), low shrubs,
+pebbles, on one baseline. BOTTOM GROUND: gravelly yellow-grey plain with a beaten caravan road through the middle.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.3 Горы — ✅ готово (лето и зима — два холста)
+```
+Mountains in SUMMER (second canvas: same but WINTER, heavy snow cover on peaks, slopes and path). TOP FAR: high jagged Tian Shan
+and Pamir peaks, grey-violet rock with small snow caps. MIDDLE MID: boulders, scree, juniper bushes, on one baseline.
+BOTTOM GROUND: rocky mountain path with stones and a narrow trail through the middle.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.4 Оазис — ✅ готово
+```
+Oasis, three strips. TOP FAR: distant line of poplar trees and low mud-brick farmhouses, irrigated fields.
+MIDDLE MID: tall narrow poplars, plain mud-brick walls, irrigation ditch with water, mulberry trees, on one baseline.
+BOTTOM GROUND: packed earth with grass edges and a trodden track through the middle.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.5 Степь — 🔁 перегенерировать тремя полосами
+```
+Steppe, three strips. TOP FAR: rolling green-gold steppe hills, a few distant plain felt tents of Turkic nomads without ornament,
+very small. MIDDLE MID: feather grass tufts, wildflowers, a lone standing stone, a low stack of firewood, on one baseline.
+BOTTOM GROUND: grassy steppe ground with a trodden track through the middle.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.6 Хорасан — ✅ в inbox, нарезать (при желании перегенерировать — промт ниже)
+```
+Khorasan, three strips. TOP FAR: flat Karakum desert horizon with low grey-yellow dunes, a distant green line of an oasis and
+the Kopet Dag mountains faintly visible. MIDDLE MID: saxaul trees, a low mud-brick caravanserai wall with a plain arched gate,
+an irrigation canal, on one baseline. BOTTOM GROUND: dry cracked clay and sand with a beaten track through the middle.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.7 Иранское нагорье — нужен
+```
+Iranian plateau, three strips. TOP FAR: bare brown and violet mountain ranges of the Iranian plateau (Alborz, Zagros) with snow on
+the highest ridges, a wide dry valley in front. MIDDLE MID: rocky slopes, thorny shrubs, a ruined Sasanian stone arch without
+decoration, a stone-paved stretch of road edge, on one baseline. BOTTOM GROUND: stony brown ground with a stone-paved road through
+the middle.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+
+### 1.8 Река (переправа через Джейхун) и дорисовка — нужен, на одном холсте
+```
+Utility sheet, three strips. TOP: shallow muddy brown river water band with gentle current and small ripples, seen from the side
+at ground level, 1536x220. MIDDLE: the same river with a low reed-covered bank at its upper edge. BOTTOM: a plain wooden pier edge
+and a few mooring posts standing on one baseline. No boats, no people.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+```
+Реку код кладёт поверх земли от нижней трети полосы.
+
+## 2. Фон страницы — ✅ сделан (v0.20.1)
+
+Стоит «Караван под серпом луны» (`assets/scene/bg/page_night.webp`). Сверху лёгкая вуаль, книзу — темнее, там текст. Если понадобятся варианты по землям:
+
+**Замеры:** 2560 × 1440 (16:9); на телефоне видна центральная полоса ~900 px. Интересное — в верхней половине, нижняя половина спокойная и тёмная. До 400 КБ в webp.
+```
+Wide panoramic landscape painting, Silk Road at blue hour, 8th century Central Asia. [LANDSCAPE]. Far on the horizon
+a tiny silhouette of a Bactrian two-humped camel caravan, very small, in the upper third of the image. Painterly
+gouache, soft brush texture, limited palette: deep navy #0e1b33, indigo, muted teal #43bcae, warm sand #c9a46a only
+as a faint glow on the crests. Calm, low contrast, lots of empty sky, the lower half almost uniform and dark.
+No people in foreground, no buildings in foreground. 16:9, 2560x1440.
+```
+`[LANDSCAPE]` для земель: I — `loess hills and the Great Wall beacon line`; II — `oasis poplars at the edge of the Taklamakan dunes`; III — `orchards and irrigation canals of Sogdiana under the Zeravshan mountains`; IV — `flat Karakum desert with a distant oasis`; V — `bare mountain ranges of the Iranian plateau`.
+
+## 3. Обложки городов
+
+**Где живут:** экран создания купца (карточка города справа), «Путевые записки» и окно города. **Замеры:** 2:1, лучше 1792 × 896. Главное — в средней горизонтальной полосе, нижняя треть спокойная и темнее (туда ложится подпись).
+
+**Состояние (6 декабря 2026):** готовы 7 обложек — Чанъань, Дуньхуан, Турфан, Аморий, Никея, Антиохия, Константинополь (файлы в inbox, нарезать). Перегенерировать: Ляньчжоу (одногорбые верблюды), Самарканд (тимуридские купола), Дамаск (на картинке башня-минарет). У остальных городов временные заглушки. Один промт = одна картинка: копируйте блок целиком. Готовое — в `assets/scene/inbox/`, имя файла любое, но с кодом города.
+
+Порядок по важности: Самарканд, Ляньчжоу, Дамаск (перегенерировать), потом Мерв, Ктесифон, остальные.
+
+| Код | Город | Земля | Статус |
+|---|---|---|---|
+| CA | Чанъань | I | ✅ |
+| DH | Дуньхуан | I | ✅ |
+| TF | Турфан | II | ✅ |
+| LZ | Ляньчжоу | I | 🔁 перерисовать |
+| KU | Куча | II | нужна |
+| HT | Хотан | II | нужна |
+| KS | Кашгар | II | нужна |
+| SY | Суяб | III | нужна |
+| OS | Фергана | III | нужна |
+| CH | Чач | III | нужна |
+| SM | Самарканд | III | 🔁 перерисовать |
+| BK | Бухара | III | нужна |
+| AM | Амуль | IV | нужна |
+| MV | Мерв | IV | нужна |
+| NS | Нишапур | IV | нужна |
+| RY | Рей | V | нужна |
+| HM | Хамадан | V | нужна |
+| KR | Керманшах | V | нужна |
+| CT | Ктесифон | VI | нужна |
+| KF | Куфа | VI | нужна |
+| AN | Анбар | VI | нужна |
+| RQ | Ракка | VII | нужна |
+| AL | Халеб | VII | нужна |
+| AT | Антиохия | VII | ✅ |
+| DM | Дамаск | VII | 🔁 убрать башню-минарет |
+| AMR | Аморий | VIII | ✅ |
+| NIC | Никея | VIII | ✅ |
+| CP | Константинополь | VIII | ✅ |
+
+### LZ — Ляньчжоу (земля I) — перерисовать: на старой обложке одногорбые верблюды
+```
+Painterly gouache vignette of the rammed-earth fortress town of Liangzhou at the foot of the snowy Qilian mountains, a caravan of Bactrian two-humped camels at the gate, Tang banners on the wall. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### KU — Куча (земля II)
+```
+Painterly gouache vignette of the oasis kingdom of Kucha: a Buddhist monastery with stupas by a river, cave temples cut into a red cliff, the Tian Shan mountains in the distance. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### HT — Хотан (земля II)
+```
+Painterly gouache vignette of the oasis of Khotan: a wide shallow river with white and green jade pebbles, people wading to collect stones far away, orchards and mulberry trees, the snowy Kunlun mountains. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### KS — Кашгар (земля II)
+```
+Painterly gouache vignette of the oasis town of Kashgar: mud-brick walls, a busy market at the gate with Bactrian camels and bales, the Pamir mountains on the horizon. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### SY — Суяб (земля III) — в 748 г. город разрушен танским войском — можно сделать полуразрушенные стены
+```
+Painterly gouache vignette of the town of Suyab in the Chu valley: mud-brick walls and a citadel in green steppe, plain felt tents of Turkic nomads and grazing horses nearby, the Tian Shan behind. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### OS — Фергана (земля III)
+```
+Painterly gouache vignette of the green Fergana valley: a herd of strong horses in a meadow, vineyards, a mud-brick town under a lone rocky mountain (Sulaiman-Too). Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### CH — Чач (земля III)
+```
+Painterly gouache vignette of the town of Chach (Tashkent oasis): mud-brick walls and a small citadel by a river, orchards and silver workshops, steppe on the horizon. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### SM — Самарканд (земля III) — перегенерировать: на старой обложке тимуридские купола
+```
+Painterly gouache vignette of Sogdian Samarkand on the Afrasiab plateau: mud-brick walls and a citadel on a hill, flat-roofed houses with carved wooden columns, a Zoroastrian fire temple, irrigation canals, a market by the gate. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### BK — Бухара (земля III) — Арк Бухары в 750 г. — к проверке
+```
+Painterly gouache vignette of the oasis town of Bukhara: mud-brick walls, the citadel on a mound, gardens and canals of the Zeravshan, coppersmiths' smoke over the bazaar. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### AM — Амуль (земля IV)
+```
+Painterly gouache vignette of the broad Amu Darya (Oxus) river crossing: flat ferry boats loaded with bales and Bactrian camels, a small mud-brick town on the bank, desert beyond. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### MV — Мерв (земля IV) — знамёна Аббасидов — с 747–748 гг.
+```
+Painterly gouache vignette of the vast walled oasis city of Merv: massive mud-brick walls and a citadel, canals, gardens, black Abbasid banners on the walls. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### NS — Нишапур (земля IV) — кяризы — к проверке
+```
+Painterly gouache vignette of the town of Nishapur at the foot of the Binalud mountains: turquoise miners with baskets on a distant slope, orchards, a line of underground-canal shafts (qanats) across the plain. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### RY — Рей (земля V)
+```
+Painterly gouache vignette of the ancient city of Rayy at the foot of the Alborz mountains: a fortress on a rocky hill, flat-roofed bazaars and caravan yards on the plain, carpets drying on the walls. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### HM — Хамадан (земля V)
+```
+Painterly gouache vignette of old Ecbatana (Hamadan) at the foot of snowy Mount Alvand: mud-brick walls, purple crocus fields of saffron in the foreground in autumn. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### KR — Керманшах (земля V)
+```
+Painterly gouache vignette of the carved arches of the Sasanian rock reliefs of Taq-e Bostan above a spring-fed pool, the Zagros mountains, a caravan road leading west to Iraq. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### CT — Ктесифон (земля VI) — арка Таки-Кисра в 750 г. стояла
+```
+Painterly gouache vignette of the ruined Sasanian palace of Ctesiphon: the colossal brick arch of Taq Kasra standing by the Tigris, a living town of flat roofs and date palms around it, river boats. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### KF — Куфа (земля VI) — мечеть Куфы перестроена в 670 г.; минарета не было
+```
+Painterly gouache vignette of the garrison city of Kufa on the Euphrates: a large square courtyard mosque with a flat-roofed colonnaded hall and no minaret, mud-brick houses, dense date palm groves, a river landing. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### AN — Анбар (земля VI)
+```
+Painterly gouache vignette of the fortress town of Anbar at a ford of the Euphrates: double mud-brick walls, long granary storehouses, river boats and grain sacks, flat green fields of the Sawad. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### RQ — Ракка (земля VII) — гончарные мастерские — с 770-х, условность
+```
+Painterly gouache vignette of the river town of Raqqa (Callinicum) where the Balikh meets the Euphrates: mud-brick walls, smoke from pottery kilns, poplars and fields along the river. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### AL — Халеб (земля VII)
+```
+Painterly gouache vignette of the city of Aleppo: a fortified citadel on a high round mound above the town, stone houses with flat roofs, olive groves around, soap makers' stacked bars drying in a yard. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### AT — Антиохия (земля VII)
+```
+Painterly gouache vignette of the city of Antioch on the Orontes: old Roman walls climbing the steep Mount Silpius, a colonnaded street, church domes, the river with a stone bridge. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### DM — Дамаск (земля VII) — 🔁 перегенерировать: на готовой картинке башня-минарет; минареты Омейядской мечети не рисуем (поздние надстройки)
+```
+Painterly gouache vignette of the city of Damascus: the great Umayyad mosque with a gabled prayer hall and a central dome in a walled courtyard, the Barada river, green orchards of the Ghouta, glassblowers' furnaces. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### AMR — Аморий (земля VIII)
+```
+Painterly gouache vignette of the Byzantine fortress city of Amorium on the bare Anatolian plateau: strong stone walls with square towers, a church dome inside, vineyards and wine jars on the slopes. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### NIC — Никея (земля VIII)
+```
+Painterly gouache vignette of the Byzantine city of Nicaea on the shore of a calm lake: Roman walls with round towers and a grand gate, the domed church of Hagia Sophia of Nicaea, hills behind. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+### CP — Константинополь (земля VIII) — ✅ готово — у Святой Софии в 750 г. нет минаретов — обязательно
+```
+Painterly gouache vignette of Constantinople from the Golden Horn: the great dome of Hagia Sophia without any minarets, sea walls, merchant ships and boats, the Bosporus in evening light. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
+Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
+```
+
+Пояснения к сюжетам — по `fact-registry.md`. Что помечено «к проверке» или «условность», рисуем как игровое допущение.
+
+
+## 4. Силуэты городов для полосы пути — листы по землям
+
+Появляются при выходе, прибытии и стоянке. **Один промт = один лист = одна земля** (до 4 городов, каждый в своей полосе). Лист 1536 × 1024, каждая полоса около 1536 × 230; нарезаю и довожу до 1280 × 300, основание стены на y = 292, ворота по центру. Пока в игре не используются. Внешний вид — по обложкам города (раздел 3), без людей.
+
+Заготовка листа (подставить строки городов):
+```
+Game asset sheet 1536x1024 with N separate horizontal strips stacked top to bottom (N = number of cities below), each strip
+about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00).
+Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight
+horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows,
+painterly gouache with soft brush texture, muted warm palette, same style in all strips.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля I — Чанъань, Ляньчжоу, Дуньхуан
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the Tang capital Chang'an: huge rammed-earth walls with a double-roofed timber gate tower and a few tiled roofs behind.
+MIDDLE strip: the rammed-earth fortress town of Liangzhou at the foot of the snowy Qilian mountains, a caravan of Bactrian two-humped camels at the gate, Tang banners on the wall.
+BOTTOM strip: the desert oasis town of Dunhuang: mud-brick walls, a plain beacon tower, a cliff with cave temples at the side.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля II — Турфан, Куча, Хотан, Кашгар
+```
+Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the oasis town of Turfan: mud-brick walls and flat roofs, vine drying houses, red Flaming Mountains behind.
+SECOND strip: the oasis kingdom of Kucha: a Buddhist monastery with stupas by a river, cave temples cut into a red cliff, the Tian Shan mountains in the distance.
+THIRD strip: the oasis of Khotan: a wide shallow river with white and green jade pebbles, people wading to collect stones far away, orchards and mulberry trees, the snowy Kunlun mountains.
+BOTTOM strip: the oasis town of Kashgar: mud-brick walls, a busy market at the gate with Bactrian camels and bales, the Pamir mountains on the horizon.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля III-а — Суяб, Фергана, Чач
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the town of Suyab in the Chu valley: mud-brick walls and a citadel in green steppe, plain felt tents of Turkic nomads and grazing horses nearby, the Tian Shan behind.
+MIDDLE strip: the green Fergana valley: a herd of strong horses in a meadow, vineyards, a mud-brick town under a lone rocky mountain (Sulaiman-Too).
+BOTTOM strip: the town of Chach (Tashkent oasis): mud-brick walls and a small citadel by a river, orchards and silver workshops, steppe on the horizon.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля III-б — Самарканд, Бухара
+```
+Game asset sheet 1536x1024 with 2 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: Sogdian Samarkand on the Afrasiab plateau: mud-brick walls and a citadel on a hill, flat-roofed houses with carved wooden columns, a Zoroastrian fire temple, irrigation canals, a market by the gate.
+BOTTOM strip: the oasis town of Bukhara: mud-brick walls, the citadel on a mound, gardens and canals of the Zeravshan, coppersmiths' smoke over the bazaar.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля IV — Амуль, Мерв, Нишапур
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the broad Amu Darya (Oxus) river crossing: flat ferry boats loaded with bales and Bactrian camels, a small mud-brick town on the bank, desert beyond.
+MIDDLE strip: the vast walled oasis city of Merv: massive mud-brick walls and a citadel, canals, gardens, black Abbasid banners on the walls.
+BOTTOM strip: the town of Nishapur at the foot of the Binalud mountains: turquoise miners with baskets on a distant slope, orchards, a line of underground-canal shafts (qanats) across the plain.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля V — Рей, Хамадан, Керманшах
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the ancient city of Rayy at the foot of the Alborz mountains: a fortress on a rocky hill, flat-roofed bazaars and caravan yards on the plain, carpets drying on the walls.
+MIDDLE strip: old Ecbatana (Hamadan) at the foot of snowy Mount Alvand: mud-brick walls, purple crocus fields of saffron in the foreground in autumn.
+BOTTOM strip: the carved arches of the Sasanian rock reliefs of Taq-e Bostan above a spring-fed pool, the Zagros mountains, a caravan road leading west to Iraq.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля VI — Ктесифон, Куфа, Анбар
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the ruined Sasanian palace of Ctesiphon: the colossal brick arch of Taq Kasra standing by the Tigris, a living town of flat roofs and date palms around it, river boats.
+MIDDLE strip: the garrison city of Kufa on the Euphrates: a large square courtyard mosque with a flat-roofed colonnaded hall and no minaret, mud-brick houses, dense date palm groves, a river landing.
+BOTTOM strip: the fortress town of Anbar at a ford of the Euphrates: double mud-brick walls, long granary storehouses, river boats and grain sacks, flat green fields of the Sawad.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля VII — Ракка, Халеб, Антиохия, Дамаск
+```
+Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the river town of Raqqa (Callinicum) where the Balikh meets the Euphrates: mud-brick walls, smoke from pottery kilns, poplars and fields along the river.
+SECOND strip: the city of Aleppo: a fortified citadel on a high round mound above the town, stone houses with flat roofs, olive groves around, soap makers' stacked bars drying in a yard.
+THIRD strip: the city of Antioch on the Orontes: old Roman walls climbing the steep Mount Silpius, a colonnaded street, church domes, the river with a stone bridge.
+BOTTOM strip: the city of Damascus: the great Umayyad mosque with a gabled prayer hall and a central dome in a walled courtyard, the Barada river, green orchards of the Ghouta, glassblowers' furnaces.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+### Лист: земля VIII — Аморий, Никея, Константинополь
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
+TOP strip: the Byzantine fortress city of Amorium on the bare Anatolian plateau: strong stone walls with square towers, a church dome inside, vineyards and wine jars on the slopes.
+MIDDLE strip: the Byzantine city of Nicaea on the shore of a calm lake: Roman walls with round towers and a grand gate, the domed church of Hagia Sophia of Nicaea, hills behind.
+BOTTOM strip: Constantinople from the Golden Horn: the great dome of Hagia Sophia without any minarets, sea walls, merchant ships and boats, the Bosporus in evening light.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+Для Константинополя (лист VIII) и Дамаска (лист VII) — без минаретов: купол Святой Софии без башен, Омейядская мечеть с двускатным залом и куполом.
+
+## 5. Карта
+
+### 5.1 Общая карта-основа — ✅ в игре (`assets/map/map_750_full.webp`)
+
+Генераторы не понимают градусы, поэтому рамку задаём **картинкой-образцом** `assets/map/layout_reference_27-115_29-47.jpg` (image-to-image, высокая сила образца; Midjourney `--iw 2`). Размер 4400 × 900; если не выходит — три куска с перекрытием.
+```
+Repaint the attached reference map. KEEP THE EXACT SAME COMPOSITION, FRAME, PROPORTIONS AND POSITIONS of every sea,
+lake, river, mountain range and desert as in the reference image. Do not zoom out, do not add land or sea beyond the
+reference edges, do not move or rotate anything. Only improve the painting quality and detail.
+Style: hand-painted watercolor atlas map, strict top-down flat view (no perspective, no tilt, no horizon), warm
+parchment and dusty earth palette, soft blue water, snow-capped painted relief with gentle shading, green oasis
+patches along rivers and at mountain foothills, calm historical mood. Very wide panoramic image, 4400x900.
+From left to right: the Bosphorus and Sea of Marmara; Asia Minor and the eastern Mediterranean corner; Mesopotamia
+with the Tigris and Euphrates and the tip of the Persian Gulf at the bottom edge; the Zagros and the Iranian plateau;
+the whole Caspian Sea and the Aral Sea; Karakum and Kyzylkum with the Amu Darya and Syr Darya; the Pamir and the
+Tian Shan; the oval Taklamakan in the Tarim Basin with Lop Nur; the Kunlun and Qilian ranges and Qinghai Lake;
+the Hexi Corridor; the Yellow River with its Ordos loop and the Wei River valley at the right edge.
+Lop Nur as a shallow salt lake with pale grey-blue water, white salt crust and reed marshes; Lake Bosten smaller,
+further north-west. No labels, no text, no cities, no roads, no borders, no frame, no compass rose, no grid.
+No Egypt, no Red Sea, no Arabian Peninsula, no India.
+```
+
+**Известные расхождения рисунка с географией** (в игре поправлено сдвигом значков, расстояния считаются по настоящим координатам): горы Копетдаг нарисованы севернее — Мерв сдвинут к северо-востоку; хребет у Рея проходит прямо по городу — Рей сдвинут к северо-востоку; Амударья у Амуля нарисована на ~1° севернее. При перерисовке дописать:
+```
+Kopet Dag range as a narrow ridge along the southern edge of the Karakum, Merv oasis clearly in flat desert north
+of it; the Alborz as a ridge along the southern shore of the Caspian with a flat plain south of it; the Amu Darya
+flowing north-west from the Pamir to the Aral Sea
+```
+
+### 5.2 Карточка-свиток земли (окно покупки карты)
+```
+Decorative old hand-drawn map fragment on worn parchment for the region of [LAND], as a merchant would buy it in a
+bazaar in 750 CE: torn uneven edges, faded ink, tiny drawn mountains, rivers and a few oasis symbols, a small drawn
+camel caravan, only illegible decorative script marks, no readable text, no compass rose with letters,
+solid flat background colour #00ff00 around the parchment, 1024x768.
+```
+`[LAND]`: I `the Gansu corridor and Chang'an`; II `the Tarim Basin oases`; III `Semirechye, Fergana and Sogdiana`; IV `Khorasan`; V `the Iranian plateau (Jibal)`; VI `Mesopotamia`; VII `Syria`; VIII `Anatolia and Constantinople`.
+
+
+## 6. Иллюстрированная карта для главного экрана (до начала игры)
+
+**Зачем:** пока партия не начата, вместо игровой карты показывается красивая карта, которую интересно разглядывать. Она **не обязана быть точной по эпохе и не обязана быть игровой**: это заставка ко всей серии. Позже будут версии для других эпох, поэтому на этой нет примет одного года: ни армий, ни границ, ни дат.
+
+**Образцы, которые прислал владелец (3 декабря 2026):** турецкая настенная карта «İpek Yolu» (крупные рисунки городов и сцен по полю, красная дорога, роза ветров, корабли); книжная карта с подписями земель и маленькими значками-достопримечательностями; советская карта-схема с караваном в рамке сверху; книжный разворот с драконом, слоном и людьми по краям. Общее у них: **пергаментный фон, яркая красная дорога, много маленьких сцен, которые хочется разглядывать**. Берём это, но без надписей (их генератор пишет с ошибками).
+
+**Размеры:** компьютер — **3600 × 1200** (3 : 1); телефон — отдельная картинка **1800 × 1200** (3 : 2), где путь нарисован крупнее и ужат по ширине. В игру — webp 300–500 КБ, исходники в `assets/source/map/`.
+
+**Свободные места:** снизу по центру — под кнопку «Скрыть карту» (полоса ~8 % высоты); **левый верхний угол** — спокойное поле пергамента под название игры (его наложу сам, см. ниже).
+
+**Почему переписан (6 декабря 2026).** В прошлой версии промта стояли животные, люди, корабли, морской змей, лошади, рынки и десятки мелких сцен. Генератор рисовал лишние ноги и головы и корявые мелочи. Новый вид — **«рельефная карта-пейзаж»**: только крупные формы (моря, хребты, пустыни, реки) и **8 крупных построек-достопримечательностей**, каждая занимает не меньше 6 % ширины. Ни животных, ни людей, ни кораблей, ни мелких сцен. Дорогу рисуем одной линией; караван и значки добавлю кодом поверх.
+
+**Промт (компьютер, 3600 × 1200):**
+```
+Pictorial relief map of the Great Silk Road across Eurasia, seen from high above at a slight angle like an old atlas plate,
+from the Mediterranean and Constantinople on the left to Chang'an and the Yellow River on the right.
+Very wide panoramic composition, 3:1, 3600x1200.
+Style: hand-painted watercolour on warm aged parchment, soft ink outlines, large simple shapes, very few details,
+calm and clean, like a decorative wall map.
+Draw only BIG landscape forms: soft turquoise seas (Mediterranean, Black Sea, Caspian, Aral) with a few smooth wave lines;
+wide painted mountain ranges as large rounded peaks with snow tops (Taurus, Zagros, Alborz, Pamir, Tian Shan, Kunlun, Qilian);
+big ochre deserts with smooth dune lines (Karakum, Kyzylkum, Taklamakan); green river valleys (Tigris, Euphrates, Amu Darya,
+Syr Darya, Yellow River) as simple winding bands; green oasis patches.
+One thin red dashed road winds from west to east through the whole map.
+Eight large simple landmark buildings along the road, each drawn big and clear, one building per place, nothing around them:
+a great Byzantine domed church without towers (west), a tall Sasanian brick arch (Mesopotamia), a walled Iranian oasis city
+with a plain gate (Khorasan), a Sogdian walled city with a citadel on a mound (Samarkand), a white Buddhist stupa
+(Tarim Basin), a cliff with a few cave entrances (Dunhuang), a rammed-earth beacon tower, a Chinese city gate tower with
+a double roof (Chang'an, east).
+Leave the upper-left corner as calm empty parchment for a title, and keep a calm empty strip at the bottom centre.
+Thin plain border.
+No animals, no people, no ships, no boats, no camels, no horses, no creatures, no tents, no small scenes, no market,
+no text, no letters, no labels, no numbers, no compass rose, no modern borders, no modern cities, no minarets, no blue tiled domes.
+```
+
+**Телефон (1800 × 1200):** тот же промт, но первую часть заменить на:
+```
+Pictorial relief map of the Great Silk Road from the Caspian Sea on the left to Chang'an on the right, seen from high above
+at a slight angle, composition 3:2, 1800x1200, the route drawn large across the middle of the map, only six large landmark
+buildings, even fewer details.
+```
+
+**Если и так появляются артефакты:** второй заход — карта **совсем без построек** (убрать абзац «Eight large simple landmark buildings…»), а достопримечательности я вставлю отдельными готовыми значками. Тогда у генератора остаются только рельеф, моря и дорога, и ошибиться почти нечему.
+
+**Проверка до отправки:** нет животных, людей, кораблей; на дороге нет подписей и букв; на каждую постройку приходится одна картинка без соседних мелочей; угол под название пустой; снизу по центру спокойно; море и горы читаются при уменьшении до ширины 400 px.
+
+**Название игры на карте.** Название лучше наложить шрифтом в игре, а не просить у генератора: так буквы будут ровными, а для других языков название поменяется само. Владелец предложил шрифт **Asia AS**. **К проверке:** у этого шрифта не указана лицензия (на сайтах-каталогах значится «No License Available»), поэтому для сайта его нельзя использовать, пока не найдётся автор и условия. Если лицензия разрешает веб-использование, нужен файл шрифта (`.ttf` или `.otf`) — подключу его только для заголовка. Название будет еле видным: цвет коричневых чернил, прозрачность около 35 %.
+
