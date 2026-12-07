@@ -223,7 +223,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.56</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.57</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -253,8 +253,8 @@ const DIFF={
   d:'Запасы и здоровье каравана всегда на виду. Усталость и дух каравана не влияют на путешествие. Если караван погибнет, встречные путники придут на помощь, но весь груз будет потерян. Языки изучаются вдвое быстрее, а слухи почти всегда оказываются правдивыми. Вьючные животные — только верблюды-бактрианы.',
   fat:false,mood:false,soft:true,rumor:0.9,sell:0.81,lx:2,mapP:[6,9],study:2,an:['camel']},
  normal:{n:'Средний',t:'Испытание',s:'Равновесие истории, исследования и испытаний.',w:'Для тех, кто ищет равновесие между историей, исследованием и игровыми испытаниями.',
-  d:'Помимо запасов и здоровья, учитывается усталость каравана. Она замедляет движение и постепенно ухудшает здоровье спутников. Ошибки в пути могут привести к гибели каравана и потере груза. Вьючные животные — бактрианы, дромадеры и ослы; в непривычной местности они замедляют караван.',
-  fat:true,mood:false,soft:false,rumor:0.75,sell:0.78,lx:1,mapP:[8,12],study:4,an:['camel','drom','donkey']},
+  d:'Помимо запасов и здоровья, учитывается усталость каравана. Она замедляет движение и постепенно ухудшает здоровье спутников. Ошибки в пути могут привести к гибели каравана и потере груза. Вьючные животные — бактрианы, дромадеры, ослы и вьючные кони; в непривычной местности они замедляют караван. Стартовое серебро и животные случайны: в большом городе больше животных, но меньше серебра, в малом наоборот.',
+  fat:true,mood:false,soft:false,rumor:0.75,sell:0.78,lx:1,mapP:[8,12],study:4,an:['camel','drom','donkey','phorse']},
  hard:{n:'Тяжёлый',t:'Выживание',s:'Продумывать каждый шаг. Любая ошибка может стать роковой.',w:'Для тех, кто предпочитает продумывать каждый шаг и готов к серьёзным испытаниям.',
   d:'Учитываются усталость и дух каравана: уныние, обиды, страх. Недовольные спутники могут покинуть отряд, а усталость осложняет путешествие. Слухи не всегда достоверны, поэтому решения придётся принимать с осторожностью. Любая ошибка может стать роковой. Пять видов вьючных животных — бактрианы, дромадеры, ослы, кони и яки; в непривычной местности животные могут пасть.',
   fat:true,mood:true,soft:false,rumor:0.6,sell:0.78,lx:1,mapP:[10,15],study:4,an:['camel','drom','donkey','phorse','yak']}};
@@ -692,9 +692,14 @@ function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own)].fi
 function beginGame(){
  const d=S.draft;S.mode=d.mode||'free';S.diff=S.daily?'normal':prefDiff;S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
  S.lx={};S.lx[NAT[d.nat].lang]=900;
+ /* стартовые условия (v0.57): на среднем и тяжёлом случайные; большой город — больше животных, меньше серебра; малый — наоборот */
+ if(S.diff!=='easy'){const big=!!C[d.city].big,hard=S.diff==='hard';S.camels=0;S.donkeys=2;S.phorses=hard?1:2;
+  const lo=hard?100:120,hi=hard?130:150,mid=Math.round((lo+hi)/2);S.silver=big?ri(lo,mid):ri(mid,hi);
+  if(big){if(rnd()<0.5)S.camels+=1;if(rnd()<0.3)S.donkeys+=1}else if(rnd()<0.35)S.donkeys-=1;
+  S.log.push('<b>Начало пути.</b> С собой '+S.silver+' серебра; животные: '+herdTxt()+'.');setTimeout(()=>toast('На старте: '+S.silver+' серебра, '+herdTxt(),5000),700)}
  if(C[d.city].tang)S.pass={camels:camN(),guards:S.guards,city:d.city};
  S.maps=[regOf(d.city)];
- S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.dieAge=ri(50,60);S.start=S.day;S.startWorth=S.silver+S.camels*8;S.visited=[d.city];S.path=[d.city];delete S.draft;
+ S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.dieAge=ri(50,60);S.start=S.day;S.startWorth=worth();S.visited=[d.city];S.path=[d.city];delete S.draft;
  arrive(d.city,true);
  setTimeout(()=>{try{const sc=document.querySelector('.scene');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},150);
 }
@@ -709,6 +714,7 @@ const NOBLES={
  east:{n:'танский чиновник, бегущий от мятежников',bio:'Выдаёт себя за торговца шёлком, но руки у него не торговца.'},
  rum:{n:'ромейский вельможа, попавший в немилость при дворе',bio:'Говорит по-гречески с придворным выговором.'}};
 function genPax(c){S.pax=S.pax||[];const h=hNow(c,S.day);const r=regOf(c);
+ if(S.diff==='hard'&&rnd()<0.5&&!S.pax.some(p=>p.k==='smug')){const ts=CK.filter(k=>k!==c&&D[c][k]>=450&&D[c][k]<2200);if(ts.length){const to=pick(ts);S.offers.push({pax:'smug',to,pay:fmt(60+D[c][to]/8),due:S.day+Math.round(D[c][to]/27*1.7+12),id:22})}}
  if(C[c].big&&h&&['war','siege'].includes(h.st)&&rnd()<0.45&&!S.pax.some(p=>p.k==='noble')&&nobleFor(r)){
   const ts=CK.filter(k=>k!==c&&D[c][k]>=500&&D[c][k]<2200);if(ts.length){const to=pick(ts);S.offers.push({pax:'noble',who:nobleFor(r),to,pay:fmt(90+D[c][to]/7),due:S.day+Math.round(D[c][to]/27*1.8+12),id:20})}}
  if((C[c].big||cityClass(c)==='node')&&rnd()<0.25&&!S.pax.some(p=>p.k==='envoy')){
@@ -804,7 +810,19 @@ function docsGov(){
   '<p>Награда: <b>'+of.pay+' серебра</b> сверх рыночной цены товара и торговая грамота: в '+cP(c)+' и в '+cP(of.to)+' не будет ввозной пошлины, закупка там станет на 3% дешевле.</p>'+
   '<p class="now">'+(of.due?'Срок: до '+dstr(of.due)+' Если не успеете, репутация упадёт.':'Срок не ограничен.')+' Везти можно в несколько ходок. Одновременно можно держать одно поручение.</p>'+
   '<div class="row" style="margin-top:10px"><button class="go" data-gov="take">Принять поручение</button></div>'}
+/* контрабанда (тяжёлый уровень): поимка у ворот или на заставе */
+function smugCaught(where){const p=(S.pax||[]).find(x=>x.k==='smug');if(!p)return '';S.pax=S.pax.filter(x=>x!==p);S.rep=(S.rep||0)-2;S.smugCaught=(S.smugCaught||0)+1;
+ const r=rnd();let t;
+ if(r<0.4){const f=Math.min(S.silver,fmt(p.pay*0.8+20));S.silver-=f;t='Тюки вскрыли '+where+': запрещённый товар. Груз забрали, с вас взяли штраф '+f+' серебра.'}
+ else if(r<0.75){const d=ri(30,60);S.day+=d;S.health=Math.max(10,S.health-15);S.jails=(S.jails||0)+1;t='Тюки вскрыли '+where+': запрещённый товар. Вас бросили в тюрьму на '+pl(d,'день','дня','дней')+'.'}
+ else{const d=ri(20,40);S.day+=d;S.health=Math.max(10,S.health-10);t='Тюки вскрыли '+where+': запрещённый товар. Вас отправили на исправительные работы: '+pl(d,'день','дня','дней')+' на починке стен.'}
+ t+=' Хозяин груза исчез. О вас пошла дурная слава.';S.log.push('<b>'+dstr(S.day)+'</b> '+t);return t}
+function smugChance(c){return 0.22+(c&&C[c].tang?0.15:0)+(spyLvl()>=2?0.1:0)}
 function paxArrive(c){const ps=(S.pax||[]).filter(p=>p.to===c);if(!ps.length)return;S.rep=S.rep||0;
+ const sm=ps.find(p=>p.k==='smug');if(sm){if(rnd()<smugChance(c)){const t=smugCaught('у ворот '+cG(c));setTimeout(()=>showScroll('Пойманы с чужим грузом',[t],'Контрабанда'),400)}
+  else{const late=S.day>sm.due;const pay=late?fmt(sm.pay/2):sm.pay;S.silver+=pay;S.smugDone=(S.smugDone||0)+1;let t='Чужой караван сдан у '+cG(c)+' без шума: +'+pay+' серебра'+(late?' (опоздали, половина)':'')+'.';if(rnd()<0.25){S.rep-=1;t+=' Но по рынку уже шепчутся о ваших тёмных делах.'}S.log.push(t);toast(t,5000)}
+  S.pax=(S.pax||[]).filter(p=>p!==sm);if(!S.pax.some(p=>p.to===c))return}
+ ps.splice(0,ps.length,...(S.pax||[]).filter(p=>p.to===c));if(!ps.length)return;
  ps.forEach(p=>{const late=S.day>p.due,mode=S.diff||'normal';
   if(p.k==='noble'){const pay=late?fmt(p.pay/2):p.pay;S.silver+=pay;S.rep+=2;S.log.push('«Купец» благодарит у ворот'+(p.who?' ('+p.who.n.split(',')[0]+')':'')+': +'+pay+' серебра'+(late?' (опоздали, половина)':'')+'. О вас будут говорить как о надёжном человеке.')}
   else if(!late){S.silver+=p.pay;S.rep+=1;S.log.push('Посол доставлен вовремя: +'+p.pay+' серебра и добрая слава.')}
@@ -1426,10 +1444,11 @@ function choose(k){
  if(ev.id==='talas')ach('talas');
  unlock('e_'+ev.id,ev.t);
  S.food=Math.max(0,S.food);S.silver=Math.max(0,S.silver);
- S.evTxt=null;S.log.push(ev.t+': '+out);
+ let out2=out;if((S.pax||[]).some(p=>p.k==='smug')&&['guosuo','border','post','station','tax','patrol'].includes(ev.id)&&rnd()<0.15){const t=smugCaught('на заставе');if(t)out2=out+' '+t}
+ S.evTxt=null;S.log.push(ev.t+': '+out2);
  sban('');{const plain=x=>(x||'').replace(/<[^>]+>/g,'').replace(/\(\(([^)|]*)\|?[^)]*\)\)/g,'$1');const fct=typeof ev.fact==='string'?ev.fact:'';
   /* большие тексты и легенды — в свитке, короткие — в уведомлении */
-  if(ev.id==='news')showScroll('Запись в дневнике',[out],dstr(S.day)+' · '+(S.trip?cN(S.trip.a)+' → '+cN(S.trip.b):''),{diary:true});else if(ev.tag==='leg'||fct||plain(out).length>300)showScroll(ev.t,[out].concat(fct?['<span class="scr-fact">'+fct+'</span>']:[]),'Событие · '+(({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[ev.tag]||''));else note(ev.t,out,ev.fact)}if(S.screen==='end'||S.end){render();return}afterEvent();
+  if(ev.id==='news')showScroll('Запись в дневнике',[out],dstr(S.day)+' · '+(S.trip?cN(S.trip.a)+' → '+cN(S.trip.b):''),{diary:true});else if(ev.tag==='leg'||fct||plain(out2).length>300)showScroll(ev.t,[out2].concat(fct?['<span class="scr-fact">'+fct+'</span>']:[]),'Событие · '+(({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[ev.tag]||''));else note(ev.t,out2,ev.fact)}if(S.screen==='end'||S.end){render();return}afterEvent();
 }
 function afterEvent(){
  S.ev=null;S.evOut=null;sban('');
@@ -1568,7 +1587,7 @@ function work(id){
  S.log.push(j.n+': '+pl(j.d,'день','дня','дней')+', +'+p+' серебра.');toast('+'+p+' серебра');
  const inc=jobIncident(id);if(typeof inc==='string'){S.evTxt=null;S.ev=inc;S.screen='event';render();return}render();
 }
-function takeFreight(i){const o=S.offers[i];if(o&&o.pax){S.pax=S.pax||[];S.pax.push({k:o.pax,to:o.to,pay:o.pay,due:o.due,who:o.who||null,from:S.city,day:S.day});S.offers.splice(i,1);S.log.push(o.pax==='noble'?'Взято особое поручение: сопроводить «купца» с семьёй в '+cA(o.to)+' за '+o.pay+'. Не расспрашивайте его.':'Взято поручение посла: доставить его в '+cA(o.to)+' за '+o.pay+' до '+dstr(o.due)+'.');render();return}if(!o||!frFits(o))return;S.freight.push({to:o.to,u:o.u,pay:o.pay,due:o.due,g:o.g});S.offers.splice(i,1);S.log.push('Взят фрахт: '+unitW(o.g,o.u)+', '+gl(o.g)+', в '+cA(o.to)+' за '+o.pay+'.');render()}
+function takeFreight(i){const o=S.offers[i];if(o&&o.pax){S.pax=S.pax||[];S.pax.push({k:o.pax,to:o.to,pay:o.pay,due:o.due,who:o.who||null,from:S.city,day:S.day});S.offers.splice(i,1);S.log.push(o.pax==='smug'?'Взялись сопроводить чужой караван в '+cA(o.to)+' за '+o.pay+'. Тюки не открывать.':o.pax==='noble'?'Взято особое поручение: сопроводить «купца» с семьёй в '+cA(o.to)+' за '+o.pay+'. Не расспрашивайте его.':'Взято поручение посла: доставить его в '+cA(o.to)+' за '+o.pay+' до '+dstr(o.due)+'.');render();return}if(!o||!frFits(o))return;S.freight.push({to:o.to,u:o.u,pay:o.pay,due:o.due,g:o.g});S.offers.splice(i,1);S.log.push('Взят фрахт: '+unitW(o.g,o.u)+', '+gl(o.g)+', в '+cA(o.to)+' за '+o.pay+'.');render()}
 function borrow(n){if(S.debt+n>debtLimit())return;if(S.borrowDay==null)S.borrowDay=S.day;S.silver+=n;S.debt+=n*1.15;S.borrowed=1;S.log.push('Заём '+n+' серебра. Долг вырос на '+fmt(n*1.15)+'.');render()}
 function repay(n){n=Math.min(n,S.silver,S.debt);if(n<=0)return;S.silver-=n;S.debt-=n;if(S.debt<0.5){S.debt=0;S.borrowDay=null}render()}
 // Лёгкий уровень: вместо гибели — спасение встречным караваном. Груз и половина серебра пропадают.
@@ -1599,6 +1618,7 @@ function foodChip(){
 /* дорожная сумка: гуосо, карты земель, письма к общинам, диковинки */
 function bagItems(){const it=[];
  if(S.pass)it.push({k:'pass',n:'Гуосо',ic:'guosuo',t:'Гуосо — танский пропуск',d:'<p>'+up(passDesc())+'.</p><p>'+(passOK()?'Бумаги совпадают с караваном.':'<b style="color:#ff9b84">Бумаги не совпадают:</b> сейчас в караване '+pl(camN(),'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'. Переоформить можно в канцелярии танского города.')+'</p>'});
+ {const sm=(S.pax||[]).find(p=>p.k==='smug');if(sm)it.push({k:'smug',n:'Чужие тюки',ic:'bale',t:'Чужой караван',d:'<p>Вы ведёте чужих навьюченных верблюдов в '+cA(sm.to)+' за '+sm.pay+' серебра. Срок: '+dstr(sm.due)+'.</p><p>Что в тюках, вам не сказали. На заставах и у ворот могут обыскать.</p>'})}
  if(S.gov)it.push({k:'gov',n:'Поручение · '+fmt(S.gov.done)+'/'+S.gov.need,ic:'scroll',t:'Поручение канцелярии',d:'<p>Доставить в '+cA(S.gov.to)+' '+S.gov.need+' вьюков: '+gl(S.gov.g)+'. Сдано '+fmt(S.gov.done)+'.</p><p>'+(S.gov.due?'Срок: '+dstr(S.gov.due)+'.':'Срок не ограничен.')+'</p>'});
  if(S.priv&&Object.keys(S.priv).length)it.push({k:'priv',n:'Торговая грамота',ic:'paper',t:'Торговая грамота',d:'<p>Без ввозной пошлины и с закупкой на 3% дешевле в: '+Object.keys(S.priv).map(cN).join(', ')+'.</p>'});
  if(S.maps&&S.maps.length)it.push({k:'maps',n:'Карты · '+S.maps.length,ic:'map',t:'Фрагменты карт',d:'<p>Куски большой карты Шёлкового пути. На них видны города и дороги этих земель:</p><ul class="lxh">'+Object.keys(REG).filter(r=>S.maps.includes(r)).map(r=>'<li><b>'+REG[r].r+'</b> '+mapName(r)+'</li>').join('')+'</ul><p class="now">Другие куски продают в канцелярии, обычно ближайших земель.</p>'});
@@ -1725,7 +1745,7 @@ function tabLend(){
 }
 function tabWork(){
  const jobs=suspect()?[]:JOBS.filter(j=>!j.cond||j.cond());
- const offers=S.offers.map((o,i)=>o.pax?'<div class="route"><span>'+(o.pax==='noble'?'Особое поручение: проводить «купца» с семьёй в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Хорошо одетый «купец» просит выдать его за часть вашего каравана: в городе тревожно, у ворот ищут людей. Срок: '+dstr(o.due)+'. Риск: дозоры на дороге.</small>':'Посол: доставить в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Посол с письмом едет с вашим караваном. Срок: '+dstr(o.due)+'. '+({easy:'Опоздаете — получите половину.',normal:'Опоздаете — платы не будет и придётся заплатить штраф.',hard:'Опоздаете — платы не будет, штраф и арест при въезде в город.'})[S.diff||'normal']+'</small>')+'</span><button data-fr="'+i+'">Взять</button></div>':'<div class="route"><span>'+(o.kind==='rush'?'<span class="tag">срочно</span> ':o.kind==='heavy'?'<span class="tag">тяжёлый груз</span> ':'')+unitW(o.g,o.u)+': '+gl(o.g)+', доставить в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>срок: '+dstr(o.due)+'; опоздаете, получите половину. '+(isHead(o.g)?'Кони идут своим ходом, места у верблюдов не занимают, но едят запасы: 0,1 дня на голову в день':'Груз занимает место у ваших верблюдов')+'</small></span><button data-fr="'+i+'" '+(frFits(o)?'':'disabled')+'>Взять</button></div>').join('');
+ const offers=S.offers.map((o,i)=>o.pax?'<div class="route"><span>'+(o.pax==='smug'?'<span class="tag">тёмное дело</span> Сопроводить чужой караван в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Хозяин даёт своих навьюченных верблюдов с кормом, места у вас они не занимают. Что в тюках, он не говорит. Срок: '+dstr(o.due)+'. Риск: обыск на заставах и у ворот; если поймают — штраф, тюрьма или исправительные работы и дурная слава.</small>':o.pax==='noble'?'Особое поручение: проводить «купца» с семьёй в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Хорошо одетый «купец» просит выдать его за часть вашего каравана: в городе тревожно, у ворот ищут людей. Срок: '+dstr(o.due)+'. Риск: дозоры на дороге.</small>':'Посол: доставить в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Посол с письмом едет с вашим караваном. Срок: '+dstr(o.due)+'. '+({easy:'Опоздаете — получите половину.',normal:'Опоздаете — платы не будет и придётся заплатить штраф.',hard:'Опоздаете — платы не будет, штраф и арест при въезде в город.'})[S.diff||'normal']+'</small>')+'</span><button data-fr="'+i+'">Взять</button></div>':'<div class="route"><span>'+(o.kind==='rush'?'<span class="tag">срочно</span> ':o.kind==='heavy'?'<span class="tag">тяжёлый груз</span> ':'')+unitW(o.g,o.u)+': '+gl(o.g)+', доставить в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>срок: '+dstr(o.due)+'; опоздаете, получите половину. '+(isHead(o.g)?'Кони идут своим ходом, места у верблюдов не занимают, но едят запасы: 0,1 дня на голову в день':'Груз занимает место у ваших верблюдов')+'</small></span><button data-fr="'+i+'" '+(frFits(o)?'':'disabled')+'>Взять</button></div>').join('');
  return '<h3>Фрахт</h3><p class="now">Местные купцы платят за доставку своего товара. Плата при доставке.</p><div class="roads">'+(offers||'<p class="now">Сейчас предложений нет. Загляните после ожидания.</p>')+'</div>'+
  '<h3 style="margin-top:14px">Подработка</h3><p class="now">'+(suspect()?'Здесь вас считают шпионом, работы не дают: переждите около месяца.':'Каждая работа доступна один раз за визит и отнимает дни.')+'</p><div class="svc" style="margin-top:8px">'+
  jobs.map(j=>'<span>'+j.n+'<small>'+pl(j.d,'день','дня','дней')+'. '+j.note+'</small><small class="effs">'+effHTML(j.eff||{})+'</small></span><div class="row"><button data-work="'+j.id+'" '+(S.worked[j.id]?'disabled':'')+'>'+(S.worked[j.id]?'Сделано':'Работать')+'</button></div>').join('')+'</div>';
