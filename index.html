@@ -630,8 +630,9 @@ function impMark(city,g){const k=g+city;if(IMPM[k]!==undefined)return IMPM[k];le
 const LUXG=['musk','pearls','jade','silk','dibaj','amber','sogsilk','bsilk','incense','myrrh','pepper','saff','agar','camphor','coral'];
 const tasteH=(g,c)=>{let x=0;const t=g+c;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))%1000;return x/1000};
 const TASTE={};
-function demand(city,g){const k=g+city;if(TASTE[k]===undefined)TASTE[k]=(LUXG.includes(g)&&C[city].big?1.3:1)*(1+0.3*(tasteH(g,city)-0.5));return TASTE[k]}
-function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(0.7+1.2*4*(1-Math.exp(-(D[s0][city]+(ex||0)*0.25)/4000)))))*impMark(city,g)*demand(city,g)*((VIA[city]||[]).includes(g)?0.82:1)}
+function demand(city,g){const k=g+city;if(TASTE[k]===undefined)TASTE[k]=(LUXG.includes(g)&&C[city].big?1.15:1)*(1+0.2*(tasteH(g,city)-0.5));return TASTE[k]}
+const PA=1.0,PB=1.5,PS=8000;
+function core(city,g){return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(PA+PB*(1-Math.exp(-(D[s0][city]+(ex||0)*0.25)/PS)))))*impMark(city,g)*demand(city,g)*((VIA[city]||[]).includes(g)?0.82:1)}
 // Языковой опыт = «дни живой практики». Пороги: немного 60, сносно 300, свободно 900 (≈2,5 года в среде).
 const LXT=[60,300,900];
 const lvl=l=>{const x=(S.lx&&S.lx[l])||0;return x>=900?3:x>=300?2:x>=60?1:0};
@@ -773,6 +774,7 @@ function arrive(c,first){
  S.city=c;if(!S.visited.includes(c))S.visited.push(c);
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
+ if(!first&&S.diff!=='easy'){let v=0;for(const g in S.cargo)if(!isHead(g)&&S.cargo[g]>0)v+=S.cargo[g]*sellP(g,c);const du=Math.min(S.silver,Math.round(v*(S.diff==='hard'?0.04:0.03)));if(du>=1){S.silver-=du;S.log.push('Ввозная пошлина при въезде: '+du+' серебра.');setTimeout(()=>toast('Ввозная пошлина: −'+du+' серебра',3500),300)}}
  unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);if(!first)compArrive(c);if(!first&&S.flags.forger&&C[c].tang&&rnd()<0.25){S.flags.forger=0;const f=pay(20);S.log.push('На заставе схватили человека с поддельным гуосо, и он назвал вас. Штраф — 20 серебра.'+f);note('Подделка раскрыта','Человек с переписанным вами пропуском попался и назвал ваше имя. Штраф — 20 серебра.'+f)}
  {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=S.diff==='easy'?5:15;S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');
@@ -918,7 +920,7 @@ const EV=[
   txt:()=>{const n=S.npc;const common=lvl(n.lang)>=1||(S.interp&&S.interp.langs.includes(n.lang))||(lvl('sog')>=1&&n.nn!=='han');return 'Навстречу идёт караван. Ведёт его '+n.who+' <i class="pers">'+n.name+'</i> из '+cG(n.o)+(n.o!==S.trip.b?', по дороге он прошёл '+cN(S.trip.b):'')+'. Говорит по-'+({zh:'китайски',sog:'согдийски',turk:'тюркски',toch:'тохарски',saka:'сакски',ar:'арабски',fa:'персидски',gr:'гречески',syr:'сирийски'})[n.lang]+'. '+(common?'':'Общего языка у вас почти нет, объясняетесь жестами. ')+'Тюки у них увязаны наглухо: что внутри, снаружи не разглядеть.'},
   ch:()=>{const n=S.npc;return [
    ['Поговорить: цены, дорога, рассказы',()=>{xp(n.lang,2);spirit(0,5);return npcTalk(n)}],
-   ['Купить у него вслепую 1 вьюк (что внутри — узнаете после покупки) за '+n.bp,()=>{const g=pick(n.goods);if(!isHead(g)&&used()+1>cap()+1e-9)return 'Грузить некуда.';S.silver-=n.bp;addBuy(g,1,n.bp);xp(n.lang,1);return 'Развязали тюк: там '+gl(g)+'.'},'товар неизвестен',n.bp],
+   ...((isHead(n.bg)||used()+1<=cap()+1e-9)?[['Купить у него 1 '+(isHead(n.bg)?'голову':'вьюк')+': '+GI[n.bg].n.toLowerCase()+' за '+n.bp,()=>{const g=n.bg;if(!isHead(g)&&used()+1>cap()+1e-9)return 'Грузить некуда.';S.silver-=n.bp;addBuy(g,1,n.bp);xp(n.lang,1);return 'Погрузили '+gl(g)+' ('+n.bp+' серебра).'},'выгоду оценить трудно: цену в дальних городах вы можете не знать',n.bp]]:[]),
    ...(n.sg?[['Продать ему '+(isHead(n.sg)?'1 голову':'1 вьюк')+' ('+GI[n.sg].n.toLowerCase()+') за '+n.sp+(S.basis[n.sg]?' ('+(n.sp>=S.basis[n.sg]?'+':'−')+Math.abs(Math.round(100*(n.sp/S.basis[n.sg]-1)))+'% к вашей цене покупки)':''),()=>{const t=takeQ(n.sg,1);const p=fmt(n.sp*t);S.silver+=p;xp(n.lang,1);return 'Продали '+gl(n.sg)+' ('+fmtQ(n.sg,t)+') за '+p+' серебра.'},(isHead(n.sg)?'−1 голова':'−1 вьюк')]]:[]),
    ['Разойтись',()=>'Караваны расходятся.']]}},
  {id:'patrol',t:'Дозор на дороге',tag:'typ',ter:['any'],w:8,rep:1,cond:()=>(S.pax||[]).some(p=>p.k==='noble'),
@@ -2196,7 +2198,7 @@ function cityIn(W,H,l){
  const odd=['east','rum'].includes(regOf(c));
  const pool=odd?OUTK:[INKIND[c]||'in_caravanserai',INKIND[c]||'in_bazaar',...OUTK,'in_street','in_square'];
  const k=pool[S._bgv%pool.length];
- const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=fadedImg(k,im0);let h=H*0.66,w=im.width*h/im.height;if(w>W*0.96){w=W*0.96;h=im.height*w/im.width}
+ const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;let h=H*0.66,w=im.width*h/im.height;if(w>W*0.96){w=W*0.96;h=im.height*w/im.width}
  dimDraw(()=>{ctx.drawImage(im,(W-w)/2,H*0.86-h,w,h)},l)}
 const FADE={};
 function fadedImg(k,im){let c=FADE[k];if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='destination-in';const gr=g.createLinearGradient(0,0,im.width,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(0.1,'rgba(0,0,0,1)');gr.addColorStop(0.9,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,im.width,im.height);FADE[k]=c;return c}
