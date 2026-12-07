@@ -2240,8 +2240,11 @@ const OUTK=['out_wall','out_gate','out_ruins','out_outskirts'];
 function cityIn(W,H,l){
  const c=S&&S.city;if(!c)return;
  if(S._bgc!==c){S._bgc=c;S._bgv=Math.floor(Math.random()*1000)}
- const odd=['east','rum'].includes(regOf(c));
- const pool=odd?OUTK:[INKIND[c]||'in_caravanserai',INKIND[c]||'in_bazaar',...OUTK,'in_street','in_square'];
+ /* пока нет листов по землям (промт 4б.3): в Китае и Византии старый фон, руины с колоннами только в Ираке и Сирии */
+ const rg=regOf(c);const POOL={east:[],rum:[],tarim:['out_wall','out_outskirts','in_bazaar'],west:['in_bazaar','in_caravanserai','in_street','out_wall','out_gate','out_outskirts'],
+  khor:['in_caravanserai','in_bazaar','in_street','out_wall','out_gate','out_outskirts'],jibal:['in_street','in_caravanserai','in_square','out_wall','out_gate','out_ruins','out_outskirts'],
+  iraq:['in_square','in_caravanserai','in_bazaar','out_wall','out_gate','out_ruins','out_outskirts'],syria:['in_bazaar','in_square','in_street','out_wall','out_gate','out_ruins','out_outskirts']};
+ const pool=POOL[rg]||[];if(!pool.length)return;
  const k=pool[S._bgv%pool.length];
  const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;let h=H*0.66,w=im.width*h/im.height;if(w>W*0.96){w=W*0.96;h=im.height*w/im.width}
  dimDraw(()=>{ctx.drawImage(im,(W-w)/2,H*0.86-h,w,h)},l)}

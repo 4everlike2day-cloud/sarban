@@ -486,20 +486,154 @@ Four strips, top to bottom:
 Common tail: (вставить общий хвост выше).
 ```
 
-### 4б.3 Стили по землям (необязательно, делать после базовых листов)
-Повторить 4б.1–4б.2 с заменой слов в первой строке каждой полосы; в игре выбирается по `regOf(город)`:
+### 4б.3 Виды «в городе» и «у города» по землям — 8 холстов (v0.56, делать в первую очередь)
 
-| Земля | Что поменять в промте |
-|---|---|
-| Тан (Чанъань, Ляньчжоу, Дуньхуан) | wooden pillars, grey-tile curved roofs, red lacquer, white plaster walls; **no** domes |
-| Согд и Мавераннахр (Самарканд, Бухара) | mud brick, carved wooden pillars, flat roofs, courtyards with vines |
-| Иран и Хорасан (Мерв, Нишапур, Рей, Хамадан) | rammed earth, round arches, wind-catcher towers on roofs, vaulted ceilings |
-| Арабский запад (Багдад, Дамаск) | stone and brick arcades, arched windows, flat roofs, courtyards with palms; **no** minarets |
-| Византия (Константинополь) | stone and brick, red tile roofs, round arches in alternating courses, wooden balconies |
+**Почему.** Первые листы 4б.1–4б.2 нарисованы в одном среднеазиатском стиле. В Чанъане стоят руины с колоннами, а у ворот круглые иранские арки — так нельзя. Пока новых листов нет, в Китае и Византии показывается прежний фон, а руины с колоннами только в Ираке и Сирии.
 
-**Проверка до отправки:** нет людей, животных, подписей; здания на одной линии у низа полосы; левый и правый край стыкуются; в полосе «ворота» ворота одни и по центру.
+**Как устроено в игре сейчас.** Вид выбирается при входе в город и стоит одной картинкой по центру сцены, без повторения и зеркала. Значит, полоса **не обязана быть бесшовной**, но у неё должен быть ясный центр, а края спокойные (плоская стена, деревья, пустая земля), чтобы картинка не обрывалась на середине здания.
 
-**Именование файлов:** кладите листы в `assets/source/scene/` как `in_sheet.png`, `out_sheet.png` (и по землям `in_sheet_tang.png` и т. д.). Нарезку и подключение сделаю сам.
+**Один промт — один холст на землю**, на холсте 4 полосы: две «в городе» и две «у города». Людей и животных не рисовать: караван рисует игра.
+
+**Общий хвост для всех 8 холстов:**
+```
+One game asset sheet 1536x1024 with FOUR separate horizontal strips stacked top to bottom, each strip about 1536x230,
+separated by 40 px of flat pure #00ff00 (or transparent). Each strip is a 2D side-view game background, flat orthographic
+side view, buildings stand on one common ground line near the bottom of the strip, a pale packed-earth ground along the
+bottom fifth. Each strip has a clear centre of interest and calm, simple left and right ends (plain wall, trees or empty
+ground), NOT cut through a building. No sky, no sun, no moon, no cast shadows, no people, no animals, no text, no letters,
+no readable signs, no frame. Painterly gouache, soft brush texture, muted warm palette, the same style as a calm
+background layer. 8th century, year 750.
+```
+
+Полосы на каждом холсте всегда в этом порядке (так я нарежу):
+1. `in_market_<N>` — рынок или торговая улица;
+2. `in_yard_<N>` — двор караван-сарая, подворья или городская площадь;
+3. `out_gate_<N>` — городские ворота и стена;
+4. `out_edge_<N>` — окраина: сады, поля, вода, дорога к городу.
+
+`<N>` — номер земли: I…VIII. Файл холста: `assets/source/scene/city_<N>.png`.
+
+#### I. Врата Поднебесной — Чанъань, Ляньчжоу, Дуньхуан (империя Тан)
+```
+Tang dynasty Chinese city, northwest China, year 750. Four strips, top to bottom:
+1. in_market: the West Market of a Tang city: a straight market lane between rows of single-storey timber shop fronts
+   with grey clay-tile roofs and slightly upturned eaves, wooden lattice shutters, red-lacquered posts, cloth awnings,
+   empty counters with silk bolts, lacquer boxes and ceramic jars, a drum tower with a tiled hip roof in the centre.
+2. in_yard: courtyard of a Tang inn for foreign merchants: a timber gallery with red posts and grey tile roofs on three
+   sides, white plastered walls, a stone well in the centre, empty wooden racks for bales, a willow tree.
+3. out_gate: a Tang city gate: a long rammed-earth city wall, light ochre, with a multi-storey timber gate tower with grey
+   tiled hip roofs on top; the passage below is a TRAPEZOIDAL timber-framed opening with heavy wooden doors, NOT a round
+   arch; red-lacquered timber, plain wall at both ends.
+4. out_edge: loess farmland outside the walls: millet fields, rows of willows and elms along a canal, low rammed-earth
+   farmyard walls with tiled gate roofs, a distant beacon tower on a loess hill.
+Avoid: no round arches, no domes, no minarets, no Islamic or Persian architecture, no Greek or Roman columns,
+no Japanese-style pagodas, no pagodas with more than seven roofs, no Ming or Qing details, no brick-faced Ming wall,
+no lanterns with characters, no dromedary.
+```
+
+#### II. Ожерелье оазисов — Турфан, Куча, Хотан, Кашгар (оазисы Таримской впадины)
+```
+Tarim basin oasis town (Kucha, Khotan, Turfan), year 750, Buddhist kingdoms under the Tang Protectorate of Anxi. Four strips:
+1. in_market: an oasis bazaar street: flat-roofed mud-brick houses with wooden posts and beams, felt and cotton awnings,
+   stalls with jade pieces, carpets, felt, dried fruit, melons and grapes, a small whitewashed Buddhist stupa behind.
+2. in_yard: courtyard of a mud-brick caravan inn under poplars: a wooden verandah on carved posts, a grape trellis
+   over the yard, a clay water basin, stacked empty bales.
+3. out_gate: a rammed-earth town wall with square towers and a modest gate with a small timber gatehouse and a grey tiled
+   roof (Tang garrison style); simple rectangular wooden-lintel passage.
+4. out_edge: oasis edge: irrigation canals, tall poplar rows, vineyards on trellises, mulberry trees, mud-brick farmhouses,
+   the desert beginning at one end.
+Avoid: no round Persian arches, no domes, no minarets, no Islamic architecture, no Greek or Roman columns, no blue tiles,
+no dromedary.
+```
+
+#### III. Согдийские сады — Самарканд, Бухара, Чач, Фергана, Суяб (Согд и Мавераннахр)
+```
+Sogdian city (Samarkand, Bukhara, Panjikent), year 750. Four strips:
+1. in_market: a Sogdian bazaar street: two-storey houses of mud brick with flat roofs, open wooden halls on carved wooden
+   columns, rows of shops with cloth awnings, silver and glass vessels, silk bolts, carpets.
+2. in_yard: courtyard of a rich Sogdian merchant house: a reception hall with carved wooden columns and a flat timber
+   roof, a raised platform with rugs, walls with faded painted friezes (abstract, no readable figures), vines and a
+   small pool.
+3. out_gate: the city wall of Afrasiab type: thick mud-brick wall with rounded towers, a gate with a flat-topped or
+   slightly pointed passage under a mud-brick gatehouse, a moat with a small bridge.
+4. out_edge: Zeravshan valley: orchards of apricot and pomegranate, irrigation ditches, vineyards, mud-brick farm
+   walls, a small fire temple with a flat roof.
+Avoid: no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Greek or Roman columns,
+no Chinese roofs, no dromedary.
+```
+
+#### IV. Земля восхода — Амуль, Мерв, Нишапур (Хорасан)
+```
+Khorasan city (Merv, Nishapur), early Abbasid time, year 750. Four strips:
+1. in_market: a covered bazaar street of unbaked brick with small unglazed brick domes and round light openings,
+   shops with cotton cloth, turquoise, ceramics, dried fruit, cloth awnings.
+2. in_yard: inner courtyard of a Khorasan caravanserai: one-storey brick arcade with pointed arches, a large iwan
+   (vaulted open hall) in the centre, a cistern with a small dome, stacked bales.
+3. out_gate: a huge mud-brick city wall with closely set round towers and a strong gate with a pointed arch passage,
+   black cloth banners on poles above the gate (Abbasid black), dry moat.
+4. out_edge: oasis edge in the Karakum: canals, cotton and melon fields, a fortified mud-brick manor (koshk) with
+   corrugated walls, mulberry trees, sand dunes at one end.
+Avoid: no blue tiled domes, no minarets, no madrasas, no Timurid or Seljuk architecture, no Greek or Roman columns,
+no Chinese roofs, no dromedary.
+```
+
+#### V. Семь стен — Рей, Хамадан, Керманшах (Джибаль, древняя Мидия)
+```
+Iranian plateau town (Rey, Hamadan, Kermanshah), year 750. Four strips:
+1. in_market: a bazaar street climbing a slope: stone and mud-brick houses with flat roofs and wooden balconies,
+   shops with woollen cloth, leather, copper vessels, cloth awnings, poplars.
+2. in_yard: courtyard of a stone caravanserai: rubble-stone walls, round Sasanian barrel vaults, a large vaulted iwan,
+   a spring-fed stone basin, a plane tree.
+3. out_gate: a stone and mud-brick wall on a rocky slope with a gate of a round Sasanian arch between two massive towers.
+4. out_edge: high valley farmland: poplars and walnut trees, stone field walls, a qanat line of mounds, a water mill,
+   bare mountain slopes at one end.
+Avoid: no blue tiled domes, no minarets, no Timurid or Seljuk architecture, no Greek or Roman columns, no Chinese roofs,
+no dromedary.
+```
+
+#### VI. Две великие реки — Ктесифон, Куфа, Анбар (Ирак, Савад)
+```
+Mesopotamian city (Kufa, Anbar, Ctesiphon), early Abbasid time, year 750. Four strips:
+1. in_market: a riverside market: fired-brick and mud-brick houses with flat roofs on palm-trunk beams, shade roofs of
+   palm fronds and reed mats over the stalls, dates, grain sacks, pottery jars, reed baskets.
+2. in_yard: a large town square in front of a congregational mosque of the early type: a long low hall with a flat roof
+   on many columns (hypostyle), plain brick walls, NO minaret, a palm grove beside.
+3. out_gate: a fired-brick city wall with round towers and a plain arched gate, a canal with a brick bridge in front.
+4. out_edge: canal country: date palm groves, irrigation canals with wooden water-lifting sweeps, reed huts, small
+   river boats moored at a bank.
+Avoid: no minarets, no blue tiled domes, no Ottoman architecture, no Greek or Roman columns, no Chinese roofs.
+```
+
+#### VII. Пальмовые земли — Ракка, Халеб, Антиохия, Дамаск (Сирия, аш-Шам)
+```
+Syrian city (Damascus, Aleppo, Antioch), year 750. Four strips:
+1. in_market: a long colonnaded street of the late Roman type turned into a market: limestone columns with simple
+   capitals, small shops built between the columns, cloth awnings, glass vessels, olive oil jars, soap, textiles.
+2. in_yard: courtyard of an Umayyad-period house or khan: limestone arcades with round arches, a fountain basin,
+   cypress and citrus trees, wooden doors.
+3. out_gate: a limestone city wall of Roman-Byzantine masonry with square towers and a round-arched gate with three
+   openings (a large central arch and two small side ones).
+4. out_edge: Ghouta-like orchards: olive and fig groves, cypresses, stone field walls, a water channel, a ruined Roman
+   column or two in a field.
+Avoid: no minarets, no blue tiled domes, no Ottoman architecture, no Gothic or Crusader castles, no Chinese roofs.
+```
+
+#### VIII. Золотой Рог — Аморий, Никея, Константинополь (земли ромеев, Византия)
+```
+Byzantine city (Constantinople, Nicaea, Amorium), year 750. Four strips:
+1. in_market: a Byzantine market street (embolos): a stone portico with round arches and columns, shops with wooden
+   shutters under it, two-storey houses of brick and stone in alternating courses with wooden balconies and red clay
+   tile roofs, silk and spices on the counters.
+2. in_yard: a small forum or square in front of a domed church: brick and stone church with a shallow dome and arched
+   windows, NO minarets, NO crescent, a marble column with a cross on top, plane trees.
+3. out_gate: a land wall of the Theodosian type: limestone with red brick bands, a tall square tower on each side of a
+   round-arched gate, a moat and a low outer wall in front.
+4. out_edge: suburbs: vineyards and gardens behind stone walls, cypresses, a small monastery with a red-tile roof, a road
+   paved with stone.
+Avoid: no minarets, no crescent, no mosques, no Ottoman architecture, no Gothic churches, no onion domes, no Chinese roofs.
+```
+
+**Проверка до отправки:** нет людей, животных, подписей; четыре полосы в нужном порядке; здания на одной линии у низа; у каждой полосы ясный центр и спокойные края; в землях I–II нет круглых арок и куполов, в VI–VIII нет минаретов.
 
 ## 4в. Вставки на пути — редкие объекты (новое, v0.46.2)
 
