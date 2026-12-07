@@ -20,6 +20,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.171.1'
           workingDirectory: server/stats
           command: d1 execute sarban_stats --remote --file=schema.sql
       - name: Выкладка Worker
@@ -28,6 +29,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          wranglerVersion: '4.171.1'
           workingDirectory: server/stats
           secrets: ADMIN_KEY
         env:
