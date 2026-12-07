@@ -299,5 +299,5 @@
 
 | Утверждение в игре | Статус | Источник |
 |---|---|---|
-| Рынки открывались в полдень по 300 ударам барабана и закрывались незадолго до заката по 300 ударам гонга | ✅ (восходит к «Тан хуэйяо») | https://brewminate.com/changan-markets-tang-capital/ ; https://www.encyclopedia.com/history/news-wires-white-papers-and-books/city-life-tang |
+| Рынки открывались в полдень по 300 ударам барабана и закрывались незадолго до заката по 300 ударам гонга | ✅ | https://brewminate.com/changan-markets-tang-capital/ ; https://www.encyclopedia.com/history/news-wires-white-papers-and-books/city-life-tang |
 
