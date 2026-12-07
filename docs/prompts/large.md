@@ -577,6 +577,22 @@ and the same paper edges, so they join without a seam. No text, no letters, no s
 
 **Проверка до отправки:** края бумаги у трёх полос на одних и тех же позициях, палки симметричны, в середине бумаги нет пятен и рисунка (на нём будет лежать текст). Файлы: `assets/ui/scroll_top.webp`, `scroll_paper.webp`, `scroll_bottom.webp`. Подключу, когда придут.
 
+## 4д. Страница путевого дневника (v0.55) — новый холст
+
+**Зачем.** Свиток (4г) оставляем для исторических сводок и справок. А то, что купец узнаёт в пути сам (встречный караван, рассказы, слухи, заметки о спутниках), показываем как запись в дневнике: другая бумага, другая рамка. Сейчас это временно сделано тем же свитком со светлой сепией и курсивом.
+
+**Холст:** лист путевого дневника, 1024 × 1280 (портрет), одна картинка. Середина — чистое поле под текст (около 70% площади), без линий и надписей. Края рваные, на фоне `#00ff00`, чтобы я вырезал по контуру.
+```
+One game UI asset, a single page of a merchant's travel diary seen straight on, portrait 1024x1280, on a flat pure #00ff00 background. Slightly yellowed handmade rag paper with a torn irregular edge, a stitched or leather-tied spine strip on the left side, a few faint ink stains and a small coffee-coloured water ring in one corner, tiny pressed dried herb or leaf in a corner, a dried wax drop. The centre is a large clean empty writing area of about 70 percent of the page, with NO lines, NO text, NO letters, NO drawings in it. Painterly gouache, warm cream and sepia palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the page. 8th-century Silk Road feel. Avoid: no printed lined notebook, no modern spiral binding, no pen, no inkwell, no text, no frame.
+```
+
+**Дополнительно (по желанию):** набор мелких украшений на `#00ff00` для заголовков записи: чернильная печать-тамга купца, мелкий верблюд, маленькая дорожная карта, мешочек с монетами, перо, засушенный цветок. Холст 1536 × 512, шесть предметов в ряд, зазоры не меньше 60 px.
+```
+One game UI asset sheet 1536x512 on a flat pure #00ff00 background: SIX tiny separate ink-and-wash doodle icons for a travel diary in one row, about 150x150 each, at least 60 px of flat #00ff00 between them: a merchant's seal stamp in red ink, a small bactrian camel, a miniature rolled route map, a small coin pouch, a quill feather, a pressed dried flower. Sepia ink drawing with a light wash of colour, hand-drawn, flat orthographic view, no text, no letters, no frame, no cast shadows.
+```
+
+**Файлы:** `assets/source/ui/diary_page.png`, `assets/source/ui/diary_doodles.png`.
+
 ## 5. Карта
 
 ### 5.1 Общая карта-основа — ✅ в игре (`assets/map/map_750_full.webp`)
