@@ -223,7 +223,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.3</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.4</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -310,7 +310,7 @@ const GI=Object.fromEntries(G.map(g=>[g.id,g]));
 
 const C={
 CA:{n:'Чанъань',w:'Чанъань',col:'#ff9a76',alt:'сегодня [[Сиань]], Китай',x:0,lon:108.9,lat:34.3,sells:['silk','paper'],sogd:1,tang:1,camel:16,big:1,
- now:'Столица империи Тан, по оценкам около миллиона жителей. Правит император ((Сюаньцзун|Сюаньцзун (император Тан))). Иностранные купцы, прежде всего согдийцы, торгуют на Западном рынке. Рынки открываются в полдень по 300 ударам барабана и закрываются перед закатом по 300 ударам гонга.',
+ now:'Столица империи Тан, по оценкам около миллиона жителей. Правит император ((Сюаньцзун|Сюаньцзун (император Тан))). Иностранные купцы, прежде всего согдийцы, торгуют на Западном рынке. Торговать можно только с полудня до заката: в полдень на рынке 300 раз бьют в барабан, и ворота рынка открываются, а незадолго до заката 300 раз бьют в гонг, и все расходятся.',
  now757:'Столица Тан с лета 756 года в руках мятежников Ань Лушаня. Император ((Сюаньцзун|Сюаньцзун (император Тан))) бежал на юго-запад, а новым императором объявлен его сын Суцзун. Зимой Ань Лушаня убил его собственный сын, но война идёт дальше. Западный рынок почти пуст, согдийцы разъехались или прячутся.',
  now764:'Мятеж подавлен год назад, но город не оправился. Осенью 763 года Чанъань на две недели заняли тибетцы, они разграбили столицу, и император Дайцзун вернулся в разорённый город. Согдийские лавки на Западном рынке открыты не все, а иноземцев здесь теперь встречают настороженно.',
  see:'[[Большая пагода диких гусей]] (652), построенная для сутр, которые ((Сюаньцзан)) привёз из Индии. Храмы буддистов, зороастрийцев и манихеев. Верблюды у западных ворот.',
@@ -1509,9 +1509,13 @@ function afterEvent(){
 
 /* ---------- city actions ---------- */
 const impLeft=g=>{const m=S.mk&&S.mk[S.city];return isImp(S.city,g)?Math.floor(((m&&m.q[g])||0)+1e-9):99};
-function canBuy(g){return impLeft(g)>=1&&S.silver>=buyP(g)&&(isHead(g)||used()+1<=cap()+1e-9)}
+/* сколько купить за раз: вьюк, а если места меньше — его часть по четвертям */
+const buyQ=g=>isHead(g)?1:Math.min(1,Math.floor((cap()-used())*4+1e-6)/4);
+const numR=x=>(Math.round(x*100)/100).toString().replace('.',',');
+const QFR={0.25:'¼',0.5:'½',0.75:'¾'};
+function canBuy(g){const q=buyQ(g);return impLeft(g)>=1&&q>=0.25&&S.silver>=Math.ceil(buyP(g)*q)}
 function trade(g,n){
- if(n>0){const p=buyP(g);if(!canBuy(g))return;S.silver-=p;addBuy(g,1,p);stAct('tr');if(isImp(S.city,g))S.mk[S.city].q[g]-=1;S.adj[g]*=1+IMPACT;tradeXP(0.5)}
+ if(n>0){const p=buyP(g);if(!canBuy(g))return;const q=buyQ(g);S.silver-=Math.ceil(p*q);addBuy(g,q,p);stAct('tr');if(isImp(S.city,g))S.mk[S.city].q[g]-=q;S.adj[g]*=1+IMPACT*q;tradeXP(0.5*q)}
  else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
  if(worth()>=S.startWorth*3)ach('x3');
 }
@@ -1723,7 +1727,7 @@ function renderStats(){
  const bar=(a,v,pct,col,bad,note)=>'<div class="sc'+(bad?' bad':'')+'"><small>'+a+'</small><b>'+v+'</b><span class="sbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(bad?'var(--cin)':col)+'"></i></span>'+(note?'<em>'+note+'</em>':'')+'</div>';
  const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
  $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+(S.trip?' · идёт в '+cA(S.trip.b):S.screen==='city'?' · находится в '+cP(S.city):'')+'</span>'+ctr+'</div>'+
- '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(herd()+(S.cargo.horse||0)))+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+used()+' / '+cap())+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
+ '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<10)+cell('Караван',CAM+' '+(herd()+(S.cargo.horse||0)))+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+numR(used())+' / '+numR(cap()))+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
  '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',fc[2],fnote)+bar('Здоровье',h,h,'#57c7a6',h<35)+(DF().fat?bar('Усталость',f,f,'#d9a441',f>=70):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',m<30):'')+'</div>'+bagHTML();
 }
 function renderRoads(){
@@ -1736,7 +1740,7 @@ function renderRoads(){
   const to=e[0]===c?e[1]:e[0];const ws=[];
   if(e[3]==='mountain'&&(winter(S.day)||winter(S.day+e[2])))ws.push('зима на перевале');
   if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push('летний зной');
-  if(maxFood()<e[2])ws.push('мало верблюдов для воды');
+  if(maxFood()<e[2])ws.push('воды и еды не увезти на весь путь: берёте до '+maxFood()+' дн., а идти '+pl(e[2],'день','дня','дней'));
   else if(S.food<e[2])ws.push('запасов меньше, чем дней пути');
   {const h=hNow(to,S.day+e[2]);if(h&&(S.news&&S.news[h.id]||S.visited.includes(to)))ws.push(HST[h.st].n.toLowerCase()+' в '+cP(to))}
   if(C[c].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает');
@@ -1786,7 +1790,7 @@ function tabBazaar(){
  '<div class="scroll"><table class="bzt"><thead><tr><th>Товар</th><th class="n">Купить<br><small>у торговца</small></th><th class="n">Продать<br><small>торговцу</small></th><th class="n">В караване</th><th></th></tr></thead><tbody>'+
  goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;
   return '<tr'+(have?' class="have"':'')+'><td>'+gN(g.id)+tag(g.id)+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+(have?'<br>'+prof(g.id):'')+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?'<br><span class="now">куплено по '+fmt(S.basis[g.id])+'</span>':''):'—')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
-  '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+' aria-label="Купить '+g.n+'">+1</button></div></td></tr>'}).join('')+
+  '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+(can&&QFR[buyQ(g.id)]?' title="Места меньше вьюка: '+QFR[buyQ(g.id)]+' вьюка за '+Math.ceil(buyP(g.id)*buyQ(g.id))+' серебра"':'')+' aria-label="Купить '+g.n+'">'+(QFR[buyQ(g.id)]&&can?'+'+QFR[buyQ(g.id)]:'+1')+'</button></div></td></tr>'}).join('')+
  '</tbody></table></div><div class="row" style="margin-top:12px;align-items:center"><button data-sellall="1" '+(Object.keys(S.cargo).length?'':'disabled')+'>Продать весь груз'+(total?' ≈ '+fmt(Math.round(total)):'')+'</button><span class="now" style="margin:0">Цены в серебре за вьюк (80 кг), кони — за голову. ▲ — продажа в прибыль, ▼ — в убыток. <button class="lnk" data-info="market">Как устроен рынок</button></span></div>';
 }
 function knownTable(){
@@ -1942,17 +1946,20 @@ function renderCreate(){
  const c=C[d.city],rg=REG[regOf(d.city)];
  const nb=[...new Set(E.filter(e=>e[0]===d.city||e[1]===d.city).map(e=>e[0]===d.city?e[1]:e[0]))];
  const peoples=CNAT[d.city].map(n=>NAT[n].pl);
+ const eY=S.daily?757:prefDiff==='hard'?764:prefDiff==='normal'?757:750;
+ const eStart=eY===764?'январь — февраль 764 года (дата выпадет случайно)':eY===757?'март — апрель 757 года (дата выпадет случайно)':dstr(S.day).replace(/\.$/,'');
+ const eNow=k=>(eY>=764&&C[k].now764)||(eY>=757&&C[k].now757)||C[k].now;
  const steps='<ol class="csteps"><li>Путешествие</li><li>Происхождение</li><li>Купец</li></ol>';
- const A='<div class="panel ca"><div class="chead"><h2>Новая игра</h2><span class="yr">'+dstr(S.day)+'</span></div><p class="now">Создайте купца и выберите свой путь по землям Шёлкового пути.</p><div class="loop" aria-label="Как идёт игра"><span>Город</span><span>Базар</span><span>Дорога</span><span>События</span><span>Новый город</span></div><p class="now" style="margin:4px 0 0;font-size:13px">Покупайте там, где товар делают, — продавайте вдали, где он редок.</p>'+steps+
+ const A='<div class="panel ca"><div class="chead"><h2>Новая игра</h2></div><p class="now">Создайте купца и выберите свой путь по землям Шёлкового пути.</p><div class="loop" aria-label="Как идёт игра"><span>Город</span><span>Базар</span><span>Дорога</span><span>События</span><span>Новый город</span></div><p class="now" style="margin:4px 0 0;font-size:13px">Покупайте там, где товар делают, — продавайте вдали, где он редок.</p>'+steps+
  '<div class="sec"><div class="lab">01 · Путешествие</div>'+
- (S.daily?'<p class="now">Испытание дня: одна судьба на всех сегодня, средний уровень.</p>':'<div class="ogrid g3">'+diffBtns+'</div><div class="seldesc"><b>'+dd.n+' — '+dd.t+'</b><p>'+dd.d+'</p><button class="lnk" data-info="diff">Подробнее о правилах →</button></div>')+
+ (S.daily?'<p class="now">Испытание дня: одна судьба на всех сегодня, средний уровень. Начало пути: '+eStart+'.</p>':'<div class="ogrid g3">'+diffBtns+'</div><div class="seldesc"><b>'+dd.n+' — '+dd.t+'</b><p>'+dd.d+'</p><p class="now" style="margin:6px 0">Начало пути: <b>'+eStart+'</b>.</p><button class="lnk" data-info="diff">Подробнее о правилах →</button></div>')+
  '<div class="ogrid g2" style="margin-top:12px">'+modeBtns+'</div><div class="seldesc"><p>'+MODES[md][2]+'</p></div></div>'+
  '<div class="sec"><div class="lab">02 · Происхождение</div><div class="sub">Место рождения</div><div class="chips">'+cityBtns+'</div><div class="sub">Народ</div><div class="chips">'+natBtns+'</div><p class="now">В городе '+cN(d.city)+' живут '+peoples.join(' и ')+'. Народ определяет родной язык и имя.</p><div class="sub">Вера</div><div class="chips"><span class="chip on">'+up(REL[d.rel])+'</span><button class="chip" id="rerel">Другая</button></div><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div></div>';
  const B='<div class="panel cb"><div class="sec" style="border-top:0;margin-top:0;padding-top:0"><div class="lab">03 · Купец</div><div class="sub">Имя</div><div class="row"><input id="nm" value="'+d.name.replace(/"/g,'')+'" maxlength="40" class="nmin"><button id="rename">Другое</button></div><p class="now">'+up(NAT[d.nat].n)+' · '+pl(d.age,'год','года','лет')+' · родной язык: '+LANG[NAT[d.nat].lang]+'. Имена вымышленные.</p></div>'+
  '<div class="fate"><button class="go big" id="begin">Начать путь</button><div class="row2"><button id="reroll">Случайная судьба</button><button id="daily">Испытание дня</button></div><div class="fnote"><button class="lnk" data-info="fate">Что такое судьба и испытание дня?</button>'+(FEAT.seed?'<span class="seedw" id="seedw"><button class="lnk" id="seedBtn" title="Ввести код судьбы">Код судьбы: '+S.seed+'</button></span>':'')+'</div></div></div>';
- const Cc='<aside class="panel cc"><div class="cimg" style="background-image:url(assets/cities/thumb_'+d.city+'.webp)"><span>'+rg.r+' · '+rg.t+'</span></div><h3>'+cN(d.city)+'</h3><p class="now">'+rt(c.alt)+' · империя Тан · 750 год</p><p>'+rt(c.now)+'</p>'+
+ const Cc='<aside class="panel cc"><div class="cimg" style="background-image:url(assets/cities/thumb_'+d.city+'.webp)"><span>'+rg.r+' · '+rg.t+'</span></div><h3>'+cN(d.city)+'</h3><p class="now">'+rt(c.alt)+(c.tang?' · империя Тан':'')+' · '+eY+' год</p><p>'+rt(eNow(d.city))+'</p>'+
  '<div class="lab" style="margin-top:12px">Особенности происхождения</div><ul class="feat"><li>Родной язык — '+LANG[NAT[d.nat].lang]+'</li><li>Здесь живут '+peoples.join(', ')+'</li><li>Дороги ведут в '+nb.map(k=>cN(k)).join(', ')+'</li>'+(c.own&&c.own.length?'<li>Здесь дешевле всего: '+c.own.map(g=>GI[g].n.toLowerCase()).join(', ')+'</li>':'')+'</ul>'+
- '<p class="cwel">'+(prefDiff==='hard'?'764':prefDiff==='normal'?'757':'750')+' год. Станьте купцом и сколотите состояние на Шёлковом пути. <button class="lnk" data-help="1">Правила и подсказки →</button></p></aside>';
+ '<p class="cwel">'+eY+' год. Станьте купцом и сколотите состояние на Шёлковом пути. <button class="lnk" data-help="1">Правила и подсказки →</button></p></aside>';
  $('main').innerHTML='<div class="cstart">'+A+Cc+B+'</div>';
  const nm=$('nm');nm.oninput=()=>{S.draft.name=nm.value.trim()||S.draft.name};
  $('rerel').onclick=()=>{S.draft.rel=rollRel(d.nat,d.city);render()};
@@ -2159,7 +2166,7 @@ $('scrX').onclick=()=>$('scroll').close();$('scroll').addEventListener('click',e
 $('infoX').onclick=()=>$('info').close();$('info').addEventListener('click',e=>{if(e.target.id==='info')$('info').close()});
 function showInfo(t,h){showScroll(t,[h],'Справка',{nolog:1})}
 const INFO={
- market:()=>['Как устроен рынок','<p>Цены в серебре за вьюк (80 кг'+(S&&C[S.city]&&C[S.city].tang?', по танским мерам около 120–135 цзиней':'')+'), кони — за голову.</p><p><b>Свой</b> товар делают в этом городе — дешевле нигде не купить. <b>Издалека</b> — его завозят из земель за пределами пути, здесь он тоже дешевле всего. <b>Привоз</b> — его привезли купцы из других городов пути: цена с дорогой и наценкой за риск, а запас мал, '+IMPQ+' вьюка в месяц.</p><p>Каждая сделка сдвигает цену на 2%, за месяц-два она возвращается. Купить и тут же продать на том же рынке всегда убыточно.</p><p>Сколько везут животные — в караван-сарае; кони идут своим ходом. Торговля учит языку города: +0,5 дня практики за вьюк, не больше 10 за день.</p><p>Цены в других городах — во вкладке «Известные цены»: их приносят встречные караваны и слухи, и они стареют.</p>'],
+ market:()=>['Как устроен рынок','<p>Цены в серебре за вьюк (80 кг'+(S&&C[S.city]&&C[S.city].tang?', по танским мерам около 120–135 цзиней':'')+'), кони — за голову.</p><p><b>Свой</b> товар делают в этом городе — дешевле нигде не купить. <b>Издалека</b> — его завозят из земель за пределами пути, здесь он тоже дешевле всего. <b>Привоз</b> — его привезли купцы из других городов пути: цена с дорогой и наценкой за риск, а запас мал, '+IMPQ+' вьюка в месяц.</p><p>Каждая сделка сдвигает цену на 2%, за месяц-два она возвращается.</p><p>Если места в караване меньше вьюка, можно купить его часть: ¼, ½ или ¾ вьюка. Торговля учит языку города: +0,5 дня практики за вьюк, не больше 10 за день.</p><p>Цены в других городах — во вкладке «Известные цены»: их приносят встречные караваны и слухи, и они стареют.</p>'],
  diff:()=>['Уровни сложности',Object.keys(DIFF).map(k=>'<h3 style="margin:16px 0 4px">'+DIFF[k].n+' — '+DIFF[k].t+'</h3><p class="now" style="margin:0 0 6px">'+DIFF[k].w+'</p><p style="margin:0">'+DIFF[k].d+'</p>').join('')+'<p class="now">Уровень выбирается перед началом пути. Часть достижений можно получить только на определённом уровне.</p>'],
  mode:()=>['Режимы игры','<h3 style="margin:6px 0">Великий путь</h3><p>Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Константинополя. Последний участок, через Тавр в землю ромеев, открывается только с редкой картой Земли VIII.</p><h3 style="margin:14px 0 6px">Вольный купец</h3><p>Нет определённой цели. Родитесь в любом городе, торгуйте на любом участке, исследуйте земли и путешествуйте до старости.</p>'],
  fate:()=>['Случайная судьба и испытание дня','<h3 style="margin:6px 0">Случайная судьба</h3><p>Новый купец наугад: город, народ, вера, имя и дата выхода. Нажимайте, пока судьба не понравится.</p><h3 style="margin:14px 0 6px">Испытание дня</h3><p>Одна и та же судьба для всех игроков сегодня, на среднем уровне. Сравните, кто доберётся дальше и разбогатеет больше. Завтра — новое испытание.</p>'+(FEAT.seed?'<h3 style="margin:14px 0 6px">Код судьбы</h3><p>Номер мира, в котором вы начинаете: от него зависят купец, дата выхода и выпадающие случаи. Скажите код другу — он начнёт с того же купца в том же мире. Чтобы сыграть чужую судьбу, нажмите на код и введите номер. Дальше всё решают ваши поступки, поэтому две партии с одним кодом всё равно разойдутся.</p>':'')]};
@@ -2408,7 +2415,10 @@ function drawScene(ts){
  /* caravan */
  const moving=(m.k==='walk'||m.k==='depart'||m.k==='arrive')&&!!timer&&!RM;const ph=moving?ts/170:0;
  const lying=m.k==='camp'||m.k==='city'||(m.k==='event'&&['storm','snow'].includes(m.ev));
- /* на сцене условный караван, а не точная копия: до 6 животных на ходу и до 3 на стоянке, каждому виду по одному, остальное верблюды */
+ /* на сцене условный караван, а не точная копия: до 6 животных на ходу и до 3 на стоянке, каждому виду по одному, остальное верблюды.
+    Порядок от головы к хвосту (в пути, у события и в городе одинаково):
+    1) купец; 2) бактрианы, затем дромадеры; 3) кони (вьючные и на продажу); 4) яки; 5) ослы; 6) попутчик; 7) охрана, до 4 человек.
+    Без животных за купцом сразу идут попутчик и охрана. Ночью в лагере купец спит: у костра караульный, яки и ослы лежат перед верблюдами. */
  const SH=sceneHerd(m.k==='camp'||m.k==='city'),n=SH.camel+SH.drom,s=Math.min(1.2,H/150);const head=W*(dir<0?0.36:0.64);
  const loads=Object.keys(S.cargo).filter(k=>!isHead(k)).map(k=>GI[k].col);
  const gc=gapCamel(s);
@@ -2422,7 +2432,8 @@ function drawScene(ts){
  let tail=head-dir*n*gc;
  const hc=SH.horse;for(let i=0;i<hc;i++){horse(tail,gy,s*0.95,ph+i*2.3,l,dir,false);tail-=dir*(sprOK()?gc*0.95:34*s)}
  {const ny=SH.yak,nd=SH.donkey;
-  if(lying){/* на отдыхе яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*(camp?0.6:1.1);for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
+  if(lying&&!camp){/* в городе и в бурю порядок тот же, что в пути: яки и ослы за конями */for(let i=0;i<ny;i++){prop('yak_rest',tail,gy,l,dir);tail-=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',tail,gy,l,dir);tail-=dir*gc*0.8}}
+  else if(lying){/* ночью в лагере яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*0.6;for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
   else{for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}
    for(let i=0;i<nd;i++){sprite('donkey_walk',Math.floor((ph+i*1.6)*1.2),tail,gy,bH()*SPH.camel*0.62,dir,l);tail-=dir*gc*0.72}}}
  if(camp){if(S.guards)person(m._cx,gy,s,ts/380,l,-dir,'watch');if((S.comp||S.guards>1)&&!m.nightMarch&&SPR.people_sit){const kk=Math.max(1,H/110);sprite('people_sit',Math.floor(ts/900),m._cx-dir*60*kk,gy,H*0.17,dir,l)}}
