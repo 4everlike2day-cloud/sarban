@@ -2082,7 +2082,7 @@ function sceneMode(){
  else if(nightMarch?(f>0.12&&f<0.62):(f>0.7&&f<0.98))k='camp';
  return {k,ter,dir,f,nightMarch};
 }
-function tent(x,y,l,yurt){prop(yurt?'yurt':'tent',x,y,l,1)}
+function tent(x,y,l,yurt,i){const t=S.trip&&S.trip.ter;let n=yurt?'yurt':'tent';if(!yurt&&i===1&&SPR.camp_canopy){n=t==='mountain'?'camp_fur':t==='corridor'?'camp_dark':(t==='desert'||t==='oasis')?'camp_canopy':'tent'}prop(n,x,y,l,1)}
 function fire(x,y,ts){if(SPR.fire){const fl=Math.sin(ts/90)*2,cy=y-bH()*0.06,r=bH()*0.2+fl,gr=ctx.createRadialGradient(x,cy,0,x,cy,r);gr.addColorStop(0,'rgba(255,170,60,.38)');gr.addColorStop(1,'rgba(255,150,50,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,cy,r,0,7);ctx.fill();sprite('fire',Math.floor(ts/110),x,y,bH()*SPS.fire,1,1)}}
 
 /* ---- painted backgrounds (assets/scene/bg) ---- */
@@ -2122,10 +2122,10 @@ function artBG(ter,W,H,hz,l,dir,f){
 }
 
 /* ---- painted sprites (assets/scene/sprites): [cell w, cell h, frames] ---- */
-const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[95,173,5],yak_walk:[181,150,8],drom_walk:[161,152,8],priest_walk:[100,186,8],donkey_walk:[117,120,8],fire:[124,130,6],
- donkey_rest:[138,110,1],yak_rest:[157,100,1],tent:[150,130,1],yurt:[182,130,1],well:[149,140,1],watchpost:[160,200,1],beacon:[131,180,1],ruins:[216,120,1],ferry:[187,110,1],bandit_ride:[182,146,6],guard_watch:[99,191,4],elect_walk:[82,186,8],mobed_walk:[88,186,8]};
+const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[109,188,8],scholar_walk:[107,188,8],tang_soldier:[96,193,8],abbasid_ride:[204,199,6],tibet_ride:[194,159,6],turk_ride:[194,158,6],people_sit:[259,172,2],camp_canopy:[242,152,1],camp_fur:[236,142,1],camp_dark:[242,112,1],yak_walk:[181,150,8],drom_walk:[161,152,8],priest_walk:[100,186,8],donkey_walk:[117,120,8],fire:[124,130,6],
+ donkey_rest:[165,110,1],yak_rest:[179,107,1],tent:[186,131,1],yurt:[185,116,1],well:[140,147,1],watchpost:[113,182,1],beacon:[119,154,1],ruins:[194,96,1],ferry:[192,84,1],bandit_ride:[182,146,6],guard_watch:[99,191,4],elect_walk:[82,186,8],mobed_walk:[88,186,8]};
 /* высота неподвижных деталей — доля высоты сцены */
-const SPS={donkey_rest:0.2,yak_rest:0.2,tent:0.3,yurt:0.3,well:0.3,watchpost:0.5,beacon:0.42,ruins:0.26,ferry:0.24,fire:0.17};
+const SPS={donkey_rest:0.2,yak_rest:0.214,tent:0.302,yurt:0.268,well:0.315,watchpost:0.455,beacon:0.359,ruins:0.208,ferry:0.183,fire:0.17,camp_canopy:0.29,camp_fur:0.27,camp_dark:0.21};
 function prop(n,x,y,l,dir,k){return sprite(n,0,x,y,bH()*SPS[n]*(k||1),dir||1,l)}
 const SPR={};Object.keys(SPM).forEach(n=>{const im=new Image();im.onload=()=>{SPR[n]=im};im.src='assets/scene/sprites/'+n+'.webp'});
 const SPH={camel:0.34,horse:0.31,person:0.27};/* display height as share of banner height, for the family's reference cell */
@@ -2156,10 +2156,10 @@ function sceneHerd(rest){
  if(!o.some(k=>r[k])&&!herd())r.camel=1;
  return r}
 function person(x,y,s,ph,l,dir,kind){
- const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='watch'&&SPR.guard_watch?'guard_watch':kind==='guard'||kind==='watch'?'guard_walk':kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}
+ const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='watch'&&SPR.guard_watch?'guard_watch':kind==='guard'||kind==='watch'?(kind==='guard'&&SPR.tang_soldier&&S.trip&&['east','tarim'].includes(regOf(S.trip.a))&&['east','tarim'].includes(regOf(S.trip.b))?'tang_soldier':'guard_walk'):kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}
  sprite(n,Math.floor(ph*1.1),x,y,ref*SPM[n][1],dir,l)}
 function horse(x,y,s,ph,l,dir,rider){
- if(rider&&SPR.bandit_ride){sprite('bandit_ride',Math.floor(ph*2.4),x,y,bH()*SPH.horse*1.3,dir,l);return}
+ if(rider){const rn=typeof rider==='string'&&SPR[rider]?rider:'bandit_ride';if(SPR[rn]){sprite(rn,Math.floor(ph*2.4),x,y,bH()*SPH.horse*1.3*SPM[rn][1]/SPM.bandit_ride[1]*0.95,dir,l);return}}
  sprite('horse_walk',Math.floor(ph*(rider?2.4:1.2)),x,y,bH()*SPH.horse,dir,l) /* всадники — разбойник со своим спрайтом, остальные пока на коне без седока */}
 function gapCamel(s){return sprOK()?bH()*SPH.camel*SPM.camel_walk[0]/SPM.camel_walk[1]*0.78:46*s}
 /* ---- силуэты городов на горизонте и вставки на пути (v0.55) ---- */
@@ -2220,7 +2220,7 @@ function drawScene(ts){
  const loads=Object.keys(S.cargo).filter(k=>!isHead(k)).map(k=>GI[k].col);
  const gc=gapCamel(s);
  if(m.k==='camp'){const k=Math.max(1,H/110),yu=ter==='steppe',nb=n+SH.horse,bx=nb*gc+34*k,fit=Math.min(1,(W*0.64-24)/(bx+175*k));/* палатки и костёр — за караваном, не под животными */
-  tent(head-dir*(bx+42*k)*fit,gy,l,yu);tent(head-dir*(bx+(yu?112:102)*k)*fit,gy,l);if(!m.nightMarch)fire(head-dir*(bx+142*k)*fit,gy,ts);m._cx=head-dir*(bx+168*k)*fit}/* днёвка в летней пустыне: костёр в жару не жгут */
+  tent(head-dir*(bx+42*k)*fit,gy,l,yu);tent(head-dir*(bx+(yu?112:102)*k)*fit,gy,l,false,1);if(!m.nightMarch)fire(head-dir*(bx+142*k)*fit,gy,ts);m._cx=head-dir*(bx+168*k)*fit}/* днёвка в летней пустыне: костёр в жару не жгут */
  const loaded=Math.min(n,Math.ceil(n*Math.min(1,Math.ceil(used()/2)/Math.max(1,camN()))));
  const camp=m.k==='camp';
  // Ночью в лагере люди спят в палатках; у костра — один караульный.
@@ -2232,14 +2232,14 @@ function drawScene(ts){
   if(lying){/* на отдыхе яки и ослы лежат впереди каравана, чтобы не закрывать палатки и костёр */let fx=head+dir*gc*(camp?0.6:1.1);for(let i=0;i<ny;i++){prop('yak_rest',fx,gy,l,dir);fx+=dir*gc*0.95}for(let i=0;i<nd;i++){prop('donkey_rest',fx,gy,l,dir);fx+=dir*gc*0.8}}
   else{for(let i=0;i<ny;i++){sprite('yak_walk',Math.floor((ph+i*1.9)*1.1),tail,gy,bH()*SPH.camel*0.78,dir,l);tail-=dir*gc*0.95}
    for(let i=0;i<nd;i++){sprite('donkey_walk',Math.floor((ph+i*1.6)*1.2),tail,gy,bH()*SPH.camel*0.62,dir,l);tail-=dir*gc*0.72}}}
- if(camp){if(S.guards)person(m._cx,gy,s,ts/380,l,-dir,'watch')}
+ if(camp){if(S.guards)person(m._cx,gy,s,ts/380,l,-dir,'watch');if((S.comp||S.guards>1)&&!m.nightMarch&&SPR.people_sit){const kk=Math.max(1,H/110);sprite('people_sit',Math.floor(ts/900),m._cx-dir*60*kk,gy,H*0.17,dir,l)}}
  else{
  if(S.comp){person(tail,gy,s,ph+1.7,l,dir,'comp');tail-=dir*(sprOK()?gc*0.45:20*s)}
  for(let i=0;i<Math.min(4,S.guards||0);i++){person(tail-dir*i*(sprOK()?gc*0.45:20*s),gy,s,ph+i*1.3,l,dir,'guard')}}
  /* events */
  if(m.k==='event'){const e=m.ev;
   if(e==='news'){const ox=W*(dir<0?0.06:0.94);for(let i=0;i<3;i++)camel(ox-dir*-1*i*gapCamel(s),gy,s*0.95,0,l,-dir,'#9c8a6a',false);person(ox-dir*30*s,gy,s,0,l,-dir,'lead')}
-  if(e==='bandits'||e==='tibet'||e==='nomads'||e==='gao'){const bx=W*(dir<0?0.85:0.15);for(let i=0;i<4;i++)horse(bx-dir*i*gapCamel(s)*0.8,gy-(i%2)*4,s,ts/120+i,l,dir,true)}
+  if(e==='bandits'||e==='tibet'||e==='nomads'||e==='gao'||e==='banners'){const rk=e==='tibet'?'tibet_ride':e==='nomads'?'turk_ride':e==='banners'?'abbasid_ride':'bandit_ride';const bx=W*(dir<0?0.85:0.15);for(let i=0;i<(e==='banners'?3:4);i++)horse(bx-dir*i*gapCamel(s)*(e==='banners'?1.0:0.8),gy-(i%2)*4,s,ts/120+i,l,dir,rk)}
   if(e==='ford'){if(ART.river_water){const rw=ART.river_water.im,wh=H-gy+18,ww=rw.width*wh/rw.height,o1=(ts*0.02)%ww;
    ctx.save();try{if(l<1)ctx.filter='brightness('+(0.25+0.75*l).toFixed(2)+')'}catch(x){}
    for(let x=-o1;x<W;x+=ww)ctx.drawImage(rw,Math.floor(x),gy-18,Math.ceil(ww)+1,wh);ctx.restore()}prop('ferry',W*(dir<0?0.86:0.14)+Math.sin(ts/900)*6,gy+bH()*0.03,l,-dir);}
