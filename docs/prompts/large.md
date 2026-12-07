@@ -134,7 +134,7 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 
 **Состояние (6 декабря 2026, вечер, v0.45):** все 28 обложек в игре. У Кучи, Дамаска и Хамадана была нарисована клетка вместо прозрачности, я вырезал её автоматически: если на каком-то краю заметна кайма, перегенерируйте с фоном `#00ff00`. Один промт = одна картинка.
 
-Перегенерировать: Чач (CH) (был похож на Суяб, сменить ракурс), Константинополь (CP; рисовал другой ИИ). Дуньхуан, Турфан и Ляньчжоу заменены в v0.55; кайма у Кучи, Дамаска, Хамадана — по желанию.
+Перегенерировать: сейчас нечего (Чач и Константинополь заменены в v0.58.2). Дуньхуан, Турфан и Ляньчжоу заменены в v0.55; кайма у Кучи, Дамаска, Хамадана — по желанию.
 
 | Код | Город | Земля | Статус |
 |---|---|---|---|
@@ -222,7 +222,7 @@ Painterly gouache vignette of the green Fergana valley: a herd of strong horses 
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### CH — Чач (земля III) — 🔁 перерисовать: похож на Суяб; сменить ракурс. Вид с воды, из лодки или с берега напротив, без фронтальной стены с воротами
+### CH — Чач (земля III) — ✅ заменено (v0.58.2); было: похож на Суяб, сменить ракурс. Вид с воды, из лодки или с берега напротив, без фронтальной стены с воротами
 ```
 Painterly gouache vignette of the town of Chach (Tashkent oasis) seen from the opposite river bank at water level, low side view along the shore, NOT a frontal wall with a central gate: a cluster of mud-brick houses and a small citadel climbing a bank above the Syr Darya, blossoming orchards, smoke from silver workshops, a wooden landing with a small boat, steppe haze on the horizon. Warm late-afternoon side light, lots of green and water in the foreground. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
 Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
@@ -339,7 +339,7 @@ Painterly gouache vignette of the Byzantine city of Nicaea on the shore of a cal
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### CP — Константинополь (земля VIII) — 🔁 перегенерировать (нарисован другим ИИ, по решению владельца) — у Святой Софии в 750 г. нет минаретов — обязательно
+### CP — Константинополь (земля VIII) — ✅ заменено (v0.58.2) — у Святой Софии в 750 г. нет минаретов — обязательно
 ```
 Painterly gouache vignette of Constantinople from the Golden Horn, in the same style as the other city covers (warm gouache, soft sky at the top, no flat #00ff00 needed if the sky is painted): the great dome of Hagia Sophia without any minarets, sea walls, merchant ships and boats, the Bosporus in evening light. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.

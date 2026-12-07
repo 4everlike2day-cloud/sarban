@@ -152,7 +152,7 @@ Do NOT draw: numbers, captions, readable letters, text, grid lines, cell borders
 **Сейчас в игре:** эмблема «Караван-баши» (v0.20.2), исходник `assets/source/icons/logo_emblem.png`. Фавикон — верблюд на кремовой плашке (v0.16.1).
 **К проверке:** на эмблеме за верблюдом минарет и голубые купола (Тимуриды, XV век). При перегенерации — силуэты глинобитных стен и простых куполов.
 
-### 2.1 Эмблема с надписью
+### 2.1 Эмблема с надписью — ✅ получена (без текста), лежит в `assets/source/icons/emblem_blank.png`, в игру не подключена
 Надпись генераторы пишут с ошибками — лучше просить эмблему **без текста**, а надпись наложу шрифтом сам.
 ```
 Game logo emblem for a historical Silk Road trading game, year 750. A Bactrian two-humped camel with cargo bales
