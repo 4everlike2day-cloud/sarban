@@ -1,6 +1,6 @@
 # Статистика и рейтинг: как включить
 
-Код готов (v0.59), но пока выключен: в `index.html` константа `API=''`. Сервер — Cloudflare Worker `sarban-stats` с базой D1 на адресе `https://api.silkpass.uz`. Сайт остаётся на GitHub Pages. Всё укладывается в бесплатный тариф Cloudflare.
+**Включено с v0.59.1 (7 декабря 2026).** В `index.html` константа `API='https://api.silkpass.uz'`; пустая строка выключает отправку. Сервер — Cloudflare Worker `sarban-stats` с базой D1 на адресе `https://api.silkpass.uz`. Сайт остаётся на GitHub Pages. Всё укладывается в бесплатный тариф Cloudflare.
 
 ## Что сделать владельцу (один раз, ~10 минут)
 1. **База.** Cloudflare → Workers & Pages → D1 SQL Database → Create → имя `sarban_stats` → Create. Скопировать **Database ID** и прислать Claude (он впишет его в `server/stats/wrangler.toml`).

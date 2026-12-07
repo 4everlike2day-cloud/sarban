@@ -223,7 +223,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.1</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -1659,7 +1659,7 @@ function rateScore(){const st=S.st||{};const P=Math.max(0,worth()-(S.startWorth|
  const p1=100*Math.log2(1+P/50),p2=40*G,p3=15*Math.sqrt(A);
  return {total:Math.round(M*(p1+p2+p3+B)*V),P:Math.round(P),G,A,B,M,V,p1:Math.round(p1),p2,p3:Math.round(p3),nA,Ln}}
 /* сервер статистики и рейтинга: пустая строка — выключено (включается после настройки, docs/stats-setup.md) */
-const API='';
+const API='https://api.silkpass.uz';
 const statOff=()=>{try{return localStorage.getItem('sarban_nostat')==='1'}catch(e){return false}};
 function statId(){try{let v=localStorage.getItem('sarban_pid');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('sarban_pid',v)}return v}catch(e){return 'anon'}}
 let stT0=Date.now(),stActive=0,stLast=Date.now(),stSent=0;
