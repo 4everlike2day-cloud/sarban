@@ -6,6 +6,6 @@ routes = [ { pattern = "api.silkpass.uz", custom_domain = true } ]
 [[d1_databases]]
 binding = "DB"
 database_name = "sarban_stats"
-database_id = "ВСТАВИТЬ_ID_БАЗЫ"   # Cloudflare → Workers & Pages → D1 → sarban_stats → Database ID
+database_id = "e0a9d288-55e0-4326-a9ab-bbcb7d97ee74"
 
 # Секрет ADMIN_KEY задаётся отдельно (GitHub Actions передаёт его командой wrangler secret put).
