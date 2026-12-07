@@ -223,7 +223,9 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.58.2</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59</span>.</p>
+      <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
+      <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -696,7 +698,7 @@ function beginGame(){
  if(S.diff!=='easy'){const big=!!C[d.city].big,hard=S.diff==='hard';S.camels=0;S.donkeys=2;S.phorses=hard?1:2;
   const lo=hard?100:120,hi=hard?130:150,mid=Math.round((lo+hi)/2);S.silver=big?ri(lo,mid):ri(mid,hi);
   if(big){if(rnd()<0.5)S.camels+=1;if(rnd()<0.3)S.donkeys+=1}else if(rnd()<0.35)S.donkeys-=1;
-  S.log.push('<b>Начало пути.</b> С собой '+S.silver+' серебра; животные: '+herdTxt()+'.');setTimeout(()=>toast('На старте: '+S.silver+' серебра, '+herdTxt(),5000),700)}
+  {const tx='На старте: '+S.silver+' серебра, '+herdTxt();S.log.push('<b>Начало пути.</b> С собой '+S.silver+' серебра; животные: '+herdTxt()+'.');setTimeout(()=>toast(tx,5000),700)}}
  if(C[d.city].tang)S.pass={camels:camN(),guards:S.guards,city:d.city};
  S.maps=[regOf(d.city)];
  S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.dieAge=ri(50,60);S.start=S.day;S.startWorth=worth();S.visited=[d.city];S.path=[d.city];delete S.draft;
@@ -782,7 +784,7 @@ function lostFind(){S.lost=S.lost||[];const free=Object.keys(LOSTK).filter(k=>!S
 function lostPanel(){const ls=(S.lost||[]).map((o,i)=>[o,i]).filter(([o])=>o.to===S.city);if(!ls.length)return '';
  return '<div class="panel" style="background:rgba(0,0,0,.15);margin-top:0;margin-bottom:12px"><h3>Вернуть находку</h3>'+ls.map(([o,i])=>'<p>'+up(LOSTK[o.k].n)+': владелец — '+o.who+'.</p><div class="row">'+
   (o.k==='diary'?'<button data-lost="'+i+':xp">Попросить уроков языка</button><button data-lost="'+i+':an">'+(anOK('donkey')?'Попросить осла':'Попросить 12 серебра')+'</button>':'<button data-lost="'+i+':go">Отнести владельцу</button>')+'</div>').join('')+'</div>'}
-function lostReturn(i,opt){const o=(S.lost||[])[i];if(!o||o.to!==S.city)return;S.lost.splice(i,1);let t;
+function lostReturn(i,opt){const o=(S.lost||[])[i];if(!o||o.to!==S.city)return;stAct('fd');S.lost.splice(i,1);let t;
  if(o.k==='diary'){if(opt==='xp'){const l=o.lang||pick(CLANG[S.city]);xp(l,60);t=up(o.who)+' рад дневнику и неделю занимается с вами: '+LANG[l]+' даётся легче.';passDays(7)}
   else if(anOK('donkey')){S.donkeys=(S.donkeys||0)+1;t=up(o.who)+' благодарит и отдаёт вам осла.'}else{S.silver+=12;t=up(o.who)+' благодарит и даёт 12 серебра.'}}
  else if(o.k==='seal'){const r=rnd();if(S.diff!=='easy'&&r<0.1){passDays(7);S.rep=(S.rep||0)-1;t='Стража решила, что печать украли вы. Неделю вы просидели под замком, пока разбирались. Печать забрали, награды нет.'}
@@ -819,7 +821,7 @@ function govGive(){const o=S.gov;if(!o||S.city!==o.to)return;const have=S.cargo[
  const p=sellP(o.g);takeQ(o.g,t);const v=fmt(p*t);S.silver+=v;o.done+=t;tradeXP(0.5*t);
  S.log.push('Сдали в '+cA(o.to)+' по поручению '+fmtQ(o.g,t)+' ('+gl(o.g)+'): +'+v+' серебра. Сдано '+fmt(o.done)+' из '+o.need+'.');
  if(o.done>=o.need-1e-6)govDone();else toast('Сдано '+fmt(o.done)+' из '+o.need+' вьюков');render()}
-function govDone(){const o=S.gov;S.silver+=o.pay;S.rep=(S.rep||0)+3;S.priv=S.priv||{};S.priv[o.from]=1;S.priv[o.to]=1;S.govDone=(S.govDone||0)+1;S.gov=null;ach('gov');
+function govDone(){stAct('q');const o=S.gov;S.silver+=o.pay;S.rep=(S.rep||0)+3;S.priv=S.priv||{};S.priv[o.from]=1;S.priv[o.to]=1;S.govDone=(S.govDone||0)+1;S.gov=null;ach('gov');
  S.log.push('<b>'+dstr(S.day)+'</b> Поручение выполнено: торговля между '+cI(o.from)+' и '+cI(o.to)+' налажена. Награда '+o.pay+' серебра и торговая грамота.');
  showScroll('Торговля налажена',['Вы доставили в '+cA(o.to)+' '+o.need+' вьюков: '+gl(o.g)+', около '+Math.round(o.need*80)+' кг. '+up(GOVN[regOf(o.from)])+' '+cG(o.from)+' благодарит вас.','Награда: <b>'+o.pay+' серебра</b>. Вам выдана торговая грамота: в '+cP(o.from)+' и в '+cP(o.to)+' вы больше не платите ввозную пошлину, а закупка там обходится на 3% дешевле.'],'Канцелярия')}
 function govFail(){const o=S.gov;if(!o||!o.due||S.day<=o.due)return;const r=S.diff==='hard'?2:1;S.rep=(S.rep||0)-r;S.gov=null;S.govSeen=S.govSeen||{};S.govSeen[o.from]=S.day+240;
@@ -849,18 +851,18 @@ function smugCaught(where){const p=(S.pax||[]).find(x=>x.k==='smug');if(!p)retur
 function smugChance(c){return 0.22+(c&&C[c].tang?0.15:0)+(spyLvl()>=2?0.1:0)}
 function paxArrive(c){const ps=(S.pax||[]).filter(p=>p.to===c);if(!ps.length)return;S.rep=S.rep||0;
  const sm=ps.find(p=>p.k==='smug');if(sm){if(rnd()<smugChance(c)){const t=smugCaught('у ворот '+cG(c));setTimeout(()=>showScroll('Пойманы с чужим грузом',[t],'Контрабанда'),400)}
-  else{const late=S.day>sm.due;const pay=late?fmt(sm.pay/2):sm.pay;S.silver+=pay;S.smugDone=(S.smugDone||0)+1;let t='Чужой караван сдан у '+cG(c)+' без шума: +'+pay+' серебра'+(late?' (опоздали, половина)':'')+'.';if(rnd()<0.25){S.rep-=1;t+=' Но по рынку уже шепчутся о ваших тёмных делах.'}S.log.push(t);toast(t,5000)}
+  else{const late=S.day>sm.due;const pay=late?fmt(sm.pay/2):sm.pay;S.silver+=pay;S.smugDone=(S.smugDone||0)+1;stAct('q');let t='Чужой караван сдан у '+cG(c)+' без шума: +'+pay+' серебра'+(late?' (опоздали, половина)':'')+'.';if(rnd()<0.25){S.rep-=1;t+=' Но по рынку уже шепчутся о ваших тёмных делах.'}S.log.push(t);toast(t,5000)}
   S.pax=(S.pax||[]).filter(p=>p!==sm);if(!S.pax.some(p=>p.to===c))return}
  ps.splice(0,ps.length,...(S.pax||[]).filter(p=>p.to===c));if(!ps.length)return;
  ps.forEach(p=>{const late=S.day>p.due,mode=S.diff||'normal';
-  if(p.k==='noble'){const pay=late?fmt(p.pay/2):p.pay;S.silver+=pay;S.rep+=2;S.log.push('«Купец» благодарит у ворот'+(p.who?' ('+p.who.n.split(',')[0]+')':'')+': +'+pay+' серебра'+(late?' (опоздали, половина)':'')+'. О вас будут говорить как о надёжном человеке.')}
+  stAct('q');if(p.k==='noble'){const pay=late?fmt(p.pay/2):p.pay;S.silver+=pay;S.rep+=2;S.log.push('«Купец» благодарит у ворот'+(p.who?' ('+p.who.n.split(',')[0]+')':'')+': +'+pay+' серебра'+(late?' (опоздали, половина)':'')+'. О вас будут говорить как о надёжном человеке.')}
   else if(!late){S.silver+=p.pay;S.rep+=1;S.log.push('Посол доставлен вовремя: +'+p.pay+' серебра и добрая слава.')}
   else if(mode==='easy'){const pay=fmt(p.pay/2);S.silver+=pay;S.log.push('Посол опоздал к назначенному дню, плата вполовину: +'+pay+'.')}
   else if(mode==='normal'){const f=Math.min(S.silver,fmt(p.pay/2));S.silver-=f;S.rep-=1;S.log.push('Посол опоздал, платы нет, взыскан штраф '+f+' серебра.')}
   else{const f=Math.min(S.silver,fmt(p.pay));S.silver-=f;S.rep-=2;S.ban=S.ban||{};S.ban[c]=S.day+120;S.day+=10;S.log.push('Посол опоздал. Вас задержали, вы потеряли 10 дней и '+f+' серебра, а в '+cA(c)+' вас не пустят ещё около четырёх месяцев.')}});
  S.pax=S.pax.filter(p=>p.to!==c);toast('Поручение закрыто')}
 function arrive(c,first){
- S.city=c;if(!S.visited.includes(c))S.visited.push(c);
+ S.city=c;if(!S.visited.includes(c))S.visited.push(c);S.trv=0;
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  govFail();if(!first&&S.gov&&S.gov.to===c&&(S.cargo[S.gov.g]||0)>0)setTimeout(()=>toast('Товар по поручению можно сдать: Канцелярия → Поручения',4500),600);else if(!first&&!S.gov&&C[c].big&&govOffer(c))setTimeout(()=>toast('В канцелярии есть поручение',3500),900);
  S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
@@ -869,7 +871,7 @@ function arrive(c,first){
  {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=S.diff==='easy'?5:15;S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');
  const done=S.freight.filter(f=>f.to===c);
- done.forEach(f=>{const late=S.day>f.due;const p=late?fmt(f.pay/2):f.pay;S.silver+=p;S.frDone++;S.log.push('Фрахт доставлен в '+C[c].n+': +'+p+' серебра'+(late?' (опоздание, половина платы)':'')+'.')});
+ done.forEach(f=>{stAct('q');const late=S.day>f.due;const p=late?fmt(f.pay/2):f.pay;S.silver+=p;S.frDone++;S.log.push('Фрахт доставлен в '+C[c].n+': +'+p+' серебра'+(late?' (опоздание, половина платы)':'')+'.')});
  if(done.length)toast('Фрахт оплачен');
  S.freight=S.freight.filter(f=>f.to!==c);paxArrive(c);
  if(S.frDone>=3)ach('freight');
@@ -1480,7 +1482,7 @@ function tick(){
  renderTravel();renderStats();drawMap();
 }
 function choose(k){
- const ev=evById(S.ev);const out=chs(ev)[k][1]();S.seen[ev.id]=1;S.trials++;
+ const ev=evById(S.ev);const out=chs(ev)[k][1]();S.seen[ev.id]=1;S.trials++;stAct('ev');stEv(ev.id,k);
  if(ev.id==='talas')ach('talas');
  unlock('e_'+ev.id,ev.t);
  S.food=Math.max(0,S.food);S.silver=Math.max(0,S.silver);
@@ -1500,8 +1502,8 @@ function afterEvent(){
 const impLeft=g=>{const m=S.mk&&S.mk[S.city];return isImp(S.city,g)?Math.floor(((m&&m.q[g])||0)+1e-9):99};
 function canBuy(g){return impLeft(g)>=1&&S.silver>=buyP(g)&&(isHead(g)||used()+1<=cap()+1e-9)}
 function trade(g,n){
- if(n>0){const p=buyP(g);if(!canBuy(g))return;S.silver-=p;addBuy(g,1,p);if(isImp(S.city,g))S.mk[S.city].q[g]-=1;S.adj[g]*=1+IMPACT;tradeXP(0.5)}
- else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
+ if(n>0){const p=buyP(g);if(!canBuy(g))return;S.silver-=p;addBuy(g,1,p);stAct('tr');if(isImp(S.city,g))S.mk[S.city].q[g]-=1;S.adj[g]*=1+IMPACT;tradeXP(0.5)}
+ else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
  if(worth()>=S.startWorth*3)ach('x3');
 }
 function sellAll(){for(const g of Object.keys(S.cargo)){let k=0;while(S.cargo[g]&&k++<200)trade(g,-1)}render()}
@@ -1621,7 +1623,7 @@ const JOBS=[
  {id:'camels',n:'Сдать вьючных животных внаём',d:10,pay:()=>Math.round(cap()*0.65),note:'Чем больше груза могут нести ваши животные, тем больше доход. Животные вернутся уставшими, зато люди отдохнут.',cond:()=>herd()>0,eff:{silver:'0,65 за вьюк груза',hp:5,fat:20,mood:5}},
  {id:'guide',n:'Проводник для паломников до соседнего монастыря',d:12,pay:()=>ri(10,18),note:'Работа на неделю с лишним, иногда платят щедро. Паломники рассказывают истории в пути.',cond:()=>S.visited.length>=3&&!C[S.city].big,eff:{silver:'10–18',fat:15,mood:8,xp:6}}
 ];
-function work(id){
+function work(id){stAct('jb');
  const j=JOBS.find(x=>x.id===id);if(S.worked[id])return;
  const p=j.pay();passDays(j.d,false);S.silver+=p;S.worked[id]=1;const e=j.eff||{};if(e.xp)cityXP(e.xp);if(e.xp2){const own=CLANG[S.city];Object.keys(S.lx).filter(l=>!own.includes(l)&&lvl(l)>=1).forEach(l=>xp(l,e.xp2))}if(e.hp)S.health=Math.min(100,S.health+e.hp);spirit(e.fat||0,e.mood||0);
  S.log.push(j.n+': '+pl(j.d,'день','дня','дней')+', +'+p+' серебра.');toast('+'+p+' серебра');
@@ -1644,9 +1646,41 @@ function softRescue(){
 function finish(kind){
  stop();S.screen='end';S.end=kind;if(kind==='dead'&&S.trip)S.km+=Math.round(S.trip.i*27);
  if(kind!=='dead'&&S.city==='SM')ach('sm');
- render();
+ render();statSend(true);
 }
 
+/* ---------- рейтинг и статистика (v0.59) ---------- */
+function stAct(k){S.st=S.st||{tr:0,ev:0,q:0,fd:0,jb:0};if(k==='tr'){S.trv=S.trv||0;if(S.trv>=20)return;S.trv++}S.st[k]=(S.st[k]||0)+1}
+function stEv(id,k){S.evc=S.evc||{};S.evc[id]=S.evc[id]||[];S.evc[id][k]=(S.evc[id][k]||0)+1}
+function langLv(){const nl=NAT[S.nat]&&NAT[S.nat].lang;return Object.keys(S.lx||{}).filter(l=>l!==nl&&LANG[l]).reduce((a,l)=>a+lvl(l),0)}
+function rateScore(){const st=S.st||{};const P=Math.max(0,worth()-(S.startWorth||0)),G=S.visited.length,Ln=langLv();
+ const A=(st.tr||0)+2*(st.ev||0)+3*(st.q||0)+2*(st.fd||0)+(st.jb||0)+5*Ln;const nA=ACH.filter(a=>S.ach[a[0]]).length;
+ const B=(S.ach.path?200:0)+10*nA,M={easy:0.6,normal:1,hard:1.5}[S.diff||'normal'],V=S.end==='dead'&&!S.oldAge?0.8:1;
+ const p1=100*Math.log2(1+P/50),p2=40*G,p3=15*Math.sqrt(A);
+ return {total:Math.round(M*(p1+p2+p3+B)*V),P:Math.round(P),G,A,B,M,V,p1:Math.round(p1),p2,p3:Math.round(p3),nA,Ln}}
+/* сервер статистики и рейтинга: пустая строка — выключено (включается после настройки, docs/stats-setup.md) */
+const API='';
+const statOff=()=>{try{return localStorage.getItem('sarban_nostat')==='1'}catch(e){return false}};
+function statId(){try{let v=localStorage.getItem('sarban_pid');if(!v){v=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');localStorage.setItem('sarban_pid',v)}return v}catch(e){return 'anon'}}
+let stT0=Date.now(),stActive=0,stLast=Date.now(),stSent=0;
+function stTick(){const n=Date.now();if(!document.hidden&&n-stLast<120000)stActive+=n-stLast;stLast=n}
+function statSnap(){if(!S||!S.start&&S.start!==0||S.screen==='create')return null;const r=rateScore();
+ return {v:(document.getElementById('ver')||{}).textContent||'',pid:statId(),gid:S.gid||(S.gid=statId().slice(0,6)+'-'+(S.seed||0).toString(36)),diff:S.diff,mode:S.mode,home:S.home,nat:S.nat,rel:S.rel,start:yr(S.start),
+  days:S.day-S.start,city:S.city,screen:S.screen,end:S.end||null,cause:S.cause&&S.cause.title||null,old:!!S.oldAge,worth:Math.round(worth()),startWorth:S.startWorth,visited:S.visited,
+  st:Object.assign({},S.st||{},{ln:langLv()}),ach:Object.keys(S.ach||{}),score:r.total,active:Math.round(stActive/1000),evc:S.evc||{},tabs:S.tabc||{},mob:matchMedia('(max-width:700px)').matches}}
+function statSend(force){if(!API||statOff())return;stTick();const d=statSnap();if(!d)return;const n=Date.now();if(!force&&n-stSent<60000)return;stSent=n;
+ const body=JSON.stringify(d);try{if(force&&navigator.sendBeacon)navigator.sendBeacon(API+'/v1/snap',new Blob([body],{type:'text/plain'}));else fetch(API+'/v1/snap',{method:'POST',body,keepalive:true,headers:{'content-type':'text/plain'}}).catch(()=>{})}catch(e){}}
+setInterval(()=>{stTick();if(S&&S.screen!=='create')statSend(false)},30000);
+document.addEventListener('visibilitychange',()=>{stTick();if(document.hidden)statSend(true)});
+window.addEventListener('error',e=>{if(!API||statOff())return;try{navigator.sendBeacon(API+'/v1/err',new Blob([JSON.stringify({v:(document.getElementById('ver')||{}).textContent,m:String(e.message).slice(0,300),l:e.lineno})],{type:'text/plain'}))}catch(x){}});
+/* проверка ника: такие же правила на сервере */
+const NICKBAD=['хуй','хуе','хуё','хуя','хую','хуи','пизд','ебан','ебат','ебал','ебуч','ебло','еблан','заеб','уеба','выеб','отъеб','долбоеб','бляд','блят','бля','сука','суки','сучк','мудак','мудил','пидор','пидар','педик','гандон','залуп','шлюх','дроч','шалав','хер ','fuck','shit','cunt','bitch','nigg','fag','porn','dick','pussy','whore','jalab','qotoq','sikay','suka','blyad','blya','pizd','huy','hui','xuy','xui','ebat','eban','ebal','pidor','pidar','mudak','gandon','zalup','shlyuh','dolboeb','eblan','gitler','гитлер','нацист','игил','isis','admin','админ','модератор','moderator','claude','anthropic','silkpass'];
+function nickNorm(t){const L={a:'а',e:'е',o:'о',p:'р',c:'с',x:'х',y:'у',k:'к',m:'м',t:'т',b:'в',h:'н','0':'о','3':'з','4':'ч','6':'б','1':'и','@':'а','$':'с','ё':'е'};
+ const low=t.toLowerCase();const cyr=low.replace(/[aeopcxykmtbh01346@$ё]/g,ch=>L[ch]||ch).replace(/[^а-яa-z]/g,'').replace(/(.)\1+/g,'$1');const lat=low.replace(/[^a-z]/g,'').replace(/(.)\1+/g,'$1');return [cyr,lat,low.replace(/\s+/g,' ')]}
+function nickCheck(t){t=(t||'').trim();if(t.length<3||t.length>20)return 'Ник: от 3 до 20 знаков';if(!/^[A-Za-zА-Яа-яЁё0-9 _.\-]+$/.test(t))return 'Только буквы, цифры, пробел, точка, дефис и подчёркивание';if(/^\d+$/.test(t))return 'Ник не может состоять только из цифр';
+ const [a,b,c]=nickNorm(t);if(NICKBAD.some(w=>{const x=w.trim();return a.includes(nickNorm(x)[0])||b.includes(x)||c.includes(w)}))return 'Такой ник нельзя: выберите другой';return ''}
+async function rateSubmit(nick){const e=nickCheck(nick);if(e)return {err:e};try{localStorage.setItem('sarban_nick',nick.trim())}catch(x){}
+ const d=statSnap();d.nick=nick.trim();try{const r=await fetch(API+'/v1/score',{method:'POST',body:JSON.stringify(d),headers:{'content-type':'text/plain'}});const j=await r.json();return j}catch(x){return {err:'Сервер рейтинга недоступен, попробуйте позже'}}}
 /* ---------- render ---------- */
 function foodChip(){
  const f=Math.max(0,Math.floor(S.food)),t=S.trip;
@@ -1919,6 +1953,15 @@ function renderCreate(){
  if(FEAT.seed)$('seedBtn').onclick=()=>{$('seedw').innerHTML='<input id="seedIn" inputmode="numeric" maxlength="10" placeholder="код" value="'+S.seed+'" class="nmin" style="flex:none;width:130px;min-height:34px;padding:4px 8px;font-size:14px"> <button id="seedGo" style="min-height:34px">Сыграть</button>';const i=$('seedIn');i.focus();i.select();const go=()=>{const v=parseInt(i.value.replace(/\D/g,''),10);if(!(v>=0&&v<4294967296))return;newGame(v);render()};$('seedGo').onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()}};
  $('daily').onclick=()=>{const t=new Date();newGame(t.getFullYear()*10000+(t.getMonth()+1)*100+t.getDate());S.daily=1;render()};
 }
+function rateHTML(){const r=rateScore();const row=(a,b)=>'<div class="est"><b>'+a+'</b><small>'+b+'</small></div>';
+ let nk='';try{nk=localStorage.getItem('sarban_nick')||''}catch(e){}
+ return '<h3>Очки для рейтинга: '+r.total.toLocaleString('ru')+'</h3><div class="estats">'+row(r.p1,'прибыль '+r.P+' серебра')+row(r.p2,r.G+' городов × 40')+row(r.p3,'действия: '+r.A)+row(r.B,'бонусы: '+r.nA+' достижений'+(S.ach.path?', Великий путь':''))+'</div>'+
+  '<p class="now">Множитель уровня ×'+r.M+(r.V<1?', гибель ×0,8':'')+'. Прибыль считается с убыванием: каждое удвоение даёт одинаковую прибавку, поэтому города и дела весят не меньше денег.</p>'+
+  (API?'<div class="row" style="margin-top:8px"><input id="nick" maxlength="20" placeholder="Ваш ник" value="'+nk.replace(/"/g,'')+'" style="flex:1;min-width:160px"><button class="go" id="rateGo">В таблицу рейтинга</button></div><p class="now" id="rateMsg"></p>':'<p class="now">Таблица рейтинга игроков скоро появится.</p>')}
+async function rateTop(diff){if(!API)return '';try{const r=await fetch(API+'/v1/top?diff='+(diff||'')+'&limit=20');const j=await r.json();if(!j.rows||!j.rows.length)return '<p class="now">В таблице пока никого нет.</p>';
+ return '<table class="ctab"><tr><th>#</th><th>Купец</th><th>Очки</th><th>Городов</th><th>Уровень</th></tr>'+j.rows.map((x,i)=>'<tr><td>'+(i+1)+'</td><td>'+String(x.nick).replace(/[<>&]/g,'')+'</td><td>'+x.score+'</td><td>'+x.cities+'</td><td>'+(({easy:'лёгкий',normal:'средний',hard:'тяжёлый'})[x.diff]||'')+'</td></tr>').join('')+'</table>'}catch(e){return '<p class="now">Таблица сейчас недоступна.</p>'}}
+function rateShow(){if(!API)return;rateTop('').then(h=>showScroll('Рейтинг купцов',[h||'<p>—</p>'],'Лучшие караван-баши'))}
+function rateBind(){const b=$('rateGo');if(!b)return;b.onclick=async()=>{const m=$('rateMsg');const v=$('nick').value;const e=nickCheck(v);if(e){m.textContent=e;return}b.disabled=true;m.textContent='Отправляем…';const j=await rateSubmit(v);b.disabled=false;m.textContent=j.err?j.err:'Готово: место '+j.rank+' из '+j.of+(j.hidden?' (ник на проверке)':'')+'.';if(!j.err)setTimeout(rateShow,600)}}
 function renderEnd(){
  const o={n:NAT[S.nat].n};const w=worth();const mult=(w/S.startWorth).toFixed(1);
  const dead=S.end==='dead';
@@ -1939,9 +1982,9 @@ function renderEnd(){
  '<h3>Ваши титулы</h3><div class="etitles">'+TT.map(t=>'<div class="etitle"><b>'+t[1]+'</b><small>'+t[2]+'</small></div>').join('')+'</div>'+
  '<h3>Итоги пути</h3><div class="estats">'+st.map(x=>'<div class="est"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div>'+
  (S.debt>0?'<p class="now">Долг учтён в капитале: '+fmt(S.debt)+'.</p>':'')+'<p>'+fate+'</p>'+
-  '<h3>Поделиться</h3>'+share+'<div class="row" style="margin-top:14px"><button class="go" id="again">Новая судьба</button></div></div>'+
+  rateHTML()+'<h3>Поделиться</h3>'+share+'<div class="row" style="margin-top:14px"><button class="go" id="again">Новая судьба</button></div></div>'+
  '<div class="panel"><details><summary>Что стало с городами вашего пути</summary>'+fut+'</details></div></div>';
- $('again').onclick=()=>{newGame((Math.random()*4294967296)>>>0);render()};
+ $('again').onclick=()=>{newGame((Math.random()*4294967296)>>>0);render()};rateBind();
  const cp=$('shCopy');if(cp)cp.onclick=()=>{const v=txt+' '+url;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>{cp.textContent='Скопировано'},()=>{cp.textContent='Не удалось'})};
  const nt=$('shNat');if(nt)nt.onclick=()=>navigator.share({title:'Караван-баши',text:txt,url}).catch(()=>{});
 }
@@ -2441,7 +2484,7 @@ document.addEventListener('click',e=>{
  if(d.hire&&FEAT.interp){if(S.silver<5)return;S.silver-=5;const ls=[...new Set([...CLANG[S.city],'sog'])].filter(l=>l!==NAT[S.nat].lang).slice(0,2);S.interp={langs:ls.length?ls:['sog'],q:rnd()<0.6?2:1,wage:0.2};S.log.push('Нанят переводчик.');render();return}
  if(d.fire){S.interp=null;render();return}
  if(d.reissue){const fee=S.nat==='han'?0:(S.pass?2:5);if(S.silver<fee)return;S.silver-=fee;passDays(1);S.pass={camels:camN(),guards:S.guards,city:S.city};S.log.push('Гуосо переоформлен в '+cP(S.city)+'.');render();return}
- if(d.tab){S.tab=d.tab;render()}
+ if(d.tab){S.tab=d.tab;S.tabc=S.tabc||{};S.tabc[d.tab]=(S.tabc[d.tab]||0)+1;render()}
  else if(d.buy){trade(d.buy,1);render()}
  else if(d.sell){trade(d.sell,-1);render()}
  else if(d.sellall)sellAll();
@@ -2470,6 +2513,8 @@ function boot(data){
  else{newGame((Math.random()*4294967296)>>>0);render()}
  renderCodex();
 }
+try{const rp=document.getElementById('rateP');if(rp&&API){rp.hidden=false;document.getElementById('rateA').onclick=e=>{e.preventDefault();rateShow()}}}catch(e){}
+try{const nsb=document.getElementById('nostat');if(nsb){nsb.checked=statOff();nsb.onchange=()=>{try{localStorage.setItem('sarban_nostat',nsb.checked?'1':'0')}catch(e){}}}}catch(e){}
 window.claude?.hot?.snapshot?.(()=>({S}));
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
 }
