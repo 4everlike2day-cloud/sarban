@@ -223,7 +223,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.57</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Прототип <span id="ver">v0.57.1</span>.</p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
     </div>
     <div>
@@ -1448,7 +1448,7 @@ function choose(k){
  S.evTxt=null;S.log.push(ev.t+': '+out2);
  sban('');{const plain=x=>(x||'').replace(/<[^>]+>/g,'').replace(/\(\(([^)|]*)\|?[^)]*\)\)/g,'$1');const fct=typeof ev.fact==='string'?ev.fact:'';
   /* большие тексты и легенды — в свитке, короткие — в уведомлении */
-  if(ev.id==='news')showScroll('Запись в дневнике',[out],dstr(S.day)+' · '+(S.trip?cN(S.trip.a)+' → '+cN(S.trip.b):''),{diary:true});else if(ev.tag==='leg'||fct||plain(out2).length>300)showScroll(ev.t,[out2].concat(fct?['<span class="scr-fact">'+fct+'</span>']:[]),'Событие · '+(({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[ev.tag]||''));else note(ev.t,out2,ev.fact)}if(S.screen==='end'||S.end){render();return}afterEvent();
+  if(ev.id==='news')showScroll('Запись в дневнике',[out],dstr(S.day)+' · '+(S.trip?C[S.trip.a].n+' → '+C[S.trip.b].n:''),{diary:true});else if(ev.tag==='leg'||fct||plain(out2).length>300)showScroll(ev.t,[out2].concat(fct?['<span class="scr-fact">'+fct+'</span>']:[]),'Событие · '+(({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[ev.tag]||''));else note(ev.t,out2,ev.fact)}if(S.screen==='end'||S.end){render();return}afterEvent();
 }
 function afterEvent(){
  S.ev=null;S.evOut=null;sban('');
@@ -1619,10 +1619,10 @@ function foodChip(){
 function bagItems(){const it=[];
  if(S.pass)it.push({k:'pass',n:'Гуосо',ic:'guosuo',t:'Гуосо — танский пропуск',d:'<p>'+up(passDesc())+'.</p><p>'+(passOK()?'Бумаги совпадают с караваном.':'<b style="color:#ff9b84">Бумаги не совпадают:</b> сейчас в караване '+pl(camN(),'верблюд','верблюда','верблюдов')+' и '+pl(S.guards,'охранник','охранника','охранников')+'. Переоформить можно в канцелярии танского города.')+'</p>'});
  {const sm=(S.pax||[]).find(p=>p.k==='smug');if(sm)it.push({k:'smug',n:'Чужие тюки',ic:'bale',t:'Чужой караван',d:'<p>Вы ведёте чужих навьюченных верблюдов в '+cA(sm.to)+' за '+sm.pay+' серебра. Срок: '+dstr(sm.due)+'.</p><p>Что в тюках, вам не сказали. На заставах и у ворот могут обыскать.</p>'})}
- if(S.gov)it.push({k:'gov',n:'Поручение · '+fmt(S.gov.done)+'/'+S.gov.need,ic:'scroll',t:'Поручение канцелярии',d:'<p>Доставить в '+cA(S.gov.to)+' '+S.gov.need+' вьюков: '+gl(S.gov.g)+'. Сдано '+fmt(S.gov.done)+'.</p><p>'+(S.gov.due?'Срок: '+dstr(S.gov.due)+'.':'Срок не ограничен.')+'</p>'});
- if(S.priv&&Object.keys(S.priv).length)it.push({k:'priv',n:'Торговая грамота',ic:'paper',t:'Торговая грамота',d:'<p>Без ввозной пошлины и с закупкой на 3% дешевле в: '+Object.keys(S.priv).map(cN).join(', ')+'.</p>'});
+ if(S.gov)it.push({k:'gov',n:'Поручение · '+fmt(S.gov.done)+'/'+S.gov.need,ic:'order',t:'Поручение канцелярии',d:'<p>Доставить в '+cA(S.gov.to)+' '+S.gov.need+' вьюков: '+gl(S.gov.g)+'. Сдано '+fmt(S.gov.done)+'.</p><p>'+(S.gov.due?'Срок: '+dstr(S.gov.due)+'.':'Срок не ограничен.')+'</p>'});
+ if(S.priv&&Object.keys(S.priv).length)it.push({k:'priv',n:'Торговая грамота',ic:'charter',t:'Торговая грамота',d:'<p>Без ввозной пошлины и с закупкой на 3% дешевле в: '+Object.keys(S.priv).map(cN).join(', ')+'.</p>'});
  if(S.maps&&S.maps.length)it.push({k:'maps',n:'Карты · '+S.maps.length,ic:'map',t:'Фрагменты карт',d:'<p>Куски большой карты Шёлкового пути. На них видны города и дороги этих земель:</p><ul class="lxh">'+Object.keys(REG).filter(r=>S.maps.includes(r)).map(r=>'<li><b>'+REG[r].r+'</b> '+mapName(r)+'</li>').join('')+'</ul><p class="now">Другие куски продают в канцелярии, обычно ближайших земель.</p>'});
- {const lc=Object.keys(S.letters||{});if(lc.length)it.push({k:'letters',n:lc.length>1?'Письма · '+lc.length:'Письмо · '+C[lc[0]].n,ic:'scroll',t:lc.length>1?'Письма к общинам':'Письмо к общине',d:'<p>Письма к единоверцам от попутчиков, которых вы довели до цели. В каждом из этих городов ночлег на 12% дешевле до конца путешествия:</p><ul class="lxh">'+lc.map(c=>'<li><b>'+C[c].n+'</b> — от '+COMP[S.letters[c]].n.replace(/^./,x=>x.toLowerCase())+'</li>').join('')+'</ul>'})}
+ {const lc=Object.keys(S.letters||{});if(lc.length)it.push({k:'letters',n:lc.length>1?'Письма · '+lc.length:'Письмо · '+C[lc[0]].n,ic:lc.length>1?'letters':'letter',t:lc.length>1?'Письма к общинам':'Письмо к общине',d:'<p>Письма к единоверцам от попутчиков, которых вы довели до цели. В каждом из этих городов ночлег на 12% дешевле до конца путешествия:</p><ul class="lxh">'+lc.map(c=>'<li><b>'+C[c].n+'</b> — от '+COMP[S.letters[c]].n.replace(/^./,x=>x.toLowerCase())+'</li>').join('')+'</ul>'})}
  if(S.flags.firecloth)it.push({k:'fc',n:'Огненная ткань',ic:'firecloth',t:'Огненная ткань',d:'<p>Ткань, которую, по словам торговца, очищает огонь. Куплена в Ктесифоне за 60 серебра.</p><p class="now">Говорят, в Китае за такие чудеса платят щедро.</p>'});
  if(S.flags.phoenix)it.push({k:'ph',n:'Яйцо феникса',ic:'phoenix',t:'Яйцо феникса',d:'<p>Огромное пёстрое яйцо, уложенное в вату. Куплено в Куфе за 40 серебра.</p><p class="now">Бедуин клялся, что это яйцо птицы феникс. Кто-нибудь да поверит.</p>'});
  return it}
@@ -2155,17 +2155,18 @@ function fire(x,y,ts){if(SPR.fire){const fl=Math.sin(ts/90)*2,cy=y-bH()*0.06,r=b
 
 /* ---- painted backgrounds (assets/scene/bg) ---- */
 const ART={};
-['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near','steppe_far','steppe_mid','steppe_ground','plateau_far','plateau_mid','plateau_ground','khorasan','river_water'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
+['desertA_far','desertA_mid','desertA_ground','desertB_far','desertB_mid','desertB_ground','corridor_far','corridor_mid','corridor_ground','mountain_far_summer','mountain_mid_summer','mountain_far_winter','mountain_mid_winter','oasis_far','oasis_near','oasis_mid','oasis_ground','steppe_far','steppe_mid','steppe_ground','plateau_far','plateau_mid','plateau_ground','khorasan','river_water'].forEach(n=>{const im=new Image();im.onload=()=>{let col='#b89a6a';try{const c=document.createElement('canvas');c.width=40;c.height=4;const g=c.getContext('2d');g.drawImage(im,0,im.height-4,im.width,4,0,0,40,4);const d=g.getImageData(0,0,40,4).data;let r=0,gg=0,b=0,n2=0;for(let i=0;i<d.length;i+=4)if(d[i+3]>200){r+=d[i];gg+=d[i+1];b+=d[i+2];n2++}if(n2)col='rgb('+Math.round(r/n2)+','+Math.round(gg/n2)+','+Math.round(b/n2)+')'}catch(e){}ART[n]={im,col}};im.src='assets/scene/bg/'+n+'.webp'});
 /* layer: [name, bottom (fraction of H), height (fraction of H), parallax] */
+let PL=[0.62,0.30,0.76,0.30,0.36],OA=[0.62,0.20,0.80,0.46,0.34];
 function artLayers(ter){
  const t=S.trip;const v=t&&((t.a.charCodeAt(0)+t.b.charCodeAt(0))%2)?'desertB':'desertA';const w=S.trip&&winter(S.day)?'winter':'summer';
  const rg=t?[regOf(t.a),regOf(t.b)]:[];
- if(ter==='desert'&&rg.includes('jibal'))return {L:[['plateau_far',0.62,0.30,0.08],['plateau_ground',1.0,0.44,1.0],['plateau_mid',0.80,0.42,0.5]]};
+ if(ter==='desert'&&rg.includes('jibal'))return {L:[['plateau_far',PL[0],PL[1],0.08],['plateau_ground',1.0,PL[4],1.0],['plateau_mid',PL[2],PL[3],0.5]]};
  if(ter==='desert'&&rg.includes('khor'))return {L:[['khorasan',0.97,0.68,0.5]],fill:'khorasan',fillFrom:0.9};
  if(ter==='desert')return {L:[[v+'_far',0.62,0.32,0.08],[v+'_ground',1.0,0.44,1.0],[v+'_mid',0.80,0.36,0.5]]};
  if(ter==='corridor')return {L:[['corridor_far',0.62,0.40,0.06],['corridor_ground',1.0,0.44,1.0],['corridor_mid',0.80,0.38,0.5]]};
  if(ter==='mountain')return {L:[['mountain_far_'+w,0.66,0.56,0.06],['mountain_mid_'+w,0.94,0.42,0.6]],fill:'mountain_mid_'+w,fillFrom:0.92};
- if(ter==='oasis')return {L:[['oasis_far',0.64,0.36,0.1],['oasis_near',1.02,0.80,0.6]]};
+ if(ter==='oasis')return {L:[['oasis_far',OA[0],OA[1],0.1],['oasis_ground',1.0,OA[4],1.0],['oasis_mid',OA[2],OA[3],0.5]]};
  if(ter==='steppe')return {L:[['steppe_far',0.62,0.30,0.08],['steppe_ground',1.0,0.44,1.0],['steppe_mid',0.80,0.41,0.5]]};
  if(ter==='city')return {L:[['oasis_far',0.64,0.36,0],['desertB_ground',1.0,0.44,0]]};
  return null;
@@ -2222,7 +2223,7 @@ function sceneHerd(rest){
  const T=rest?3:6,o=['camel','drom','horse','yak','donkey'],r={camel:0,drom:0,horse:0,yak:0,donkey:0};let left=T;
  for(const k of o)if(real[k]>0&&left>0){r[k]=1;left--}
  for(const k of o)while(left>0&&r[k]<real[k]){r[k]++;left--}
- if(!o.some(k=>r[k])&&!herd())r.camel=1;
+ /* без животных купец идёт пешком: верблюда не рисуем */
  return r}
 function person(x,y,s,ph,l,dir,kind){
  const H=bH(),ref=H*SPH.person/SPM.merchant_walk[1];let n=kind==='watch'&&SPR.guard_watch?'guard_watch':kind==='guard'||kind==='watch'?(kind==='guard'&&SPR.tang_soldier&&S.trip&&['east','tarim'].includes(regOf(S.trip.a))&&['east','tarim'].includes(regOf(S.trip.b))?'tang_soldier':'guard_walk'):kind==='monk'?'monk_walk':'merchant_walk';if(kind==='comp'){n=COMP[S.comp.rel].spr;if(!SPR[n])n=S.comp.rel==='buddh'?'monk_walk':'merchant_walk'}

@@ -63,7 +63,7 @@ BOTTOM GROUND: rocky mountain path with stones and a narrow trail through the mi
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.4 Оазис — 🔁 перерисовать (v0.56): деревья выше сцены
+### 1.4 Оазис — ✅ перерисовано и в игре (v0.57)
 
 **Почему.** В нынешних слоях оазиса тополя слишком высокие: верхушки упираются в край сцены и обрезаются, а город на горизонте (он теперь стоит за средним планом) почти целиком прячется за деревьями. Нужно: деревья ниже и реже, с просветами, верх полосы пустой.
 ```
@@ -92,7 +92,7 @@ an irrigation canal, on one baseline. BOTTOM GROUND: dry cracked clay and sand w
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.7 Иранское нагорье — 🔁 перегенерировать средний план (без арки и без полосы дороги)
+### 1.7 Иранское нагорье — ✅ перерисовано и в игре (v0.57)
 
 **Новое (v0.55):** присланный MID разрезан и лежит как `plateau_mid_new.webp`, но в нём есть брусчатая полоса дороги, при наложении на GROUND получается «двойная дорога». В MID дороги быть не должно вообще: только склоны, кусты, валуны, сухая трава. Убрана строка про «stone-paved stretch of road edge» из промта ниже.
 
@@ -134,7 +134,7 @@ No people in foreground, no buildings in foreground. 16:9, 2560x1440.
 
 **Состояние (6 декабря 2026, вечер, v0.45):** все 28 обложек в игре. У Кучи, Дамаска и Хамадана была нарисована клетка вместо прозрачности, я вырезал её автоматически: если на каком-то краю заметна кайма, перегенерируйте с фоном `#00ff00`. Один промт = одна картинка.
 
-Перегенерировать: Суяб (SY) и Чач (CH) (слишком похожи друг на друга, сменить ракурс), Константинополь (CP; рисовал другой ИИ). Дуньхуан, Турфан и Ляньчжоу заменены в v0.55; кайма у Кучи, Дамаска, Хамадана — по желанию.
+Перегенерировать: Чач (CH) (был похож на Суяб, сменить ракурс), Константинополь (CP; рисовал другой ИИ). Дуньхуан, Турфан и Ляньчжоу заменены в v0.55; кайма у Кучи, Дамаска, Хамадана — по желанию.
 
 | Код | Город | Земля | Статус |
 |---|---|---|---|
@@ -210,7 +210,7 @@ Painterly gouache vignette of the oasis town of Kashgar: mud-brick walls, a busy
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### SY — Суяб (земля III) — 🔁 перерисовать: похож на Чач (одинаковая стена с воротами в центре, те же тополя и юрты); сменить ракурс. В 748 г. город разрушен танским войском — можно сделать полуразрушенные стены
+### SY — Суяб (земля III) — ✅ заменено (v0.57); было: похож на Чач (одинаковая стена с воротами в центре, те же тополя и юрты); сменить ракурс. В 748 г. город разрушен танским войском — можно сделать полуразрушенные стены
 ```
 Painterly gouache vignette of the ruined town of Suyab in the Chu valley seen from a high ridge, three-quarter view from above and to the left, NOT a frontal wall with a central gate: broken mud-brick walls partly collapsed after the Tang campaign of 748, a roofless citadel on a mound, felt tents of Turkic nomads and grazing horses among the ruins, the winding Chu river and the Tian Shan far behind. Pale cold morning light, grey-green steppe, few trees. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.

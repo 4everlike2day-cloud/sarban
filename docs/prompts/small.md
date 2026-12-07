@@ -104,7 +104,7 @@ BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, u
 Do NOT draw: numbers, captions, letters, text, grid lines, cell borders, a frame around the image, a watermark, shadows, photo or 3D render look, gloss.
 ```
 
-### 1.2 Иконки дорожной сумки — одним холстом 3×3 (обновлено v0.56)
+### 1.2 Иконки дорожной сумки — одним холстом 3×3 — ✅ готово, в игре (v0.57)
 
 Сумка в панели каравана. Уже есть: карты (`map`), огненная ткань, яйцо феникса, мешочек (`pouch`). Пока иконок ниже нет, вместо гуосо, писем, поручения и грамоты показывается свиток (`scroll`) или бумага (`paper`).
 
