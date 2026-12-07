@@ -2158,8 +2158,9 @@ function artBG(ter,W,H,hz,l,dir,f){
  if(off.width!==cv.width||off.height!==cv.height){off.width=cv.width;off.height=cv.height}
  offx.setTransform(dpr,0,0,dpr,0,0);offx.globalCompositeOperation='source-over';offx.clearRect(0,0,W,H);
  if(cfg.fill){offx.fillStyle=ART[cfg.fill].col;offx.fillRect(0,H*cfg.fillFrom,W,H)}
- for(const [n,bot,hf,par] of cfg.L){const im=ART[n].im;const h=H*hf,tw=im.width*h/im.height,y=H*bot-h;
-  let o=(camX*par*dir)%tw;if(o<0)o+=tw;for(let x=-o;x<W;x+=tw)offx.drawImage(im,Math.floor(x),y,Math.ceil(tw)+1,h)}
+ let li=0;for(const [n,bot,hf,par] of cfg.L){const im=ART[n].im;const h=H*hf,tw=im.width*h/im.height,y=H*bot-h;
+  let o=(camX*par*dir)%tw;if(o<0)o+=tw;for(let x=-o;x<W;x+=tw)offx.drawImage(im,Math.floor(x),y,Math.ceil(tw)+1,h);
+  if(li++===0&&CQ&&CQ.length){for(const q of CQ){offx.save();offx.globalAlpha=0.92;offx.drawImage(q.im,q.x-q.w/2,q.base-q.ch,q.w,q.ch);offx.restore()}}}
  offx.globalCompositeOperation='source-atop';
  if(l<1){offx.fillStyle='rgba(10,16,48,'+((1-l)*0.95).toFixed(3)+')';offx.fillRect(0,0,W,H)}
  const warm=f<0.08?(0.08-f)/0.08:(f>0.5&&f<0.68)?1-Math.abs(f-0.6)/0.08:0;
@@ -2253,6 +2254,11 @@ function fadedImg(k,im){let c=FADE[k];if(c)return c;c=document.createElement('ca
 const OUTIMG={};
 function outImg(k){let o=OUTIMG[k];if(!o){o=OUTIMG[k]={im:new Image(),ok:false};o.im.onload=()=>{o.ok=true};o.im.src='assets/scene/out/'+k+'.webp'}return o.ok?o.im:null}
 function citySh(x,base,w,ch){const rw=w*0.52,rh=ch*0.09;ctx.save();ctx.translate(x,base-rh*0.2);ctx.scale(1,rh/rw);const g=ctx.createRadialGradient(0,0,0,0,0,rw);g.addColorStop(0,'rgba(30,20,10,.45)');g.addColorStop(0.6,'rgba(30,20,10,.22)');g.addColorStop(1,'rgba(30,20,10,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(0,0,rw,0,7);ctx.fill();ctx.restore()}
+let CITYLAYER=true,CQ=null,CITYB=0.62,CITYH=0.35;
+function cityPlaces(m,W,H,dir,head,base,ch){const t=S.trip;if(!t||m.k==='city')return [];
+ const ff=Math.min(1,(S.screen==='travel'||m.k==='event'?acc/dayMs():0));const mv=m.nightMarch?(Math.min(ff,0.12)+Math.max(0,ff-0.62))/0.5:Math.min(ff,0.7)/0.7;const cur=Math.min(t.len,t.i+Math.min(1,mv));
+ const out=[];const add=(k,d,side)=>{const im=cityImg(k);if(!im)return;const w=im.width*ch/im.height,x=head+side*dir*(W*(side<0?0.22:0.18)+d*W*0.42);if(x>-w&&x<W+w)out.push({im,x,w,ch,base})};
+ if(cur<3.2)add(t.a,cur,-1);if(t.len-cur<3.2)add(t.b,t.len-cur,1);return out}
 function sceneTrip(m,W,H,l,dir,head){
  if(m.k==='city'){cityIn(W,H,l);return}const t=S.trip;if(!t)return;
  const ff=Math.min(1,(S.screen==='travel'||m.k==='event'?acc/dayMs():0));const mv=m.nightMarch?(Math.min(ff,0.12)+Math.max(0,ff-0.62))/0.5:Math.min(ff,0.7)/0.7;const cur=Math.min(t.len,t.i+Math.min(1,mv));
@@ -2260,10 +2266,7 @@ function sceneTrip(m,W,H,l,dir,head){
  /* вставки */
  if(INS_ON&&insOK){for(const o of tripIns(t)){const r=INSR[o.k];if(!r)continue;const sc=Math.min(H*0.0021,H*0.40/r[3]),w=r[2]*sc,h=r[3]*sc,x=head+dir*(o.d-cur)*W*0.7;
   if(x<-w||x>W+w)continue;dimDraw(()=>{ctx.save();ctx.translate(x,base);ctx.scale(o.fl,1);const dp=Math.min(2,window.devicePixelRatio||1);ctx.drawImage(insScaled(o.k,w,h,dp),-w/2,-h,w,h);ctx.restore()},l*0.95)}}
- /* город, из которого вышли, и город впереди */
- const ch=H*0.40;
- const dep=cur;if(dep<3.2){const im=cityImg(t.a);if(im){const w=im.width*ch/im.height,x=head-dir*(W*0.22+dep*W*0.42);if(x>-w&&x<W+w)dimDraw(()=>{citySh(x,base,w,ch);ctx.drawImage(im,x-w/2,base-ch,w,ch)},l*0.94)}}
- const arr=t.len-cur;if(arr<3.2){const im=cityImg(t.b);if(im){const w=im.width*ch/im.height,x=head+dir*(W*0.18+arr*W*0.42);if(x>-w&&x<W+w)dimDraw(()=>{citySh(x,base,w,ch);ctx.drawImage(im,x-w/2,base-ch,w,ch)},l*0.94)}}}
+ if(!CITYLAYER){for(const q of cityPlaces(m,W,H,dir,head,base,H*0.40))dimDraw(()=>{citySh(q.x,q.base,q.w,q.ch);ctx.drawImage(q.im,q.x-q.w/2,q.base-q.ch,q.w,q.ch)},l*0.94)}}
 function drawScene(ts){
  const m=sceneMode();cv.parentElement.style.display=m?'':'none';if(!m)return;
  const dpr=Math.min(2,window.devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;if(!W)return;
@@ -2277,6 +2280,7 @@ function drawScene(ts){
  if(f<0.62){const a=f/0.6;const sx=W*(east?0.92-0.84*a:0.08+0.84*a),sy=hz-Math.sin(Math.PI*a)*hz*0.85;ctx.fillStyle='rgba(255,220,140,.25)';ctx.beginPath();ctx.arc(sx,sy,20,0,7);ctx.fill();ctx.fillStyle='#ffe09a';ctx.beginPath();ctx.arc(sx,sy,11,0,7);ctx.fill()}
  else{const a=(f-0.62)/0.38;const sx=W*(east?0.9-0.8*a:0.1+0.8*a),sy=hz-Math.sin(Math.PI*a)*hz*0.7;ctx.fillStyle='#e9eef7';ctx.beginPath();ctx.arc(sx,sy,8,0,7);ctx.fill();ctx.fillStyle=st;ctx.beginPath();ctx.arc(sx+3,sy-2,7,0,7);ctx.fill()}
  const [c0,c1,c2]=TERC[ter]||TERC.desert;const X=camX;
+ CQ=CITYLAYER?cityPlaces(m,W,H,dir,W*(dir<0?0.36:0.64),H*CITYB,H*CITYH):null;
  if(!artBG(ter,W,H,hz,l,dir,f)){/* пока фоны не загрузились: только земля */
  const gg=ctx.createLinearGradient(0,hz,0,H);gg.addColorStop(0,shade(c2,l));gg.addColorStop(1,shade(c0,l*0.9));ctx.fillStyle=gg;ctx.fillRect(0,hz,W,H-hz);
  }

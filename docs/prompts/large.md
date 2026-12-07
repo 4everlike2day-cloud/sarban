@@ -63,10 +63,15 @@ BOTTOM GROUND: rocky mountain path with stones and a narrow trail through the mi
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.4 Оазис — ✅ готово
+### 1.4 Оазис — 🔁 перерисовать (v0.56): деревья выше сцены
+
+**Почему.** В нынешних слоях оазиса тополя слишком высокие: верхушки упираются в край сцены и обрезаются, а город на горизонте (он теперь стоит за средним планом) почти целиком прячется за деревьями. Нужно: деревья ниже и реже, с просветами, верх полосы пустой.
 ```
-Oasis, three strips. TOP FAR: distant line of poplar trees and low mud-brick farmhouses, irrigated fields.
-MIDDLE MID: tall narrow poplars, plain mud-brick walls, irrigation ditch with water, mulberry trees, on one baseline.
+Oasis, three strips. TOP FAR: distant low line of small trees and low mud-brick farmhouses, irrigated fields; everything
+in the lower half of the strip, flat and calm, the upper half of the strip completely empty.
+MIDDLE MID: a few medium poplars and mulberry trees in small groups with wide gaps of open ground between them (at least
+200 px), low mud-brick field walls, irrigation ditch with water, on one baseline; the TALLEST tree reaches at most 60 percent
+of the strip height, the upper 40 percent of the strip is empty; no tree is cut by the top edge.
 BOTTOM GROUND: packed earth with grass edges and a trodden track through the middle.
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
@@ -356,6 +361,34 @@ horizontal line at the bottom of the strip, flat orthographic side view, no grou
 painterly gouache with soft brush texture, muted warm palette, same style in all strips.
 Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
 ```
+
+### Силуэты городов, версия 2 (v0.56) — только постройки
+
+**Как теперь в игре.** Город стоит на горизонте **между дальним слоем (горы, дюны) и средним планом**, высотой около 35% сцены. Кусты, деревья и холмы среднего плана частично закрывают его основание, так город выглядит далёким. Горы, скалы и пещеры, нарисованные в самом силуэте, спорят с горами дальнего слоя (особенно у Кашгара, Дуньхуана, Кучи, Керманшаха, Турфана). Поэтому во второй версии рисуем **только сам город**.
+
+**Что можно:** городские стены, ворота (по центру), башни, крыши и купола зданий за стеной, цитадель на невысоком искусственном холме, деревья внутри и у стен, дорога к воротам, несколько животных у ворот (верблюды, лошади, ослы), небольшие лодки у причала, если город стоит на реке.
+**Чего нельзя:** горы, скалы, утёсы, пещеры, большие холмы, дальний пейзаж, небо, облака, море и широкая река на весь кадр, люди крупным планом.
+
+Силуэт видят мелко, поэтому контур должен читаться: крупные ворота, 2–3 заметные башни, ясный верх. Края полосы спокойные (просто стена или деревья).
+
+Заготовка листа (вместо прежней, подставить строки городов):
+```
+Game asset sheet 1536x1024 with N separate horizontal strips stacked top to bottom (N = number of cities below), each strip
+about 1536x230, separated by 60 px of flat pure #00ff00. Each strip is a side-view of ONE walled city in 750 CE seen from
+the road: ONLY man-made structures and what stands right by them: the city wall, the main gate in the centre of the strip,
+towers, roofs and domes of buildings behind the wall, a citadel on a low artificial mound, trees inside and along the
+walls, a short road leading to the gate, two or three pack animals by the gate. Wall base on a straight horizontal line at
+the bottom of the strip, flat orthographic side view. Strong readable outline: a large gate and two or three prominent
+towers. Calm simple left and right ends (plain wall or trees).
+NO mountains, NO cliffs, NO rock faces, NO caves, NO big hills, NO distant landscape, NO sky, NO clouds, NO sea, NO wide
+river across the strip, no people in close-up, no cast shadows. Everything outside the city is flat pure #00ff00.
+Painterly gouache with soft brush texture, muted warm palette, same style in all strips.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+```
+
+Особые города: **Дуньхуан** — без скал Могао, вместо них сторожевая башня и ступа за стеной; **Куча** — без красной скалы с пещерами, две белые ступы над стеной; **Керманшах** — без скальных рельефов, каменные ворота и тополя; **Турфан** — без Огненных гор, виноградные навесы над стеной; **Константинополь** и **Никея** — без моря и кораблей, стена с кирпичными полосами и купол церкви за ней; **Ктесифон** — арка Таки-Кисра как главный силуэт, без реки.
+
+Строки городов в листах ниже остаются прежними, но в каждой полосе убрать горы и скалы из описания.
 
 ### Лист: земля I — Чанъань, Ляньчжоу, Дуньхуан
 ```
