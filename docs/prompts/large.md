@@ -726,6 +726,29 @@ Each object stands on its own small separate ground patch; between objects at le
 
 **Файлы:** `assets/source/scene/ins2_<название>.png`.
 
+### 4в-3. Особые места на пути (v0.59.3) — один объект на холст
+
+**Зачем.** У некоторых событий есть своё место на дороге. Пока игрок решает, что делать, объект стоит на среднем плане сцены, потом уходит из кадра вместе с дорогой. Подключу, когда появится картинка. Первое такое место — **форт Эндере** на южной дороге Дуньхуан — Хотан.
+
+**Что известно по Стейну** (источники в `docs/fact-registry.md`, раздел «Форт Эндере»): массивный глиняный вал, почти круглый в плане; ворота с деревянными балками и столбами из тополя и джиды; внутри — высокие кирпичные стены храма и глиняные постройки с торчащими столбами; поодаль — большая старая ступа; вокруг низкие барханы. Вид сбоку: вал читается как длинная низкая стена с покатым верхом, без зубцов и без башен с черепичными крышами.
+
+#### Форт Эндере → `assets/source/scene/place_endere.png`
+```
+One standalone game prop on a flat pure #00ff00 background, canvas 1536x640, the object about 1300x420, centred,
+standing on one ground line near the bottom edge. Flat orthographic side view, 2D game prop, painterly gouache,
+soft brush texture, muted warm sand-and-clay palette, slightly desaturated like a calm middle background layer.
+Subject: a small Tang dynasty frontier fort in the Taklamakan desert, year 750. A long low massive rammed clay rampart
+seen from the side, gently sloping top, weathered and eroded in places, no crenellations, no towers with tiled roofs.
+In the middle of the rampart a plain gate passage framed by rough poplar wood posts and beams. Behind the rampart rise
+the tall plain mud-brick walls of a small square Buddhist temple and a few flat-roofed clay houses with wooden posts
+sticking up. Far to the left, smaller and paler, an old weathered round Buddhist stupa of sun-dried brick on a square
+base, partly eroded. Low sand dunes lap against the foot of the rampart, a few dry tamarisk bushes. 
+No sky, no sun, no cast shadows, no people, no animals, no flags, no text, no letters, no frame.
+Avoid: no Great Wall, no pagoda, no curved Chinese roof tiles, no stone castle, no blue domes, no minarets.
+```
+
+**Проверка до отправки:** вал глиняный и без зубцов; нет китайских крыш с загнутыми углами; ступа круглая и простая, не пагода; фон ровный #00ff00 без теней.
+
 ## 4г. Свиток для окон событий, справок и записок — ✅ в игре (v0.48.1)
 
 **Зачем.** Свиток теперь открывается чаще: все события с исторической справкой, справки из подсказок, путевые записки и истории. Сейчас он нарисован кодом (бумага и две палки). Хочется настоящую картинку. Игра растягивает среднюю часть по высоте, а верхний и нижний край ставит как есть, поэтому нужны три файла: **верх, низ и бумага**. Один промт на один холст, три полосы друг под другом.
