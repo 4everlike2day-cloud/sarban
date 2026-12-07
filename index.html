@@ -2179,8 +2179,15 @@ function tripIns(t){
   const d=Math.max(0.9,Math.min(t.len-0.9,(j+0.5+(hsh(seed+j*7)-0.5)*0.5)*t.len/n));res.push({k,d,fl:hsh(seed+j*5)>0.5?1:-1})}
  t.ins=res;return res}
 function dimDraw(draw,l){if(l>=0.98){draw();return}ctx.save();try{ctx.filter='brightness('+(0.25+0.75*l).toFixed(2)+')'}catch(e){}draw();ctx.restore()}
+const INIMG={};
+function inImg(k){let o=INIMG[k];if(!o){o=INIMG[k]={im:new Image(),ok:false};o.im.onload=()=>{o.ok=true};o.im.src='assets/scene/in/'+k+'.webp'}return o.ok?o.im:null}
+const INKIND={SM:'in_bazaar',BK:'in_bazaar',KS:'in_bazaar',DM:'in_bazaar',AM:'in_caravanserai',MV:'in_caravanserai',NS:'in_caravanserai',HM:'in_street',RY:'in_street',KR:'in_street'};
+function cityIn(W,H,l){
+ const c=S&&S.city;if(!c||['east','rum'].includes(regOf(c)))return;const k=INKIND[c]||['in_caravanserai','in_bazaar','in_square','in_street'][(c.charCodeAt(0)+c.charCodeAt(1))%4];
+ const im=inImg(k);if(!im)return;const h=H*0.62,w=im.width*h/im.height,y=H*0.86-h;
+ dimDraw(()=>{let i=0;for(let x=0;x<W;x+=w,i++){ctx.save();if(i%2){ctx.translate(x+w,y);ctx.scale(-1,1)}else ctx.translate(x,y);ctx.drawImage(im,0,0,w+1,h);ctx.restore()}},l)}
 function sceneTrip(m,W,H,l,dir,head){
- const t=S.trip;if(!t||m.k==='city')return;
+ if(m.k==='city'){cityIn(W,H,l);return}const t=S.trip;if(!t)return;
  const cur=Math.min(t.len,t.i+Math.min(1,(S.screen==='travel'||m.k==='event'?acc/dayMs():0)));
  const base=H*0.80;
  /* вставки */
