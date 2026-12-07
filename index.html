@@ -83,6 +83,7 @@ svg text{font-family:'Golos Text',sans-serif;paint-order:stroke;stroke:#0d1c37;s
 .roads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;padding:6px 0 14px}
 .route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .route small{display:block;color:var(--mut);font-size:13px}
+.frc{display:flex;flex-direction:column;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.frc .ftag{height:26px;display:flex;align-items:center}.frc .ft{font-size:15px;line-height:1.35;min-height:2.7em}.frc .fm{color:var(--mut);font-size:13px}.frc details{font-size:13px;color:var(--mut);margin-top:auto}.frc details p{margin:4px 0 0}.frc summary{cursor:pointer;color:var(--saf);width:max-content}.frc .row{justify-content:flex-end;align-items:center;gap:8px}
 .warn{color:#ff9b84;font-size:14px;display:block}
 main{padding-bottom:40px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:-1px;position:relative;align-items:flex-end}
@@ -223,7 +224,7 @@ button.danger{border-color:var(--cin)}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.4</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.5</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -1834,7 +1835,15 @@ function tabLend(){
 }
 function tabWork(){
  const jobs=suspect()?[]:JOBS.filter(j=>!j.cond||j.cond());
- const offers=S.offers.map((o,i)=>o.pax?'<div class="route"><span>'+(o.pax==='smug'?'<span class="tag">тёмное дело</span> Сопроводить чужой караван в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Хозяин даёт своих навьюченных верблюдов с кормом, места у вас они не занимают. Что в тюках, он не говорит. Срок: '+dstr(o.due)+'. Риск: обыск на заставах и у ворот; если поймают — штраф, тюрьма или исправительные работы и дурная слава.</small>':o.pax==='noble'?'Особое поручение: проводить «купца» с семьёй в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Хорошо одетый «купец» просит выдать его за часть вашего каравана: в городе тревожно, у ворот ищут людей. Срок: '+dstr(o.due)+'. Риск: дозоры на дороге.</small>':'Посол: доставить в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>Посол с письмом едет с вашим караваном. Срок: '+dstr(o.due)+'. '+({easy:'Опоздаете — получите половину.',normal:'Опоздаете — платы не будет и придётся заплатить штраф.',hard:'Опоздаете — платы не будет, штраф и арест при въезде в город.'})[S.diff||'normal']+'</small>')+'</span><button data-fr="'+i+'">Взять</button></div>':'<div class="route"><span>'+(o.kind==='rush'?'<span class="tag">срочно</span> ':o.kind==='heavy'?'<span class="tag">тяжёлый груз</span> ':'')+unitW(o.g,o.u)+': '+gl(o.g)+', доставить в '+cA(o.to)+' за <b>'+o.pay+'</b> серебра<small>срок: '+dstr(o.due)+'; опоздаете, получите половину. '+(isHead(o.g)?'Кони идут своим ходом, места у верблюдов не занимают, но едят запасы: 0,1 дня на голову в день':'Груз занимает место у ваших верблюдов')+'</small></span><button data-fr="'+i+'" '+(frFits(o)?'':'disabled')+'>Взять</button></div>').join('');
+ const fineTxt=({easy:'Опоздаете — получите половину.',normal:'Опоздаете — платы не будет и придётся заплатить штраф.',hard:'Опоздаете — платы не будет, штраф и арест при въезде в город.'})[S.diff||'normal'];
+ const frCard=(o,i)=>{let tag='',what,more,fits=true;
+  if(o.pax==='smug'){tag='тёмное дело';what='Сопроводить чужой караван';more='Хозяин даёт своих навьюченных верблюдов с кормом, места у вас они не занимают. Что в тюках, он не говорит. Риск: обыск на заставах и у ворот; если поймают — штраф, тюрьма или исправительные работы и дурная слава.'}
+  else if(o.pax==='noble'){tag='особое поручение';what='Проводить «купца» с семьёй';more='Хорошо одетый «купец» просит выдать его за часть вашего каравана: в городе тревожно, у ворот ищут людей. Риск: дозоры на дороге.'}
+  else if(o.pax){tag='посол';what='Проводить посла с письмом';more='Посол едет с вашим караваном. '+fineTxt}
+  else{tag=o.kind==='rush'?'срочно':o.kind==='heavy'?'тяжёлый груз':'';what=unitW(o.g,o.u)+': '+gl(o.g);fits=frFits(o);
+   more='Опоздаете — получите половину. '+(isHead(o.g)?'Кони идут своим ходом и места не занимают, но едят запасы: 0,1 дня на голову в день.':'Груз занимает место у ваших животных.')}
+  return '<div class="frc"><div class="ftag">'+(tag?'<span class="tag">'+tag+'</span>':'')+'</div><div class="ft">'+what+' → '+cA(o.to)+'</div><div class="fm">Плата: <b>'+o.pay+'</b> серебра<br>Срок: '+dstr(o.due).replace(/ /g,'\u00a0')+'</div><details><summary>Подробнее</summary><p>'+more+'</p></details><div class="row">'+(fits?'':'<small class="fm">не хватает места</small>')+'<button data-fr="'+i+'" '+(fits?'':'disabled')+'>Взять</button></div></div>'};
+ const offers=S.offers.map(frCard).join('');
  return '<h3>Фрахт</h3><p class="now">Местные купцы платят за доставку своего товара. Плата при доставке.</p><div class="roads">'+(offers||'<p class="now">Сейчас предложений нет. Загляните после ожидания.</p>')+'</div>'+
  '<h3 style="margin-top:14px">Подработка</h3><p class="now">'+(suspect()?'Здесь вас считают шпионом, работы не дают: переждите около месяца.':'Каждая работа доступна один раз за визит и отнимает дни.')+'</p><div class="svc" style="margin-top:8px">'+
  jobs.map(j=>'<span>'+j.n+'<small>'+pl(j.d,'день','дня','дней')+'. '+j.note+'</small><small class="effs">'+effHTML(j.eff||{})+'</small></span><div class="row"><button data-work="'+j.id+'" '+(S.worked[j.id]?'disabled':'')+'>'+(S.worked[j.id]?'Сделано':'Работать')+'</button></div>').join('')+'</div>';
