@@ -87,12 +87,14 @@ an irrigation canal, on one baseline. BOTTOM GROUND: dry cracked clay and sand w
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 1.7 Иранское нагорье — 🔁 перегенерировать средний план (без арки)
+### 1.7 Иранское нагорье — 🔁 перегенерировать средний план (без арки и без полосы дороги)
+
+**Новое (v0.55):** присланный MID разрезан и лежит как `plateau_mid_new.webp`, но в нём есть брусчатая полоса дороги, при наложении на GROUND получается «двойная дорога». В MID дороги быть не должно вообще: только склоны, кусты, валуны, сухая трава. Убрана строка про «stone-paved stretch of road edge» из промта ниже.
 
 **Почему:** арка нарисована прямо в тайле и повторяется каждые ~340 px. Постройки и руины теперь идут отдельными вставками (раздел 4в), в самом тайле их быть не должно. Перерисуйте только полосу MID; FAR и GROUND остаются. Для остальных земель проверьте то же самое: если в MID повторяются постройки, руины или камни-«достопримечательности», их тоже уберите (пустыня A и B смотреть первыми).
 ```
 Iranian plateau, three strips. TOP FAR: bare brown and violet mountain ranges of the Iranian plateau (Alborz, Zagros) with snow on
-the highest ridges, a wide dry valley in front. MIDDLE MID: rocky slopes, thorny shrubs, small boulders, dry grass, a stone-paved stretch of road edge, on one baseline.
+the highest ridges, a wide dry valley in front. MIDDLE MID: rocky slopes, thorny shrubs, small boulders, dry grass, on one baseline, NO road, NO path, NO paving.
 NO buildings, NO ruins, NO arches, NO towers, NO walls: only natural landscape, so nothing stands out and repeats. BOTTOM GROUND: stony brown ground with a stone-paved road through
 the middle.
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
@@ -532,6 +534,30 @@ Avoid: no blue tiled domes, no minarets, no Timurid or Registan architecture, no
 **Проверка до отправки:** объекты стоят на общей линии и не слипаются, без людей и животных, нет подписей, объекты разные по силуэту.
 
 **Файлы:** листы в `assets/source/scene/ins_<земля>.png` (`ins_I.png`… `ins_VIII.png`, `ins_desert.png`). Нарезку и подключение сделаю сам: появятся «вставки» в коде, на путь выпадает 1–3 штуки.
+
+
+### 4в-2. Дозаказ вставок (v0.55) — что уже есть и чего не хватает
+
+**Уже принято** (присланная партия, нарезано в `assets/scene/inserts/inserts_atlas.webp`, 29 объектов, координаты в `inserts_atlas.json`): часть объектов для земель I–VIII и пустыни. Остальное нужно дорисовать по спискам ниже.
+
+**Что не так с присланными листами:** на многих листах объекты стоят на сплошной полосе земли, поэтому пришлось резать по просветам. **Правило для всех дозаказов:** каждый объект на собственном маленьком пятачке земли, между объектами **не меньше 60 px** ровного #00ff00 без земли, дыма и теней.
+
+Шаблон холста тот же (1536 × 512, 8 объектов в ряд), хвост промта из 4в без изменений, плюс строка:
+```
+Each object stands on its own small separate ground patch; between objects at least 60 px of flat pure #00ff00 with no ground strip, no smoke, no shadow.
+```
+
+| Холст | 8 объектов (слева направо) |
+|---|---|
+| Месопотамия (дозаказ) | 1) кирпичная арка-руина; 2) колодец с пальмами; 3) хижины из тростника и кирпича; 4) плоские могилы; 5) руины несторианской часовни; 6) шадуф у канала; 7) тель (холм-городище); 8) гончарная печь |
+| Сирия (дозаказ) | 1) римская колоннада; 2) колодец с поилкой; 3) каменная деревня; 4) гробница; 5) оливковая роща; 6) римский верстовой столб; 7) руины апсиды; 8) овчарня из камней |
+| Анатолия (дозаказ) | 1) византийская башня; 2) колодец под деревом; 3) деревня с красной черепицей; 4) придорожная часовня; 5) кладбище с крестами; 6) цистерна; 7) каменный мост; 8) стена монастыря |
+| Пустыня (дозаказ) | 1) башня, наполовину занесённая песком; 2) колодец с воротом; 3) кости верблюда и вешка; 4) руины хижины; 5) пирамидка из камней; 6) остаток глиняной стены; 7) сухой тополь; 8) курган из камней |
+| Кладбища по верам | 1) китайские холмики с каменными фигурами вдоль дорожки; 2) группа ступ; 3) мусульманские могилы с плоскими плитами; 4) зороастрийская дахма на скале; 5) христианские кресты; 6) еврейские камни на могилах; 7) тюркский круг балбалов; 8) могила святого с шестом и лентами |
+| Горы и Тибет | 1) стена мани из камней; 2) чортен; 3) шест с молитвенными флагами; 4) каирн; 5) верёвочный мост; 6) хижина-пещера; 7) тропа с камнями-вехами; 8) ряд молитвенных барабанов |
+| Степь | 1) лагерь из юрт (3 юрты); 2) загон для скота; 3) коновязь; 4) каменная баба; 5) курган; 6) одинокая юрта; 7) очаг с треногой; 8) телега без колёс |
+
+**Файлы:** `assets/source/scene/ins2_<название>.png`.
 
 ## 4г. Свиток для окон событий, справок и записок — ✅ в игре (v0.48.1)
 
