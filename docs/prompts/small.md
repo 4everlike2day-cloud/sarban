@@ -104,34 +104,48 @@ BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, u
 Do NOT draw: numbers, captions, letters, text, grid lines, cell borders, a frame around the image, a watermark, shadows, photo or 3D render look, gloss.
 ```
 
-### 1.2 Иконки дорожной сумки — одним холстом 2×2
+### 1.2 Иконки дорожной сумки — одним холстом 3×3 (обновлено v0.56)
 
-Сумка в панели каравана (v0.41). Уже есть: карты (`map`), огненная ткань, яйцо феникса, мешочек (`pouch`). Нужны: гуосо и письмо; две — в запас для будущих находок. Пока иконок нет, вместо гуосо и письма показывается свиток (`scroll`).
+Сумка в панели каравана. Уже есть: карты (`map`), огненная ткань, яйцо феникса, мешочек (`pouch`). Пока иконок ниже нет, вместо гуосо, писем, поручения и грамоты показывается свиток (`scroll`) или бумага (`paper`).
 
-| № | Предмет | Имя файла |
-|---|---|---|
-| 1 | Гуосо — танский пропуск | `guosuo` |
-| 2 | Письмо к общине | `letter` |
-| 3 | Глиняная табличка с надписью (запас) | `tablet` |
-| 4 | Бронзовая статуэтка (запас) | `statuette` |
+Слоты в сумке собраны в группы: все карты — один слот «Карты · N», все письма к общинам — один слот «Письма · N». Поэтому для писем две иконки: одно письмо и связка писем.
+
+| № | Предмет | Имя файла | Где в игре |
+|---|---|---|---|
+| 1 | Гуосо — танский пропуск | `guosuo` | слот «Гуосо» |
+| 2 | Письмо к общине (одно) | `letter` | слот «Письмо · город» |
+| 3 | Связка писем | `letters` | слот «Письма · N» |
+| 4 | Поручение канцелярии | `order` | слот «Поручение · 5/13» |
+| 5 | Торговая грамота | `charter` | слот «Торговая грамота» |
+| 6 | Путевой дневник | `diary` | запас: записи о встречных караванах |
+| 7 | Глиняная табличка с надписью | `tablet` | запас |
+| 8 | Бронзовая статуэтка | `statuette` | запас |
+| 9 | Печать-тамга купца | `seal` | запас |
 
 ```
-ICON ATLAS for a browser game: ONE image that contains 4 DIFFERENT separate game icons, each one alone in its own cell. Not a scene, not a poster: I will cut the icons apart myself.
+ICON ATLAS for a browser game: ONE image that contains 9 DIFFERENT separate game icons, each one alone in its own cell. Not a scene, not a poster: I will cut the icons apart myself.
 
-LAYOUT: a grid of 2 columns x 2 rows, read left to right, top to bottom. Each icon is centred in its own invisible square cell of equal size and fills about 75% of it, with clear empty space around; nothing touches or crosses into a neighbouring cell. Canvas 1024x1024 (square).
+LAYOUT: a grid of 3 columns x 3 rows, read left to right, top to bottom. Each icon is centred in its own invisible square cell of equal size and fills about 75% of it, with clear empty space around; nothing touches or crosses into a neighbouring cell. Canvas 1536x1536 (square).
 
-THE 4 ICONS, in this order:
+THE 9 ICONS, in this order:
 1. a Tang Chinese travel permit: a sheet of pale paper with vertical columns of tiny black brush marks (not readable letters) and a square red seal stamp
-2. a folded letter tied with a thin cord and closed with a round dark-red wax seal
-3. a small rectangular clay tablet with rows of tiny incised marks (not readable letters), one corner chipped
-4. a small bronze statuette of a seated figure with a green patina
+2. one folded letter tied with a thin cord and closed with a round dark-red wax seal
+3. a bundle of four or five folded letters of slightly different sizes, stacked and tied together crosswise with one cord, two small wax seals visible
+4. an official order: a rolled paper scroll half unrolled, tied with a red silk ribbon, a hanging square red seal on a cord
+5. a trade charter: a flat rectangular sheet of thick cream paper with a gold-ochre border and a large round red seal in the lower corner, a small bronze tag on a cord
+6. a travel diary: a small closed book bound in worn brown leather, tied with a leather strap, a few loose page edges sticking out, a dried leaf tucked in
+7. a small rectangular clay tablet with rows of tiny incised marks (not readable letters), one corner chipped
+8. a small bronze statuette of a seated figure with a green patina
+9. a merchant's seal: a small square stone stamp with a carved knob handle, its face with a simple abstract mark in red ink
 
-STYLE: flat vector game UI icons. Solid fills with 2-3 soft tones, one bold dark-brown outline (#2a1a10) of equal width (about 6% of an icon), rounded line ends. Warm earth palette: sand #c9a46a, ochre #d97f4b, terracotta #b5553c, dark brown #2a1a10, cream #f3e8d0, at most one accent colour per icon. Each icon must stay readable at 24 px. All 4 icons share one style, one outline width and one light direction, the same as the existing goods icons.
+STYLE: flat vector game UI icons. Solid fills with 2-3 soft tones, one bold dark-brown outline (#2a1a10) of equal width (about 6% of an icon), rounded line ends. Warm earth palette: sand #c9a46a, ochre #d97f4b, terracotta #b5553c, dark brown #2a1a10, cream #f3e8d0, at most one accent colour per icon. Each icon must stay readable at 24 px. All 9 icons share one style, one outline width and one light direction, the same as the existing goods icons.
 
 BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere - no gradient, no texture, no checkerboard pattern.
 
 Do NOT draw: numbers, captions, readable letters, text, grid lines, cell borders, a frame around the image, a watermark, shadows, photo or 3D render look, gloss.
 ```
+
+**Файл:** `assets/source/icons/bag_sheet.png`. Нарезку и подключение сделаю сам.
 
 ## 2. Логотип и иконка сайта
 
