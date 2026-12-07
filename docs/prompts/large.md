@@ -168,19 +168,19 @@ Painterly gouache vignette of Chang'an, the grand imperial capital of Tang China
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### DH — Дуньхуан (земля I) — 🔁 перегенерировать: нарисован другим ИИ, выбивается по стилю
+### DH — Дуньхуан (земля I) — ✅ заменено (v0.55)
 ```
 Painterly gouache vignette of the desert oasis town of Dunhuang: low whitewashed-clay town walls with a small gate, a plain rammed-earth beacon tower on the edge, a row of poplars along a stream, and behind the town a long cliff of the Mogao caves with many small cave entrances and a tall wooden temple facade built against the rock, sand dunes of the Singing Sands behind the cliff. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### TF — Турфан (земля II) — 🔁 перегенерировать: нарисован другим ИИ, выбивается по стилю
+### TF — Турфан (земля II) — ✅ заменено (v0.55)
 ```
 Painterly gouache vignette of the oasis town of Turfan (Gaochang): mud-brick town walls with square towers and a plain arched gate, flat roofs, drying houses with latticed walls for grapes, green vineyards in front, an irrigation channel, and behind the town the red-brown Flaming Mountains with wind-carved furrows. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
 ```
 
-### LZ — Ляньчжоу (земля I) — 🔁 перегенерировать: слишком похож на Чанъань (та же воротная башня и красные знамёна)
+### LZ — Ляньчжоу (земля I) — ✅ заменено (v0.55)
 Отличия от Чанъани: **заставный город**, а не столица: низкие глинобитные стены, без большой башни с двойной крышей, без красных знамён; рядом с городом буддийская ступа и загон для верблюдов и лошадей; горы Цилянь стоят близко.
 ```
 Painterly gouache vignette of the rammed-earth frontier garrison town of Liangzhou at the foot of the snowy Qilian mountains: low plain rammed-earth walls with square corner bastions and a small flat-roofed gate house without banners, a white Buddhist stupa and a small temple outside the walls, a wooden corral with Bactrian two-humped camels and horses, a few felt tents of travellers, poplars along an irrigation ditch, the snowy mountains rising very close behind the town. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
