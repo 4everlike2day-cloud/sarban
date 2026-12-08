@@ -4,7 +4,7 @@
 
 **Что дозаказать:**
 1. **Виды «в городе» и «у города» по землям** — 8 холстов (раздел 4б.3). Делать в первую очередь: сейчас во всех городах одни и те же среднеазиатские виды, а в китайских и византийских городах они не к месту.
-2. **Силуэты городов, версия 2** — листы по землям, только постройки (раздел «Силуэты городов, версия 2»).
+2. **Силуэты городов, версия 2** — 9 листов по землям, только постройки (раздел «Силуэты городов, версия 2»). Промты переписаны 8 декабря: прежние строки городов тянули за собой горы.
 3. **Форт Эндере** — особое место на пути (раздел 4в-3).
 4. **Вставки на пути, дозаказ** (раздел 4в-2) — по желанию: вставки сейчас выключены, пока не решим, нравятся ли они.
 
@@ -144,108 +144,122 @@ Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan ar
 
 Силуэт видят мелко, поэтому контур должен читаться: крупные ворота, 2–3 заметные башни, ясный верх. Края полосы спокойные (просто стена или деревья).
 
-Заготовка листа (вместо прежней, подставить строки городов):
+**Почему прежние листы снова дают горы (8 декабря 2026).** В листах по землям ниже остались строки городов из первой версии: «у подножия снежного Алванда», «на фоне Памира», «скала с пещерами». Генератор слушается этих слов сильнее, чем общего запрета. Поэтому листы переписаны целиком: в строках городов теперь только постройки, а запрет на горы стоит в самом начале промта. Копируйте лист целиком, ничего не дописывая.
+
+**Чем мешают горы в силуэте.** Город в игре стоит отдельным слоем перед дальними горами сцены и движется с другой скоростью. Свои горы в силуэте дают двойные хребты, ползут не в такт с дальним слоем, а на краях полосы обрываются «картонкой». И город на полосе получается мелким: высоту съедают вершины.
+
+**Проверка присланного листа:** над крышами и башнями — только зелёный фон; нет скал, холмов выше стены, воды на всю ширину; ворота по центру каждой полосы.
+
+### Лист v2: земля I — Чанъань, Ляньчжоу, Дуньхуан
 ```
-Game asset sheet 1536x1024 with N separate horizontal strips stacked top to bottom (N = number of cities below), each strip
-about 1536x230, separated by 60 px of flat pure #00ff00. Each strip is a side-view of ONE walled city in 750 CE seen from
-the road: ONLY man-made structures and what stands right by them: the city wall, the main gate in the centre of the strip,
-towers, roofs and domes of buildings behind the wall, a citadel on a low artificial mound, trees inside and along the
-walls, a short road leading to the gate, two or three pack animals by the gate. Wall base on a straight horizontal line at
-the bottom of the strip, flat orthographic side view. Strong readable outline: a large gate and two or three prominent
-towers. Calm simple left and right ends (plain wall or trees).
-NO mountains, NO cliffs, NO rock faces, NO caves, NO big hills, NO distant landscape, NO sky, NO clouds, NO sea, NO wide
-river across the strip, no people in close-up, no cast shadows. Everything outside the city is flat pure #00ff00.
-Painterly gouache with soft brush texture, muted warm palette, same style in all strips.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Chang'an, the Tang capital: very long high rammed-earth walls, a huge double-roofed timber gate tower in the centre, rows of grey tiled roofs behind the wall.
+MIDDLE strip: Liangzhou, a Tang frontier fortress town: thick rammed-earth walls, a single-roofed timber gate tower, red Tang banners on the wall, Bactrian two-humped camels at the gate.
+BOTTOM strip: Dunhuang, a desert oasis town: mud-brick walls, a plain square beacon tower by the gate, a small white stupa and poplars behind the wall.
 ```
 
-Особые города: **Дуньхуан** — без скал Могао, вместо них сторожевая башня и ступа за стеной; **Куча** — без красной скалы с пещерами, две белые ступы над стеной; **Керманшах** — без скальных рельефов, каменные ворота и тополя; **Турфан** — без Огненных гор, виноградные навесы над стеной; **Константинополь** и **Никея** — без моря и кораблей, стена с кирпичными полосами и купол церкви за ней; **Ктесифон** — арка Таки-Кисра как главный силуэт, без реки.
-
-Строки городов в листах ниже остаются прежними, но в каждой полосе убрать горы и скалы из описания.
-
-### Лист: земля I — Чанъань, Ляньчжоу, Дуньхуан
+### Лист v2: земля II — Турфан, Куча, Хотан, Кашгар
 ```
-Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the Tang capital Chang'an: huge rammed-earth walls with a double-roofed timber gate tower and a few tiled roofs behind.
-MIDDLE strip: the rammed-earth fortress town of Liangzhou at the foot of the snowy Qilian mountains, a caravan of Bactrian two-humped camels at the gate, Tang banners on the wall.
-BOTTOM strip: the desert oasis town of Dunhuang: mud-brick walls, a plain beacon tower, a cliff with cave temples at the side.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
-```
-
-### Лист: земля II — Турфан, Куча, Хотан, Кашгар
-```
-Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the oasis town of Turfan: mud-brick walls and flat roofs, vine drying houses, red Flaming Mountains behind.
-SECOND strip: the oasis kingdom of Kucha: a Buddhist monastery with stupas by a river, cave temples cut into a red cliff, the Tian Shan mountains in the distance.
-THIRD strip: the oasis of Khotan: a wide shallow river with white and green jade pebbles, people wading to collect stones far away, orchards and mulberry trees, the snowy Kunlun mountains.
-BOTTOM strip: the oasis town of Kashgar: mud-brick walls, a busy market at the gate with Bactrian camels and bales, the Pamir mountains on the horizon.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Turfan, an oasis town: mud-brick walls and flat roofs, vine trellises over the wall, brick grape-drying houses with lattice walls behind.
+SECOND strip: Kucha, an oasis kingdom: mud-brick walls, two white Buddhist stupas rising above the wall, a monastery roof behind.
+THIRD strip: Khotan, an oasis kingdom: mud-brick walls, mulberry and walnut trees over the wall, a tall stupa and a palace roof behind.
+BOTTOM strip: Kashgar, an oasis trade town: mud-brick walls, a crowded caravan yard by the gate with Bactrian camels and bales, flat roofs behind.
 ```
 
-### Лист: земля III-а — Суяб, Фергана, Чач
+### Лист v2: земля III-а — Суяб, Фергана, Чач
 ```
-Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the town of Suyab in the Chu valley: mud-brick walls and a citadel in green steppe, plain felt tents of Turkic nomads and grazing horses nearby, the Tian Shan behind.
-MIDDLE strip: the green Fergana valley: a herd of strong horses in a meadow, vineyards, a mud-brick town under a lone rocky mountain (Sulaiman-Too).
-BOTTOM strip: the town of Chach (Tashkent oasis): mud-brick walls and a small citadel by a river, orchards and silver workshops, steppe on the horizon.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
-```
-
-### Лист: земля III-б — Самарканд, Бухара
-```
-Game asset sheet 1536x1024 with 2 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: Sogdian Samarkand on the Afrasiab plateau: mud-brick walls and a citadel on a hill, flat-roofed houses with carved wooden columns, a Zoroastrian fire temple, irrigation canals, a market by the gate.
-BOTTOM strip: the oasis town of Bukhara: mud-brick walls, the citadel on a mound, gardens and canals of the Zeravshan, coppersmiths' smoke over the bazaar.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Suyab, a town in the Chu valley: mud-brick walls and a small citadel, three white felt tents of Turkic nomads and a few horses beside the wall.
+MIDDLE strip: a town of the Fergana valley: mud-brick walls, vineyards and poplars along the wall, a few strong horses in a paddock by the gate.
+BOTTOM strip: Chach, a town of the Tashkent oasis: mud-brick walls, a small citadel on a low mound, orchards over the wall.
 ```
 
-### Лист: земля IV — Амуль, Мерв, Нишапур
+### Лист v2: земля III-б — Самарканд, Бухара
 ```
-Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the broad Amu Darya (Oxus) river crossing: flat ferry boats loaded with bales and Bactrian camels, a small mud-brick town on the bank, desert beyond.
-MIDDLE strip: the vast walled oasis city of Merv: massive mud-brick walls and a citadel, canals, gardens, black Abbasid banners on the walls.
-BOTTOM strip: the town of Nishapur at the foot of the Binalud mountains: turquoise miners with baskets on a distant slope, orchards, a line of underground-canal shafts (qanats) across the plain.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
-```
-
-### Лист: земля V — Рей, Хамадан, Керманшах
-```
-Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the ancient city of Rayy at the foot of the Alborz mountains: a fortress on a rocky hill, flat-roofed bazaars and caravan yards on the plain, carpets drying on the walls.
-MIDDLE strip: old Ecbatana (Hamadan) at the foot of snowy Mount Alvand: mud-brick walls, purple crocus fields of saffron in the foreground in autumn.
-BOTTOM strip: the carved arches of the Sasanian rock reliefs of Taq-e Bostan above a spring-fed pool, the Zagros mountains, a caravan road leading west to Iraq.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+Game asset sheet 1536x1024 with 2 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Sogdian Samarkand: thick mud-brick walls, a citadel on a low mound behind, flat-roofed houses with carved wooden columns, a small Zoroastrian fire temple, a market by the gate.
+BOTTOM strip: Bukhara, an oasis town: mud-brick walls, the citadel on an artificial mound, garden trees and a thin smoke of coppersmiths over the roofs.
 ```
 
-### Лист: земля VI — Ктесифон, Куфа, Анбар
+### Лист v2: земля IV — Амуль, Мерв, Нишапур
 ```
-Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the ruined Sasanian palace of Ctesiphon: the colossal brick arch of Taq Kasra standing by the Tigris, a living town of flat roofs and date palms around it, river boats.
-MIDDLE strip: the garrison city of Kufa on the Euphrates: a large square courtyard mosque with a flat-roofed colonnaded hall and no minaret, mud-brick houses, dense date palm groves, a river landing.
-BOTTOM strip: the fortress town of Anbar at a ford of the Euphrates: double mud-brick walls, long granary storehouses, river boats and grain sacks, flat green fields of the Sawad.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
-```
-
-### Лист: земля VII — Ракка, Халеб, Антиохия, Дамаск
-```
-Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the river town of Raqqa (Callinicum) where the Balikh meets the Euphrates: mud-brick walls, smoke from pottery kilns, poplars and fields along the river.
-SECOND strip: the city of Aleppo: a fortified citadel on a high round mound above the town, stone houses with flat roofs, olive groves around, soap makers' stacked bars drying in a yard.
-THIRD strip: the city of Antioch on the Orontes: old Roman walls climbing the steep Mount Silpius, a colonnaded street, church domes, the river with a stone bridge.
-BOTTOM strip: the city of Damascus: the great Umayyad mosque with a gabled prayer hall and a central dome in a walled courtyard, the Barada river, green orchards of the Ghouta, glassblowers' furnaces.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Amul, a small mud-brick town on a river bank: low walls, a landing with two flat ferry boats loaded with bales, Bactrian camels waiting on the bank.
+MIDDLE strip: Merv, a vast oasis city: massive mud-brick walls with many round towers, a citadel behind, black Abbasid banners on the walls.
+BOTTOM strip: Nishapur, a Khorasan town: mud-brick walls, orchards over the wall, a row of round qanat shaft mounds along the road to the gate.
 ```
 
-### Лист: земля VIII — Аморий, Никея, Константинополь
+### Лист v2: земля V — Рей, Хамадан, Керманшах
 ```
-Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00). Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows, painterly gouache, soft brush texture, muted warm palette, same style in all strips.
-TOP strip: the Byzantine fortress city of Amorium on the bare Anatolian plateau: strong stone walls with square towers, a church dome inside, vineyards and wine jars on the slopes.
-MIDDLE strip: the Byzantine city of Nicaea on the shore of a calm lake: Roman walls with round towers and a grand gate, the domed church of Hagia Sophia of Nicaea, hills behind.
-BOTTOM strip: Constantinople from the Golden Horn: the great dome of Hagia Sophia without any minarets, sea walls, merchant ships and boats, the Bosporus in evening light.
-Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Rayy, an old Iranian city: long mud-brick walls, a citadel on a low artificial mound behind, flat-roofed bazaars, carpets hung to dry on the wall.
+MIDDLE strip: Hamadan (old Ecbatana): mud-brick walls with round towers, a large arcaded building behind the wall, poplars.
+BOTTOM strip: Kermanshah, a town on the road to Iraq: mud-brick walls, a stone gate with an arch, tall poplars and a caravan yard by the gate.
 ```
 
-Для Константинополя (лист VIII) и Дамаска (лист VII) — без минаретов: купол Святой Софии без башен, Омейядская мечеть с двускатным залом и куполом.
+### Лист v2: земля VI — Ктесифон, Куфа, Анбар
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Ctesiphon (al-Mada'in): the colossal brick arch of the Sasanian palace Taq Kasra as the main silhouette, a town of flat roofs and date palms around it, a low town wall in front.
+MIDDLE strip: Kufa, an Arab garrison city: mud-brick walls, behind them a large square courtyard mosque with a flat-roofed colonnaded hall and no minaret, dense date palms.
+BOTTOM strip: Anbar, a fortress town: double mud-brick walls, long granary storehouses behind, grain sacks by the gate.
+```
+
+### Лист v2: земля VII — Ракка, Халеб, Антиохия, Дамаск
+```
+Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Raqqa (Callinicum), a river town: mud-brick walls, smoke from pottery kilns behind, poplars along the wall.
+SECOND strip: Aleppo: a stone-walled town, a fortified citadel on a high artificial mound behind the walls, flat stone roofs, olive trees.
+THIRD strip: Antioch: old Roman stone walls with square towers, a colonnaded street and church domes behind the wall.
+BOTTOM strip: Damascus: stone walls, behind them the great Umayyad mosque with a gabled prayer hall and a central dome and no minarets, green orchards.
+```
+
+### Лист v2: земля VIII — Аморий, Никея, Константинополь
+```
+Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
+IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
+Each strip: a side view of ONE walled city in 750 CE seen from the road, flat orthographic side view. The city wall runs along the whole strip, the main gate in the centre, two or three prominent towers, roofs and domes of buildings visible behind the wall, trees inside and along the wall, a short road to the gate, two or three pack animals by the gate. Wall base on one straight horizontal line at the bottom of the strip. Calm simple left and right ends (plain wall or trees). Strong readable outline, it will be seen small.
+Painterly gouache with soft brush texture, muted warm palette, the same style in all strips. No people in close-up, no cast shadows, no text, no letters, no frame.
+Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+TOP strip: Amorium, a Byzantine fortress city: strong stone walls with square towers, a church dome behind.
+MIDDLE strip: Nicaea, a Byzantine city: Roman walls with round towers, alternating stone and red brick bands, a grand gate, the dome of a church behind.
+BOTTOM strip: Constantinople: the land walls with brick bands and towers, behind them the great dome of Hagia Sophia without any minarets, red tiled roofs.
+```
+
+Файлы: `assets/source/scene/cityline2_<земля>.png` (например, `cityline2_V.png`). Нарежу и подменю старые силуэты сам.
 
 ## 4б. Фоны входа в город — «внутри» и «у города» (новое, v0.46)
 
