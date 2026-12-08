@@ -1549,6 +1549,7 @@ function choose(k){
 function afterEvent(){
  S.ev=null;S.evOut=null;sban('');
  if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
+ if(S.svc){S.screen='serve';if(S.svc.left<=0)return serveEnd();render();if(S.svc.run)svRun();return}
  if(S.trip){S.screen='travel';render();run()}else{S.screen='city';render()}
 }
 
@@ -1914,42 +1915,93 @@ function servePay(d){const c=S.city;return Math.round(d/30*(5+(C[c].big?2:0)+2*M
 function serveSale(){return ANK.reduce((a,k)=>a+nA(k)*anSell(k),0)}
 function serveGoods(){let v=0;for(const g in S.cargo)if(S.cargo[g]>0)v+=S.cargo[g]*sellP(g,S.city);return Math.round(v)}
 function serveBlock(){if((S.freight||[]).length||(S.pax||[]).length)return 'Сначала доставьте взятый фрахт или попутчиков.';return ''}
-function serve(d){if(serveBlock()||!SERVE.includes(d))return;stAct('jb');
- const c=S.city,role=serveRole(),pay=servePay(d),g=S.guards;
+/* Служба идёт помесячно, как поездки в CK3: месяцы сменяются сами, а на событиях время встаёт и ждёт решения */
+let srvT=null;
+function svStop(){clearInterval(srvT);srvT=null}
+function svRun(){svStop();if(!S.svc||!S.svc.run)return;srvT=setInterval(()=>{if(S.screen!=='serve'||pending||!S.svc||!S.svc.run){return}serveMonth()},1100)}
+function serveStart(d){if(serveBlock()||!SERVE.includes(d))return;stAct('jb');
+ const c=S.city,role=serveRole(),g=S.guards,log=[];
  const herd0=ANK.filter(k=>nA(k)>0).map(k=>pl(nA(k),...AN[k].f));const s0=S.silver;
- if(S.gov)govDrop();
+ if(S.gov){govDrop();log.push('Поручение канцелярии снято.')}
  const hadGoods=Object.keys(S.cargo).some(k=>S.cargo[k]>0);for(const k of Object.keys(S.cargo)){let n=0;while(S.cargo[k]>0&&n++<300)trade(k,-1)}
  const goodsV=Math.round(S.silver-s0);const sale=serveSale();ANK.forEach(k=>setA(k,0));S.silver+=sale;
  S.gdebt=0;S.guards=0;S.food=0;if(S.interp)S.interp=null;if(S.comp)compLeave('не хочет ждать, пока вы осядете в городе.');
- passDays(d,true);if(S.end)return;S.silver+=pay;S.health=100;S.worked={};S.spy=0;if((S.rep||0)<0)S.rep=0;
- let debtP=0;if(S.debt>0){debtP=Math.min(Math.floor(S.silver),Math.ceil(S.debt));S.silver-=debtP;S.debt=Math.max(0,S.debt-debtP);if(S.debt<0.5){S.debt=0;S.borrowDay=null}}
- genOffers();
- const parts=[];if(hadGoods)parts.push('Товар продали на здешнем базаре за '+goodsV+' серебра.');if(herd0.length)parts.push('Караван распустили: '+joinI(herd0)+' проданы за '+sale+' серебра.');if(g)parts.push('Охрана нанялась к другим купцам.');
- parts.push('Вы прослужили '+({90:'три месяца',180:'полгода',365:'год'})[d]+' '+role+' в '+cP(c)+'. Жили и ели у хозяина, отдохнули от дороги. Жалованье — '+pay+' серебра.');
- if(debtP)parts.push('Ростовщику из выручки отдано '+debtP+' серебра'+(S.debt>0?', долг ещё остался.':', долг закрыт.'));
- parts.push('В городе о вас снова говорят как о честном человеке.');
- const tx=parts.join(' ');S.log.push('<b>'+dstr(S.day)+'</b> '+tx);note('Служба окончена',tx);
- const ev=SVEV.find(e=>e.city===c&&(!e.cond||e.cond()));if(ev){S.evTxt=null;S.ev=ev.id;S.screen='event'}render()}
+ if(hadGoods)log.push('Товар продан на здешнем базаре за '+goodsV+' серебра.');if(herd0.length)log.push('Караван распущен: '+joinI(herd0)+(ANK.reduce((x,k)=>x,0)||herd0.length===1&&/^1 /.test(herd0[0])?' продан':' проданы')+' за '+sale+' серебра.');if(g)log.push('Охрана нанялась к другим купцам.');
+ let debtP=0;if(S.debt>0){debtP=Math.min(Math.floor(S.silver),Math.ceil(S.debt));S.silver-=debtP;S.debt=Math.max(0,S.debt-debtP);if(S.debt<0.5){S.debt=0;S.borrowDay=null}if(debtP)log.push('Ростовщику сразу отдано '+debtP+' серебра'+(S.debt>0?', остаток будут списывать из жалованья.':', долг закрыт.'))}
+ S.svc={c,role,left:d,mos:Math.round(d/30),mo:0,payM:servePay(30),earned:0,debtP,seen:[],hseen:[],log:log.map(t=>dstr(S.day)+': '+t),run:true,start:S.day};
+ S.log.push('<b>'+dstr(S.day)+'</b> Нанялись '+role+' в '+cP(c)+' на '+pl(Math.round(d/30),'месяц','месяца','месяцев')+'. '+log.join(' '));
+ S.screen='serve';render();svRun()}
+function serveMonth(){const v=S.svc;if(!v)return;const n=Math.min(30,v.left),d0=S.day;passDays(n,true);if(S.end){svStop();return}
+ v.left-=n;v.mo++;S.health=Math.min(100,S.health+5);let w=Math.round(v.payM*n/30);
+ /* история: новые беды в этом городе и в его земле */
+ const near=HIST.filter(h=>!v.hseen.includes(h.id)&&h.a>d0&&h.a<=S.day&&(h.c.includes(v.c)||h.c.some(x=>regOf(x)===regOf(v.c))));let here=null;
+ near.forEach(h=>{v.hseen.push(h.id);S.news=S.news||{};S.news[h.id]=1;if(h.c.includes(v.c))here=h});
+ if(here&&(here.st==='plague'||here.st==='siege'))w=Math.round(w/2);
+ if(S.debt>0&&w>0){const p=Math.min(w,Math.ceil(S.debt));S.debt-=p;w-=p;v.debtP+=p;if(S.debt<0.5){S.debt=0;S.borrowDay=null}}
+ S.silver+=w;v.earned+=w;v.log.push(dstr(S.day)+': месяц '+v.mo+', жалованье '+w+' серебра'+(S.debt>0?', долг '+Math.ceil(S.debt):'')+'.');
+ if(near.length){svStop();let endTxt='';if(here&&['war','siege','ruins'].includes(here.st)&&rnd()<0.35){endTxt='Хозяин закрыл дело и рассчитал работников.';v.left=0}
+  S.svHist={t:near.map(h=>h.t).join(' '),here:here?here.st:null,endTxt};v.log.push(dstr(S.day)+': '+(here?'беда в городе':'вести из соседних земель')+'.');S.ev='sv_hist';S.evTxt=null;S.screen='event';render();return}
+ if(v.left<=0){serveEnd();return}
+ const pool=SVEV.filter(e=>(e.city===v.c||e.city==='*')&&!v.seen.includes(e.id)&&(!e.cond||e.cond()));const big=pool.find(e=>e.city===v.c);
+ let ev=null;if(big&&v.mo>=Math.ceil(v.mos/2))ev=big;else if(pool.length&&rnd()<0.2)ev=pick(pool);
+ if(ev){v.seen.push(ev.id);svStop();S.ev=ev.id;S.evTxt=null;S.screen='event';render();return}
+ render()}
+function serveEnd(early){svStop();const v=S.svc;if(!v)return;S.svc=null;
+ S.worked={};S.spy=0;if((S.rep||0)<0)S.rep=0;S.svHist=null;genOffers();
+ const tx=(early?'Вы ушли со службы раньше срока':'Служба окончена')+': '+pl(v.mo,'месяц','месяца','месяцев')+' '+v.role+' в '+cP(v.c)+'. Жалованье за всё время — '+v.earned+' серебра'+(v.debtP?', ростовщику отдано '+v.debtP:'')+'. В городе о вас снова говорят как о честном человеке.';
+ S.log.push('<b>'+dstr(S.day)+'</b> '+tx);note(early?'Ушли со службы':'Служба окончена',tx);S.screen='city';S.tab='city';render()}
+function renderServe(){const v=S.svc;if(!v){S.screen='city';return renderCity()}
+ const f=Math.round(100*v.mo/Math.max(1,v.mos));
+ $('main').innerHTML='<div class="grid"><div class="panel"><h2>Служба в '+cP(v.c)+'</h2><p class="now">Вы служите '+v.role+'. Хозяин даёт кров и еду. Месяцы идут сами; когда случится что-то важное, время остановится.</p>'+
+  '<p style="font-size:18px;margin:10px 0 4px">Месяц '+v.mo+' из '+v.mos+' · '+dstr(S.day)+'</p><span class="hb" style="width:100%;display:block"><i style="width:'+f+'%"></i></span>'+
+  '<p style="margin-top:10px">Жалованье: '+IC('coin')+' '+v.payM+' в месяц · заработано '+v.earned+(S.debt>0?' · долг ростовщику '+Math.ceil(S.debt)+' (списывается из жалованья)':'')+'</p>'+
+  '<div class="row" style="margin-top:10px;gap:8px"><button id="svP">'+(v.run?'Пауза':'Продолжить')+'</button><button id="svQ" class="neg"><b>Уйти со службы</b></button></div></div>'+
+  '<div class="panel"><h3 style="margin-top:0">Записи о службе</h3><div class="log" style="max-height:300px;overflow:auto">'+v.log.slice().reverse().map(t=>'<p>'+t+'</p>').join('')+'</div></div></div>';
+ $('svP').onclick=()=>{v.run=!v.run;if(v.run)svRun();else svStop();render()};
+ $('svQ').onclick=()=>{v.run=false;svStop();ask('Уйти со службы раньше срока? Заработанное останется у вас.',()=>serveEnd(true))};
+ if(v.run&&!srvT)svRun()}
 function serveHTML(){const bl=serveBlock(),sale=serveSale(),gv=serveGoods();
  const lose=[];if(gv)lose.push('товар продадут на здешнем базаре (около '+gv+' серебра)');if(sale)lose.push('животных — тоже (около '+sale+')');if(S.guards)lose.push('охрана уйдёт');
  return '<h3 style="margin-top:14px">Долгая служба</h3><p class="now">Можно осесть в городе и наняться '+serveRole()+'. Хозяин даёт кров и еду, платит немного. '+(lose.length?up(lose.join(', '))+'. ':'')+(S.debt>0?'Долг ростовщику погасят из выручки. ':'')+(S.gov?'Поручение канцелярии придётся бросить. ':'')+(bl?' <b>'+bl+'</b>':'')+'</p><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">'+
   SERVE.map(d=>'<button data-serve="'+d+'" '+(bl?'disabled':'')+'>'+({90:'3 месяца',180:'Полгода',365:'Год'})[d]+' · '+IC('coin')+' '+servePay(d)+'</button>').join('')+'</div>'}
 /* события в конце службы в больших городах */
 const SVEV=[
+ {id:'sv_hist',city:'-',t:'Пока вы служили',tag:'doc',
+  txt:()=>{const h=S.svHist||{};return (h.t||'')+(h.here==='plague'?' В доме хозяина тоже болеют, и жалованье за этот месяц урезано вдвое.':h.here==='siege'?' Торговля встала, жалованье за этот месяц урезано вдвое.':'')+(h.endTxt?' '+h.endTxt:'')},
+  ch:()=>S.svHist&&S.svHist.endTxt?[['Уйти со службы',()=>'Вы собираете пожитки и прощаетесь с хозяином.']]:[['Служить дальше',()=>'Жизнь в городе идёт своим чередом.'],['Уйти со службы',()=>{if(S.svc)S.svc.left=0;return 'Вы просите расчёт и уходите.'}]]},
+ {id:'svg_theft',city:'*',t:'Пропажа на складе',tag:'typ',
+  txt:()=>'С хозяйского склада пропали два тюка. Хозяин косо смотрит на вас: человек вы пришлый.',
+  ch:[['Выследить вора самому',()=>{if(rnd()<0.5){const p=ri(5,10);S.silver+=p;S.rep=(S.rep||0)+1;return 'Через три ночи вы ловите сторожа с тюком у задней калитки. Хозяин краснеет и платит вам '+p+' серебра.'}const f=Math.min(Math.floor(S.silver),S.svc?S.svc.payM:5);S.silver-=f;return 'Вор так и не нашёлся. Хозяин удержал с вас '+f+' серебра «за недогляд».'}],
+      ['Поклясться перед судьёй',()=>'Судья принимает клятву. Хозяин бурчит извинения, но с тех пор пересчитывает тюки при вас.']]},
+ {id:'svg_raise',city:'*',t:'Хозяин доволен',tag:'typ',cond:()=>S.svc&&S.svc.left<=90&&S.svc.mos<15,
+  txt:()=>'Хозяин доволен вашей работой и предлагает остаться ещё на три месяца, а платить на четверть больше.',
+  ch:[['Остаться',()=>{const v=S.svc;if(v){v.left+=90;v.mos+=3;v.payM=Math.round(v.payM*1.25)}return 'Вы бьёте по рукам. Служба продлена на три месяца.'}],['Отказаться',()=>'Хозяин вздыхает: хорошие работники долго не держатся.']]},
+ {id:'svg_fever',city:'*',t:'Лихорадка',tag:'typ',
+  txt:()=>'Вас трясёт в ознобе. Хозяин говорит: лежи, но за дни болезни не заплачу.',
+  ch:[['Отлежаться неделю',()=>{const f=Math.min(Math.floor(S.silver),Math.round((S.svc?S.svc.payM:6)/4));S.silver-=f;if(S.svc)S.svc.earned=Math.max(0,S.svc.earned-f);S.health=Math.min(100,S.health+10);return 'Через неделю жар спадает. Из жалованья вычли '+f+' серебра.'}],
+      ['Работать через силу',()=>{S.health=Math.max(20,S.health-20);return 'Вы держитесь на ногах, но болезнь тянется ещё месяц.'}]]},
+ {id:'svg_feast',city:'*',t:'Праздник в городе',tag:'typ',
+  txt:()=>'В городе праздник: на улицах угощают, играют музыканты, соседи зовут к столу.',
+  ch:[['Погулять со всеми (3 серебра)',()=>{S.silver-=3;spirit(-10,10);cityXP(10);return 'Вы пляшете, пьёте и болтаете с соседями до утра. Языку это помогает лучше любого учителя.'},'−3 серебра',3],
+      ['Остаться при лавке',()=>{S.silver+=2;return 'Пока все гуляют, вы сторожите лавку. Хозяин доволен и даёт 2 серебра.'}]]},
+ {id:'svg_guest',city:'*',t:'Заезжий купец',tag:'typ',
+  txt:()=>'К хозяину заходит купец из дальних мест. За ужином он рассказывает, почём там товар.',
+  ch:[['Расспросить о ценах',()=>{const c2=pick(CK.filter(k=>S.svc&&k!==S.svc.c&&!S.visited.includes(k)).concat(CK.filter(k=>S.svc&&k!==S.svc.c)).slice(0,30));learn(c2,'заезжий купец',20);return 'Он рассказывает про базар в '+cP(c2)+'. Записано в «Известные цены».'}],
+      ['Не мешать разговору',()=>{cityXP(5);return 'Вы молча слушаете чужую речь за столом.'}]]},
  {id:'sv_CA',city:'CA',t:'Надзиратель Западного рынка',tag:'typ',
-  txt:()=>'Под конец вашей службы на ряд приходят люди рыночного надзора. Они сверяют гири и меры с казёнными образцами, записывают цены и придирчиво щупают товар. У хозяина одна гиря явно легче, чем надо.',
+  txt:()=>'Однажды на ряд приходят люди рыночного надзора. Они сверяют гири и меры с казёнными образцами, записывают цены и придирчиво щупают товар. У хозяина одна гиря явно легче, чем надо.',
   ch:[['Сказать хозяину, чтобы заменил гирю, пока не поздно',()=>{const p=ri(6,12);S.silver+=p;S.rep=(S.rep||0)+1;return 'Хозяин успевает подменить гирю и, отдышавшись, суёт вам '+p+' серебра «за зоркий глаз».'}],
-      ['Промолчать: не ваше дело',()=>{if(rnd()<0.5){return 'Надзиратель гирю не заметил. Хозяин так и не узнал, как близко был к беде.'}cityXP(15);return 'Гирю нашли, хозяина секут палками у ворот рынка. Вы уходите со службы молча, но китайскую речь за эти месяцы выучили крепко.'}]],
+      ['Промолчать: не ваше дело',()=>{if(rnd()<0.5){return 'Надзиратель гирю не заметил. Хозяин так и не узнал, как близко был к беде.'}cityXP(15);return 'Гирю нашли, хозяина секут палками у ворот рынка. Лавку на неделю закрывают, и вы сидите без дела, слушая китайскую речь.'}]],
   fact:'На Восточном и Западном рынках Чанъаня торговлю надзирали чиновники: проверяли гири и меры, качество товара, записывали цены. Иноземные купцы держались больше у Западного рынка.'},
  {id:'sv_SM',city:'SM',t:'Письмо компаньону',tag:'typ',
   txt:()=>'Хозяин торгового дома диктует вам письмо своему человеку в далёком городе на востоке: сколько отправить шёлка, кому отдать долг, где оставить серебро. В конце он спрашивает, не хотите ли вы вложить своё жалованье в его следующий караван.',
-  ch:[['Вложить 10 серебра в долю',()=>{if(S.silver<10)return 'Свободного серебра у вас нет, и хозяин только усмехается.';S.silver-=10;if(rnd()<0.6){const p=ri(18,26);S.silver+=p;return 'Караван вернулся раньше, чем вы ушли со службы. Ваша доля: '+p+' серебра.'}return 'Вести о караване не приходят. Хозяин разводит руками: доля пропала вместе с ним.'},'риск',10],
+  ch:[['Вложить 10 серебра в долю',()=>{if(S.silver<10)return 'Свободного серебра у вас нет, и хозяин только усмехается.';S.silver-=10;if(rnd()<0.6){const p=ri(18,26);S.silver+=p;return 'Через несколько месяцев караван вернулся. Ваша доля: '+p+' серебра.'}return 'Вести о караване не приходят. Хозяин разводит руками: доля пропала вместе с ним.'},'риск',10],
       ['Только дописать письмо',()=>{xp('sog',20);return 'Вы дописываете письмо по-согдийски, и рука у вас уже твёрдая.'}]],
   fact:'Согдийские купцы торговали семейными домами и через доверенных людей в далёких городах. Об этом рассказывают «Древние письма» IV века, найденные под Дуньхуаном.'},
  {id:'sv_MV',city:'MV',t:'Заказ на кафтаны',tag:'typ',
   txt:()=>'Ткачам, у которых вы служите, приходит большой заказ: кафтаны и тюрбаны для свиты наместника. Работать придётся днём и ночью, а хозяин ищет, кто проследит за подмастерьями.',
   ch:[['Взяться за надзор',()=>{const p=ri(10,18);S.silver+=p;S.health=Math.max(60,S.health-10);return 'Две недели вы почти не спите, но заказ сдан в срок. Хозяин платит сверху '+p+' серебра.'}],
-      ['Отказаться: служба и так кончается',()=>'Вы прощаетесь с ткачами. На прощание вам дарят кусок мервской ткани, но он скоро уходит в уплату за ночлег.']],
+      ['Отказаться',()=>'Хозяин пожимает плечами и ставит надзирать своего племянника.']],
   fact:'Мерв издавна славился тканями: шёлком и хлопком. Географы X века хвалят мервские одежды и шёлковые тюрбаны.'},
  {id:'sv_RY',city:'RY',t:'Новый город на месте старого',tag:'doc',cond:()=>yr(S.day)>=758&&yr(S.day)<=768,
   txt:()=>'Вы ведёте счёт кирпичу и подёнщикам на стройке: наследник халифа отстраивает Рей и укрепляет его. Подрядчик предлагает записать в ведомость лишних работников и поделить их плату.',
@@ -2396,7 +2448,7 @@ const TERC={desert:['#d9b57a','#c59a5c','#e8cc95'],oasis:['#b9a173','#7f9a55','#
 function shade(c,l){const A=hex(c);return 'rgb('+A.map(v=>Math.round(v*l)).join(',')+')'}
 function sceneMode(){
  if(!S||S.screen==='create'||S.screen==='end')return null;
- if(S.screen==='city')return {k:'city'};
+ if(S.screen==='city'||S.screen==='serve')return {k:'city'};
  const t=S.trip;if(!t)return {k:'city'};
  const ter=t.ter,f=acc/dayMs(),nightMarch=ter==='desert'&&summer(S.day);
  const dir=C[t.b].lon<C[t.a].lon?-1:1;
@@ -2628,6 +2680,7 @@ function render(){
  else if(S.screen==='city')renderCity();
  else if(S.screen==='travel')renderTravel();
  else if(S.screen==='event')renderEvent();
+ else if(S.screen==='serve')renderServe();
  else if(S.screen==='end')renderEnd();
  $('newBtn').hidden=!(S.nat&&S.screen!=='end'&&S.screen!=='create');
  saveGame();
@@ -2668,7 +2721,7 @@ document.addEventListener('click',e=>{
  else if(d.end)ask('Осесть в '+cP(S.city)+' и закончить путь? Партия завершится.',()=>finish('settle'));
  else if(d.ch!==undefined)choose(+d.ch);
  else if(d.work)work(d.work);
- else if(d.serve){const n=+d.serve;const w=[];if(serveGoods())w.push('товар продадут');if(serveSale())w.push('караван распустят');if(S.guards)w.push('охрана уйдёт');if(S.gov)w.push('поручение канцелярии будет снято'+(S.diff!=='easy'?' (репутация −1)':''));ask('Наняться на '+({90:'три месяца',180:'полгода',365:'год'})[n]+'?'+(w.length?' '+up(w.join(', '))+'.':''),()=>serve(n))}
+ else if(d.serve){const n=+d.serve;const w=[];if(serveGoods())w.push('товар продадут');if(serveSale())w.push('караван распустят');if(S.guards)w.push('охрана уйдёт');if(S.gov)w.push('поручение канцелярии будет снято'+(S.diff!=='easy'?' (репутация −1)':''));ask('Наняться на '+({90:'три месяца',180:'полгода',365:'год'})[n]+'?'+(w.length?' '+up(w.join(', '))+'.':''),()=>serveStart(n))}
  else if(d.fr!==undefined)takeFreight(+d.fr);
  else if(d.drove!==undefined)drove(+d.drove);
  else if(d.lost!==undefined){const [a,b]=d.lost.split(':');lostReturn(+a,b)}
