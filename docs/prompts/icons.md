@@ -2,7 +2,7 @@
 
 Обновлено 8 декабря 2026. Общие куски промта (`CONTEXT`, `STYLE A/B/C`, `NEGATIVE`) и правила — в `README.md`. Список того, что осталось заказать по всем файлам, — там же. Иконки товаров — в `goods.md`.
 
-**Что дозаказать:** ничего срочного. Эмблема (2.1) получена, но в игру не подключена — это за мной. Фавикон (2.2) — по желанию.
+**Что дозаказать:** иконка **дромадера** (`drom`) для табло — сейчас у дромадеров иконка бактриана с оттенком, их легко спутать. Промт — строка в таблице ниже. Эмблема (2.1) получена, но в игру не подключена — это за мной. Фавикон (2.2) — по желанию.
 
 ## 1. Иконки интерфейса и животных (стиль C)
 
@@ -15,6 +15,7 @@
 | Файл | Объект | Строка объекта | Статус |
 |---|---|---|---|
 | `camel` | верблюд | `Bactrian camel with TWO humps, side view facing right, standing, small saddle blanket` | ✅ |
+| `drom` | **дромадер** | `dromedary camel with ONE hump, side view facing right, standing, small saddle blanket, slimmer and lighter sandy coat than the Bactrian` | **нужна** (для табло) |
 | `donkey` | осёл | `small donkey, long ears, side view facing right, two small packs on the back` | ✅ |
 | `yak` | як | `domestic yak with long shaggy dark coat and curved horns, side view facing right` | ✅ |
 | `horse` | конь | `slender tall Fergana horse, side view facing right, no saddle, lifted head` | ✅ |
