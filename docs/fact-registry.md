@@ -301,3 +301,17 @@
 |---|---|---|
 | Рынки открывались в полдень по 300 ударам барабана и закрывались незадолго до заката по 300 ударам гонга | ✅ | https://brewminate.com/changan-markets-tang-capital/ ; https://www.encyclopedia.com/history/news-wires-white-papers-and-books/city-life-tang |
 
+## Долгая служба: события больших городов (v0.60.0)
+
+| Утверждение в игре | Статус | Источник |
+|---|---|---|
+| Чанъань: чиновники на Восточном и Западном рынках проверяли гири, меры, качество, записывали цены; иноземцы — больше у Западного | ✅ | https://brewminate.com/changan-markets-tang-capital/ |
+| Самарканд: согдийские семейные торговые дома и доверенные люди в дальних городах («Древние письма» IV в.) | ✅ | en.wikipedia: Sogdian Ancient Letters |
+| Мерв славился тканями; географы X в. хвалят мервские одежды и шёлковые тюрбаны | ✅ | https://handwiki.org/wiki/Place:Merv ; https://fr.unesco.org/silkroad/node/11062 |
+| Рей: аль-Махди правил из Рея 758/759–768/769 и отстроил город как Мухаммадию | ✅ | en.wikipedia: Military history of Ray (см. выше) |
+| Ктесифон: аль-Мансур начал разбирать Белый дворец для Багдада и бросил — дорого; Таки-Кисра уцелела | ✅ (ат-Табари; есть версия Ибн Халдуна о Таки-Кисре) | https://hadithunlocked.com/history:2805 ; https://mobileapps.wikiwand.com/en/White_Palace_(Ctesiphon) ; https://www.ancient-history-sites.com/?p=242535 |
+| Куфа: Абу Ханифа (ум. 767) учил в Куфе и сам производил и продавал хазз | ✅ | https://www.iranicaonline.org/?p=4727 ; https://www.britannica.com/summary/Abu-Hanifah |
+| Дамаск: налоговый диван Сирии переведён с греческого на арабский в 700 г. при Абд аль-Малике | ✅ | https://en.wikipedia.org/wiki/Sulayman_ibn_Sa%27d_al-Khushani |
+| Константинополь: гонения Константина V на монахов; Стефан Новый погиб в 764 или 765 г.; причины спорны | ✅ | https://en.wikipedia.org/wiki/Stephen_the_Younger ; https://www.worldhistory.org/Constantine_V/ |
+| Должности, суммы, исходы выборов | игровая условность | — |
+
