@@ -73,6 +73,53 @@ Do NOT draw: numbers, captions, readable letters, text, grid lines, cell borders
 
 **Файл:** `assets/source/icons/bag_sheet.png`. Нарезку и подключение сделаю сам.
 
+### 1.4 Иконки вкладок города — одним холстом 4×3 — нужно (8 декабря)
+
+Вкладки сверху в городе и подвкладки внутри них. На экране 20–24 px рядом с названием, поэтому силуэт должен читаться с первого взгляда.
+
+| № | Вкладка | Имя файла | Что нарисовано |
+|---|---|---|---|
+| 1 | Город | `tab_city` | городские ворота с башенками |
+| 2 | Базар | `tab_bazaar` | навес лавки с корзиной товара |
+| 3 | Караван-сарай | `tab_inn` | двор караван-сарая с арочным входом |
+| 4 | Ростовщик | `tab_lend` | весы и столбик монет |
+| 5 | Заработок | `tab_work` | тюк на коромысле носильщика |
+| 6 | Канцелярия | `tab_docs` | кисть и тушечница с печатью |
+| 7 | Люди и языки | `tab_people` | двое беседуют |
+| 8 | Постоялый двор | `tab_yard` | котёл на огне |
+| 9 | Рынок животных | `tab_animals` | голова верблюда с поводом |
+| 10 | Фрахт | `tab_freight` | тюк с печатью и биркой |
+| 11 | Подработка | `tab_job` | мотыга и корзина |
+| 12 | Долгая служба | `tab_serve` | ключ на шнуре у двери |
+
+```
+ICON ATLAS for a browser game: ONE image that contains 12 DIFFERENT separate game icons, each one alone in its own cell. Not a scene, not a poster: I will cut the icons apart myself.
+
+LAYOUT: a grid of 4 columns x 3 rows, read left to right, top to bottom. Each icon is centred in its own invisible square cell of equal size and fills about 75% of it, with clear empty space around; nothing touches or crosses into a neighbouring cell. Canvas 2048x1536 (landscape).
+
+THE 12 ICONS, in this order:
+1. a city gate of rammed earth with two small flat-roofed towers and an arched opening, front view
+2. a market stall: a striped cloth awning on two poles over a wide woven basket heaped with goods
+3. a caravanserai seen from the front: a square walled courtyard building with one tall arched gateway in the middle
+4. a simple balance scale with two pans, a short stack of round coins beside it
+5. a cloth bale tied with rope, hanging from one end of a wooden carrying pole
+6. a calligraphy brush resting on a small black ink stone, a square red seal stamp next to them
+7. two people in long robes facing each other in profile, one raising a hand as if speaking, simple shapes without faces
+8. a round copper cooking pot hanging over a small fire with two crossed logs
+9. the head and long neck of a Bactrian camel in profile facing right, with a rope halter and a short lead
+10. a wrapped bale with a hanging wooden tag on a cord and a round red seal on the cloth
+11. a farmer's hoe leaning against a woven basket
+12. a large iron key hanging on a cord from a peg on a wooden door
+
+STYLE: flat vector game UI icons. Solid fills with 2-3 soft tones, one bold dark-brown outline (#2a1a10) of equal width (about 6% of an icon), rounded line ends. Warm earth palette: sand #c9a46a, ochre #d97f4b, terracotta #b5553c, dark brown #2a1a10, cream #f3e8d0, at most one accent colour per icon. Each icon must stay readable at 20 px. All 12 icons share one style, one outline width and one light direction, the same as the existing goods icons.
+
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green.
+
+Do NOT draw: numbers, captions, readable letters, text, grid lines, cell borders, a frame around the image, a watermark, shadows, photo or 3D render look, gloss.
+```
+
+**Файл:** `assets/source/icons/tabs_sheet.png`. Нарезку и подключение сделаю сам.
+
 ## 2. Логотип и иконка сайта
 
 **Сейчас в игре:** эмблема «Караван-баши» (v0.20.2), исходник `assets/source/icons/logo_emblem.png`. Фавикон — верблюд на кремовой плашке (v0.16.1).
