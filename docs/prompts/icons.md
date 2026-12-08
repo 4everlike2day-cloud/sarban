@@ -66,7 +66,7 @@ THE 9 ICONS, in this order:
 
 STYLE: flat vector game UI icons. Solid fills with 2-3 soft tones, one bold dark-brown outline (#2a1a10) of equal width (about 6% of an icon), rounded line ends. Warm earth palette: sand #c9a46a, ochre #d97f4b, terracotta #b5553c, dark brown #2a1a10, cream #f3e8d0, at most one accent colour per icon. Each icon must stay readable at 24 px. All 9 icons share one style, one outline width and one light direction, the same as the existing goods icons.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere - no gradient, no texture, no checkerboard pattern.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green.
 
 Do NOT draw: numbers, captions, readable letters, text, grid lines, cell borders, a frame around the image, a watermark, shadows, photo or 3D render look, gloss.
 ```

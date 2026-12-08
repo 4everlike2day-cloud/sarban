@@ -34,6 +34,14 @@
 
 ## Правила оформления
 
+- **Фон всегда зелёный, никогда не «прозрачный».** Для всего, что я вырезаю (иконки, спрайты, силуэты, вставки, полосы фонов, свиток), фон — сплошной ярко-зелёный `#00FF00`, и там, где было бы небо, — тоже он. Генераторы на слово «прозрачный» часто рисуют серо-белую клетку, а её не вырезать чисто. Во всех промтах это уже прописано; если пишете свой — добавьте в конец хвост `BACKGROUND` ниже. Обложки городов и фон страницы — целые картинки, им зелёный не нужен.
+- Если всё же пришла клетка — перегенерируйте тем же промтом, не исправляйте.
+
+**Хвост BACKGROUND (для любого вырезаемого объекта):**
+```
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere around the objects, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green.
+```
+
 - **Сам промт — всегда на английском**, целиком в блоке кода: его копируют в генератор как есть.
 - **Пояснения — на русском**: где картинка живёт в игре, размер, что проверить.
 - Каждый промт собирается из кусков: `CONTEXT` + `STYLE` нужного вида + промт объекта + `NEGATIVE`. Куски — ниже. Если генератор плохо слушает длинные промты, `CONTEXT` можно опустить.
@@ -63,7 +71,7 @@ historically grounded Silk Road scenery of 750 CE, calm and authentic mood.
 **B. Спрайт — для персонажей и животных** (тот же живописный стиль, но одна фигура):
 ```
 Single game sprite, full body, strict side view facing right, same painterly gouache style as the backgrounds,
-clean readable silhouette, transparent background, no ground, no shadow, no text.
+clean readable silhouette, background flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern), no ground, no shadow, no text.
 ```
 
 **C. Иконка — для мелких значков интерфейса:**
@@ -72,7 +80,7 @@ Game UI icon, single object, centered, side or three-quarter view.
 Flat vector style: solid fills with 2-3 soft tones, one bold dark-brown outline (#2a1a10) of equal width
 (about 6% of the icon size), rounded line ends. Warm earth palette: sand #c9a46a, ochre #d97f4b,
 terracotta #b5553c, dark brown #2a1a10, cream #f3e8d0, at most one accent (turquoise #43bcae or saffron #f2a93b).
-Readable at 24 px. Transparent background, square 512x512, object fills about 80% of the canvas.
+Readable at 24 px. Background flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern), square 512x512, object fills about 80% of the canvas.
 ```
 
 ## NEGATIVE — общие запреты (добавлять всегда)
@@ -91,8 +99,8 @@ no gunpowder weapons, no modern objects, no text, no letters, no watermark, no f
 
 ## Опыт генерации (коротко)
 
-- **Спрайты (v0.26):** в `scene.md` у каждой анимации свой полный промт — копировать целиком. Все кадры на одном изображении сеткой 4×2, фон прозрачный или сплошной `#00FF00`; кадры режу я сам.
-- **Stable Diffusion** не умеет прозрачный фон и любит рамки. Делайте фон сплошным одним цветом (кремовым `#f3e8d0` или зелёным `#00ff00`), прозрачность я вырежу сам. В негатив: `frame, border, badge, white background, vignette`.
+- **Спрайты (v0.26):** в `scene.md` у каждой анимации свой полный промт — копировать целиком. Все кадры на одном изображении сеткой 4×2, фон — сплошной зелёный `#00FF00`; кадры режу я сам.
+- **Stable Diffusion** не умеет прозрачный фон и любит рамки. Фон всегда сплошной зелёный `#00ff00`, прозрачность я вырежу сам. В негатив: `frame, border, badge, white background, vignette`.
 - **Клетчатый фон**, нарисованный вместо прозрачного, вырезается плохо: в полупрозрачных местах клетка остаётся. Лучше сплошной цвет.
 - **Важное — в начало промта** (`Bactrian camel, TWO humps` — первыми словами).
 - Удачный сид записывайте в имя файла.

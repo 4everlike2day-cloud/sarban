@@ -25,9 +25,9 @@
 **Общий хвост для любого холста** (в промтах ниже он уже вписан, этот блок — для своих вариантов):
 ```
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220,
-separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps).
+separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern).
 Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally
-(left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows.
+(left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows.
 Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
@@ -51,7 +51,7 @@ Desert, three strips. TOP strip FAR: distant low sand dunes, soft ochre ridges, 
 lower half of the strip. MIDDLE strip MID: scattered dry tamarisk shrubs, small rocks, rare camel bones half buried in sand,
 sparse, all standing on one baseline near the bottom of the strip. BOTTOM strip GROUND: flat sand ground with small ripples
 and a lighter packed caravan track along the middle of the strip.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.2 Коридор Хэси — ✅ готово
@@ -59,7 +59,7 @@ One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top
 Gansu corridor, three strips. TOP FAR: distant snow-capped Qilian mountain range, bluish-grey, long horizontal ridge.
 MIDDLE MID: one plain Tang rammed-earth beacon tower (tapered block of pounded earth, no bricks, no battlements), low shrubs,
 pebbles, on one baseline. BOTTOM GROUND: gravelly yellow-grey plain with a beaten caravan road through the middle.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.3 Горы — ✅ готово (лето и зима — два холста)
@@ -67,7 +67,7 @@ One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top
 Mountains in SUMMER (second canvas: same but WINTER, heavy snow cover on peaks, slopes and path). TOP FAR: high jagged Tian Shan
 and Pamir peaks, grey-violet rock with small snow caps. MIDDLE MID: boulders, scree, juniper bushes, on one baseline.
 BOTTOM GROUND: rocky mountain path with stones and a narrow trail through the middle.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.4 Оазис — ✅ перерисовано и в игре (v0.57)
@@ -80,7 +80,7 @@ MIDDLE MID: a few medium poplars and mulberry trees in small groups with wide ga
 200 px), low mud-brick field walls, irrigation ditch with water, on one baseline; the TALLEST tree reaches at most 60 percent
 of the strip height, the upper 40 percent of the strip is empty; no tree is cut by the top edge.
 BOTTOM GROUND: packed earth with grass edges and a trodden track through the middle.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.5 Степь — ✅ готово
@@ -88,7 +88,7 @@ One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top
 Steppe, three strips. TOP FAR: rolling green-gold steppe hills, a few distant plain felt tents of Turkic nomads without ornament,
 very small. MIDDLE MID: feather grass tufts, wildflowers, a lone standing stone, a low stack of firewood, on one baseline.
 BOTTOM GROUND: grassy steppe ground with a trodden track through the middle.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.6 Хорасан — ✅ в inbox, нарезать (при желании перегенерировать — промт ниже)
@@ -96,7 +96,7 @@ One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top
 Khorasan, three strips. TOP FAR: flat Karakum desert horizon with low grey-yellow dunes, a distant green line of an oasis and
 the Kopet Dag mountains faintly visible. MIDDLE MID: saxaul trees, a low mud-brick caravanserai wall with a plain arched gate,
 an irrigation canal, on one baseline. BOTTOM GROUND: dry cracked clay and sand with a beaten track through the middle.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.7 Иранское нагорье — ✅ перерисовано и в игре (v0.57)
@@ -109,7 +109,7 @@ Iranian plateau, three strips. TOP FAR: bare brown and violet mountain ranges of
 the highest ridges, a wide dry valley in front. MIDDLE MID: rocky slopes, thorny shrubs, small boulders, dry grass, on one baseline, NO road, NO path, NO paving.
 NO buildings, NO ruins, NO arches, NO towers, NO walls: only natural landscape, so nothing stands out and repeats. BOTTOM GROUND: stony brown ground with a stone-paved road through
 the middle.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
 ### 1.8 Река (переправа через Джейхун) и дорисовка — ✅ готово
@@ -117,7 +117,7 @@ One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top
 Utility sheet, three strips. TOP: shallow muddy brown river water band with gentle current and small ripples, seen from the side
 at ground level, 1536x220. MIDDLE: the same river with a low reed-covered bank at its upper edge. BOTTOM: a plain wooden pier edge
 and a few mooring posts standing on one baseline. No boats, no people.
-One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
+One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 Реку код кладёт поверх земли от нижней трети полосы.
 
@@ -128,7 +128,7 @@ One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top
 Заготовка листа (подставить строки городов):
 ```
 Game asset sheet 1536x1024 with N separate horizontal strips stacked top to bottom (N = number of cities below), each strip
-about 1536x230, separated by 60 px of empty transparent gap (if transparency is impossible use flat #00ff00).
+about 1536x230, separated by 60 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern).
 Each strip is a side-view silhouette of one walled city in 750 CE, gate in the center of the strip, wall base on a straight
 horizontal line at the bottom of the strip, flat orthographic side view, no ground, no sky, no people, no cast shadows,
 painterly gouache with soft brush texture, muted warm palette, same style in all strips.
@@ -270,10 +270,10 @@ BOTTOM strip: Constantinople: the land walls with brick bands and towers, behind
 **Общий хвост для холстов 4б.1–4б.2** (вписан в промты):
 ```
 One game asset sheet 1536x1024 with FOUR separate horizontal strips stacked top to bottom, each strip about 1536x230,
-separated by 40 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps).
+separated by 40 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern).
 Each strip is a 2D side-view game background, flat orthographic side view, seamless tileable horizontally
 (left edge continues the right edge), content fills the strip width evenly, buildings stand on one common ground line
-near the bottom of the strip, a pale dirt road runs along the bottom third, no sky, no sun, no moon, no cast shadows,
+near the bottom of the strip, a pale dirt road runs along the bottom third, no sky (where the sky would be: the same flat pure green #00FF00), no sun, no moon, no cast shadows,
 no people, no animals, no text, no letters, no frame. Painterly gouache, soft brush texture, muted warm palette.
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
@@ -317,7 +317,7 @@ Common tail: (вставить общий хвост выше).
 **Общий хвост для всех 8 холстов:**
 ```
 One game asset sheet 1536x1024 with FOUR separate horizontal strips stacked top to bottom, each strip about 1536x230,
-separated by 40 px of flat pure #00ff00 (or transparent). Each strip is a 2D side-view game background, flat orthographic
+separated by 40 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Each strip is a 2D side-view game background, flat orthographic
 side view, buildings stand on one common ground line near the bottom of the strip, a pale packed-earth ground along the
 bottom fifth. Each strip has a clear centre of interest and calm, simple left and right ends (plain wall, trees or empty
 ground), NOT cut through a building. No sky, no sun, no moon, no cast shadows, no people, no animals, no text, no letters,
@@ -459,13 +459,12 @@ Avoid: no minarets, no crescent, no mosques, no Ottoman architecture, no Gothic 
 
 **Зачем.** Руины, дальние селения, колодцы и кладбища больше не нарисованы в тайлах фона (там они повторялись каждые 340 px). Игра будет ставить их отдельно: **1–3 вставки за путь**, в случайных местах, на среднем плане, с обычной прокруткой. Для коротких путей (до 5 дней) одна. Один и тот же объект подряд не повторяется.
 
-**Как рисовать.** Один холст на землю: **8 объектов в ряд на одной линии земли, 1536 × 512** (ячейка около 190 × 300), между объектами пустой зазор не меньше 40 px (прозрачный; если нельзя, плоский #00ff00). Объекты разные, без людей и животных, вид сбоку, без теней на землю, без неба. Основание каждого объекта чёткое, на общей линии у нижнего края. Нарезаю по ячейкам сам.
+**Как рисовать.** Один холст на землю: **8 объектов в ряд на одной линии земли, 1536 × 512** (ячейка около 190 × 300), между объектами зазор не меньше 40 px сплошного зелёного #00ff00. Объекты разные, без людей и животных, вид сбоку, без теней на землю, без неба. Основание каждого объекта чёткое, на общей линии у нижнего края. Нарезаю по ячейкам сам.
 
 **Общий хвост для всех земель:**
 ```
 One game asset sheet 1536x512: EIGHT separate small standalone landscape objects in one row, evenly spaced, each about 190x300,
-all standing on one common ground line near the bottom, separated by at least 40 px of empty transparent gap (if transparency
-is impossible use flat #00ff00). Flat orthographic side view, 2D game prop, painterly gouache, soft brush texture, muted warm
+all standing on one common ground line near the bottom, separated by at least 40 px of flat solid pure chroma-key green #00FF00 (NOT transparent, NOT a checkerboard or grid pattern). Flat orthographic side view, 2D game prop, painterly gouache, soft brush texture, muted warm
 palette, background layer style (slightly desaturated, calm), no cast shadows, no sky, no people, no animals, no text, no letters, no frame.
 Avoid: no blue tiled domes, no minarets, no Timurid or Registan architecture, no modern objects.
 ```
@@ -543,7 +542,7 @@ Avoid: no Great Wall, no pagoda, no curved Chinese roof tiles, no stone castle, 
 - **Готовые** помечены ✅ — их генерировать не нужно.
 - **Один промт = одна анимация = один файл.** Не смешивайте в одном файле разных животных или людей.
 - **Все кадры — на одном изображении,** сеткой (обычно 4×2 = 8 кадров). Резать на кадры не нужно: **я вырежу их сам.**
-- **Фон прозрачный.** Если генератор не умеет прозрачность — сплошной ярко-зелёный `#00FF00` (не клетка, не градиент). Его я тоже уберу сам.
+- **Фон — сплошной ярко-зелёный `#00FF00`**, а не прозрачный: генераторы часто рисуют вместо прозрачности серо-белую клетку, и она плохо вырезается. Зелёный я уберу сам.
 - Фигура **смотрит вправо**, вид строго сбоку, без земли и тени. Во всех кадрах один размер и одна линия «пола».
 - Копируйте промт **целиком**, от первой до последней строки. Генератору лучше давать английский текст.
 - Если вышло меньше кадров или кадры разного размера — попросите ещё раз тем же промтом; лишний кадр не страшен, я отберу лучшие.
@@ -570,7 +569,7 @@ MOTION: Camel PACE gait (how Bactrian camels walk): the two legs on the SAME sid
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -593,7 +592,7 @@ MOTION: camel pacing gait - both legs on the same side move together; one full s
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded, year 750 CE, Iraq and Syria.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a second hump, a rider, a scene, a landscape, frame numbers, labels, text, grid lines, cell borders, a frame around the image, a watermark, ground, shadows, modern objects.
 ```
@@ -614,7 +613,7 @@ MOTION: Camel PACE gait (how Bactrian camels walk): the two legs on the SAME sid
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -635,7 +634,7 @@ MOTION: Ordinary four-beat walk, one full stride that loops (frame 8 flows back 
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -650,7 +649,7 @@ VIEW: strict side view, facing RIGHT, whole object, nothing cropped, centred, fi
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -665,7 +664,7 @@ VIEW: strict side view, facing RIGHT, whole object, nothing cropped, centred, fi
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -688,7 +687,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -709,7 +708,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -730,7 +729,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -751,7 +750,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No Catholic or Western medieval monk look, no rosary, no large crucifix, no halo.
 ```
@@ -772,7 +771,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No colourful clothes, no staff, no jewellery, no halo.
 ```
@@ -793,7 +792,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No fire carried in the hands, no flames, no halo, no crown.
 ```
@@ -814,7 +813,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No large Ottoman or bulbous turban, no curved sword, no crescent, no halo.
 ```
@@ -835,7 +834,7 @@ MOTION: Ordinary four-beat walk, one full stride that loops (frame 8 flows back 
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -856,7 +855,7 @@ MOTION: Ordinary four-beat walk, one full stride that loops (frame 8 flows back 
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -879,7 +878,7 @@ MOTION: Flames flicker and change shape from frame to frame, a few sparks rise; 
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -900,7 +899,7 @@ MOTION: Very small idle motion: slow breathing (chest and shoulders rise and fal
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -921,7 +920,7 @@ MOTION: Two frames: hands slightly closer, then slightly further; tiny movement.
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -951,7 +950,7 @@ SAME FOR ALL: similar scale (each prop about 150 px wide by 130 px high at game 
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the props - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the props, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows, fire. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -974,7 +973,7 @@ MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the b
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -995,7 +994,7 @@ MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the b
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -1016,7 +1015,7 @@ MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the b
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -1037,7 +1036,7 @@ MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the b
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -1058,7 +1057,7 @@ MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back in
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
@@ -1089,7 +1088,7 @@ VIEW: strict side view, animals facing RIGHT, every object whole, nothing croppe
 
 Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the figures, filling the whole canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green, no ground, no shadow, no scenery.
 
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No numbers or captions next to the objects.
 ```
