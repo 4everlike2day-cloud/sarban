@@ -229,7 +229,7 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.60.0</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.61.0</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -665,7 +665,7 @@ function rollRel(nat,city){const w=Object.assign({},NAT[nat].rel);if(nat==='sog'
 function draftFor(city,nat){nat=nat||pick(CNAT[city]);return {city,nat,rel:rollRel(nat,city),name:pick(NAT[nat].names),age:ri(20,45)}}
 function newGame(seed){
  S={r:seed>>>0,seed:seed>>>0};
- Object.assign(S,{day:ri(20,200),start:0,city:'CA',silver:130,camels:4,donkeys:0,yaks:0,guards:1,food:20,health:100,
+ Object.assign(S,{day:ri(20,200),start:0,city:'CA',silver:115,camels:3,donkeys:0,yaks:0,guards:1,food:20,health:100,
   cargo:{},basis:{},visited:[],path:[],edges:[],km:0,trials:0,ach:{},flags:{},seen:{},log:[],screen:'create',tab:'city',noise:{},adj:{},trip:null,ev:null,end:null,startWorth:0,hadGuard:false,rumor:null,
   fat:0,mood:70,debt:0,borrowed:0,freight:[],offers:[],frDone:0,worked:{},mk:{},known:{},pass:null,lx:{},interp:null});
  S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
