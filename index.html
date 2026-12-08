@@ -83,6 +83,8 @@ svg text{font-family:'Golos Text',sans-serif;paint-order:stroke;stroke:#0d1c37;s
 .roads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;padding:6px 0 14px}
 .route{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
 .route small{display:block;color:var(--mut);font-size:13px}
+.wics{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.wi{padding:3px 6px;min-height:0;line-height:0;border-radius:8px;border:1px solid rgba(240,180,80,.55);background:rgba(240,180,80,.12);color:#f0c070}.wi.bad{border-color:var(--cin);background:rgba(170,52,40,.25);color:#f3a99c}.wi img{display:block}
+#wpop{position:absolute;z-index:60;background:#1d1a22;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.4;color:var(--txt,#eee);box-shadow:0 6px 20px rgba(0,0,0,.45)}
 .frc{display:flex;flex-direction:column;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}.frc .ftag{height:26px;display:flex;align-items:center}.frc .ft{font-size:15px;line-height:1.35;min-height:2.7em}.frc .fm{color:var(--mut);font-size:13px}.frc details{font-size:13px;color:var(--mut);margin-top:auto}.frc details p{margin:4px 0 0}.frc summary{cursor:pointer;color:var(--saf);width:max-content}.frc .row{justify-content:flex-end;align-items:center;gap:8px}
 .warn{color:#ff9b84;font-size:14px;display:block}
 main{padding-bottom:40px}
@@ -1756,7 +1758,7 @@ function bagItems(){const it=[];
  {const sm=(S.pax||[]).find(p=>p.k==='smug');if(sm)it.push({k:'smug',n:'Чужие тюки',ic:'bale',t:'Чужой караван',d:'<p>Вы ведёте чужих навьюченных верблюдов в '+cA(sm.to)+' за '+sm.pay+' серебра. Срок: '+dstr(sm.due)+'.</p><p>Что в тюках, вам не сказали. На заставах и у ворот могут обыскать.</p>'})}
  if(S.gov)it.push({k:'gov',n:'Поручение · '+fmt(S.gov.done)+'/'+S.gov.need,ic:'order',t:'Поручение канцелярии',d:'<p>Доставить в '+cA(S.gov.to)+' '+S.gov.need+' вьюков: '+gl(S.gov.g)+'. Сдано '+fmt(S.gov.done)+'.</p><p>'+(S.gov.due?'Срок: '+dstr(S.gov.due)+'.':'Срок не ограничен.')+'</p>'});
  if(S.priv&&Object.keys(S.priv).length)it.push({k:'priv',n:'Торговая грамота',ic:'charter',t:'Торговая грамота',d:'<p>Без ввозной пошлины и с закупкой на 3% дешевле в: '+Object.keys(S.priv).map(cN).join(', ')+'.</p>'});
- if(S.maps&&S.maps.length)it.push({k:'maps',n:'Карты · '+S.maps.length,ic:'map',t:'Фрагменты карт',d:'<p>Куски большой карты Шёлкового пути. На них видны города и дороги этих земель:</p><ul class="lxh">'+Object.keys(REG).filter(r=>S.maps.includes(r)).map(r=>'<li><b>'+REG[r].r+'</b> '+mapName(r)+'</li>').join('')+'</ul><p class="now">Другие куски продают в канцелярии, обычно ближайших земель.</p>'});
+ if(S.maps&&S.maps.length)it.push({k:'maps',n:'Карты · '+S.maps.length,ic:'map',t:'Фрагменты карт',d:'<p>Фрагменты большой карты Шёлкового пути. На них видны города и дороги этих земель:</p><ul class="lxh">'+Object.keys(REG).filter(r=>S.maps.includes(r)).map(r=>'<li><b>'+REG[r].r+'</b> '+mapName(r)+'</li>').join('')+'</ul><p class="now">Другие куски продают в канцелярии, обычно ближайших земель.</p>'});
  {const lc=Object.keys(S.letters||{});if(lc.length)it.push({k:'letters',n:lc.length>1?'Письма · '+lc.length:'Письмо · '+C[lc[0]].n,ic:lc.length>1?'letters':'letter',t:lc.length>1?'Письма к общинам':'Письмо к общине',d:'<p>Письма к единоверцам от попутчиков, которых вы довели до цели. В каждом из этих городов ночлег на 12% дешевле до конца путешествия:</p><ul class="lxh">'+lc.map(c=>'<li><b>'+C[c].n+'</b> — от '+COMP[S.letters[c]].n.replace(/^./,x=>x.toLowerCase())+'</li>').join('')+'</ul>'})}
  if(S.flags.firecloth)it.push({k:'fc',n:'Огненная ткань',ic:'firecloth',t:'Огненная ткань',d:'<p>Ткань, которую, по словам торговца, очищает огонь. Куплена в Ктесифоне за 60 серебра.</p><p class="now">Говорят, в Китае за такие чудеса платят щедро.</p>'});
  if(S.flags.phoenix)it.push({k:'ph',n:'Яйцо феникса',ic:'phoenix',t:'Яйцо феникса',d:'<p>Огромное пёстрое яйцо, уложенное в вату. Куплено в Куфе за 40 серебра.</p><p class="now">Бедуин клялся, что это яйцо птицы феникс. Кто-нибудь да поверит.</p>'});
@@ -1784,20 +1786,21 @@ function renderRoads(){
  if(pending)h+='<div class="ask"><p style="margin-top:0">'+pending.text+'</p><div class="row"><button class="go" id="askY">Да</button><button id="askN">Отмена</button></div></div>';
  if(S.screen==='city'){const c=S.city;
   h+='<div class="roads">'+E.map((e,i)=>[e,i]).filter(([e])=>e[0]===c||e[1]===c).sort((p,q)=>C[p[0][0]===c?p[0][1]:p[0][0]].lon-C[q[0][0]===c?q[0][1]:q[0][0]].lon).map(([e,i])=>{
-  const to=e[0]===c?e[1]:e[0];const ws=[];
-  if(e[3]==='mountain'&&(winter(S.day)||winter(S.day+e[2])))ws.push('зима на перевале');
-  if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push('летний зной');
-  if(maxFood()<e[2])ws.push('воды и еды не увезти на весь путь: берёте до '+maxFood()+' дн., а идти '+pl(e[2],'день','дня','дней'));
-  else if(S.food<e[2])ws.push('запасов меньше, чем дней пути');
-  {const h=hNow(to,S.day+e[2]);if(h&&(S.news&&S.news[h.id]||S.visited.includes(to)))ws.push(HST[h.st].n.toLowerCase()+' в '+cP(to))}
-  if(C[c].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает');
-  if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push('нет карты земли '+REG[regOf(to)].r+': караван заблудится и вернётся');
+  const to=e[0]===c?e[1]:e[0];const ws=[];/* [иконка, текст, серьёзность] */
+  if(e[3]==='mountain'&&(winter(S.day)||winter(S.day+e[2])))ws.push(['snow','Зима на перевале: холод выматывает людей, яки и бактрианы держатся лучше.',1]);
+  if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push(['sun','Летний зной: запас воды тает быстрее, караван идёт ночами.',1]);
+  if(maxFood()<e[2])ws.push(['water','Воды и еды не увезти на весь путь: берёте до '+maxFood()+' дн., а идти '+pl(e[2],'день','дня','дней')+'.',2]);
+  else if(S.food<e[2])ws.push(['water','Запасов меньше, чем дней пути: докупите провиант в караван-сарае.',1]);
+  {const h=hNow(to,S.day+e[2]);if(h&&(S.news&&S.news[h.id]||S.visited.includes(to)))ws.push(['war',up(HST[h.st].n.toLowerCase())+' в '+cP(to)+'.',1])}
+  if(C[c].tang&&C[to].tang&&!passOK())ws.push(['pass','Гуосо не совпадает с караваном: переоформите его в канцелярии, иначе на посту штраф.',1]);
+  if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push(['map','Нет карты земли '+REG[regOf(to)].r+': без неё караван заблудится и вернётся. Карты продаются в канцелярии.',2]);
   const fr=S.freight.some(f=>f.to===to);
   // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
-  const closed=closedRoad(c,to);if(closed)ws.push('дорога на восток перерезана тибетцами');
-  const lock=closed||(regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum'));
-  if(lock)ws.push('нужна карта ромейской земли (продаётся в Антиохии)');
-  return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(ws.length?'<span class="warn">'+ws.join('; ')+'</span>':'')+'</span><button class="go" data-go="'+i+'"'+(lock?' disabled':'')+'>В путь</button></div>'}).join('')+'</div>';}
+  const closed=closedRoad(c,to);if(closed)ws.push(['ban','Дорога на восток перерезана тибетцами.',2]);
+  const rumLock=regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum');if(rumLock)ws.push(['map','Нужна карта ромейской земли: дорогу через Тавр без неё не найти. Продаётся в Антиохии.',2]);
+  const lock=closed||rumLock;
+  const wic=ws.map(([k,t,lv])=>'<button class="wi'+(lv>1?' bad':'')+'" data-wt="'+t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'" title="'+t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'" aria-label="'+t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'">'+WICO[k]+'</button>').join('');
+  return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(wic?'<span class="wics">'+wic+'</span>':'')+'</span><button class="go" data-go="'+i+'"'+(lock?' disabled':'')+'>В путь</button></div>'}).join('')+'</div>';}
  el.innerHTML=h;
  if(pending){$('askY').onclick=()=>{const f=pending.fn;pending=null;f();render()};$('askN').onclick=()=>{pending=null;render()}}
 }
@@ -1810,6 +1813,19 @@ coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><
 brief:'<path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
 scroll:'<path d="M15 12h-5"/><path d="M15 8h-5"/><path d="M19 17V5a2 2 0 0 0-2-2H4"/><path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3"/>',
 users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>'};
+const WSV=p=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const WICO={water:'<img src="assets/icons/set/waterskin.webp" width="20" height="20" alt="">',pass:'<img src="assets/icons/set/guosuo.webp" width="20" height="20" alt="">',map:'<img src="assets/icons/set/map.webp" width="20" height="20" alt="">',
+ sun:WSV('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+ snow:WSV('<line x1="2" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/>'),
+ war:WSV('<polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" x2="19" y1="19" y2="13"/><line x1="16" x2="20" y1="16" y2="20"/><line x1="19" x2="21" y1="21" y2="19"/><polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/><line x1="5" x2="9" y1="14" y2="18"/><line x1="7" x2="4" y1="17" y2="20"/><line x1="3" x2="5" y1="19" y2="21"/>'),
+ ban:WSV('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>')};
+/* всплывающее пояснение к иконке предупреждения */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-wt]');let pop=document.getElementById('wpop');
+ if(!b){if(pop&&!e.target.closest('#wpop'))pop.remove();return}
+ e.stopPropagation();if(pop&&pop._for===b){pop.remove();return}if(pop)pop.remove();
+ pop=document.createElement('div');pop.id='wpop';pop._for=b;pop.textContent=b.dataset.wt;document.body.appendChild(pop);
+ const r=b.getBoundingClientRect(),w=Math.min(280,window.innerWidth-16);pop.style.width=w+'px';
+ pop.style.left=Math.max(8,Math.min(window.innerWidth-w-8,r.left+r.width/2-w/2))+window.scrollX+'px';pop.style.top=(r.bottom+6+window.scrollY)+'px'},true);
 const ico=k=>'<svg class="ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[k]+'</svg>';
 function cardHTML(c){
  const k=C[c];
