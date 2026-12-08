@@ -125,6 +125,39 @@ solid flat background colour #00ff00 around the parchment, 1024x768.
 `[LAND]`: I `the Gansu corridor and Chang'an`; II `the Tarim Basin oases`; III `Semirechye, Fergana and Sogdiana`; IV `Khorasan`; V `the Iranian plateau (Jibal)`; VI `Mesopotamia`; VII `Syria`; VIII `Anatolia and Constantinople`.
 
 
+### 5.3 Фрагменты земель, крупно — нужно (8 декабря)
+
+**Зачем.** Цельная карта в игре нигде не видна, поэтому каждую землю показываем отдельным фрагментом хорошего качества: в окне покупки карты, в канцелярии и в путевых записках. Города, дороги и подписи я наложу сверху сам — на картинке их быть не должно.
+
+**Один промт — одна земля — один файл.** Холст 1536 × 1024. Подставьте в шаблон строку земли из таблицы.
+
+| № | Земля | Файл | Строка `[LAND]` |
+|---|---|---|---|
+| I | Врата Поднебесной | `land_big_1.png` | `the Gansu (Hexi) corridor: a long green strip of irrigated oases and fields between the snowy Qilian mountains in the south and the Gobi desert in the north, the loess hills and the Wei river valley in the east, the Great Wall line as a faint earthen rampart` |
+| II | Ожерелье оазисов | `land_big_2.png` | `the Tarim basin: the vast yellow Taklamakan sand sea in the centre, a ring of small green oases along its northern and southern edges, the Tianshan range in the north, the Kunlun range in the south, dry river beds fading into the sand, the salt marsh of Lop Nur in the east` |
+| III | Согдийские сады | `land_big_3.png` | `Sogdiana and Fergana: green river valleys of the Zarafshan and Syr Darya with orchards, vineyards and canals, the Fergana valley ringed by mountains, the steppe of Chach to the north, the Kyzylkum desert to the west` |
+| IV | Хорасан | `land_big_4.png` | `Khorasan: the Amu Darya river with its crossing, the Karakum desert, the oasis of Merv on the Murghab river delta, dry foothills and the Kopet Dag range to the south` |
+| V | Нагорье Джибаль | `land_big_5.png` | `the Iranian plateau (Jibal): the Alborz mountains, high brown plateau with salt deserts, the Zagros ranges in the west with green valleys and passes` |
+| VI | Междуречье | `land_big_6.png` | `Mesopotamia: the Tigris and Euphrates rivers, a dense web of irrigation canals and palm groves, wide marshes in the south, the flat alluvial plain, the edge of the Syrian desert to the west` |
+| VII | Шам | `land_big_7.png` | `Syria: the Euphrates bend, the steppe and the Syrian desert, the Orontes valley, olive groves, the Lebanon mountains and the blue coast of the Mediterranean in the west` |
+| VIII | Рум | `land_big_8.png` | `Anatolia: the high central plateau with dry steppe and salt lake, the Taurus mountains in the south, green hills and forests in the north-west, the Sea of Marmara and the Bosphorus strait with the Black Sea beyond` |
+
+```
+One game asset: a single fragment of an old hand-painted map of [LAND], as a merchant would buy it in a bazaar in 750 CE, seen from straight above. Landscape canvas 1536x1024.
+
+THE FRAGMENT: one piece of thick aged parchment that fills about 85 percent of the canvas. Its edges are torn, uneven and BURNT: charred dark-brown and black rims, small scorched holes and curled singed corners, a few soot stains near the edges. Inside, the parchment is warm and readable: soft cream and ochre with faint stains.
+
+THE MAP ON IT: hand-painted terrain only, rich and detailed, in the style of a beautiful old travel map: painted mountain ranges with small shaded peaks, rivers and lakes in faded blue ink, deserts as stippled ochre sand with tiny dunes, green oases and fields as small painted patches, steppe as light olive washes. Keep plenty of calm open space for labels and routes that will be added later.
+
+DO NOT DRAW: cities, towns, buildings, roads, routes, dotted lines, arrows, caravans, people, animals, compass rose, scale bar, borders between countries, legend, cartouche, letters, numbers, words, readable or fake writing, frame.
+
+STYLE: painterly gouache and ink on parchment, soft brush texture, muted warm palette (cream, ochre, sienna, sage green, dusty blue), crisp detail that stays clear when shown at 800 px wide.
+
+BACKGROUND: around the parchment one flat solid pure chroma-key green #00FF00, filling the canvas edge to edge. It must NOT be transparent and must NOT be a checkerboard or grid pattern - no gradient, no texture, no glow or shadow on the green.
+```
+
+**Файлы:** `assets/source/map/land_big_1.png` … `land_big_8.png`. Пока какого-то нет, в игре остаётся нынешняя карточка-свиток (5.2).
+
 ## 6. Иллюстрированная карта для главного экрана (до начала игры)
 
 **Зачем:** пока партия не начата, вместо игровой карты показывается красивая карта, которую интересно разглядывать. Она **не обязана быть точной по эпохе и не обязана быть игровой**: это заставка ко всей серии. Позже будут версии для других эпох, поэтому на этой нет примет одного года: ни армий, ни границ, ни дат.

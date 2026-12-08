@@ -65,7 +65,9 @@ html{overflow-x:clip}
 .mapnav .mnote{background:rgba(20,18,23,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;min-height:0;cursor:pointer}.mapnav .mnote small{color:var(--saf)}.mapnav .mnote:hover{border-color:var(--saf)}@media(max-width:600px){.mapnav .mnote{font-size:15px}}
 .mapnav span{background:rgba(20,18,23,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;text-align:center}.mapnav span small{color:var(--saf);font-family:'Golos Text',sans-serif;font-size:12px;margin-right:4px}
 @media(max-width:600px){.mapnav span{font-size:15px}}
-.acts2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.acts2 button{min-height:44px;padding:5px 8px;font-size:14px;line-height:1.2}.acts2 small{font-weight:400;color:var(--mut);font-size:12px}
+.acts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.acts2 button small{display:block;font-weight:400;opacity:.8;font-size:12px;margin-top:2px}.jpan{display:flex;flex-direction:column;min-height:0}.jpan .log{flex:1 1 0;min-height:220px;overflow:auto}
+.bcoin{background:#4a3a12!important;border-color:#c9a14a!important}.brep{background:#173a33!important;border-color:#4fb39a!important}
+.acts2 button{min-height:44px;padding:5px 8px;font-size:14px;line-height:1.2}.acts2 small{font-weight:400;color:var(--mut);font-size:12px}
 .mapbar{display:flex;justify-content:center;position:relative;z-index:2;margin-bottom:-6px}.mapbar button{min-height:32px;padding:2px 22px 6px;font-size:14px;border-radius:0 0 16px 16px;border-top:0;background:#211e26;box-shadow:0 6px 14px rgba(0,0,0,.25)}
 .mapband{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.4,0,.2,1),opacity .45s ease}.mapband{grid-template-columns:minmax(0,1fr)}.mapband>.wrap{min-height:0;overflow:hidden;width:100%;box-sizing:border-box}.mapband.hide{grid-template-rows:0fr;opacity:.4}@media(prefers-reduced-motion:reduce){.mapband{transition:none}}
 .mapband{background:linear-gradient(#141217,#211e26)}
@@ -1061,7 +1063,7 @@ const EV=[
      if(w.k==='plague'&&rnd()<0.5){S.health=Math.max(5,S.health-20);r+=' Вскоре у погонщиков начался жар: мор не ушёл с этого места.'}
      else if(w.k==='bandit'&&HARD()&&rnd()<0.2){S.health=Math.max(5,S.health-10);r+=' Разбойники были недалеко и вернулись. Отбились с трудом.'}
      if(S.diff!=='easy')spirit(0,-5);return r},'до '+w.n+' вьюков, товар неизвестен'],
-   ['Осмотреть вещи погибших',()=>{const f=rnd()<0.6?lostFind(true):'';if(f)return f;const p=ri(2,6);S.silver+=p;return 'Среди вещей нашлось немного серебра: '+p+'.'},'может найтись вещь с именем владельца'],
+   ['Осмотреть вещи погибших',()=>{const f=rnd()<0.6?lostFind(true):'';if(f)return f;const p=ri(2,6);S.silver+=p;return 'Среди вещей нашлось немного серебра: '+p+'.'},'может найтись что-то ценное'],
    ['Похоронить погибших и идти дальше',()=>{spirit(0,10);S.rep=(S.rep||0)+1;return 'Вы задержались, чтобы предать погибших земле. Люди в караване говорят об этом с уважением.'}]]}},
  {id:'news',t:'Встречный караван',tag:'typ',ter:['any'],w:4,rep:1,
   gen:()=>{const t=S.trip;const far=CK.filter(k=>k!==t.a&&k!==t.b&&D[k][t.b]<D[k][t.a]&&C[k].sells.length);const o=far.length?pick(far):C[t.b].sells.length?t.b:pick(CK.filter(k=>C[k].sells.length));
@@ -1474,7 +1476,7 @@ function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$
  /* пока свиток открыт, караван стоит; закрыли — идём дальше */
  if(timer){stop();resumeAfter=true}
  /* свитки сохраняются: из журнала можно открыть снова */
- if(!opt.again&&!opt.nolog&&S){S.scrolls=S.scrolls||[];const id=(S.scrolls.length?S.scrolls[S.scrolls.length-1].id:0)+1;S.scrolls.push({id,t,p:ps,who:who||'',day:S.day});if(S.scrolls.length>40)S.scrolls.shift();S.log.push('Свиток «'+t+'» <button class="chip" data-scr="'+id+'">Открыть свиток</button>')}
+ if(!opt.again&&!opt.nolog&&S){S.scrolls=S.scrolls||[];const id=(S.scrolls.length?S.scrolls[S.scrolls.length-1].id:0)+1;S.scrolls.push({id,t,p:ps,who:who||'',day:S.day});if(S.scrolls.length>40)S.scrolls.shift();S.log.push('Свиток «'+t+'» <button class="chip" data-scr="'+id+'">Показать</button>')}
  d.classList.remove('open');if(!d.open)d.showModal();requestAnimationFrame(()=>d.classList.add('open'));$('scrB').scrollTop=0}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-scr]');if(!b||!S)return;const r=(S.scrolls||[]).find(x=>x.id==b.dataset.scr);if(r)showScroll(r.t,r.p,r.who,{again:1})});
 document.addEventListener('close',e=>{if(e.target&&e.target.id==='scroll'&&resumeAfter){resumeAfter=false;if(S&&S.screen==='travel'&&S.trip)run()}},true)
@@ -1633,7 +1635,7 @@ function gatherIntel(){S.intel=S.intel||[];const c=S.city,r=regOf(c),k=pick(INTE
 function intelPrice(it){const d=Math.abs(REGI(regOf(S.city))-REGI(it.land));if(d<2)return 0;const age=S.day-it.day;if(age>150)return 0;return Math.max(2,Math.round((2+1.5*d)*it.m*(1-age/220)))}
 function sellIntel(i,forRep){const it=(S.intel||[])[i];if(!it)return;const p=intelPrice(it);if(!p)return;S.intel.splice(i,1);
  const first=(forRep&&S.diff==='hard');
- if(first){S.rep=(S.rep||0)+1;S.log.push('Вы пересказали писарям слух ('+it.kn+') в обмен на добрую запись о себе: репутация +1.')}else{S.silver+=p;S.log.push('Вы продали писарям слух ('+it.kn+') за '+p+' серебра.')}
+ if(first){S.rep=(S.rep||0)+1;S.log.push('Вы пересказали писарям слух ('+it.kn+') в обмен на добрую запись о себе: репутация +1.');toast('Репутация +1')}else{S.silver+=p;S.log.push('Вы продали писарям слух ('+it.kn+') за '+p+' серебра.');toast('Слух продан: +'+p+' серебра')}
  S.spy=spyLvl()+1;S.spyDay=S.day;const v=S.spy;
  if(S.diff==='hard'){
   if(v>=7){const f=Math.min(S.silver,fmt(S.silver*0.3+10));S.silver-=f;S.ban=S.ban||{};S.ban[S.city]=S.day+90;S.day+=8;S.rep=(S.rep||0)-1;S.jails=(S.jails||0)+1;if(S.jails===1&&rnd()<0.12){doom('Умер в темнице','тюремная лихорадка','Умер в темнице от тюремной лихорадки','');S.log.push('Во время заключения вас свалила лихорадка.');if(DF().soft)softRescue();else finish('dead');return}if(S.jails>=2){doom('Казнён как шпион','продажа тайн','Казнён как шпион за торговлю чужими тайнами','');S.log.push('Вас схватили как шпиона второй раз. Судья не стал слушать оправданий.');S.spy=0;S.silver-=0;if(DF().soft)softRescue();else finish('dead');return}S.log.push('Вас схватили как шпиона: 8 дней в темнице, штраф '+f+' серебра, а в '+cA(S.city)+' вас не пустят три месяца. Второй раз вас не простят.');S.spy=3;S.spyDay=S.day}
@@ -1830,7 +1832,7 @@ function renderRoads(){
  el.innerHTML=h;
  if(pending){$('askY').onclick=()=>{const f=pending.fn;pending=null;f();render()};$('askN').onclick=()=>{pending=null;render()}}
 }
-const TABS=[['city','Город','tb-city','landmark'],['bazaar','Базар','tb-bazaar','basket'],['inn','Караван-сарай','tb-inn','tent'],['|'],['lend','Ростовщик','tb-lend','coins'],['work','Заработок','tb-work','brief'],['docs','Канцелярия','tb-docs','scroll'],['|'],['people','Люди и языки','tb-city','users']];
+const TABS=[['city','Город','tb-city','landmark'],['bazaar','Базар','tb-bazaar','basket'],['inn','Караван-сарай','tb-inn','tent'],['|'],['lend','Ростовщик','tb-lend','coins'],['work','Заработок','tb-work','brief'],['docs','Канцелярия','tb-docs','scroll'],['|'],['people','Профиль','tb-city','users']];
 /* icons: Lucide (ISC license) */
 const ICO={landmark:'<line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/>',
 basket:'<path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/>',
@@ -1865,7 +1867,7 @@ function cardHTML(c){
 }
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid"><div>'+cardHTML(S.city)+'</div><div>'+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div></div></div>';
+ return '<div class="grid"><div>'+plqHTML(S.city)+cardHTML(S.city)+'</div><div>'+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div></div></div>';
 }
 function cargoList(){const ks=Object.keys(S.cargo);return ks.length?ks.map(g=>gN(g)+': '+fmtQ(g,S.cargo[g])).join(', '):'Своего груза нет.'}
 function tabBazaar(){
@@ -2011,8 +2013,8 @@ function renderServe(){const v=S.svc;if(!v){S.screen='city';return renderCity()}
  $('svQ').onclick=()=>{v.run=false;svStop();ask('Уйти со службы раньше срока? Заработанное останется у вас.',()=>serveEnd(true))};
  if(v.run&&!srvT)svRun()}
 function serveHTML(){const bl=serveBlock(),sale=serveSale(),gv=serveGoods();
- const lose=[];if(gv)lose.push('товар продадут на здешнем базаре (около '+gv+' серебра)');if(sale)lose.push('животных — тоже (около '+sale+')');if(S.guards)lose.push('охрана уйдёт');
- return '<h3 style="margin-top:14px">Долгая служба</h3><p class="now">Можно осесть в городе и наняться '+serveRole()+'. Хозяин даёт кров и еду, платит немного. '+(lose.length?up(lose.join(', '))+'. ':'')+(S.debt>0?'Долг ростовщику погасят из выручки. ':'')+(S.gov?'Поручение канцелярии придётся бросить. ':'')+(bl?' <b>'+bl+'</b>':'')+'</p><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">'+
+ const lose=[];if(gv)lose.push('товар продадут на здешнем базаре — около '+IC('coin')+' '+gv);if(sale)lose.push('животных продадут — около '+IC('coin')+' '+sale);if(S.guards)lose.push('охрана уйдёт');
+ return '<h3 style="margin-top:14px">Долгая служба</h3><p class="now">Можно осесть в городе и наняться '+serveRole()+'. Хозяин даёт кров и еду, платит немного. '+(lose.length?'Караван распустят: '+lose.join('; ')+'. ':'')+(S.debt>0?'Долг ростовщику погасят из выручки. ':'')+(S.gov?'Поручение канцелярии придётся бросить. ':'')+(bl?' <b>'+bl+'</b>':'')+'</p><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">'+
   SERVE.map(d=>'<button data-serve="'+d+'" '+(bl?'disabled':'')+'>'+({90:'3 месяца',180:'Полгода',365:'Год'})[d]+' · '+IC('coin')+' '+servePay(d)+'</button>').join('')+'</div>'}
 /* события в конце службы в больших городах */
 const SVEV=[
@@ -2100,6 +2102,10 @@ function tabWork(){
 }
 const age=()=>S.age0+Math.floor((S.day-S.start)/365);
 function langBar(l){const x=Math.min(900,(S.lx&&S.lx[l])||0);const L=lvl(l);const lo=[0,60,300,900][L],hi=[60,300,900,900][L];const f=L>=3?100:Math.round(100*(x-lo)/(hi-lo));return '<span class="hb" style="width:90px" title="'+Math.round(x)+' из '+hi+' дней практики"><i style="width:'+f+'%"></i></span><small class="lxn">'+(L>=3?'':Math.round(x)+'/'+hi)+'</small>'}
+const UND=['вас понимают плохо','вас понимают немного','вас понимают хорошо','вас понимают отлично'];
+function plqHTML(c){const L=cityLvl(c);const bits=[CNAT[c].map(n=>NAT[n].pl).join(' и ')];if(natHere(c))bits.push('ваша община');if(relHere(c))bits.push('ваши единоверцы');bits.push(UND[L]);
+ return '<details class="plq"><summary><b>'+C[c].n+'</b><small>'+bits.join(' · ')+'</small></summary><p>Здесь живут '+CNAT[c].map(n=>NAT[n].pl).join(', ')+(natHere(c)?'. Здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p><p>На этом рынке '+UND[L]+'. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2?' Согдийский выручает почти везде: на нём говорили купцы по всему пути.':'')+'</p></details>'}
+function repStatus(){const r=S.rep||0;return r>=6?'Купец, которому верят на слово':r>=3?'Надёжный купец':r>=1?'Купец с доброй славой':r===0?'Купец без громкого имени':r>=-2?'О купце шепчутся':'Купец с дурной славой'}
 function tabPeople(){
  const c=S.city;const L=cityLvl(c);const nl=NAT[S.nat].lang;
  const ip=!FEAT.interp?'':S.interp?'<p>С вами переводчик: знает '+S.interp.langs.map(l=>LANG[l]).join(' и ')+', работает '+(S.interp.q>=2?'хорошо':'так себе')+'; жалованье '+S.interp.wage+' в день. '+(S.interp.langs.some(l=>CLANG[S.city].includes(l))?'Здесь он вам помогает.':'<b>Здесь его языки не в ходу</b>: можно отпустить его и нанять местного.')+' <button data-fire="1">Отпустить</button></p>':'<p>Переводчика нет. <button data-hire="1" '+(S.silver<5?'disabled':'')+'>Нанять переводчика (5 серебра)</button></p><p class="now">Какой попадётся, хороший или плохой, заранее не узнать. Флорентиец Пеголотти около 1340 года советовал купцам не экономить на переводчике.</p>';
@@ -2108,15 +2114,14 @@ function tabPeople(){
  const prof='<div class="prof"><div class="lab">Ваш купец · '+DF().n+' уровень · '+(S.mode==='path'?'Великий путь':'Вольный купец')+'</div><h3>'+S.name+'</h3><div class="pgrid">'+
   pf('Народ',up(NAT[S.nat].n))+pf('Возраст',pl(age(),'год','года','лет'))+pf('Родина',cN(S.home))+pf('Вера',up(REL[S.rel]))+pf('Родной язык',up(LANG[nl]))+pf('В пути',pl(S.day-S.start,'день','дня','дней')+' · '+pl(S.visited.length,'город','города','городов'))+'</div></div>';
  // Плашка города: коротко, полный текст по нажатию
- const bits=[CNAT[c].map(n=>NAT[n].pl).join(' и ')];if(natHere(c))bits.push('ваша община');if(relHere(c))bits.push('ваши единоверцы');bits.push('язык здесь: '+LVLN[L]);
- const plq='<details class="plq"><summary><b>'+C[c].n+'</b><small>'+bits.join(' · ')+'</small></summary><p>Здесь живут '+CNAT[c].map(n=>NAT[n].pl).join(', ')+(natHere(c)?'. Здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p><p>Ваш язык на этом рынке: <b>'+LVLN[L]+'</b>. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2?' Согдийский выручает почти везде: на нём говорили купцы по всему пути.':'')+'</p></details>';
+ const plq=plqHTML(c);
  // Языки: родной, здешние, начатые — строками; остальные одной строкой
  const lx=l=>(S.lx&&S.lx[l])||0;
  const show=Object.keys(LANG).filter(l=>l===nl||CLANG[c].includes(l)||lx(l)>0);
  show.sort((a,b)=>(b===nl)-(a===nl)||CLANG[c].includes(b)-CLANG[c].includes(a)||lx(b)-lx(a));
  const rest=Object.keys(LANG).filter(l=>!show.includes(l));
  const row=l=>{const x=Math.min(900,lx(l)),Lv=lvl(l),lo=[0,60,300,900][Lv],hi=[60,300,900,900][Lv],f=Lv>=3?100:Math.round(100*(x-lo)/(hi-lo));const can=CLANG[c].includes(l)&&Lv<3;
-  return '<div class="lrow'+(Lv>=3?' full':'')+'"><div class="ln"><b>'+up(LANG[l])+'</b><small>'+LVLN[Lv]+(CLANG[c].includes(l)?' · здесь говорят':'')+'</small></div>'+(Lv>=3?'':'<span class="hb"><i style="width:'+f+'%"></i></span>')+'<small class="lxn">'+Math.round(x)+' / '+hi+'</small>'+(can?'<button data-study="'+l+'" title="10 дней занятий, '+DF().study+' серебра">Учить · '+IC('coin')+' '+DF().study+'</button>':'<span></span>')+'</div>'};
+  return '<div class="lrow'+(Lv>=3?' full':'')+'"><div class="ln"><b>'+up(LANG[l])+'</b><small>'+(l===nl?'родной':LVLN[Lv])+(CLANG[c].includes(l)?' · здесь говорят':'')+'</small></div>'+(Lv>=3?'':'<span class="hb"><i style="width:'+f+'%"></i></span>')+'<small class="lxn">'+(l===nl?'':Math.round(x)+' / '+hi)+'</small>'+(can?'<button data-study="'+l+'" title="10 дней занятий, '+DF().study+' серебра">Учить · '+IC('coin')+' '+DF().study+'</button>':'<span></span>')+'</div>'};
  const nxt=show.filter(l=>lvl(l)<3).map(l=>[1,2,3].map(k=>[0,60,300,900][k]).find(v=>v>lx(l)));const nx=nxt.length?Math.min(...nxt):0;
  const langs='<h3>Языки</h3><p class="now">Языки учатся общением, торговлей и учёбой.'+(nx?' Ближайшая ступень — '+nx+' дней практики.':'')+'</p><div class="lgrid">'+show.map(row).join('')+'</div>'+
   (rest.length?'<p class="now lrest">Не изучены: '+rest.map(l=>LANG[l]).join(', ')+'.</p>':'')+
@@ -2124,7 +2129,12 @@ function tabPeople(){
   '<p><b>Уровни владения</b></p><ul class="lxh"><li><b>Немного</b> — 60 единиц.</li><li><b>Сносно</b> — 300 единиц.</li><li><b>Свободно</b> — 900 единиц (около 2,5 года практики).</li></ul>'+
   '<p><b>Как получить опыт</b></p><ul class="lxh"><li>Жить в городе — +1 в сутки каждому языку, на котором здесь говорят.</li><li>Торговать на базаре — до +10 в сутки.</li><li>Поговорить со встречным в пути — +2 за беседу.</li><li>Подработка — немного опыта сверх прожитых дней.</li></ul>'+
   '<p><b>Учитель</b></p><ul class="lxh"><li>Кнопка «Учить» — десять дней занятий за '+DF().study+' серебра. Занятия дают 20 единиц.</li><li>Учить можно только те языки, на которых говорят в этом городе.</li></ul>'+(DF().lx>1?'<p class="now">На лёгком уровне опыт идёт вдвое быстрее.</p>':'')+'</details>';
- return '<div class="grid"><div>'+prof+plq+ip+'</div><div>'+langs+'</div></div>';
+ const pt=S.pTab||'prof';
+ const sub='<div class="bztabs" role="tablist">'+[['prof','Профиль','people'],['lang','Языки','docs']].map(([v,t,ic])=>'<button data-pt="'+v+'" class="'+(pt===v?'on':'')+'" role="tab" aria-selected="'+(pt===v)+'">'+tIco(ic)+t+'</button>').join('')+'</div>';
+ if(pt==='lang')return sub+'<div class="grid"><div>'+langs+'</div><div>'+ip+'</div></div>';
+ const r=S.rep||0;
+ const st='<div class="prof"><div class="lab">Слава и положение</div><h3>'+repStatus()+'</h3><div class="pgrid">'+pf('Репутация',(r>0?'+':r<0?'−':'')+Math.abs(r))+pf('Услуги властям',S.favor||0)+pf('Капитал',IC('coin')+' '+worth())+pf('Достижения',Object.keys(S.ach||{}).length+' / '+ACH.length)+'</div><p class="now" style="margin:8px 0 0">Репутация растёт, когда вы честно и вовремя доставляете людей и грузы, и падает от опозданий, обмана и тёмных дел. По ней о вас судят посредники, канцелярии и чужие караваны.</p></div>';
+ return sub+'<div class="grid"><div>'+prof+'</div><div>'+st+'</div></div>';
 }
 function tabDocs(){
  const dz=S.dzTab||'pass';
@@ -2133,7 +2143,7 @@ function tabDocs(){
 }
 function docsRumors(){const its=S.intel||[];const v=spyLvl();
  const st=v>=5?'<p class="warn">Писари считают вас шпионом: ночлег дороже, работы не дают.'+(S.diff==='hard'?' Продолжите — угодите в темницу.':'')+'</p>':v>=3?'<p class="warn">Писари косятся: ночлег дороже, работы не дают, пока слухи о вас не улягутся (около месяца).</p>':'';
- const rows=its.map((it,i)=>{const p=intelPrice(it);const age=S.day-it.day;const full=it.t||'';const short=full.length>110?full.slice(0,full.lastIndexOf(' ',100))+'…':'';return '<div class="frc"><div class="ftag"><span class="tag">'+it.kn+'</span></div><div class="ft" style="min-height:0">'+(short?short+'<details><summary>Подробнее</summary><p>'+full+'</p></details>':full)+'</div><div class="fm">Услышано '+pl(age,'день','дня','дней')+' назад · '+(p?'здесь заплатят <b>'+p+'</b> серебра':(age>150?'слух устарел':'здесь это все знают'))+'</div><div class="row" style="margin-top:auto"><button data-intel="'+i+'" '+(p?'':'disabled')+'>Продать</button>'+(S.diff==='hard'?'<button data-intelrep="'+i+'" '+(p?'':'disabled')+'>За репутацию</button>':'')+'</div></div>'}).join('');
+ const rows=its.map((it,i)=>{const p=intelPrice(it);const age=S.day-it.day;const full=it.t||'';const short=full.length>110?full.slice(0,full.lastIndexOf(' ',100))+'…':'';return '<div class="frc"><div class="ftag"><span class="tag">'+it.kn+'</span></div><div class="ft" style="min-height:0">'+(short?short+'<details><summary>Подробнее</summary><p>'+full+'</p></details>':full)+'</div><div class="fm">Услышано '+pl(age,'день','дня','дней')+' назад · '+(p?'здесь заплатят <b>'+p+'</b> серебра':(age>150?'слух устарел':'здесь это все знают'))+'</div><div class="row" style="margin-top:auto"><button class="bcoin" data-intel="'+i+'" '+(p?'':'disabled')+'>Продать</button>'+(S.diff==='hard'?'<button class="brep" data-intelrep="'+i+'" '+(p?'':'disabled')+'>За репутацию</button>':'')+'</div></div>'}).join('');
  return '<h3>Слухи для писарей</h3><p class="now">Писари платят за вести из дальних земель: о войнах, заговорах, предательстве, политике и набегах. Слухи вы собираете в караван-сарае (кнопка «Расспросить»). Чем дальше от места слуха и чем он свежее, тем выше цена. '+(S.diff==='hard'?'На сложном уровне слух можно обменять на репутацию. ':'')+'Но если торговать слухами слишком часто, вас запишут в шпионы.</p>'+st+(rows?'<div class="roads">'+rows+'</div>':'<p class="now">У вас пока нет слухов. Расспросите людей в караван-сарае.</p>')}
 function docsPass(){
  const tang=C[S.city].tang;const ok=passOK();const fee=S.nat==='han'?0:2;
@@ -2160,16 +2170,20 @@ function renderCity(){
 function tabsFix(tx){const tb=document.querySelector('#main>.tabwrap>.tabs');if(!tb)return;tb.scrollLeft=tx;const sel=tb.querySelector('[aria-selected=true]');if(sel){const a=sel.offsetLeft-tb.offsetLeft,b=a+sel.offsetWidth;if(a<tb.scrollLeft+30)tb.scrollLeft=a-30;else if(b>tb.scrollLeft+tb.clientWidth-30)tb.scrollLeft=b-tb.clientWidth+30}
  const w=tb.parentNode;w.classList.toggle('ovf',tb.scrollWidth>tb.clientWidth+2);const upd=()=>{w.classList.toggle('atl',tb.scrollLeft<4);w.classList.toggle('atr',tb.scrollLeft+tb.clientWidth>tb.scrollWidth-4)};upd();tb.onscroll=upd;
  w.querySelector('.l').onclick=()=>tb.scrollBy({left:-160,behavior:'smooth'});w.querySelector('.r').onclick=()=>tb.scrollBy({left:160,behavior:'smooth'})}
-function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log" style="max-height:340px;overflow:auto">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
-function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'высокие':p>=0.45?'средние':'низкие';
- const tk=S.comp?'<button id="talk" '+(compTalkOK()?'':'disabled')+'><b>Беседа у костра</b><br><small>'+(compTalkOK()?COMP[S.comp.rel].w.toLowerCase()+' расскажет историю':'уже говорили на этом переходе')+'</small></button>':'';
- return '<div class="acts2">'+tk+(S.diff==='hard'&&ANK.reduce((a,k)=>a+nA(k),0)>1?'<button id="slg" class="neg"><b>Забить скот</b><br><small>мясо в котёл, животных меньше</small></button>':'')+'<button id="rd" '+(S.flags.rd===S.day?'disabled':'')+'><b>Днёвка</b><br><small>+1 день пути, люди отдохнут</small></button><button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Добыть провиант</b><br><small>+полдня пути</small></button><button id="tb" class="neg"><b>Повернуть назад</b><br><small>в '+C[t.a].n+'</small></button></div><p class="now" style="margin:6px 0 0">Шансы найти воду здесь: '+lbl+'. Зависят от местности, времени года, подсказок и того, знаете ли вы эти края.</p>'}
+function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
+function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'шанс высокий':p>=0.45?'шанс средний':'шанс низкий';
+ const B=[];if(S.comp)B.push('<button id="talk" '+(compTalkOK()?'':'disabled')+'><b>Беседа у костра</b><small>'+(compTalkOK()?'история спутника':'уже говорили')+'</small></button>');
+ B.push('<button id="rd" '+(S.flags.rd===S.day?'disabled':'')+'><b>Днёвка</b><small>+1 день, отдых</small></button>');
+ B.push('<button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Добыть провиант</b><small>+½ дня, '+lbl+'</small></button>');
+ if(S.diff==='hard'&&ANK.reduce((a,k)=>a+nA(k),0)>1)B.push('<button id="slg" class="neg"><b>Забить скот</b><small>мясо, −1 животное</small></button>');
+ B.push('<button id="tb" class="neg"><b>Повернуть назад</b><small>в '+C[t.a].n+'</small></button>');
+ return '<div class="acts2">'+B.join('')+'</div>'}
 function waterChance(){const t=S.trip;let p={oasis:.85,corridor:.55,steppe:.6,mountain:.7,desert:.25}[t.ter]||.5;
  if(summer(S.day))p*=t.ter==='mountain'?1.1:0.6;if(winter(S.day)&&t.ter==='mountain')p=Math.max(p,0.9);if([2,3,4].includes(mon(S.day)))p*=1.15;
  if(S.flags.wellHint)p+=0.25;if(natHere(t.a)||natHere(t.b))p+=0.1;return Math.min(0.95,p)}
 function restDay(){const t=S.trip;if(!t||S.flags.rd===S.day)return;S.flags.rd=S.day;t.len+=1;spirit(-12,4);S.health=Math.min(100,S.health+2);
  S.log.push('<b>'+dstr(S.day)+'</b> Днёвка: караван стоял день, люди и животные отдохнули.');toast('Днёвка: караван отдыхает день');render()}
-function slaughter(){const b=$('slg');if(!b.dataset.ok){b.dataset.ok=1;b.innerHTML='<b>Точно забить?</b><br><small>нажмите ещё раз</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML='<b>Забить скот</b><br><small>мясо в котёл, животных меньше</small>'}},4000);return}
+function slaughter(){const b=$('slg');if(!b.dataset.ok){b.dataset.ok=1;b.innerHTML='<b>Точно забить?</b><small>нажмите ещё раз</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML='<b>Забить скот</b><small>мясо, −1 животное</small>'}},4000);return}
  const k=['donkey','phorse','yak','drom','camel'].find(x=>nA(x)>0);if(!k||ANK.reduce((a,x)=>a+nA(x),0)<=1)return;const meat={camel:7,drom:7,yak:6,phorse:4,donkey:3}[k];
  setA(k,nA(k)-1);const g=Math.max(0,Math.min(meat,maxFood()-Math.floor(S.food)));S.food+=g;spirit(0,-12);const fit=used()>cap()+1e-9?fitCargo():'';
  const tx='Забили '+AN[k].f[1]+'. Мясо вялят на кострах: запаса +'+pl(g,'день','дня','дней')+'. Погонщики молчат и не смотрят друг на друга.'+fit;S.log.push('<b>'+dstr(S.day)+'</b> '+tx);toast('Забили '+AN[k].f[1],3500);renderTravel();renderStats()}
@@ -2185,7 +2199,7 @@ function renderTravel(){
  const t=S.trip;if(!t)return;
  const pct=Math.min(100,t.i/t.len*100);
  $('main').innerHTML=tourTip()+'<div class="grid"><div class="panel"><h2>'+cN(t.a)+' → '+cN(t.b)+'</h2><p class="now">'+TER[t.ter]+'; день '+t.i+' из '+Math.ceil(t.len)+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>'+(timer?'':'<p class="now" style="margin:8px 0 0">Пауза. Нажмите ▶ вверху, чтобы идти дальше.</p>')+travelActs()+(S.comp?'<p class="now" style="margin:8px 0 0">С вами '+COMP[S.comp.rel].n+', идёт до '+cG(S.comp.goal)+'. '+(compStrong()?COMP[S.comp.rel].help:'Здесь его вера не сильна: помощи от него мало, а ест он как обычно.')+'</p>':'')+'<p style="margin-top:12px">'+cargoList()+'</p></div>'+
- '<div class="panel"><h3>Журнал</h3>'+logHTML()+'</div></div>';
+ '<div class="panel jpan"><h3>Журнал</h3>'+logHTML()+'</div></div>';
  $('sw').onclick=searchWater;if($('slg'))$('slg').onclick=slaughter;$('rd').onclick=restDay;$('tb').onclick=turnBack;if($('talk'))$('talk').onclick=compTalk;
 }
 function tagHTML(t){return '<span class="tag '+t+'">'+({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[t]+'</span>'}
@@ -2193,10 +2207,10 @@ function renderEvent(){
  const where=S.trip?cN(S.trip.a)+' → '+cN(S.trip.b):cN(S.city);
  if(S.evOut){const o=S.evOut;
   $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+o.t+'</h2>'+tagHTML(o.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+o.out+'</p><div class="row" style="margin-top:12px"><button class="go" id="nx">Дальше</button></div></div>'+
-  (o.fact?'<div class="panel"><div class="know" style="margin:0"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(o.fact)+'</p></div></div>':'<div></div>')+'</div>';
+  '<div class="panel jpan">'+(o.fact?'<div class="know" style="margin:0 0 12px"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(o.fact)+'</p></div>':'')+'<h3>Журнал</h3>'+logHTML()+'</div></div>';
   $('nx').onclick=afterEvent;return}
  const ev=evById(S.ev);
- $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+ev.t+'</h2>'+tagHTML(ev.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+(S.evTxt||(S.evTxt=ev.txt()))+'</p><div class="choices">'+chs(ev).map((c,i)=>{const cost=costOf(c);const no=cost>S.silver;return '<button data-ch="'+i+'" '+(no?'disabled':'')+'>'+c[0]+(c[2]||no?'<small>'+(no?'не хватает серебра':c[2])+'</small>':'')+'</button>'}).join('')+'</div></div><div class="panel"><h3>Ваш караван</h3><p>'+cargoList()+'</p><p class="now">Серебро '+fmt(S.silver)+', верблюдов '+S.camels+', охраны '+S.guards+', запасов на '+pl(Math.floor(S.food),'день','дня','дней')+'. Факт о событии откроется после решения.</p></div></div>';
+ $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+ev.t+'</h2>'+tagHTML(ev.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+(S.evTxt||(S.evTxt=ev.txt()))+'</p><div class="choices">'+chs(ev).map((c,i)=>{const cost=costOf(c);const no=cost>S.silver;return '<button data-ch="'+i+'" '+(no?'disabled':'')+'>'+c[0]+(c[2]||no?'<small>'+(no?'не хватает серебра':c[2])+'</small>':'')+'</button>'}).join('')+'</div></div><div class="panel jpan"><h3>Ваш караван</h3><p>'+cargoList()+'</p><h3>Журнал</h3>'+logHTML()+'</div></div>';
 }
 function renderCreate(){
  const d=S.draft;
@@ -2676,7 +2690,7 @@ function cityIn(W,H,l){
  const pool=POOL[rg]||[];if(!pool.length)return;
  const k=pool[S._bgv%pool.length];
  const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;let h=H*0.66,w=im.width*h/im.height;if(w>W*0.96){w=W*0.96;h=im.height*w/im.width}
- dimDraw(()=>{ctx.drawImage(im,(W-w)/2,H*0.86-h,w,h)},l)}
+ dimDraw(()=>{citySh(W/2,H*0.86,w,h);ctx.drawImage(fadedImg(k,im),(W-w)/2,H*0.86-h,w,h)},l)}
 const FADE={};
 function fadedImg(k,im){let c=FADE[k];if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='destination-in';const gr=g.createLinearGradient(0,0,im.width,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(0.1,'rgba(0,0,0,1)');gr.addColorStop(0.9,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,im.width,im.height);FADE[k]=c;return c}
 const OUTIMG={};
@@ -2800,6 +2814,7 @@ document.addEventListener('click',e=>{
  if(d.dz){S.dzTab=d.dz;render();return}
  if(d.inn){S.innTab=d.inn;render();return}
  if(d.wk){S.wkTab=d.wk;render();return}
+ if(d.pt){S.pTab=d.pt;render();return}
  if(d.conv!==undefined){convoyWait(+d.conv);return}
  if(d.gov){if(d.gov==='take')govTake();else if(d.gov==='give')govGive();else if(d.gov==='drop')ask('Отказаться от поручения?'+(S.diff!=='easy'?' Репутация упадёт.':''),govDrop);return}
  if(d.intel!==undefined){sellIntel(+d.intel,false);return}
