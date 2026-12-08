@@ -1,7 +1,14 @@
-# Промты: крупная графика — фоны, обложки городов, карта
+# Промты: сцена — фоны пути, силуэты городов, виды городов, вставки, спрайты
 
-Обновлено 3 декабря 2026. Общие куски (`CONTEXT`, `STYLE A`, `NEGATIVE`) — в `README.md`.
+Обновлено 8 декабря 2026. Общие куски промта (`CONTEXT`, `STYLE A/B/C`, `NEGATIVE`) и правила — в `README.md`. Список того, что осталось заказать по всем файлам, — там же.
 
+**Что дозаказать:**
+1. **Виды «в городе» и «у города» по землям** — 8 холстов (раздел 4б.3). Делать в первую очередь: сейчас во всех городах одни и те же среднеазиатские виды, а в китайских и византийских городах они не к месту.
+2. **Силуэты городов, версия 2** — листы по землям, только постройки (раздел «Силуэты городов, версия 2»).
+3. **Форт Эндере** — особое место на пути (раздел 4в-3).
+4. **Вставки на пути, дозаказ** (раздел 4в-2) — по желанию: вставки сейчас выключены, пока не решим, нравятся ли они.
+
+Готово и в игре: все фоны пути (раздел 1), все спрайты каравана, людей, животных, стоянок и всадников (разделы 3–7), общие виды «в городе» и «у города» (4б.1–4б.2).
 
 ## 1. Фоны полосы пути — один промт = один холст
 
@@ -113,240 +120,6 @@ and a few mooring posts standing on one baseline. No boats, no people.
 One game asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, each strip about 1536x220, separated by 90 px of empty transparent gap (if transparency is impossible use flat #00ff00 in the gaps). Each strip is a 2D side-view game background layer, flat orthographic side view, seamless tileable horizontally (left edge continues the right edge), content fills the strip width evenly, no sky, no sun, no moon, no cast shadows. Painterly gouache, soft brush texture, muted warm palette, no text, no letters, no frame. Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 Реку код кладёт поверх земли от нижней трети полосы.
-
-## 2. Фон страницы — ✅ сделан (v0.20.1)
-
-Стоит «Караван под серпом луны» (`assets/scene/bg/page_night.webp`). Сверху лёгкая вуаль, книзу — темнее, там текст. Если понадобятся варианты по землям:
-
-**Замеры:** 2560 × 1440 (16:9); на телефоне видна центральная полоса ~900 px. Интересное — в верхней половине, нижняя половина спокойная и тёмная. До 400 КБ в webp.
-```
-Wide panoramic landscape painting, Silk Road at blue hour, 8th century Central Asia. [LANDSCAPE]. Far on the horizon
-a tiny silhouette of a Bactrian two-humped camel caravan, very small, in the upper third of the image. Painterly
-gouache, soft brush texture, limited palette: deep navy #0e1b33, indigo, muted teal #43bcae, warm sand #c9a46a only
-as a faint glow on the crests. Calm, low contrast, lots of empty sky, the lower half almost uniform and dark.
-No people in foreground, no buildings in foreground. 16:9, 2560x1440.
-```
-`[LANDSCAPE]` для земель: I — `loess hills and the Great Wall beacon line`; II — `oasis poplars at the edge of the Taklamakan dunes`; III — `orchards and irrigation canals of Sogdiana under the Zeravshan mountains`; IV — `flat Karakum desert with a distant oasis`; V — `bare mountain ranges of the Iranian plateau`.
-
-## 3. Обложки городов
-
-**Где живут:** экран создания купца (карточка города справа), «Путевые записки» и окно города. **Замеры:** 2:1, лучше 1792 × 896. Главное — в средней горизонтальной полосе, нижняя треть спокойная и темнее (туда ложится подпись).
-
-**Состояние (6 декабря 2026, вечер, v0.45):** все 28 обложек в игре. У Кучи, Дамаска и Хамадана была нарисована клетка вместо прозрачности, я вырезал её автоматически: если на каком-то краю заметна кайма, перегенерируйте с фоном `#00ff00`. Один промт = одна картинка.
-
-Перегенерировать: сейчас нечего (Чач и Константинополь заменены в v0.58.2). Дуньхуан, Турфан и Ляньчжоу заменены в v0.55; кайма у Кучи, Дамаска, Хамадана — по желанию.
-
-| Код | Город | Земля | Статус |
-|---|---|---|---|
-| CA | Чанъань | I | ✅ |
-| DH | Дуньхуан | I | 🔁 перегенерировать (другой ИИ) |
-| TF | Турфан | II | 🔁 перегенерировать (другой ИИ) |
-| LZ | Ляньчжоу | I | 🔁 перегенерировать (похож на Чанъань) |
-| KU | Куча | II | ✅ (клетку вырезал автоматически, проверить) |
-| HT | Хотан | II | ✅ |
-| KS | Кашгар | II | ✅ |
-| SY | Суяб | III | ✅ |
-| OS | Фергана | III | ✅ |
-| CH | Чач | III | ✅ |
-| SM | Самарканд | III | ✅ |
-| BK | Бухара | III | ✅ |
-| AM | Амуль | IV | ✅ |
-| MV | Мерв | IV | ✅ (зелёный фон, вырежу) |
-| NS | Нишапур | IV | ✅ |
-| RY | Рей | V | ✅ (зелёный фон, вырежу) |
-| HM | Хамадан | V | ✅ |
-| KR | Керманшах | V | ✅ (зелёный фон, вырежу) |
-| CT | Ктесифон | VI | ✅ (зелёный фон, вырежу) |
-| KF | Куфа | VI | ✅ (зелёный фон, вырежу) |
-| AN | Анбар | VI | ✅ (зелёный фон, вырежу) |
-| RQ | Ракка | VII | ✅ (зелёный фон, вырежу) |
-| AL | Халеб | VII | ✅ (зелёный фон, вырежу) |
-| AT | Антиохия | VII | ✅ |
-| DM | Дамаск | VII | ✅ |
-| AMR | Аморий | VIII | ✅ |
-| NIC | Никея | VIII | ✅ |
-| CP | Константинополь | VIII | ✅ |
-
-### CA — Чанъань (земля I) — ✅ в игре; промт для сравнения с Ляньчжоу (столица — величие, а не застава)
-```
-Painterly gouache vignette of Chang'an, the grand imperial capital of Tang China: a monumental symmetrical view of the city's huge rammed-earth wall with a brick facing and a vast multi-bay gate tower with a double tiled roof, behind it the tall seven-storey brick Big Wild Goose Pagoda and rows of grey-tiled roofs, a broad straight avenue leading to the gate, willows along a canal, Sogdian merchants' stalls by the wall. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### DH — Дуньхуан (земля I) — ✅ заменено (v0.55)
-```
-Painterly gouache vignette of the desert oasis town of Dunhuang: low whitewashed-clay town walls with a small gate, a plain rammed-earth beacon tower on the edge, a row of poplars along a stream, and behind the town a long cliff of the Mogao caves with many small cave entrances and a tall wooden temple facade built against the rock, sand dunes of the Singing Sands behind the cliff. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### TF — Турфан (земля II) — ✅ заменено (v0.55)
-```
-Painterly gouache vignette of the oasis town of Turfan (Gaochang): mud-brick town walls with square towers and a plain arched gate, flat roofs, drying houses with latticed walls for grapes, green vineyards in front, an irrigation channel, and behind the town the red-brown Flaming Mountains with wind-carved furrows. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### LZ — Ляньчжоу (земля I) — ✅ заменено (v0.55)
-Отличия от Чанъани: **заставный город**, а не столица: низкие глинобитные стены, без большой башни с двойной крышей, без красных знамён; рядом с городом буддийская ступа и загон для верблюдов и лошадей; горы Цилянь стоят близко.
-```
-Painterly gouache vignette of the rammed-earth frontier garrison town of Liangzhou at the foot of the snowy Qilian mountains: low plain rammed-earth walls with square corner bastions and a small flat-roofed gate house without banners, a white Buddhist stupa and a small temple outside the walls, a wooden corral with Bactrian two-humped camels and horses, a few felt tents of travellers, poplars along an irrigation ditch, the snowy mountains rising very close behind the town. Silk Road, year 750. Soft brush texture, warm sand and ochre palette with one accent colour, calm warm afternoon light, detailed realistic gouache like a classic adventure game. Wide 2:1 composition, main subject in the middle horizontal band, lower third a simple darker strip of ground. Solid flat pure green #00ff00 background instead of sky. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### KU — Куча (земля II)
-```
-Painterly gouache vignette of the oasis kingdom of Kucha: a Buddhist monastery with stupas by a river, cave temples cut into a red cliff, the Tian Shan mountains in the distance. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### HT — Хотан (земля II)
-```
-Painterly gouache vignette of the oasis of Khotan: a wide shallow river with white and green jade pebbles, people wading to collect stones far away, orchards and mulberry trees, the snowy Kunlun mountains. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### KS — Кашгар (земля II)
-```
-Painterly gouache vignette of the oasis town of Kashgar: mud-brick walls, a busy market at the gate with Bactrian camels and bales, the Pamir mountains on the horizon. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### SY — Суяб (земля III) — ✅ заменено (v0.57); было: похож на Чач (одинаковая стена с воротами в центре, те же тополя и юрты); сменить ракурс. В 748 г. город разрушен танским войском — можно сделать полуразрушенные стены
-```
-Painterly gouache vignette of the ruined town of Suyab in the Chu valley seen from a high ridge, three-quarter view from above and to the left, NOT a frontal wall with a central gate: broken mud-brick walls partly collapsed after the Tang campaign of 748, a roofless citadel on a mound, felt tents of Turkic nomads and grazing horses among the ruins, the winding Chu river and the Tian Shan far behind. Pale cold morning light, grey-green steppe, few trees. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### OS — Фергана (земля III)
-```
-Painterly gouache vignette of the green Fergana valley: a herd of strong horses in a meadow, vineyards, a mud-brick town under a lone rocky mountain (Sulaiman-Too). Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### CH — Чач (земля III) — ✅ заменено (v0.58.2); было: похож на Суяб, сменить ракурс. Вид с воды, из лодки или с берега напротив, без фронтальной стены с воротами
-```
-Painterly gouache vignette of the town of Chach (Tashkent oasis) seen from the opposite river bank at water level, low side view along the shore, NOT a frontal wall with a central gate: a cluster of mud-brick houses and a small citadel climbing a bank above the Syr Darya, blossoming orchards, smoke from silver workshops, a wooden landing with a small boat, steppe haze on the horizon. Warm late-afternoon side light, lots of green and water in the foreground. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### SM — Самарканд (земля III)
-```
-Painterly gouache vignette of Sogdian Samarkand on the Afrasiab plateau: mud-brick walls and a citadel on a hill, flat-roofed houses with carved wooden columns, a Zoroastrian fire temple, irrigation canals, a market by the gate. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### BK — Бухара (земля III) — Арк Бухары в 750 г. — к проверке
-```
-Painterly gouache vignette of the oasis town of Bukhara: mud-brick walls, the citadel on a mound, gardens and canals of the Zeravshan, coppersmiths' smoke over the bazaar. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### AM — Амуль (земля IV)
-```
-Painterly gouache vignette of the broad Amu Darya (Oxus) river crossing: flat ferry boats loaded with bales and Bactrian camels, a small mud-brick town on the bank, desert beyond. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### MV — Мерв (земля IV) — знамёна Аббасидов — с 747–748 гг.
-```
-Painterly gouache vignette of the vast walled oasis city of Merv: massive mud-brick walls and a citadel, canals, gardens, black Abbasid banners on the walls. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### NS — Нишапур (земля IV) — кяризы — к проверке
-```
-Painterly gouache vignette of the town of Nishapur at the foot of the Binalud mountains: turquoise miners with baskets on a distant slope, orchards, a line of underground-canal shafts (qanats) across the plain. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### RY — Рей (земля V)
-```
-Painterly gouache vignette of the ancient city of Rayy at the foot of the Alborz mountains: a fortress on a rocky hill, flat-roofed bazaars and caravan yards on the plain, carpets drying on the walls. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### HM — Хамадан (земля V)
-```
-Painterly gouache vignette of old Ecbatana (Hamadan) at the foot of snowy Mount Alvand: mud-brick walls, purple crocus fields of saffron in the foreground in autumn. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### KR — Керманшах (земля V)
-```
-Painterly gouache vignette of the carved arches of the Sasanian rock reliefs of Taq-e Bostan above a spring-fed pool, the Zagros mountains, a caravan road leading west to Iraq. Silk Road, year 750, Tang era. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Mud-brick and rammed-earth architecture, flat roofs, simple unglazed domes at most.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Japanese-style pagodas, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### CT — Ктесифон (земля VI) — арка Таки-Кисра в 750 г. стояла
-```
-Painterly gouache vignette of the ruined Sasanian palace of Ctesiphon: the colossal brick arch of Taq Kasra standing by the Tigris, a living town of flat roofs and date palms around it, river boats. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### KF — Куфа (земля VI) — мечеть Куфы перестроена в 670 г.; минарета не было
-```
-Painterly gouache vignette of the garrison city of Kufa on the Euphrates: a large square courtyard mosque with a flat-roofed colonnaded hall and no minaret, mud-brick houses, dense date palm groves, a river landing. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### AN — Анбар (земля VI)
-```
-Painterly gouache vignette of the fortress town of Anbar at a ford of the Euphrates: double mud-brick walls, long granary storehouses, river boats and grain sacks, flat green fields of the Sawad. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### RQ — Ракка (земля VII) — гончарные мастерские — с 770-х, условность
-```
-Painterly gouache vignette of the river town of Raqqa (Callinicum) where the Balikh meets the Euphrates: mud-brick walls, smoke from pottery kilns, poplars and fields along the river. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### AL — Халеб (земля VII)
-```
-Painterly gouache vignette of the city of Aleppo: a fortified citadel on a high round mound above the town, stone houses with flat roofs, olive groves around, soap makers' stacked bars drying in a yard. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### AT — Антиохия (земля VII)
-```
-Painterly gouache vignette of the city of Antioch on the Orontes: old Roman walls climbing the steep Mount Silpius, a colonnaded street, church domes, the river with a stone bridge. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### DM — Дамаск (земля VII) — ✅ готово; минареты Омейядской мечети не рисуем (поздние надстройки)
-```
-Painterly gouache vignette of the city of Damascus: the great Umayyad mosque with a gabled prayer hall and a central dome in a walled courtyard, the Barada river, green orchards of the Ghouta, glassblowers' furnaces. year 750, early Abbasid caliphate. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no crescent finials, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### AMR — Аморий (земля VIII)
-```
-Painterly gouache vignette of the Byzantine fortress city of Amorium on the bare Anatolian plateau: strong stone walls with square towers, a church dome inside, vineyards and wine jars on the slopes. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### NIC — Никея (земля VIII)
-```
-Painterly gouache vignette of the Byzantine city of Nicaea on the shore of a calm lake: Roman walls with round towers and a grand gate, the domed church of Hagia Sophia of Nicaea, hills behind. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-### CP — Константинополь (земля VIII) — ✅ заменено (v0.58.2) — у Святой Софии в 750 г. нет минаретов — обязательно
-```
-Painterly gouache vignette of Constantinople from the Golden Horn, in the same style as the other city covers (warm gouache, soft sky at the top, no flat #00ff00 needed if the sky is painted): the great dome of Hagia Sophia without any minarets, sea walls, merchant ships and boats, the Bosporus in evening light. year 750, Byzantine Empire. Soft brush texture, warm sand and ochre palette with one accent colour, calm light. Wide 2:1 composition, main subject in the middle horizontal band, lower third simple and darker (ground or shadow). Historically plausible 8th-century architecture. No people in close-up, no text, no frame. 1792x896.
-Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no madrasas, no Timurid or Registan architecture, no Ottoman turbans, no Ottoman minarets, no crescent, no mosques, no gunpowder weapons, no modern objects, no text, no watermark, no frame.
-```
-
-Пояснения к сюжетам — по `fact-registry.md`. Что помечено «к проверке» или «условность», рисуем как игровое допущение.
-
 
 ## 4. Силуэты городов для полосы пути — листы по землям
 
@@ -749,124 +522,566 @@ Avoid: no Great Wall, no pagoda, no curved Chinese roof tiles, no stone castle, 
 
 **Проверка до отправки:** вал глиняный и без зубцов; нет китайских крыш с загнутыми углами; ступа круглая и простая, не пагода; фон ровный #00ff00 без теней.
 
-## 4г. Свиток для окон событий, справок и записок — ✅ в игре (v0.48.1)
+## 3–7. Спрайты: караван, люди, животные, стоянка, всадники, статичные детали (стиль B)
 
-**Зачем.** Свиток теперь открывается чаще: все события с исторической справкой, справки из подсказок, путевые записки и истории. Сейчас он нарисован кодом (бумага и две палки). Хочется настоящую картинку. Игра растягивает среднюю часть по высоте, а верхний и нижний край ставит как есть, поэтому нужны три файла: **верх, низ и бумага**. Один промт на один холст, три полосы друг под другом.
+**Что такое спрайт и что нужно от генератора.** Спрайт — это не картинка-сцена, а набор отдельных кадров одной фигуры. Игра показывает их по очереди, и фигура «идёт». Поэтому:
+- **Один промт = одна анимация = один файл.** Исключение — раздел 7: все неподвижные мелочи заказываются одним общим холстом, чтобы не тратить лимиты.
+- **Готовые** помечены ✅ — их генерировать не нужно.
+- **Один промт = одна анимация = один файл.** Не смешивайте в одном файле разных животных или людей.
+- **Все кадры — на одном изображении,** сеткой (обычно 4×2 = 8 кадров). Резать на кадры не нужно: **я вырежу их сам.**
+- **Фон прозрачный.** Если генератор не умеет прозрачность — сплошной ярко-зелёный `#00FF00` (не клетка, не градиент). Его я тоже уберу сам.
+- Фигура **смотрит вправо**, вид строго сбоку, без земли и тени. Во всех кадрах один размер и одна линия «пола».
+- Копируйте промт **целиком**, от первой до последней строки. Генератору лучше давать английский текст.
+- Если вышло меньше кадров или кадры разного размера — попросите ещё раз тем же промтом; лишний кадр не страшен, я отберу лучшие.
+
+**Как называть файл:** `имя_файла.png` из заголовка (например, `donkey_walk.png`); удачный сид можно дописать: `donkey_walk_seed1234.png`. Размер кадра в таблице — какой будет в игре (×2), подгоню я сам.
+
+**Почему верблюды «иноходью».** Верблюды ходят иноходью: обе ноги одной стороны шагают вместе. Обычная ходьба (как у коня) у верблюда выглядит неправильно.
+
+### 3. Караван
+
+#### `camel_walk.png` — Верблюд с грузом идёт
+Кадр в игре: 160×120 · Статус: ✅ готов (v0.26.4)
 
 ```
-One game UI asset sheet 1536x1024 with THREE separate horizontal strips stacked top to bottom, separated by 60 px of empty transparent gap
-(if transparency is impossible use flat #00ff00 in the gaps).
-Strip 1 (scroll_top, 1536x200): the top end of an old parchment scroll seen straight from the front, flat orthographic view:
-a dark carved wooden rod with rounded knobs on both ends, the paper rolled around it forming a thick curl, slightly darker aged edges.
-Strip 2 (scroll_paper, 1536x300): plain aged parchment texture, warm cream with faint fibres and soft stains, darker toward the left and right
-edges, no text, no pattern; seamless tileable vertically (top edge continues the bottom edge).
-Strip 3 (scroll_bottom, 1536x200): the bottom end of the same scroll: wooden rod with rounded knobs, paper rolled around it, a small shadow of the curl onto the paper above.
-Painterly gouache, soft brush texture, muted warm palette matching an 8th-century Silk Road storybook. All three strips share the same width
-and the same paper edges, so they join without a seam. No text, no letters, no seal, no frame, no ornament on the paper, no people.
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Bactrian TWO-HUMPED camel loaded with two cargo bales tied with ropes on its sides. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same load and ropes; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Camel PACE gait (how Bactrian camels walk): the two legs on the SAME side move forward together - first both left legs, then both right legs. One full stride that loops: frame 8 flows back into frame 1. Body rises and falls slightly, humps sway a little, head bobs gently. Slow, heavy, calm.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
 
-**Проверка до отправки:** края бумаги у трёх полос на одних и тех же позициях, палки симметричны, в середине бумаги нет пятен и рисунка (на нём будет лежать текст). Файлы: `assets/ui/scroll_top.webp`, `scroll_paper.webp`, `scroll_bottom.webp`. Подключу, когда придут.
+#### `drom_walk.png` — Дромадер (одногорбый верблюд) с грузом идёт
+Кадр в игре: 150×152 · Статус: ✅ готов (v0.39)
 
-## 4д. Страница путевого дневника (v0.55) — новый холст
-
-**Зачем.** Свиток (4г) оставляем для исторических сводок и справок. А то, что купец узнаёт в пути сам (встречный караван, рассказы, слухи, заметки о спутниках), показываем как запись в дневнике: другая бумага, другая рамка. Сейчас это временно сделано тем же свитком со светлой сепией и курсивом.
-
-**Холст:** лист путевого дневника, 1024 × 1280 (портрет), одна картинка. Середина — чистое поле под текст (около 70% площади), без линий и надписей. Края рваные, на фоне `#00ff00`, чтобы я вырезал по контуру.
 ```
-One game UI asset, a single page of a merchant's travel diary seen straight on, portrait 1024x1280, on a flat pure #00ff00 background. Slightly yellowed handmade rag paper with a torn irregular edge, a stitched or leather-tied spine strip on the left side, a few faint ink stains and a small coffee-coloured water ring in one corner, tiny pressed dried herb or leaf in a corner, a dried wax drop. The centre is a large clean empty writing area of about 70 percent of the page, with NO lines, NO text, NO letters, NO drawings in it. Painterly gouache, warm cream and sepia palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the page. 8th-century Silk Road feel. Avoid: no printed lined notebook, no modern spiral binding, no pen, no inkwell, no text, no frame.
-```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME loaded DROMEDARY - a ONE-HUMPED camel (Camelus dromedarius). This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
 
-**Дополнительно (по желанию):** набор мелких украшений на `#00ff00` для заголовков записи: чернильная печать-тамга купца, мелкий верблюд, маленькая дорожная карта, мешочек с монетами, перо, засушенный цветок. Холст 1536 × 512, шесть предметов в ряд, зазоры не меньше 60 px.
-```
-One game UI asset sheet 1536x512 on a flat pure #00ff00 background: SIX tiny separate ink-and-wash doodle icons for a travel diary in one row, about 150x150 each, at least 60 px of flat #00ff00 between them: a merchant's seal stamp in red ink, a small bactrian camel, a miniature rolled route map, a small coin pouch, a quill feather, a pressed dried flower. Sepia ink drawing with a light wash of colour, hand-drawn, flat orthographic view, no text, no letters, no frame, no cast shadows.
-```
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the animal; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
 
-**Файлы:** `assets/source/ui/diary_page.png`, `assets/source/ui/diary_doodles.png`.
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
 
-## 5. Карта
+THE ANIMAL: tall, long-legged, short sandy coat, exactly ONE hump in the middle of the back, long curved neck, small head. A wooden pack saddle over the hump with two bundles of trade goods wrapped in striped cloth, one on each side, tied with ropes; a simple rope halter. Same proportions as a large Bactrian camel so both can walk in one caravan.
 
-### 5.1 Общая карта-основа — ✅ в игре (`assets/map/map_750_full.webp`)
+SAME IN EVERY FRAME: same size and scale, same colours, same load; the feet on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The animal moves on the spot, like on a treadmill.
 
-Генераторы не понимают градусы, поэтому рамку задаём **картинкой-образцом** `assets/map/layout_reference_27-115_29-47.jpg` (image-to-image, высокая сила образца; Midjourney `--iw 2`). Размер 4400 × 900; если не выходит — три куска с перекрытием.
-```
-Repaint the attached reference map. KEEP THE EXACT SAME COMPOSITION, FRAME, PROPORTIONS AND POSITIONS of every sea,
-lake, river, mountain range and desert as in the reference image. Do not zoom out, do not add land or sea beyond the
-reference edges, do not move or rotate anything. Only improve the painting quality and detail.
-Style: hand-painted watercolor atlas map, strict top-down flat view (no perspective, no tilt, no horizon), warm
-parchment and dusty earth palette, soft blue water, snow-capped painted relief with gentle shading, green oasis
-patches along rivers and at mountain foothills, calm historical mood. Very wide panoramic image, 4400x900.
-From left to right: the Bosphorus and Sea of Marmara; Asia Minor and the eastern Mediterranean corner; Mesopotamia
-with the Tigris and Euphrates and the tip of the Persian Gulf at the bottom edge; the Zagros and the Iranian plateau;
-the whole Caspian Sea and the Aral Sea; Karakum and Kyzylkum with the Amu Darya and Syr Darya; the Pamir and the
-Tian Shan; the oval Taklamakan in the Tarim Basin with Lop Nur; the Kunlun and Qilian ranges and Qinghai Lake;
-the Hexi Corridor; the Yellow River with its Ordos loop and the Wei River valley at the right edge.
-Lop Nur as a shallow salt lake with pale grey-blue water, white salt crust and reed marshes; Lake Bosten smaller,
-further north-west. No labels, no text, no cities, no roads, no borders, no frame, no compass rose, no grid.
-No Egypt, no Red Sea, no Arabian Peninsula, no India.
+MOTION: camel pacing gait - both legs on the same side move together; one full stride that loops (frame 8 flows back into frame 1). Neck sways gently forward and back, the load bounces slightly.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded, year 750 CE, Iraq and Syria.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a second hump, a rider, a scene, a landscape, frame numbers, labels, text, grid lines, cell borders, a frame around the image, a watermark, ground, shadows, modern objects.
 ```
 
-**Известные расхождения рисунка с географией** (в игре поправлено сдвигом значков, расстояния считаются по настоящим координатам): горы Копетдаг нарисованы севернее — Мерв сдвинут к северо-востоку; хребет у Рея проходит прямо по городу — Рей сдвинут к северо-востоку; Амударья у Амуля нарисована на ~1° севернее. При перерисовке дописать:
+#### `camel_walk_empty.png` — Верблюд без груза идёт
+Кадр в игре: 160×120 · Статус: ✅ готов (v0.26.4)
+
 ```
-Kopet Dag range as a narrow ridge along the southern edge of the Karakum, Merv oasis clearly in flat desert north
-of it; the Alborz as a ridge along the southern shore of the Caspian with a flat plain south of it; the Amu Darya
-flowing north-west from the Pamir to the Aral Sea
-```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Bactrian TWO-HUMPED camel without load, only a plain saddle blanket. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
 
-### 5.2 Карточка-свиток земли (окно покупки карты)
-```
-Decorative old hand-drawn map fragment on worn parchment for the region of [LAND], as a merchant would buy it in a
-bazaar in 750 CE: torn uneven edges, faded ink, tiny drawn mountains, rivers and a few oasis symbols, a small drawn
-camel caravan, only illegible decorative script marks, no readable text, no compass rose with letters,
-solid flat background colour #00ff00 around the parchment, 1024x768.
-```
-`[LAND]`: I `the Gansu corridor and Chang'an`; II `the Tarim Basin oases`; III `Semirechye, Fergana and Sogdiana`; IV `Khorasan`; V `the Iranian plateau (Jibal)`; VI `Mesopotamia`; VII `Syria`; VIII `Anatolia and Constantinople`.
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
 
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
 
-## 6. Иллюстрированная карта для главного экрана (до начала игры)
+SAME IN EVERY FRAME: same size and scale, same colours, same blanket; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
 
-**Зачем:** пока партия не начата, вместо игровой карты показывается красивая карта, которую интересно разглядывать. Она **не обязана быть точной по эпохе и не обязана быть игровой**: это заставка ко всей серии. Позже будут версии для других эпох, поэтому на этой нет примет одного года: ни армий, ни границ, ни дат.
+MOTION: Camel PACE gait (how Bactrian camels walk): the two legs on the SAME side move forward together - first both left legs, then both right legs. One full stride that loops: frame 8 flows back into frame 1. Body rises and falls slightly, humps sway a little, head bobs gently. Slow, heavy, calm.
 
-**Образцы, которые прислал владелец (3 декабря 2026):** турецкая настенная карта «İpek Yolu» (крупные рисунки городов и сцен по полю, красная дорога, роза ветров, корабли); книжная карта с подписями земель и маленькими значками-достопримечательностями; советская карта-схема с караваном в рамке сверху; книжный разворот с драконом, слоном и людьми по краям. Общее у них: **пергаментный фон, яркая красная дорога, много маленьких сцен, которые хочется разглядывать**. Берём это, но без надписей (их генератор пишет с ошибками).
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
 
-**Размеры:** компьютер — **3600 × 1200** (3 : 1); телефон — отдельная картинка **1800 × 1200** (3 : 2), где путь нарисован крупнее и ужат по ширине. В игру — webp 300–500 КБ, исходники в `assets/source/map/`.
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
 
-**Свободные места:** снизу по центру — под кнопку «Скрыть карту» (полоса ~8 % высоты); **левый верхний угол** — спокойное поле пергамента под название игры (его наложу сам, см. ниже).
-
-**Почему переписан (6 декабря 2026).** В прошлой версии промта стояли животные, люди, корабли, морской змей, лошади, рынки и десятки мелких сцен. Генератор рисовал лишние ноги и головы и корявые мелочи. Новый вид — **«рельефная карта-пейзаж»**: только крупные формы (моря, хребты, пустыни, реки) и **8 крупных построек-достопримечательностей**, каждая занимает не меньше 6 % ширины. Ни животных, ни людей, ни кораблей, ни мелких сцен. Дорогу рисуем одной линией; караван и значки добавлю кодом поверх.
-
-**Промт (компьютер, 3600 × 1200):**
-```
-Pictorial relief map of the Great Silk Road across Eurasia, seen from high above at a slight angle like an old atlas plate,
-from the Mediterranean and Constantinople on the left to Chang'an and the Yellow River on the right.
-Very wide panoramic composition, 3:1, 3600x1200.
-Style: hand-painted watercolour on warm aged parchment, soft ink outlines, large simple shapes, very few details,
-calm and clean, like a decorative wall map.
-Draw only BIG landscape forms: soft turquoise seas (Mediterranean, Black Sea, Caspian, Aral) with a few smooth wave lines;
-wide painted mountain ranges as large rounded peaks with snow tops (Taurus, Zagros, Alborz, Pamir, Tian Shan, Kunlun, Qilian);
-big ochre deserts with smooth dune lines (Karakum, Kyzylkum, Taklamakan); green river valleys (Tigris, Euphrates, Amu Darya,
-Syr Darya, Yellow River) as simple winding bands; green oasis patches.
-One thin red dashed road winds from west to east through the whole map.
-Eight large simple landmark buildings along the road, each drawn big and clear, one building per place, nothing around them:
-a great Byzantine domed church without towers (west), a tall Sasanian brick arch (Mesopotamia), a walled Iranian oasis city
-with a plain gate (Khorasan), a Sogdian walled city with a citadel on a mound (Samarkand), a white Buddhist stupa
-(Tarim Basin), a cliff with a few cave entrances (Dunhuang), a rammed-earth beacon tower, a Chinese city gate tower with
-a double roof (Chang'an, east).
-Leave the upper-left corner as calm empty parchment for a title, and keep a calm empty strip at the bottom centre.
-Thin plain border.
-No animals, no people, no ships, no boats, no camels, no horses, no creatures, no tents, no small scenes, no market,
-no text, no letters, no labels, no numbers, no compass rose, no modern borders, no modern cities, no minarets, no blue tiled domes.
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
 
-**Телефон (1800 × 1200):** тот же промт, но первую часть заменить на:
+#### `horse_walk.png` — Конь идёт
+Кадр в игре: 140×110 · Статус: ✅ готов (v0.26.4)
+
 ```
-Pictorial relief map of the Great Silk Road from the Caspian Sea on the left to Chang'an on the right, seen from high above
-at a slight angle, composition 3:2, 1800x1200, the route drawn large across the middle of the map, only six large landmark
-buildings, even fewer details.
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME sturdy Central Asian horse, no rider, only a halter with a rope. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same halter; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Ordinary four-beat walk, one full stride that loops (frame 8 flows back into frame 1): left hind, left front, right hind, right front - always three hooves on the ground. Body rises and falls slightly, head nods with each step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
 
-**Если и так появляются артефакты:** второй заход — карта **совсем без построек** (убрать абзац «Eight large simple landmark buildings…»), а достопримечательности я вставлю отдельными готовыми значками. Тогда у генератора остаются только рельеф, моря и дорога, и ошибиться почти нечему.
+#### `camel_rest.png` — Верблюд лежит, отдыхает
+Кадр в игре: 160×120 · Статус: ✅ готов (v0.26.4)
 
-**Проверка до отправки:** нет животных, людей, кораблей; на дороге нет подписей и букв; на каждую постройку приходится одна картинка без соседних мелочей; угол под название пустой; снизу по центру спокойно; море и горы читаются при уменьшении до ширины 400 px.
+```
+GAME SPRITE for a 2D side-scrolling browser game: ONE image with ONE Bactrian TWO-HUMPED camel lying down resting, legs folded under the body. Not a scene, not an illustration - a single cut-out object that I will place in the game myself.
 
-**Название игры на карте.** Название лучше наложить шрифтом в игре, а не просить у генератора: так буквы будут ровными, а для других языков название поменяется само. Владелец предложил шрифт **Asia AS**. **К проверке:** у этого шрифта не указана лицензия (на сайтах-каталогах значится «No License Available»), поэтому для сайта его нельзя использовать, пока не найдётся автор и условия. Если лицензия разрешает веб-использование, нужен файл шрифта (`.ttf` или `.otf`) — подключу его только для заголовка. Название будет еле видным: цвет коричневых чернил, прозрачность около 35 %.
+VIEW: strict side view, facing RIGHT, whole object, nothing cropped, centred, filling about 80% of the canvas. Canvas 1024x1024.
 
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `bale.png` — Вьюк (тюки груза)
+Кадр в игре: 160×120 · Статус: ✅ готов (v0.26.4)
+
+```
+GAME SPRITE for a 2D side-scrolling browser game: ONE image with ONE pair of cargo bales for a camel, wrapped in plain cloth and tied with rope. Not a scene, not an illustration - a single cut-out object that I will place in the game myself.
+
+VIEW: strict side view, facing RIGHT, whole object, nothing cropped, centred, filling about 80% of the canvas. Canvas 1024x1024.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+### 4. Люди и новые животные
+
+#### `merchant_walk.png` — Согдийский купец идёт
+Кадр в игре: 56×110 · Статус: ✅ готов (v0.26.4)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Sogdian merchant: belted knee-length kaftan with lapels, soft leather boots, tall pointed felt cap (as on Tang tomb figurines), holding a lead rope in his front hand (the rope ends just outside the figure, no camel drawn). This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same clothes and cap; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Arms swing opposite to the legs, head stays level, body bobs 2-3 px, the hem of the robe swings with the step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `guard_walk.png` — Охранник каравана идёт
+Кадр в игре: 56×110 · Статус: ✅ готов (v0.35, 8 кадров)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME caravan guard: padded knee-length coat, soft boots, a long spear resting on his shoulder. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same coat and spear; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Arms swing opposite to the legs, head stays level, body bobs 2-3 px, the hem of the robe swings with the step. The spear stays on the shoulder and keeps the same angle.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `monk_walk.png` — Буддийский монах идёт
+Кадр в игре: 56×110 · Статус: нужен (попутчик; сейчас в игре временный спрайт на 5 кадров)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Buddhist pilgrim monk: plain dark ochre robe, shaved head, straw sandals, wooden backpack frame with sutra scrolls, tall wooden staff (khakkhara) with a small metal top with jingling rings - no blade, no spear point, unarmed. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same robe, backpack and staff; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Arms swing opposite to the legs, head stays level, body bobs 2-3 px, the hem of the robe swings with the step. The staff moves forward with the front arm and touches the ground every second step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `priest_walk.png` — Священник Церкви Востока идёт
+Кадр в игре: 56×110 · Статус: ✅ готов (v0.39)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME travelling priest-monk of the Church of the East (Syriac Christian): long dark brown woollen robe, black cap, full dark beard, a small bronze cross with flared arm-ends on a cord on his chest, a leather satchel of books on a strap across the body, a plain wooden walking staff. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same clothes and the same things carried; the feet on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Calm, unhurried pilgrim's pace. The staff moves forward with the front arm and touches the ground every second step; the other hand holds the satchel strap. Head stays level, body bobs 2-3 px, the hem of the robe swings with the step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No Catholic or Western medieval monk look, no rosary, no large crucifix, no halo.
+```
+
+#### `elect_walk.png` — Манихейский «избранный» идёт
+Кадр в игре: 56×110 · Статус: ✅ в игре (v0.45)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Manichaean Elect: thin ascetic man dressed entirely in white - long white robe and a tall white cap, long dark hair and beard, barefoot or in simple sandals, holding a small bound book against his chest with both hands. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same clothes and the same things carried; the feet on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Calm, unhurried pilgrim's pace. Both hands stay on the book in front of the chest, the arms do not swing; only the shoulders move slightly. Head stays level, body bobs 2-3 px, the hem of the robe swings with the step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No colourful clothes, no staff, no jewellery, no halo.
+```
+
+#### `mobed_walk.png` — Мобед, зороастрийский жрец, идёт
+Кадр в игре: 56×110 · Статус: ✅ в игре (v0.45)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Zoroastrian priest (mobed): long white robe, white cap, a white cloth mask (padam) covering mouth and nose, a white cord girdle (kusti) tied three times around the waist, holding a small bundle of thin metal or tamarisk rods (barsom) in the front hand. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same clothes and the same things carried; the feet on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Calm, unhurried pilgrim's pace. The hand with the barsom bundle is held slightly forward and moves little; the other arm swings gently. Head stays level, body bobs 2-3 px, the hem of the robe swings with the step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No fire carried in the hands, no flames, no halo, no crown.
+```
+
+#### `scholar_walk.png` — Учёный, собирающий хадисы, идёт
+Кадр в игре: 56×110 · Статус: нужен (попутчик, v0.36)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME young early Abbasid Muslim scholar travelling in search of knowledge: off-white long shirt (qamis) under a plain dark woollen cloak, a modest small white turban wound simply around a cap, short dark beard, leather sandals, a reed-pen case and a small inkwell hanging at the belt, a bundle of paper notebooks tied with cord under one arm, a plain walking stick. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same clothes and the same things carried; the feet on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Calm, unhurried pilgrim's pace. The stick moves forward with the free arm and touches the ground every second step; the arm with the notebooks stays pressed to the body. Head stays level, body bobs 2-3 px, the hem of the robe swings with the step.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No weapons, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No large Ottoman or bulbous turban, no curved sword, no crescent, no halo.
+```
+
+#### `donkey_walk.png` — Осёл с поклажей идёт
+Кадр в игре: 110×90 · Статус: ✅ готов (v0.39)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME small grey-brown donkey with long ears and two small cargo packs on its back. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same packs; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Ordinary four-beat walk, one full stride that loops (frame 8 flows back into frame 1): left hind, left front, right hind, right front - always three hooves on the ground. Body rises and falls slightly, head nods with each step. Quick short steps, ears move a little.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `yak_walk.png` — Як с грузом идёт
+Кадр в игре: 160×120 · Статус: ✅ готов (v0.35)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME domestic yak: long shaggy dark coat almost to the ground, curved horns, one cargo bale on each side. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same bales and coat; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Ordinary four-beat walk, one full stride that loops (frame 8 flows back into frame 1): left hind, left front, right hind, right front - always three hooves on the ground. Body rises and falls slightly, head nods with each step. Slow, heavy gait; the long coat sways.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+### 5. Стоянка и ночлег
+
+#### `fire.png` — Костёр горит (цикл)
+Кадр в игре: 80×80 · Статус: ✅ готов (v0.35)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME small campfire of dry brushwood. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 6 frames in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same pile of brushwood; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The object stays in the same place in every cell.
+
+MOTION: Flames flicker and change shape from frame to frame, a few sparks rise; the brushwood itself does not move. Frame 6 flows back into frame 1.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `guard_watch.png` — Караульный стоит у костра
+Кадр в игре: 70×110 · Статус: ✅ в игре (v0.45)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 4 animation frames of the SAME caravan guard standing still, wrapped in a cloak, leaning on a spear. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 4 frames in a grid of 2 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same cloak and spear; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The object stays in the same place in every cell.
+
+MOTION: Very small idle motion: slow breathing (chest and shoulders rise and fall), the cloak edge moves slightly in the wind. Frame 4 flows back into frame 1.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `people_sit.png` — Двое сидят у костра
+Кадр в игре: 120×80 · Статус: нужен
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 2 animation frames of the SAME pair of travellers sitting cross-legged side by side, warming their hands (no fire drawn). This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 2 frames in a grid of 2 columns x 1 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same two people; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The object stays in the same place in every cell.
+
+MOTION: Two frames: hands slightly closer, then slightly further; tiny movement.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+### 5б. Новые ночлеги по землям — одним холстом 3×2 (новое, v0.48)
+
+Сейчас на стоянке стоят палатка и юрта (только в степи). Нужны ночлеги по землям, чтобы стоянка в пустыне, горах и на нагорье не выглядела одинаково. Один холст на все шесть, каждая фигурка отдельно в своей ячейке. Кадр в игре: около 150×130 · Статус: нужен · Файлы: `awning_tarim`, `windbreak_mtn`, `blacktent_iran`, `station_hexi`, `reedhut_iraq`, `stonefold_rum`. Подключу по землям, когда придут.
+
+| Ячейка | Файл | Где в игре | Что нарисовать |
+|---|---|---|---|
+| 1 (верх слева) | `awning_tarim` | Тарим, пустыня | навес из серой кошмы на трёх жердях, под ним расстелены ковёр и подушки |
+| 2 (верх по центру) | `windbreak_mtn` | горы, перевалы | маленькая палатка из шкур, позади неё низкая стенка из сложенных камней |
+| 3 (верх справа) | `blacktent_iran` | Хорасан, Иран, Ирак | длинный низкий шатёр из чёрной козьей шерсти на кольях, один край поднят |
+| 4 (низ слева) | `station_hexi` | коридор Хэси, земли Тан | низкая глинобитная почтовая станция, плоская крыша, навес с коновязью |
+| 5 (низ по центру) | `reedhut_iraq` | Двуречье | шалаш из связанного тростника, рядом стопка мешков и кувшин |
+| 6 (низ справа) | `stonefold_rum` | Анатолия | каменный загон с навесом из красной черепицы, у стены сложены вязанки хвороста |
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains SIX different standalone camp props, one per cell. This is not a scene and not an illustration: it is a set of separate sprites that I will cut apart myself.
+
+LAYOUT: 6 props in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each prop sits in its own invisible cell of equal size, with clear empty space around it; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+Props: (1) a felt awning on three poles with a rug and cushions under it; (2) a small tent of animal hides with a low wall of stacked stones behind it; (3) a long low tent of black goat-hair cloth on stakes with one side lifted; (4) a low mud-brick post station with a flat roof and an awning with a hitching rail; (5) a hut of bound reeds with a stack of sacks and a jug beside it; (6) a stone sheepfold with a red clay-tile lean-to roof and bundles of brushwood stacked at the wall.
+
+VIEW: strict side view, flat orthographic, full object, nothing cropped, no people, no animals.
+
+SAME FOR ALL: similar scale (each prop about 150 px wide by 130 px high at game size), the base of each prop on the same invisible baseline near the bottom of its cell, horizontally centred in the cell.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the props - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows, fire. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+### 6. События: всадники и объекты
+
+#### `bandit_ride.png` — Разбойник скачет
+Кадр в игре: 150×130 · Статус: ✅ в игре (v0.45)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME mounted raider with a bow, simple padded clothes, on a lean horse. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 6 frames in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same rider, horse and bow; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the body, pushes off, stretches out fully, has one moment with all hooves in the air, lands. The rider stays steady in the saddle, leaning slightly forward.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `tibet_ride.png` — Тибетский всадник скачет
+Кадр в игре: 150×130 · Статус: нужен (облик к проверке)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME Tibetan Empire cavalryman of the 8th century on horseback. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 6 frames in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same rider and horse; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the body, pushes off, stretches out fully, has one moment with all hooves in the air, lands. The rider stays steady in the saddle, leaning slightly forward.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `turk_ride.png` — Тюркский всадник скачет
+Кадр в игре: 150×130 · Статус: нужен (облик к проверке)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME Turkic nomad horseman of the 8th century, bow case at the saddle. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 6 frames in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same rider, horse and bow case; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the body, pushes off, stretches out fully, has one moment with all hooves in the air, lands. The rider stays steady in the saddle, leaning slightly forward.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `abbasid_rider.png` — Всадник Аббасидов скачет
+Кадр в игре: 150×130 · Статус: нужен (облик к проверке)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME Khorasani horseman of the Abbasid revolution of 749, black clothing, holding a small black banner. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 6 frames in a grid of 3 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same rider, horse and banner; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Gallop cycle, 6 frames that loop: the horse gathers its legs under the body, pushes off, stretches out fully, has one moment with all hooves in the air, lands. The rider stays steady in the saddle, leaning slightly forward. The banner flutters.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+#### `tang_soldier.png` — Танский пехотинец идёт
+Кадр в игре: 56×110 · Статус: нужен (облик к проверке)
+
+```
+SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Tang dynasty foot soldier in lamellar armour carrying a spear. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
+
+LAYOUT: 8 frames in a grid of 4 columns x 2 rows, read left to right, top to bottom. Each frame sits in its own invisible cell of equal size, with clear empty space around the figure; nothing touches or crosses into a neighbouring cell. Canvas 1536x1024 (landscape).
+
+VIEW: strict side view, facing RIGHT, full body, nothing cropped.
+
+SAME IN EVERY FRAME: same size and scale, same colours, same armour and spear; the lowest point (hooves, feet or base) on the same invisible baseline near the bottom of each cell, horizontally centred in the cell. The figure does not travel across the cell: it moves on the spot, like on a treadmill.
+
+MOTION: Walk cycle, one full step of both legs that loops (frame 8 flows back into frame 1): contact, down, passing, up - for the right leg, then the same for the left leg. Arms swing opposite to the legs, head stays level, body bobs 2-3 px, the hem of the robe swings with the step. The spear is held upright and moves with the arm.
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
+```
+
+### 7. Все статичные детали — одним холстом (экономия лимитов)
+
+Один промт — 9 разных неподвижных объектов на одном изображении сеткой 3×3. Порядок в промте важен: по нему я пойму, что где, и вырежу сам. Если генератор нарисовал 8 из 9 — не страшно, недостающее закажем следующим общим холстом.
+
+Файл: `atlas_static.png` · Кадры в игре: осёл 110×90, як 160×120, палатка 140×110, шатёр 200×130, колодец 200×180, пост 140×200, башня 80×140, руины 400×160, паром 300×120 · Статус: ✅ готов (v0.35): разрезан на donkey_rest, yak_rest, tent, yurt, well, watchpost, beacon, ruins, ferry
+
+```
+SPRITE ATLAS for a 2D side-scrolling browser game: ONE image that contains 9 DIFFERENT separate game objects, each one alone in its own cell. This is not a scene: the objects do not interact, do not overlap and stand on no common ground. I will cut them apart myself.
+
+LAYOUT: a grid of 3 columns x 3 rows, read left to right, top to bottom. Each object is centred in its own invisible cell of equal size, with clear empty space around it; nothing touches or crosses into a neighbouring cell. Canvas 1536x1536 (square).
+
+THE 9 OBJECTS, in this order:
+1. small grey-brown donkey with long ears, standing still and resting with lowered head, no packs
+2. domestic yak lying down resting, long shaggy dark coat, curved horns, no load
+3. small travellers' tent of felt and cloth on wooden poles, entrance flap half open
+4. round felt nomad tent seen from the side, smoke hole on top, door flap closed, plain felt without ornament
+5. desert well with a wooden well sweep (shadoof) and a low clay rim
+6. rammed-earth watchtower checkpoint with a small tiled roof and a red pennant
+7. plain tapered Tang beacon tower of pounded earth, no bricks, no battlements
+8. short stretch of eroded mud-brick ruins half buried in a small heap of sand
+9. flat wooden river ferry boat with a long pole, loaded with cargo bales, no water drawn
+
+VIEW: strict side view, animals facing RIGHT, every object whole, nothing cropped. Keep a believable relative size inside each cell (each object may fill its cell; I will rescale them myself).
+
+Art style: painterly gouache with soft brush texture, hand-painted look of classic adventure games, muted warm palette (sand, ochre, clay, sage green, dusty blue), clean readable silhouette. Historically grounded Silk Road, year 750 CE.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere behind the figures - no gradient, no texture, no checkerboard pattern, no ground, no shadow, no scenery.
+
+Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans. No numbers or captions next to the objects.
+```
+
+### Пояснения
+- **Посох монаха** — сичжан (錫杖), деревянный посох с кольцами на навершии. Звон отпугивал зверей; это не оружие. Короб со свитками — по дуньхуанским картинам IX–X веков (детали к проверке).
+- **Пропорции:** осёл примерно на треть ниже верблюда; як ниже верблюда, но массивнее. Порядок в караване: проводник → верблюды → яки → ослы → кони → охрана. Подгоню масштаб сам.
+- **Ночью** люди уходят в палатки, у костра остаётся караульный. Рисовать днём: ночь код тонирует сам. Пыльную бурю и метель рисует код частицами.
+- Облик всадников, пехотинца и укреплений — **к проверке** по источникам перед отрисовкой.

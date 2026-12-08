@@ -1,0 +1,97 @@
+# Промты: иконки интерфейса, животных, предметов, логотип
+
+Обновлено 8 декабря 2026. Общие куски промта (`CONTEXT`, `STYLE A/B/C`, `NEGATIVE`) и правила — в `README.md`. Список того, что осталось заказать по всем файлам, — там же. Иконки товаров — в `goods.md`.
+
+**Что дозаказать:** ничего срочного. Эмблема (2.1) получена, но в игру не подключена — это за мной. Фавикон (2.2) — по желанию.
+
+## 1. Иконки интерфейса и животных (стиль C)
+
+**Где живут:** панель состояния, караван-сарай, базар, путевые записки. На экране 16–32 px на тёмно-синем фоне `#152847`: крупный силуэт, мало деталей.
+**Файлы:** исходник 512 px → `assets/source/icons/set/<имя>.png`, в игру — `assets/icons/set/<имя>.webp` 128 px.
+**Проверка:** уменьшить до 24 px — силуэт узнаётся? Контур и палитра как у соседних иконок? Объект смотрит вправо (кроме монеты и свитка).
+
+Сборка промта: `STYLE C` + строка объекта из таблицы + `NEGATIVE` + для SD: `photo, 3D render, glossy, drop shadow, thin hairline outline, cartoon face`.
+
+| Файл | Объект | Строка объекта | Статус |
+|---|---|---|---|
+| `camel` | верблюд | `Bactrian camel with TWO humps, side view facing right, standing, small saddle blanket` | ✅ |
+| `donkey` | осёл | `small donkey, long ears, side view facing right, two small packs on the back` | ✅ |
+| `yak` | як | `domestic yak with long shaggy dark coat and curved horns, side view facing right` | ✅ |
+| `horse` | конь | `slender tall Fergana horse, side view facing right, no saddle, lifted head` | ✅ |
+| `map` | карта земли | `rolled paper scroll half-open between two wooden rods, dotted route, two small mountains and an X mark` | ✅ |
+| `coin` | серебро | `round silver coin with a square hole in the center (Tang kaiyuan tongbao style), slight tilt` | ✅ |
+| `guard` | охрана | `crossed spear and round shield` | ✅ |
+| `bale` | груз | `wrapped cloth bale tied with rope, slightly squashed` | ✅ |
+| `waterskin` | запас | `full leather waterskin` | ✅ |
+| `herbs` | здоровье | `small bundle of medicinal herbs tied with string` | ✅ (пока ещё и шафран) |
+| `lamp` | усталость | `oil lamp with low flame` | ✅ (не используется) |
+| `campfire` | дух каравана | `campfire with small flame and two sticks` | ✅ (не используется) |
+| `cave` | тайное место | `small cave entrance in a rock with a winding path leading to it` | ✅ (для тайных мест) |
+| `scroll`, `pouch`, `chest`, `bags` | запас под ачивки и итоги | — | ✅ (не используются) |
+
+### 1.2 Иконки дорожной сумки — одним холстом 3×3 — ✅ готово, в игре (v0.57)
+
+Сумка в панели каравана. Уже есть: карты (`map`), огненная ткань, яйцо феникса, мешочек (`pouch`). Пока иконок ниже нет, вместо гуосо, писем, поручения и грамоты показывается свиток (`scroll`) или бумага (`paper`).
+
+Слоты в сумке собраны в группы: все карты — один слот «Карты · N», все письма к общинам — один слот «Письма · N». Поэтому для писем две иконки: одно письмо и связка писем.
+
+| № | Предмет | Имя файла | Где в игре |
+|---|---|---|---|
+| 1 | Гуосо — танский пропуск | `guosuo` | слот «Гуосо» |
+| 2 | Письмо к общине (одно) | `letter` | слот «Письмо · город» |
+| 3 | Связка писем | `letters` | слот «Письма · N» |
+| 4 | Поручение канцелярии | `order` | слот «Поручение · 5/13» |
+| 5 | Торговая грамота | `charter` | слот «Торговая грамота» |
+| 6 | Путевой дневник | `diary` | запас: записи о встречных караванах |
+| 7 | Глиняная табличка с надписью | `tablet` | запас |
+| 8 | Бронзовая статуэтка | `statuette` | запас |
+| 9 | Печать-тамга купца | `seal` | запас |
+
+```
+ICON ATLAS for a browser game: ONE image that contains 9 DIFFERENT separate game icons, each one alone in its own cell. Not a scene, not a poster: I will cut the icons apart myself.
+
+LAYOUT: a grid of 3 columns x 3 rows, read left to right, top to bottom. Each icon is centred in its own invisible square cell of equal size and fills about 75% of it, with clear empty space around; nothing touches or crosses into a neighbouring cell. Canvas 1536x1536 (square).
+
+THE 9 ICONS, in this order:
+1. a Tang Chinese travel permit: a sheet of pale paper with vertical columns of tiny black brush marks (not readable letters) and a square red seal stamp
+2. one folded letter tied with a thin cord and closed with a round dark-red wax seal
+3. a bundle of four or five folded letters of slightly different sizes, stacked and tied together crosswise with one cord, two small wax seals visible
+4. an official order: a rolled paper scroll half unrolled, tied with a red silk ribbon, a hanging square red seal on a cord
+5. a trade charter: a flat rectangular sheet of thick cream paper with a gold-ochre border and a large round red seal in the lower corner, a small bronze tag on a cord
+6. a travel diary: a small closed book bound in worn brown leather, tied with a leather strap, a few loose page edges sticking out, a dried leaf tucked in
+7. a small rectangular clay tablet with rows of tiny incised marks (not readable letters), one corner chipped
+8. a small bronze statuette of a seated figure with a green patina
+9. a merchant's seal: a small square stone stamp with a carved knob handle, its face with a simple abstract mark in red ink
+
+STYLE: flat vector game UI icons. Solid fills with 2-3 soft tones, one bold dark-brown outline (#2a1a10) of equal width (about 6% of an icon), rounded line ends. Warm earth palette: sand #c9a46a, ochre #d97f4b, terracotta #b5553c, dark brown #2a1a10, cream #f3e8d0, at most one accent colour per icon. Each icon must stay readable at 24 px. All 9 icons share one style, one outline width and one light direction, the same as the existing goods icons.
+
+BACKGROUND: fully transparent (PNG with alpha). If transparency is impossible, use one flat solid pure green #00FF00 everywhere - no gradient, no texture, no checkerboard pattern.
+
+Do NOT draw: numbers, captions, readable letters, text, grid lines, cell borders, a frame around the image, a watermark, shadows, photo or 3D render look, gloss.
+```
+
+**Файл:** `assets/source/icons/bag_sheet.png`. Нарезку и подключение сделаю сам.
+
+## 2. Логотип и иконка сайта
+
+**Сейчас в игре:** эмблема «Караван-баши» (v0.20.2), исходник `assets/source/icons/logo_emblem.png`. Фавикон — верблюд на кремовой плашке (v0.16.1).
+**К проверке:** на эмблеме за верблюдом минарет и голубые купола (Тимуриды, XV век). При перегенерации — силуэты глинобитных стен и простых куполов.
+
+### 2.1 Эмблема с надписью — ✅ получена (без текста), лежит в `assets/source/icons/emblem_blank.png`, в игру не подключена
+Надпись генераторы пишут с ошибками — лучше просить эмблему **без текста**, а надпись наложу шрифтом сам.
+```
+Game logo emblem for a historical Silk Road trading game, year 750. A Bactrian two-humped camel with cargo bales
+in profile on a hill, behind it a low silhouette of a walled oasis town with mud-brick walls, flat roofs and a citadel,
+a large warm sun disc. Ornamental frame in Sogdian style: lapis blue and gold, pearl-roundel border.
+Clean shapes, readable at 64 px height, wide horizontal format with an empty ribbon for the title in the lower part.
+Solid flat background colour #00ff00. No text, no letters, no minarets, no blue tiled domes.
+```
+
+### 2.2 Фавикон и иконка приложения
+Только знак, без букв. Должен читаться в 16 × 16 px.
+```
+App icon: a single bold silhouette of a Bactrian two-humped camel in profile with one cargo bale, centered on a round
+lapis-blue disc with a thin ochre rim, flat vector, 2-3 colours only, high contrast, no text, no letters,
+no thin lines, readable at 16x16 pixels, solid flat background colour #00ff00 outside the disc.
+```
+Файлы, которые я из него сделаю: PNG 512, 192, 180 (Apple), 32, 16; `favicon.ico`.
