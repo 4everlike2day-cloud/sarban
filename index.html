@@ -225,7 +225,7 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.8</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.59.9</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -1484,6 +1484,7 @@ function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.da
  if(ws.length)ask('Перед дорогой в '+cA(to)+': '+ws.join('; ')+'. Всё равно выходить?',()=>startTrip(i));else startTrip(i);
 }
 function startTrip(i){
+ if(used()>cap()+1e-9){toast('Груз не помещается на животных: купите вьючных животных или продайте лишнее',4500);return}
  const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
  if(closedRoad(from,to))return;
  compCheckRoute(to);
@@ -1904,6 +1905,22 @@ function tabLend(){
  '<span>Вернуть долг<small>сейчас вы должны '+fmt(S.debt)+'</small></span><div class="row"><button data-repay="10" '+(S.debt>0&&S.silver>=1?'':'disabled')+'>−10</button><button data-repay="9999" '+(S.debt>0&&S.silver>=1?'':'disabled')+'>Всё, что можно</button></div></div>'+
  (S.debt>worth()+S.debt?'<p class="warn">Долг больше всего, что у вас есть.</p>':'');
 }
+/* Долгая служба: караван распускается (животные продаются по рынку), купец живёт и ест у хозяина, получает немного серебра */
+const SERVE=[90,180,365];
+function serveRole(){const c=S.city,L=cityLvl(c);return L>=2?'писарем в торговой конторе':C[c].big?'приказчиком на складах большого базара':'приказчиком в лавке местного купца'}
+function servePay(d){const c=S.city;return Math.round(d/30*(5+(C[c].big?2:0)+2*Math.min(2,cityLvl(c))))}
+function serveSale(){return ANK.reduce((a,k)=>a+nA(k)*anSell(k),0)}
+function serveBlock(){if((S.freight||[]).length||(S.pax||[]).length)return 'Сначала доставьте взятый фрахт или попутчиков.';return ''}
+function serve(d){if(serveBlock()||!SERVE.includes(d))return;stAct('jb');
+ const herd0=ANK.filter(k=>nA(k)>0).map(k=>pl(nA(k),...AN[k].f)),sale=serveSale(),g=S.guards,pay=servePay(d),role=serveRole(),c=S.city;
+ ANK.forEach(k=>setA(k,0));if(S.gdebt>0){S.gdebt=0}S.guards=0;S.food=0;if(S.interp)S.interp=null;if(S.comp)compLeave('не хочет ждать, пока вы осядете в городе.');
+ S.silver+=sale;passDays(d,true);if(S.end)return;S.silver+=pay;S.health=100;S.worked={};genOffers();
+ const parts=[];if(herd0.length)parts.push('Караван распустили: '+joinI(herd0)+' проданы на базаре за '+sale+' серебра.');if(g)parts.push('Охрана нанялась к другим купцам.');
+ const tx='Вы прослужили '+({90:'три месяца',180:'полгода',365:'год'})[d]+' '+role+' в '+cP(c)+'. Жили и ели у хозяина, отдохнули от дороги. Жалованье за службу — '+pay+' серебра.';
+ S.log.push('<b>'+dstr(S.day)+'</b> '+parts.join(' ')+' '+tx);note('Служба окончена',parts.join(' ')+' '+tx+((S.cargo&&Object.keys(S.cargo).some(k=>S.cargo[k]>0))?' Ваш товар всё это время лежал у хозяина на складе: чтобы везти его, нужны животные.':''));render()}
+function serveHTML(){const bl=serveBlock(),sale=serveSale(),hasHerd=sale>0||S.guards>0;
+ return '<h3 style="margin-top:14px">Долгая служба</h3><p class="now">Можно осесть в городе и наняться '+serveRole()+'. Хозяин даёт кров и еду, платит немного. '+(hasHerd?'Караван придётся распустить: животных продадут на базаре'+(sale?' (около '+sale+' серебра)':'')+(S.guards?', охрана уйдёт':'')+'. ':'')+'Товар полежит на складе хозяина.'+(bl?' <b>'+bl+'</b>':'')+'</p><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">'+
+  SERVE.map(d=>'<button data-serve="'+d+'" '+(bl?'disabled':'')+'>'+({90:'3 месяца',180:'Полгода',365:'Год'})[d]+' · '+IC('coin')+' '+servePay(d)+'</button>').join('')+'</div>'}
 function tabWork(){
  const jobs=suspect()?[]:JOBS.filter(j=>!j.cond||j.cond());
  const fineTxt=({easy:'Опоздаете — получите половину.',normal:'Опоздаете — платы не будет и придётся заплатить штраф.',hard:'Опоздаете — платы не будет, штраф и арест при въезде в город.'})[S.diff||'normal'];
@@ -1917,7 +1934,7 @@ function tabWork(){
  const offers=S.offers.map(frCard).join('');
  return '<h3>Фрахт</h3><p class="now">Местные купцы платят за доставку своего товара. Плата при доставке.</p><div class="roads">'+(offers||'<p class="now">Сейчас предложений нет. Загляните после ожидания.</p>')+'</div>'+
  '<h3 style="margin-top:14px">Подработка</h3><p class="now">'+(suspect()?'Здесь вас считают шпионом, работы не дают: переждите около месяца.':'Каждая работа доступна один раз за визит и отнимает дни.')+'</p><div class="svc" style="margin-top:8px">'+
- jobs.map(j=>'<span>'+j.n+'<small>'+pl(j.d,'день','дня','дней')+'. '+j.note+'</small><small class="effs">'+effHTML(j.eff||{})+'</small></span><div class="row"><button data-work="'+j.id+'" '+(S.worked[j.id]?'disabled':'')+'>'+(S.worked[j.id]?'Сделано':'Работать')+'</button></div>').join('')+'</div>';
+ jobs.map(j=>'<span>'+j.n+'<small>'+pl(j.d,'день','дня','дней')+'. '+j.note+'</small><small class="effs">'+effHTML(j.eff||{})+'</small></span><div class="row"><button data-work="'+j.id+'" '+(S.worked[j.id]?'disabled':'')+'>'+(S.worked[j.id]?'Сделано':'Работать')+'</button></div>').join('')+'</div>'+(suspect()?'':serveHTML());
 }
 const age=()=>S.age0+Math.floor((S.day-S.start)/365);
 function langBar(l){const x=Math.min(900,(S.lx&&S.lx[l])||0);const L=lvl(l);const lo=[0,60,300,900][L],hi=[60,300,900,900][L];const f=L>=3?100:Math.round(100*(x-lo)/(hi-lo));return '<span class="hb" style="width:90px" title="'+Math.round(x)+' из '+hi+' дней практики"><i style="width:'+f+'%"></i></span><small class="lxn">'+(L>=3?'':Math.round(x)+'/'+hi)+'</small>'}
@@ -2595,6 +2612,7 @@ document.addEventListener('click',e=>{
  else if(d.end)ask('Осесть в '+cP(S.city)+' и закончить путь? Партия завершится.',()=>finish('settle'));
  else if(d.ch!==undefined)choose(+d.ch);
  else if(d.work)work(d.work);
+ else if(d.serve){const n=+d.serve;const sale=serveSale();ask('Наняться на '+({90:'три месяца',180:'полгода',365:'год'})[n]+'?'+(sale||S.guards?' Караван будет распущен: животных продадут'+(sale?' за '+sale+' серебра':'')+(S.guards?', охрана уйдёт':'')+'.':''),()=>serve(n))}
  else if(d.fr!==undefined)takeFreight(+d.fr);
  else if(d.drove!==undefined)drove(+d.drove);
  else if(d.lost!==undefined){const [a,b]=d.lost.split(':');lostReturn(+a,b)}
