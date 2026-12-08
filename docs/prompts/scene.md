@@ -4,7 +4,7 @@
 
 **Что дозаказать:**
 1. **Виды «в городе» и «у города» по землям** — 8 холстов (раздел 4б.3). Делать в первую очередь: сейчас во всех городах одни и те же среднеазиатские виды, а в китайских и византийских городах они не к месту.
-2. **Силуэты городов, версия 2** — 9 листов по землям, только постройки (раздел «Силуэты городов, версия 2»). Промты переписаны 8 декабря: прежние строки городов тянули за собой горы.
+2. **Силуэты городов, версия 2** — осталось 7 листов из 9 (готовы III-а и III-б), только постройки (раздел «Силуэты городов, версия 2»). Промты переписаны 8 декабря: прежние строки городов тянули за собой горы.
 3. **Форт Эндере** — особое место на пути (раздел 4в-3).
 4. **Вставки на пути, дозаказ** (раздел 4в-2) — по желанию: вставки сейчас выключены, пока не решим, нравятся ли они.
 
@@ -175,7 +175,7 @@ THIRD strip: Khotan, an oasis kingdom: mud-brick walls, mulberry and walnut tree
 BOTTOM strip: Kashgar, an oasis trade town: mud-brick walls, a crowded caravan yard by the gate with Bactrian camels and bales, flat roofs behind.
 ```
 
-### Лист v2: земля III-а — Суяб, Фергана, Чач
+### Лист v2: земля III-а — Суяб, Фергана, Чач — ✅ в игре (8 декабря)
 ```
 Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -187,7 +187,7 @@ MIDDLE strip: a town of the Fergana valley: mud-brick walls, vineyards and popla
 BOTTOM strip: Chach, a town of the Tashkent oasis: mud-brick walls, a small citadel on a low mound, orchards over the wall.
 ```
 
-### Лист v2: земля III-б — Самарканд, Бухара
+### Лист v2: земля III-б — Самарканд, Бухара — ✅ в игре (8 декабря)
 ```
 Game asset sheet 1536x1024 with 2 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
