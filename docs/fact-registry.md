@@ -315,3 +315,24 @@
 | Константинополь: гонения Константина V на монахов; Стефан Новый погиб в 764 или 765 г.; причины спорны | ✅ | https://en.wikipedia.org/wiki/Stephen_the_Younger ; https://www.worldhistory.org/Constantine_V/ |
 | Должности, суммы, исходы выборов | игровая условность | — |
 
+## На чём писали около 750 года (страницы дневника v2, 8 декабря 2026)
+
+| Утверждение | Статус | Источник |
+|---|---|---|
+| Документы с горы Муг (начало VIII в.): из датированных 13 на бумаге, 13 на пергаменте, 8 на деревянных палочках; в целом архив — в основном согдийский на бумаге | ✅ | https://invisibleeast.site.ox.ac.uk/article/adam-blog ; Garosi, Journal of the Royal Asiatic Society (cambridge.org, «The Frontier Pushes Back») |
+| Для согдийцев престижным материалом была бумага, для арабов — пергамент (предположение М. Рустоу) | ✅ как гипотеза | https://invisibleeast.web.ox.ac.uk/node/2431036 |
+| Согдийские документы из Хотана конца VIII в. — на бумаге | ✅ | https://invisibleeast.site.ox.ac.uk/sogbacjudper |
+| Бактрийские документы IV–VIII вв. с севера Афганистана — в основном на пергаменте или коже, есть ткань и дерево; южнее Гиндукуша — береста | ✅ | https://invisibleeast.site.ox.ac.uk/event/bactrian-documents-and-archives-from-northern-and-southern-afghanistan ; Sims-Williams, BSOAS (cambridge.org) |
+| Бактрийское письмо IV в. — тушь на коже с глиняной печатью | ✅ | https://khalilicollections.org/collections/islamic-art/khalili-collection-islamic-art-letter-doc85/ |
+| Среднеперсидский «Пахлавийский архив» (в основном вторая половина VII в.): документы на коже, пергаменте и льне | ✅ | https://law-journals-books.vlex.com/vid/berliner-pahlavi-dokumente-zeugnisse-635203057 ; https://www.ifao.egnet.net/anisl/54/9 |
+| Омейяды предпочитали папирус в канцелярии | ✅ | https://www.apd.gwi.uni-muenchen.de/aps/basics/basics4.jsp |
+| Бумага в Багдаде упоминается с 754–755 г., бумажные мельницы — с 794–795 г. | ✅ | https://craftsofiraq.uvic.ca/baghdad-paper-makers/ (по Loveday, Islamic Paper) |
+| В Сирию бумага пришла около 800 г. и вытеснила папирус и пергамент | ✅ | Bloom, Springer (link.springer.com/chapter/10.1007/978-3-319-44654-7_3) |
+| После арабского завоевания Египта у ромеев стало меньше папируса, пишут на дорогом пергаменте; греческие документы на бумаге — только с XI в. | ✅ | https://www.historyofinformation.com/detail.php?id=1640 ; https://brewminate.com/?p=64876 |
+| Тохарские тексты — на пальмовых листьях, деревянных дощечках и китайской бумаге; на тохарском B есть караванные пропуска; кучанские хозяйственные документы на дощечках | ✅ | en.wikipedia: Tocharian languages ; https://www.britannica.com/topic/Tocharian-languages ; https://journals.eco-vector.com/2410-0145/article/view/34942 |
+| Хотанские документы — в основном на бумаге, немного на дереве; на бумаге видны красные оттиски печатей | ✅ | Stein, Serindia, т. 3 (dsr.nii.ac.jp/toyobunko/VIII-5-B2-9/V-3/page-hr/0253.html.ja) ; https://invisibleeast.site.ox.ac.uk/article/hedin-24-and-hedin-21 |
+| В Дандан-Уйлике Стейн нашёл деревянную доску для письма вроде школьной «тахты» | ✅ | Stein, Ancient Khotan, т. 1 (dsr.nii.ac.jp/toyobunko/VIII-5-B2-7/V-1/page/0331.html.en) |
+| Еврейско-персидское письмо из Дандан-Уйлика, VIII в. — на бумаге того же изготовления, что китайские документы оттуда | ✅ | https://searcharchives.bl.uk/catalog/032-003352702 ; Stein, Ancient Khotan, т. 1 (dsr.nii.ac.jp/toyobunko/VIII-5-B2-7/V-1/page-hr/0370.html.ja) |
+| Древнетюркские рукописи известны только с IX в., «Ырк битиг» — на танской бумаге | ✅ | en.wikipedia: Old Turkic script ; Stein, Serindia, т. 2 (dsr.nii.ac.jp/toyobunko/VIII-5-B2-9/V-2/page-hr/0417.html.en) |
+| Тюрк 750 года ведёт дневник на бумаге | игровое допущение | — |
+| Арамей (сирийский христианин) пишет на пергаменте | типично для эпохи (сирийские книги — пергаментные кодексы) | — |

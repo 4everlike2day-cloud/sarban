@@ -3,7 +3,8 @@
 Обновлено 8 декабря 2026. Общие куски промта (`CONTEXT`, `STYLE A/B/C`, `NEGATIVE`) и правила — в `README.md`. Список того, что осталось заказать по всем файлам, — там же.
 
 **Что дозаказать:**
-1. **Иллюстрированная карта главного экрана** (раздел 6) — по желанию: сейчас на главном экране панорама `home_pano`.
+1. **Страницы дневника по эпохе** (раздел 4д, v2): бумага, пергамент, папирус, кожа, по желанию деревянная дощечка — пять отдельных картинок.
+2. **Иллюстрированная карта главного экрана** (раздел 6) — по желанию: сейчас на главном экране панорама `home_pano`.
 
 Сделано 8 декабря: страница путевого дневника и украшения к ней (4д), карточки земель для окна покупки карты (5.2).
 
@@ -40,21 +41,50 @@ and the same paper edges, so they join without a seam. No text, no letters, no s
 
 **Проверка до отправки:** края бумаги у трёх полос на одних и тех же позициях, палки симметричны, в середине бумаги нет пятен и рисунка (на нём будет лежать текст). Файлы: `assets/ui/scroll_top.webp`, `scroll_paper.webp`, `scroll_bottom.webp`. Подключу, когда придут.
 
-## 4д. Страница путевого дневника (v0.55) — ✅ в игре (8 декабря)
+## 4д. Страница путевого дневника — v1 в игре (8 декабря), v2 по эпохе: заказать
 
-**Зачем.** Свиток (4г) оставляем для исторических сводок и справок. А то, что купец узнаёт в пути сам (встречный караван, рассказы, слухи, заметки о спутниках), показываем как запись в дневнике: другая бумага, другая рамка. Сейчас это временно сделано тем же свитком со светлой сепией и курсивом.
+**Зачем.** Свиток (4г) оставляем для исторических сводок и справок. А то, что купец узнаёт в пути сам (встречный караван, рассказы, слухи, заметки о спутниках), показываем как запись в дневнике.
 
-**Холст:** лист путевого дневника, 1024 × 1280 (портрет), одна картинка. Середина — чистое поле под текст (около 70% площади), без линий и надписей. Края рваные, на фоне `#00ff00`, чтобы я вырезал по контуру.
+**v1 (сейчас в игре, для тестов):** лист тряпичной бумаги с кожаным корешком — `assets/ui/diary_page.webp`, исходник `assets/source/ui/diary_page.png`. Украшения к записям (печать, верблюд, карта, мешочек, перо, цветок) — `assets/ui/doodle_*.webp`, остаются и в v2.
+
+**v2 — по эпохе и по народу купца.** Дневник пишет сам игрок, поэтому материал зависит от его народа. Около 750 года писали так (источники — в `fact-registry.md`, раздел «На чём писали около 750 года»):
+
+| Материал | Кому в игре | Почему |
+|---|---|---|
+| **Бумага** | ханец, согдиец, сак, тюрк, еврей | В Китае и Тариме пишут на бумаге; согдийские документы с горы Муг — в основном на бумаге, для согдийцев это «престижный» материал; хотанские документы — в основном на бумаге; еврейское письмо из Дандан-Уйлика (VIII в.) — на бумаге. Тюркские рукописи сохранились только с IX в., но тоже на бумаге — для тюрка это допущение. |
+| **Пергамент** | ромей, арамей | У ромеев после арабского завоевания Египта папируса мало, пишут на пергаменте; греческие бумажные документы появляются только в XI в. Сирийские книги — на пергаменте. |
+| **Папирус** | араб | Канцелярия Омейядов предпочитала папирус; бумага в Багдаде упоминается с 754–755 г., мельницы — с 794–795 г., то есть в 750 году у араба ещё папирус или пергамент. |
+| **Кожа** | перс | Среднеперсидские письма и хозяйственные документы VII–VIII вв. — на коже, пергаменте и льне; бактрийские документы севернее — тоже в основном на коже, с глиняной печатью на шнуре. |
+| **Деревянная дощечка** | кучанец (по желанию; иначе бумага) | В Куче писали и на бумаге, и на деревянных дощечках: на дощечках — договоры, хозяйственные записи, караванные пропуска. |
+
+**Общее для всех листов v2 (чтобы подставлялись одним стилем):** холст 1024 × 1280, портрет. Поле под текст — в середине, около 76% ширины и 78% высоты, с ровными полями со всех сторон; в поле нет линий, букв, рисунков. Материал занимает почти весь холст; вокруг — плоский зелёный. В конец каждого промта добавьте хвост `BACKGROUND` из `README.md`.
+
+**4д.1 Бумага (ханец, согдиец, сак, тюрк, еврей)**
 ```
-One game UI asset, a single page of a merchant's travel diary seen straight on, portrait 1024x1280, on a flat pure #00ff00 background. Slightly yellowed handmade rag paper with a torn irregular edge, a stitched or leather-tied spine strip on the left side, a few faint ink stains and a small coffee-coloured water ring in one corner, tiny pressed dried herb or leaf in a corner, a dried wax drop. The centre is a large clean empty writing area of about 70 percent of the page, with NO lines, NO text, NO letters, NO drawings in it. Painterly gouache, warm cream and sepia palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the page. 8th-century Silk Road feel. Avoid: no printed lined notebook, no modern spiral binding, no pen, no inkwell, no text, no frame.
+One game UI asset, a single loose sheet of 8th-century Central Asian handmade paper seen straight on, portrait 1024x1280, on a flat pure #00FF00 background. Thin beige-cream hemp and mulberry-bark paper with visible fibres and very faint laid and chain lines from the paper mould, slightly uneven thickness, soft frayed and torn edges, two gentle fold creases where the sheet was once folded like a letter, a small faded red square seal impression in one corner, a few tiny ink spots near the edge. The centre is a large clean empty writing area of about 76 percent of the width and 78 percent of the height, with NO lines, NO text, NO letters, NO drawings in it. Painterly gouache, warm cream palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the sheet. Avoid: no printed lines, no notebook, no spiral binding, no modern paper, no pen, no frame, no text.
 ```
 
-**Дополнительно (по желанию):** набор мелких украшений на `#00ff00` для заголовков записи: чернильная печать-тамга купца, мелкий верблюд, маленькая дорожная карта, мешочек с монетами, перо, засушенный цветок. Холст 1536 × 512, шесть предметов в ряд, зазоры не меньше 60 px.
+**4д.2 Пергамент (ромей, арамей)**
 ```
-One game UI asset sheet 1536x512 on a flat pure #00ff00 background: SIX tiny separate ink-and-wash doodle icons for a travel diary in one row, about 150x150 each, at least 60 px of flat #00ff00 between them: a merchant's seal stamp in red ink, a small bactrian camel, a miniature rolled route map, a small coin pouch, a quill feather, a pressed dried flower. Sepia ink drawing with a light wash of colour, hand-drawn, flat orthographic view, no text, no letters, no frame, no cast shadows.
+One game UI asset, a single leaf of 8th-century Byzantine parchment seen straight on, portrait 1024x1280, on a flat pure #00FF00 background. Cream to pale ivory animal-skin parchment, slightly translucent, with faint hair-follicle dots on one side, uneven thickness, gently cockled wavy edges, a natural irregular edge on one side where the skin ended, a small round hole in the skin neatly sewn shut with fine thread, a row of tiny pricking holes down the outer margin. The centre is a large clean empty writing area of about 76 percent of the width and 78 percent of the height, with NO ruled lines, NO text, NO letters, NO drawings in it. Painterly gouache, warm ivory palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the leaf. Avoid: no paper texture, no binding, no illuminated initials, no gold, no pen, no frame, no text.
 ```
 
-**Файлы:** `assets/source/ui/diary_page.png`, `assets/source/ui/diary_doodles.png`.
+**4д.3 Папирус (араб)**
+```
+One game UI asset, a single sheet of papyrus seen straight on, portrait 1024x1280, on a flat pure #00FF00 background. Light straw and honey coloured papyrus with clearly visible crossed plant fibres, horizontal strips laid over vertical strips, one slightly darker vertical seam where two sheets were glued together, frayed broken edges with a few small missing chips, a couple of tiny worm holes near the border. The centre is a large clean empty writing area of about 76 percent of the width and 78 percent of the height, with NO text, NO letters, NO drawings in it; the fibre texture there stays subtle and light so dark ink would read clearly. Painterly gouache, warm straw palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the sheet. Avoid: no Egyptian hieroglyphs, no paintings, no scroll rods, no pen, no frame, no text.
+```
+
+**4д.4 Кожа (перс)**
+```
+One game UI asset, a single piece of thin tanned leather prepared for writing, seen straight on, portrait 1024x1280, on a flat pure #00FF00 background. Light ochre to pale tan smooth leather, slightly darker and rougher near the edges, irregular rounded outline following the shape of the hide rather than a perfect rectangle, a small slit near the bottom edge with a short twisted cord passing through it and a small round clay seal on the cord. The centre is a large clean empty writing area of about 76 percent of the width and 78 percent of the height, smooth and light enough for dark ink, with NO text, NO letters, NO drawings in it. Painterly gouache, warm tan palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the leather. Avoid: no stitching around the border, no book cover, no tooled ornament, no fur, no pen, no frame, no text.
+```
+
+**4д.5 Деревянная дощечка (кучанец, по желанию)**
+```
+One game UI asset, a single thin wooden writing board seen straight on, portrait 1024x1280, on a flat pure #00FF00 background. Light pale poplar wood, smoothed and planed, subtle straight grain, slightly rounded corners, a short handle-like tongue at the top with a drilled string hole and a loop of old cord, a shallow square socket near the top edge for a clay seal, faint traces of earlier washed-off writing. The centre is a large clean empty writing area of about 76 percent of the width and 74 percent of the height, very light and even so dark ink would read clearly, with NO text, NO letters, NO drawings in it. Painterly gouache, pale warm wood palette, soft brush texture, gentle edge shading, flat orthographic front view, no cast shadow outside the board. Avoid: no carved patterns, no metal fittings, no slate, no chalk, no pen, no frame, no text.
+```
+
+**Файлы:** `assets/source/ui/diary_paper.png`, `diary_parchment.png`, `diary_papyrus.png`, `diary_leather.png`, `diary_wood.png`. Пока какого-то листа нет, у этого народа остаётся v1.
 
 ## 5. Карта
 
