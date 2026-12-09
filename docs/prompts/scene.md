@@ -353,7 +353,7 @@ no lanterns with characters, no dromedary.
 
 #### II. Ожерелье оазисов — Турфан, Куча, Хотан, Кашгар (оазисы Таримской впадины)
 ```
-Tarim basin oasis town (Kucha, Khotan, Turfan), year 750, Buddhist kingdoms under the Tang Protectorate of Anxi. Four strips:
+Tarim basin oasis town (Kucha, Khotan, Turfan), year 750, Buddhist oasis kingdoms under Tang rule. Four strips:
 1. in_market: an oasis bazaar street: flat-roofed mud-brick houses with wooden posts and beams, felt and cotton awnings,
    stalls with jade pieces, carpets, felt, dried fruit, melons and grapes, a small whitewashed Buddhist stupa behind.
 2. in_yard: courtyard of a mud-brick caravan inn under poplars: a wooden verandah on carved posts, a grape trellis
