@@ -66,6 +66,7 @@ html{overflow-x:clip}
 .mapnav span{background:rgba(20,18,23,.85);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-family:Forum,serif;font-size:17px;color:#f3e8d0;text-align:center}.mapnav span small{color:var(--saf);font-family:'Golos Text',sans-serif;font-size:12px;margin-right:4px}
 @media(max-width:600px){.mapnav span{font-size:15px}}
 .acts2{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.acts2 button small{display:block;font-weight:400;opacity:.8;font-size:12px;margin-top:2px}.frfoot{display:flex;gap:8px;align-items:flex-start}.frfoot details{flex:1;min-width:0;margin:0}.frfoot .row{flex:none;margin:0}
+.grid.cgrid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}@media(max-width:820px){.grid.cgrid{grid-template-columns:1fr}}
 .jpan{display:flex;flex-direction:column;min-height:0}.jpan .log{flex:1 1 0;min-height:220px;overflow:auto}
 .bcoin{background:#4a3a12!important;border-color:#c9a14a!important}.brep{background:#173a33!important;border-color:#4fb39a!important}
 .acts2 button{min-height:44px;padding:5px 8px;font-size:14px;line-height:1.2}.acts2 small{font-weight:400;color:var(--mut);font-size:12px}
@@ -627,7 +628,7 @@ const gN=g=>'<b class="g" style="color:'+GI[g].col+'">'+(GICON[g]?IC(GICON[g],16
 const gl=g=>'<b class="g" style="color:'+GI[g].col+'">'+GI[g].n.toLowerCase()+'</b>';
 function rt(s){
  return s.replace(/\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g,(m,a,b)=>{if(C[a]&&b===undefined)return cL(a);const t=b===undefined?a:b;return '<a href="'+wl(t)+'" target="_blank" rel="noopener">'+a+'</a>'})
-  .replace(/\(\(([^)|]+)(?:\|([^)]*))?\)\)/g,(m,a,b)=>{const t=b===undefined?a:b;return t?'<i class="pers"><a href="'+wl(t)+'" target="_blank" rel="noopener">'+a+'</a></i>':'<i class="pers">'+a+'</i>'})
+  .replace(/\(\(([^)|]+)(?:\|((?:[^()]|\([^()]*\))*))?\)\)/g,(m,a,b)=>{const t=b===undefined?a:b;return t?'<i class="pers"><a href="'+wl(t)+'" target="_blank" rel="noopener">'+a+'</a></i>':'<i class="pers">'+a+'</i>'})
   .replace(/\{(\w+)(?::([^}]+))?\}/g,(m,g,l)=>GI[g]?'<b class="g" style="color:'+GI[g].col+'">'+(l||GI[g].n)+'</b>':m);
 }
 
@@ -1590,7 +1591,7 @@ function choose(k){
  S.food=Math.max(0,S.food);S.silver=Math.max(0,S.silver);
  let out2=out;if((S.pax||[]).some(p=>p.k==='smug')&&['guosuo','border','post','station','tax','patrol'].includes(ev.id)&&rnd()<0.15){const t=smugCaught('на заставе');if(t)out2=out+' '+t}
  S.evTxt=null;S.log.push(ev.t+': '+out2);
- sban('');{const plain=x=>(x||'').replace(/<[^>]+>/g,'').replace(/\(\(([^)|]*)\|?[^)]*\)\)/g,'$1');const fct=typeof ev.fact==='string'?ev.fact:'';
+ sban('');{const plain=x=>(x||'').replace(/<[^>]+>/g,'').replace(/\(\(([^)|]*)\|?(?:[^()]|\([^()]*\))*\)\)/g,'$1');const fct=typeof ev.fact==='string'?ev.fact:'';
   /* большие тексты и легенды — в свитке, короткие — в уведомлении */
   if(ev.id==='news')showScroll('Запись в дневнике',[out],dstr(S.day)+' · '+(S.trip?C[S.trip.a].n+' → '+C[S.trip.b].n:''),{diary:true});else if(ev.tag==='leg'||fct||plain(out2).length>300)showScroll(ev.t,[out2].concat(fct?['<span class="scr-fact">'+fct+'</span>']:[]),'Событие · '+(({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[ev.tag]||''));else note(ev.t,out2,ev.fact)}if(S.screen==='end'||S.end){render();return}afterEvent();
 }
@@ -1890,7 +1891,7 @@ function cardHTML(c){
 }
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid"><div>'+plqHTML(S.city)+cardHTML(S.city)+'</div><div>'+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div></div></div>';
+ return '<div class="grid cgrid"><div>'+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+plqHTML(S.city)+cardHTML(S.city)+'</div></div>';
 }
 function cargoList(){const ks=Object.keys(S.cargo);return ks.length?ks.map(g=>gN(g)+': '+fmtQ(g,S.cargo[g])).join(', '):'Своего груза нет.'}
 function tabBazaar(){
@@ -2421,7 +2422,7 @@ function encItems(){
  const src=([...document.scripts].find(x=>x.textContent.includes('function encItems'))||{}).textContent||'';const pers={},pl2={};
  const cyr=/^[А-ЯЁа-яё]/,NOM={'Ши Жаньдяня':'Ши Жаньдянь'},cityN=new Set();CK.forEach(k=>{cityN.add(C[k].n);(C[k].alt+' '+(C[k].w||'')).split(/[^А-ЯЁа-яё-]+/).forEach(x=>x&&cityN.add(x))});
  const nm=(a,b)=>{const t=b===undefined?a:b;let d=t?t.replace(/\s*\(.*$/,''):a;if(/,/.test(d))d=a;return [d,t]};
- src.replace(/\(\(([^)|]+)(?:\|([^)]*))?\)\)/g,(m,a,b)=>{let [d,t]=nm(a,b);if(!cyr.test(d))return m;d=NOM[d]||d;d=d[0].toUpperCase()+d.slice(1);if(!pers[d])pers[d]=t;return m});
+ src.replace(/\(\(([^)|]+)(?:\|((?:[^()]|\([^()]*\))*))?\)\)/g,(m,a,b)=>{let [d,t]=nm(a,b);if(!cyr.test(d))return m;d=NOM[d]||d;d=d[0].toUpperCase()+d.slice(1);if(!pers[d])pers[d]=t;return m});
  src.replace(/\[\[([А-ЯЁA-Z][^\]|'\n]*)(?:\|([^\]'\n]*))?\]\]/g,(m,a,b)=>{if(C[a]||/^[A-Za-z]+$/.test(a))return m;const [d,t]=nm(a,b);if(cityN.has(d)||cityN.has(a))return m;if(!pl2[d])pl2[d]=t;return m});
  return {pers,pl2};
 }
