@@ -2723,7 +2723,7 @@ function cityIn(W,H,l){
  const rg=regOf(c);const POOL={east:[],rum:[],tarim:['out_wall','out_outskirts','in_bazaar'],west:['in_bazaar','in_caravanserai','in_street','out_wall','out_gate','out_outskirts'],
   khor:['in_caravanserai','in_bazaar','in_street','out_wall','out_gate','out_outskirts'],jibal:['in_street','in_caravanserai','in_square','out_wall','out_gate','out_ruins','out_outskirts'],
   iraq:['in_square','in_caravanserai','in_bazaar','out_wall','out_gate','out_ruins','out_outskirts'],syria:['in_bazaar','in_square','in_street','out_wall','out_gate','out_ruins','out_outskirts']};
- const REGV={east:1,tarim:1,west:1};const pool=REGV[rg]?['in_bazaar_'+rg,'in_caravanserai_'+rg,'out_gate_'+rg,'out_outskirts_'+rg]:(POOL[rg]||[]);if(!pool.length)return;
+ const REGV={east:1,tarim:1,west:1,khor:1,jibal:1,iraq:1,syria:1};const pool=REGV[rg]?['in_bazaar_'+rg,'in_caravanserai_'+rg,'out_gate_'+rg,'out_outskirts_'+rg]:(POOL[rg]||[]);if(!pool.length)return;
  const k=pool[S._bgv%pool.length];
  const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;/* полоса растягивается на всю ширину сцены; высота — не больше 2/3 сцены */
  const h=Math.min(H*0.66,im.height*W/im.width*1.25),w=W;
@@ -2738,8 +2738,12 @@ function cityPlaces(m,W,H,dir,head,base,ch){const t=S.trip;if(!t||m.k==='city')r
  const ff=Math.min(1,(S.screen==='travel'||m.k==='event'?acc/dayMs():0));const mv=m.nightMarch?(Math.min(ff,0.12)+Math.max(0,ff-0.62))/0.5:Math.min(ff,0.7)/0.7;const cur=Math.min(t.len,t.i+Math.min(1,mv));
  const out=[];const add=(k,d,side)=>{const im=cityImg(k);if(!im)return;const w=im.width*ch/im.height,x=head+side*dir*(W*(side<0?0.22:0.18)+d*W*0.42);if(x>-w&&x<W+w)out.push({im,x,w,ch,base})};
  if(cur<3.2)add(t.a,cur,-1);if(t.len-cur<3.2)add(t.b,t.len-cur,1);return out}
+/* Особые места на пути (4в-3): объект стоит на среднем плане, пока идёт событие или стоянка у него */
+const PLIMG={};function placeImg(k){let o=PLIMG[k];if(!o){o=PLIMG[k]={im:new Image(),ok:false};o.im.onload=()=>{o.ok=true};o.im.src='assets/scene/places/'+k+'.webp'}return o.ok?o.im:null}
+function placeDraw(W,H,l,t){const at=S.ev==='endere'||(t.st||[]).some(x=>x.n==='форт Эндере'&&x.d===t.i);if(!at)return;const im=placeImg('endere');if(!im)return;
+ const h=H*0.42,w=im.width*h/im.height;dimDraw(()=>{citySh(W*0.62,H*0.8,w,h);ctx.drawImage(fadedImg('pl_endere',im),W*0.62-w/2,H*0.8-h,w,h)},l)}
 function sceneTrip(m,W,H,l,dir,head){
- if(m.k==='city'){cityIn(W,H,l);return}const t=S.trip;if(!t)return;
+ if(m.k==='city'){cityIn(W,H,l);return}const t=S.trip;if(!t)return;placeDraw(W,H,l,t);
  const ff=Math.min(1,(S.screen==='travel'||m.k==='event'?acc/dayMs():0));const mv=m.nightMarch?(Math.min(ff,0.12)+Math.max(0,ff-0.62))/0.5:Math.min(ff,0.7)/0.7;const cur=Math.min(t.len,t.i+Math.min(1,mv));
  const base=H*0.80;
  /* вставки */

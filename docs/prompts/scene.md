@@ -3,9 +3,9 @@
 Обновлено 8 декабря 2026. Общие куски промта (`CONTEXT`, `STYLE A/B/C`, `NEGATIVE`) и правила — в `README.md`. Список того, что осталось заказать по всем файлам, — там же.
 
 **Что дозаказать:**
-1. **Виды «в городе» и «у города» по землям** — осталось 5 холстов: IV–VIII (раздел 4б.3). Земли I–III готовы.
+1. **Виды «в городе» и «у города» по землям** — остался 1 холст: VIII, Золотой Рог (раздел 4б.3). Земли I–VII готовы.
 2. ~~Силуэты городов, версия 2~~ — ✅ все листы в игре (v0.61.1).
-3. **Форт Эндере** — особое место на пути (раздел 4в-3).
+3. ~~Форт Эндере~~ — ✅ в игре (v0.62.3).
 4. **Вставки на пути, дозаказ** (раздел 4в-2) — по желанию: вставки сейчас выключены, пока не решим, нравятся ли они.
 
 Готово и в игре: все фоны пути (раздел 1), все спрайты каравана, людей, животных, стоянок и всадников (разделы 3–7), общие виды «в городе» и «у города» (4б.1–4б.2).
@@ -306,7 +306,7 @@ Four strips, top to bottom:
 Common tail: (вставить общий хвост выше).
 ```
 
-### 4б.3 Виды «в городе» и «у города» по землям — 8 холстов: готовы I–III, нужны IV–VIII
+### 4б.3 Виды «в городе» и «у города» по землям — 8 холстов: готовы I–VII, нужен VIII
 
 **Почему.** Первые листы 4б.1–4б.2 нарисованы в одном среднеазиатском стиле. В Чанъане стоят руины с колоннами, а у ворот круглые иранские арки — так нельзя. Пока новых листов нет, в Китае и Византии показывается прежний фон, а руины с колоннами только в Ираке и Сирии.
 
@@ -382,7 +382,7 @@ Avoid: no blue tiled domes, no minarets, no madrasas, no Timurid or Registan arc
 no Chinese roofs, no dromedary.
 ```
 
-#### IV. Земля восхода — Амуль, Мерв, Нишапур (Хорасан)
+#### IV. Земля восхода — Амуль, Мерв, Нишапур (Хорасан) — ✅ в игре (v0.62.3)
 ```
 Khorasan city (Merv, Nishapur), early Abbasid time, year 750. Four strips:
 1. in_market: a covered bazaar street of unbaked brick with small unglazed brick domes and round light openings,
@@ -397,7 +397,7 @@ Avoid: no blue tiled domes, no minarets, no madrasas, no Timurid or Seljuk archi
 no Chinese roofs, no dromedary.
 ```
 
-#### V. Семь стен — Рей, Хамадан, Керманшах (Джибаль, древняя Мидия)
+#### V. Семь стен — Рей, Хамадан, Керманшах (Джибаль, древняя Мидия) — ✅ в игре (v0.62.3)
 ```
 Iranian plateau town (Rey, Hamadan, Kermanshah), year 750. Four strips:
 1. in_market: a bazaar street climbing a slope: stone and mud-brick houses with flat roofs and wooden balconies,
@@ -411,7 +411,7 @@ Avoid: no blue tiled domes, no minarets, no Timurid or Seljuk architecture, no G
 no dromedary.
 ```
 
-#### VI. Две великие реки — Ктесифон, Куфа, Анбар (Ирак, Савад)
+#### VI. Две великие реки — Ктесифон, Куфа, Анбар (Ирак, Савад) — ✅ в игре (v0.62.3)
 ```
 Mesopotamian city (Kufa, Anbar, Ctesiphon), early Abbasid time, year 750. Four strips:
 1. in_market: a riverside market: fired-brick and mud-brick houses with flat roofs on palm-trunk beams, shade roofs of
@@ -424,7 +424,7 @@ Mesopotamian city (Kufa, Anbar, Ctesiphon), early Abbasid time, year 750. Four s
 Avoid: no minarets, no blue tiled domes, no Ottoman architecture, no Greek or Roman columns, no Chinese roofs.
 ```
 
-#### VII. Пальмовые земли — Ракка, Халеб, Антиохия, Дамаск (Сирия, аш-Шам)
+#### VII. Пальмовые земли — Ракка, Халеб, Антиохия, Дамаск (Сирия, аш-Шам) — ✅ в игре (v0.62.3)
 ```
 Syrian city (Damascus, Aleppo, Antioch), year 750. Four strips:
 1. in_market: a long colonnaded street of the late Roman type turned into a market: limestone columns with simple
@@ -518,7 +518,7 @@ Each object stands on its own small separate ground patch; between objects at le
 
 **Что известно по Стейну** (источники в `docs/fact-registry.md`, раздел «Форт Эндере»): массивный глиняный вал, почти круглый в плане; ворота с деревянными балками и столбами из тополя и джиды; внутри — высокие кирпичные стены храма и глиняные постройки с торчащими столбами; поодаль — большая старая ступа; вокруг низкие барханы. Вид сбоку: вал читается как длинная низкая стена с покатым верхом, без зубцов и без башен с черепичными крышами.
 
-#### Форт Эндере → `assets/source/scene/place_endere.png`
+#### Форт Эндере → `assets/source/scene/place_endere.png` — ✅ в игре (v0.62.3)
 ```
 One standalone game prop on a flat pure #00ff00 background, canvas 1536x640, the object about 1300x420, centred,
 standing on one ground line near the bottom edge. Flat orthographic side view, 2D game prop, painterly gouache,
