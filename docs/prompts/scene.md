@@ -3,8 +3,8 @@
 Обновлено 8 декабря 2026. Общие куски промта (`CONTEXT`, `STYLE A/B/C`, `NEGATIVE`) и правила — в `README.md`. Список того, что осталось заказать по всем файлам, — там же.
 
 **Что дозаказать:**
-1. **Виды «в городе» и «у города» по землям** — 8 холстов (раздел 4б.3). Делать в первую очередь: сейчас во всех городах одни и те же среднеазиатские виды, а в китайских и византийских городах они не к месту.
-2. **Силуэты городов, версия 2** — осталось 7 листов из 9 (готовы III-а и III-б), только постройки (раздел «Силуэты городов, версия 2»). Промты переписаны 8 декабря: прежние строки городов тянули за собой горы.
+1. **Виды «в городе» и «у города» по землям** — осталось 5 холстов: IV–VIII (раздел 4б.3). Земли I–III готовы.
+2. ~~Силуэты городов, версия 2~~ — ✅ все листы в игре (v0.61.1).
 3. **Форт Эндере** — особое место на пути (раздел 4в-3).
 4. **Вставки на пути, дозаказ** (раздел 4в-2) — по желанию: вставки сейчас выключены, пока не решим, нравятся ли они.
 
@@ -135,7 +135,7 @@ painterly gouache with soft brush texture, muted warm palette, same style in all
 Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan architecture, no text, no frame.
 ```
 
-### Силуэты городов, версия 2 (v0.56) — только постройки
+### Силуэты городов, версия 2 (v0.56) — только постройки — ✅ все 9 листов в игре (v0.61.1)
 
 **Как теперь в игре.** Город стоит на горизонте **между дальним слоем (горы, дюны) и средним планом**, высотой около 35% сцены. Кусты, деревья и холмы среднего плана частично закрывают его основание, так город выглядит далёким. Горы, скалы и пещеры, нарисованные в самом силуэте, спорят с горами дальнего слоя (особенно у Кашгара, Дуньхуана, Кучи, Керманшаха, Турфана). Поэтому во второй версии рисуем **только сам город**.
 
@@ -150,7 +150,7 @@ Avoid: no dromedary, no blue tiled domes, no minarets, no Timurid or Registan ar
 
 **Проверка присланного листа:** над крышами и башнями — только зелёный фон; нет скал, холмов выше стены, воды на всю ширину; ворота по центру каждой полосы.
 
-### Лист v2: земля I — Чанъань, Ляньчжоу, Дуньхуан
+### Лист v2: земля I — Чанъань, Ляньчжоу, Дуньхуан — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -162,7 +162,7 @@ MIDDLE strip: Liangzhou, a Tang frontier fortress town: thick rammed-earth walls
 BOTTOM strip: Dunhuang, a desert oasis town: mud-brick walls, a plain square beacon tower by the gate, a small white stupa and poplars behind the wall.
 ```
 
-### Лист v2: земля II — Турфан, Куча, Хотан, Кашгар
+### Лист v2: земля II — Турфан, Куча, Хотан, Кашгар — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -198,7 +198,7 @@ TOP strip: Sogdian Samarkand: thick mud-brick walls, a citadel on a low mound be
 BOTTOM strip: Bukhara, an oasis town: mud-brick walls, the citadel on an artificial mound, garden trees and a thin smoke of coppersmiths over the roofs.
 ```
 
-### Лист v2: земля IV — Амуль, Мерв, Нишапур
+### Лист v2: земля IV — Амуль, Мерв, Нишапур — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -210,7 +210,7 @@ MIDDLE strip: Merv, a vast oasis city: massive mud-brick walls with many round t
 BOTTOM strip: Nishapur, a Khorasan town: mud-brick walls, orchards over the wall, a row of round qanat shaft mounds along the road to the gate.
 ```
 
-### Лист v2: земля V — Рей, Хамадан, Керманшах
+### Лист v2: земля V — Рей, Хамадан, Керманшах — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -222,7 +222,7 @@ MIDDLE strip: Hamadan (old Ecbatana): mud-brick walls with round towers, a large
 BOTTOM strip: Kermanshah, a town on the road to Iraq: mud-brick walls, a stone gate with an arch, tall poplars and a caravan yard by the gate.
 ```
 
-### Лист v2: земля VI — Ктесифон, Куфа, Анбар
+### Лист v2: земля VI — Ктесифон, Куфа, Анбар — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -234,7 +234,7 @@ MIDDLE strip: Kufa, an Arab garrison city: mud-brick walls, behind them a large 
 BOTTOM strip: Anbar, a fortress town: double mud-brick walls, long granary storehouses behind, grain sacks by the gate.
 ```
 
-### Лист v2: земля VII — Ракка, Халеб, Антиохия, Дамаск
+### Лист v2: земля VII — Ракка, Халеб, Антиохия, Дамаск — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 4 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -247,7 +247,7 @@ THIRD strip: Antioch: old Roman stone walls with square towers, a colonnaded str
 BOTTOM strip: Damascus: stone walls, behind them the great Umayyad mosque with a gabled prayer hall and a central dome and no minarets, green orchards.
 ```
 
-### Лист v2: земля VIII — Аморий, Никея, Константинополь
+### Лист v2: земля VIII — Аморий, Никея, Константинополь — ✅ в игре (v0.61.1)
 ```
 Game asset sheet 1536x1024 with 3 separate horizontal strips stacked top to bottom, each strip about 1536x230, separated by 60 px of flat pure #00ff00.
 IMPORTANT: draw ONLY the city itself. NO mountains, NO hills, NO cliffs, NO rocks, NO caves, NO distant landscape, NO sky, NO water across the strip. Everything above the rooftops and towers and everything around the city is flat pure #00ff00.
@@ -278,7 +278,7 @@ no people, no animals, no text, no letters, no frame. Painterly gouache, soft br
 Avoid: no dromedary, no one-humped camel, no blue tiled domes, no minarets, no Timurid or Registan architecture.
 ```
 
-### 4б.1 Холст «внутри города» → `in_caravanserai`, `in_bazaar`, `in_square`, `in_street`
+### 4б.1 Холст «внутри города» → `in_caravanserai`, `in_bazaar`, `in_square`, `in_street` — ✅ версия 2 в игре (v0.62.0)
 ```
 Four strips, top to bottom:
 1. in_caravanserai: inner courtyard of a Silk Road caravanserai, 8th century. Long two-storey arcade of mud brick
@@ -293,7 +293,7 @@ Four strips, top to bottom:
 Common tail: (вставить общий хвост выше).
 ```
 
-### 4б.2 Холст «у города» → `out_wall`, `out_gate`, `out_ruins`, `out_outskirts`
+### 4б.2 Холст «у города» → `out_wall`, `out_gate`, `out_ruins`, `out_outskirts` — ✅ версия 2 в игре (v0.62.0)
 ```
 Four strips, top to bottom:
 1. out_wall: long city wall of rammed earth and brick, 8th century, square towers every few hundred px, crenellations,
@@ -306,7 +306,7 @@ Four strips, top to bottom:
 Common tail: (вставить общий хвост выше).
 ```
 
-### 4б.3 Виды «в городе» и «у города» по землям — 8 холстов (v0.56, делать в первую очередь)
+### 4б.3 Виды «в городе» и «у города» по землям — 8 холстов: готовы I–III, нужны IV–VIII
 
 **Почему.** Первые листы 4б.1–4б.2 нарисованы в одном среднеазиатском стиле. В Чанъане стоят руины с колоннами, а у ворот круглые иранские арки — так нельзя. Пока новых листов нет, в Китае и Византии показывается прежний фон, а руины с колоннами только в Ираке и Сирии.
 
@@ -333,7 +333,7 @@ background layer. 8th century, year 750.
 
 `<N>` — номер земли: I…VIII. Файл холста: `assets/source/scene/city_<N>.png`.
 
-#### I. Врата Поднебесной — Чанъань, Ляньчжоу, Дуньхуан (империя Тан)
+#### I. Врата Поднебесной — Чанъань, Ляньчжоу, Дуньхуан (империя Тан) — ✅ в игре (v0.62.0)
 ```
 Tang dynasty Chinese city, northwest China, year 750. Four strips, top to bottom:
 1. in_market: the West Market of a Tang city: a straight market lane between rows of single-storey timber shop fronts
@@ -351,7 +351,7 @@ no Japanese-style pagodas, no pagodas with more than seven roofs, no Ming or Qin
 no lanterns with characters, no dromedary.
 ```
 
-#### II. Ожерелье оазисов — Турфан, Куча, Хотан, Кашгар (оазисы Таримской впадины)
+#### II. Ожерелье оазисов — Турфан, Куча, Хотан, Кашгар (оазисы Таримской впадины) — ✅ в игре (v0.62.0)
 ```
 Tarim basin oasis town (Kucha, Khotan, Turfan), year 750, Buddhist oasis kingdoms under Tang rule. Four strips:
 1. in_market: an oasis bazaar street: flat-roofed mud-brick houses with wooden posts and beams, felt and cotton awnings,
@@ -366,7 +366,7 @@ Avoid: no round Persian arches, no domes, no minarets, no Islamic architecture, 
 no dromedary.
 ```
 
-#### III. Согдийские сады — Самарканд, Бухара, Чач, Фергана, Суяб (Согд и Мавераннахр)
+#### III. Согдийские сады — Самарканд, Бухара, Чач, Фергана, Суяб (Согд и Мавераннахр) — ✅ в игре (v0.62.0)
 ```
 Sogdian city (Samarkand, Bukhara, Panjikent), year 750. Four strips:
 1. in_market: a Sogdian bazaar street: two-storey houses of mud brick with flat roofs, open wooden halls on carved wooden
