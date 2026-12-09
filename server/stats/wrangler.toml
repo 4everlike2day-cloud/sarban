@@ -9,3 +9,9 @@ database_name = "sarban_stats"
 database_id = "e0a9d288-55e0-4326-a9ab-bbcb7d97ee74"
 
 # Секрет ADMIN_KEY задаётся отдельно (GitHub Actions передаёт его командой wrangler secret put).
+
+# Чтобы отзывы приходили письмом на hello@silkpass.uz: включите Email Routing для silkpass.uz в Cloudflare,
+# подтвердите адрес hello@silkpass.uz и раскомментируйте три строки ниже.
+# [[send_email]]
+# name = "FB_MAIL"
+# destination_address = "hello@silkpass.uz"

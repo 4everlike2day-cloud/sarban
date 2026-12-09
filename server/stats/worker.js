@@ -36,6 +36,20 @@ export default {
         if ((c&&c.n||0) < 2000) await env.DB.prepare('INSERT INTO errors (v,m,l,country,ts) VALUES (?,?,?,?,?)').bind(String(d.v||'').slice(0,20),String(d.m||'').slice(0,300),d.l|0,country,now).run();
         return j({ok:1},200,cors);
       }
+      if (url.pathname === '/v1/fb' && req.method === 'POST') {
+        const d = await body(req); const text = String(d.text||'').trim().slice(0,4000);
+        if (text.length < 3) return j({err:'Напишите хотя бы пару слов'},400,cors);
+        const ip = req.headers.get('cf-connecting-ip')||''; const iph = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip+'sarban')))).slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');
+        const r = await env.DB.prepare('SELECT COUNT(*) n FROM feedback WHERE iph=? AND ts>?').bind(iph, now-3600000).first();
+        if ((r&&r.n||0) >= 10) return j({err:'Слишком много отзывов подряд — попробуйте через час'},429,cors);
+        const kind=String(d.kind||'').slice(0,60), contact=String(d.contact||'').slice(0,200), ctx=String(d.ctx||'').slice(0,3000), v=String(d.v||'').slice(0,20);
+        await env.DB.prepare('INSERT INTO feedback (kind,text,contact,ctx,v,country,iph,ts) VALUES (?,?,?,?,?,?,?,?)').bind(kind,text,contact,ctx,v,country,iph,now).run();
+        // Письмо на почту — только если в wrangler.toml подключена привязка send_email FB_MAIL (нужна Email Routing в Cloudflare)
+        if (env.FB_MAIL) { try { const { EmailMessage } = await import('cloudflare:email');
+          const raw = ['From: Karavan-bashi <feedback@silkpass.uz>','To: hello@silkpass.uz','Subject: =?UTF-8?B?'+btoa(unescape(encodeURIComponent('Отзыв '+v+': '+kind)))+'?=','MIME-Version: 1.0','Content-Type: text/plain; charset=utf-8','Content-Transfer-Encoding: 8bit','',text+(contact?'\n\nСвязь: '+contact:'')+'\n\n'+ctx].join('\r\n');
+          await env.FB_MAIL.send(new EmailMessage('feedback@silkpass.uz','hello@silkpass.uz',raw)); } catch(e) {} }
+        return j({ok:1},200,cors);
+      }
       if (url.pathname === '/v1/score' && req.method === 'POST') {
         const d = await body(req); if (!d.gid || !d.pid || !d.end) return j({err:'Рейтинг принимает только завершённые партии'},200,cors);
         const extra = (await env.DB.prepare('SELECT word FROM banned').all()).results.map(r=>r.word);
@@ -86,9 +100,10 @@ async function adminPage(env, key, now) {
   const evTop = Object.entries(evc).map(([k,a])=>[k,a.reduce((x,y)=>x+(y||0),0),a.join(' / ')]).sort((a,b)=>b[1]-a[1]).slice(0,40);
   const scores = await q('SELECT gid,nick,hidden,score,diff,cities,days,created FROM scores ORDER BY created DESC LIMIT 100');
   const errs = await q('SELECT v,m,l,COUNT(*) n FROM errors WHERE ts>? GROUP BY v,m,l ORDER BY n DESC LIMIT 20', now-7*day);
+  const fbs = await q('SELECT ts,v,kind,text,contact,ctx,country FROM feedback ORDER BY ts DESC LIMIT 100');
   const T = (title, rows, cols) => '<h2>'+title+'</h2><table><tr>'+cols.map(c=>'<th>'+c+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+(Array.isArray(r)?r:Object.values(r)).map(v=>'<td>'+String(v==null?'':v).replace(/[<>&]/g,'')+'</td>').join('')+'</tr>').join('')+'</table>';
   return '<!doctype html><meta charset="utf-8"><title>Караван-баши — статистика</title><style>body{font:14px system-ui;margin:20px;background:#15131a;color:#eee}table{border-collapse:collapse;margin:6px 0 18px}td,th{border:1px solid #444;padding:3px 8px;text-align:left}h2{margin:18px 0 4px;font-size:17px;color:#f2a93b}a{color:#9cf}</style>'+
-    '<h1>Статистика за 30 дней</h1><p>Игроков всего: '+(allp[0].n||0)+'; возвращались в другой день: '+(ret[0].n||0)+'</p>'+
+    '<h1>Отзывы игроков</h1>'+(fbs.length?fbs.map(f=>'<div style="border:1px solid #444;border-radius:8px;padding:8px 12px;margin:8px 0"><b>'+new Date(f.ts).toISOString().slice(0,16).replace('T',' ')+' · '+String(f.v||'').replace(/[<>&]/g,'')+' · '+String(f.kind||'').replace(/[<>&]/g,'')+' · '+(f.country||'')+'</b><p style="white-space:pre-wrap">'+String(f.text||'').replace(/[<>&]/g,'')+'</p>'+(f.contact?'<p>Связь: '+String(f.contact).replace(/[<>&]/g,'')+'</p>':'')+'<details><summary>данные игры</summary><pre style="white-space:pre-wrap">'+String(f.ctx||'').replace(/[<>&]/g,'')+'</pre></details></div>').join(''):'<p>Пока нет.</p>')+'<h1>Статистика за 30 дней</h1><p>Игроков всего: '+(allp[0].n||0)+'; возвращались в другой день: '+(ret[0].n||0)+'</p>'+
     T('По дням', daily, ['день','партий','игроков','завершено','мин. в среднем'])+
     T('Уровни и режимы', byDiff, ['уровень','режим','партий','дней в игре','городов','очков','мин.'])+
     T('Чем закончились партии', ends, ['исход','партий'])+

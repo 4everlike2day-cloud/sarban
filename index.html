@@ -229,8 +229,9 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
 <label class="fbl">Что случилось или что вы думаете<textarea id="fbTx" rows="6" placeholder="Например: в Хотане после покупки верблюда пропала кнопка «В путь»"></textarea></label>
 <label class="fbl">Как с вами связаться (по желанию)<input id="fbC" type="text" placeholder="Telegram, почта или имя"></label>
 <label class="fbc"><input id="fbD" type="checkbox" checked> Приложить данные игры: версия, дата и место в игре, уровень, устройство — это помогает найти ошибку</label>
-<div class="row" style="margin-top:12px"><button class="go" id="fbSend">Отправить письмом</button><button id="fbCopy">Скопировать текст</button></div>
-<p class="now" id="fbNote">Откроется ваша почта с готовым письмом на <b>hello@silkpass.uz</b>. Если почта не открылась, нажмите «Скопировать текст» и отправьте его на этот адрес сами.</p></div></dialog>
+<div class="row" style="margin-top:12px"><button class="go" id="fbGo">Отправить</button></div>
+<p class="now" id="fbNote">Отзыв уйдёт разработчику прямо из игры, своя почта не нужна.</p>
+<div id="fbAlt" hidden><p class="now">Не получилось отправить. Можно письмом на <b>hello@silkpass.uz</b>:</p><div class="row"><button id="fbSend">Открыть почту</button><button id="fbCopy">Скопировать текст</button></div></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
 <dt>Два режима — две цели</dt><dd><b>Великий путь.</b> Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Константинополя.<br><b>Вольный купец.</b> Вы рождаетесь в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке пути, богатейте, живите до старости — так торговало большинство купцов.<br>В обоих режимах партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
@@ -252,7 +253,7 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.3</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.4</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -2589,7 +2590,12 @@ function fbText(){const v=($('ver')||{}).textContent||'';let ctx='';
  if($('fbD').checked){const g=S&&S.nat?['Версия: '+v,'Экран: '+S.screen,'Уровень: '+(DIFF[S.diff]||{}).n,'Народ: '+(NAT[S.nat]||{}).n,'Дата в игре: '+dstr(S.day),'Где: '+(S.trip?C[S.trip.a].n+' → '+C[S.trip.b].n+', день '+S.trip.i+' из '+S.trip.len:C[S.city].n),'Серебро: '+fmt(S.silver)+', запас: '+Math.floor(S.food)+' дн., здоровье: '+Math.round(S.health)]:['Версия: '+v,'Игра ещё не начата'];
   ctx='\n\n--- данные игры ---\n'+g.join('\n')+'\nУстройство: '+innerWidth+'×'+innerHeight+', '+navigator.userAgent}
  return 'Тема: '+$('fbK').value+'\n\n'+$('fbTx').value.trim()+($('fbC').value.trim()?'\n\nСвязь: '+$('fbC').value.trim():'')+ctx}
-$('fbBtn').onclick=()=>{$('fb').showModal();$('fbTx').focus()};$('fbX').onclick=()=>$('fb').close();
+$('fbBtn').onclick=()=>{$('fb').showModal();$('fbAlt').hidden=true;$('fbNote').textContent='Отзыв уйдёт разработчику прямо из игры, своя почта не нужна.';$('fbTx').focus()};
+$('fbGo').onclick=()=>{const tx=$('fbTx').value.trim();if(tx.length<3){$('fbTx').focus();return}const b=$('fbGo');b.disabled=true;b.textContent='Отправляем…';
+ const full=fbText(),i=full.indexOf('\n\n--- данные игры ---');
+ fetch(API+'/v1/fb',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({kind:$('fbK').value,text:tx,contact:$('fbC').value.trim(),ctx:i>=0?full.slice(i+2):'',v:($('ver')||{}).textContent||''})})
+ .then(r=>r.json().then(d=>({ok:r.ok&&d.ok,d}))).then(({ok,d})=>{if(!ok)throw new Error(d.err||'');$('fbTx').value='';$('fbNote').textContent='Спасибо! Отзыв отправлен.';toast('Отзыв отправлен — спасибо!',3500);setTimeout(()=>{if($('fb').open)$('fb').close()},1600)})
+ .catch(e=>{$('fbNote').textContent=/[а-яё]/i.test(e.message||'')?e.message:'Сервер не ответил.';$('fbAlt').hidden=false}).finally(()=>{b.disabled=false;b.textContent='Отправить'})};$('fbX').onclick=()=>$('fb').close();
 $('fbSend').onclick=()=>{if(!$('fbTx').value.trim()){$('fbTx').focus();return}const sub='Караван-баши, '+(($('ver')||{}).textContent||'')+': '+$('fbK').value;location.href='mailto:hello@silkpass.uz?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(fbText().slice(0,1800))};
 $('fbCopy').onclick=()=>{const b=$('fbCopy');(navigator.clipboard?navigator.clipboard.writeText('Кому: hello@silkpass.uz\n'+fbText()):Promise.reject()).then(()=>{b.textContent='Скопировано'},()=>{b.textContent='Не удалось'})};$('helpX').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').close()});
 $('maptog').onclick=()=>setMap($('mapband').classList.contains('hide'));

@@ -17,3 +17,7 @@ CREATE TABLE IF NOT EXISTS scores (
 CREATE INDEX IF NOT EXISTS scores_rank ON scores(hidden, score DESC);
 CREATE TABLE IF NOT EXISTS errors (id INTEGER PRIMARY KEY AUTOINCREMENT, v TEXT, m TEXT, l INTEGER, country TEXT, ts INTEGER);
 CREATE TABLE IF NOT EXISTS banned (word TEXT PRIMARY KEY);
+
+-- Отзывы игроков (форма «Отзыв» в игре)
+CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT, text TEXT, contact TEXT, ctx TEXT, v TEXT, country TEXT, iph TEXT, ts INTEGER);
+CREATE INDEX IF NOT EXISTS feedback_ts ON feedback(ts);
