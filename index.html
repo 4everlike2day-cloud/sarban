@@ -50,6 +50,7 @@ html{overflow-x:clip}
 .top p{color:var(--mut);margin:0}
 .eff{display:inline-block;font-size:12px;padding:1px 7px;border-radius:999px;margin:3px 3px 0 0;border:1px solid}.eff.up{color:#7fe0a8;border-color:rgba(127,224,168,.4)}.eff.dn{color:#ff9a8a;border-color:rgba(255,154,138,.4)}.effs{display:block}
 #help{border:1px solid var(--line);border-radius:16px;background:#211e26;color:var(--ink);padding:0;max-width:640px;width:calc(100% - 24px)}#help::backdrop{background:rgba(5,10,25,.7)}.hbox{padding:20px 22px 22px;max-height:80vh;overflow:auto}.hhead{display:flex;justify-content:space-between;align-items:center}.hhead h2{margin:0}.hhead button{min-height:36px;padding:2px 12px}.rules dt{font-weight:700;color:var(--saf);margin-top:12px}.rules dd{margin:4px 0 0}.helpbtn{margin-left:10px;min-height:32px;padding:2px 12px;font-size:14px}
+.fbl{display:block;margin:10px 0 0;font-weight:600;font-size:14px}.fbl select,.fbl textarea,.fbl input{display:block;width:100%;box-sizing:border-box;margin-top:4px;background:rgba(255,255,255,.06);color:inherit;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-weight:400}.fbl select option{color:#111}.fbc{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px;color:var(--mut)}
 .stwrap{position:sticky;top:0;z-index:5}.stats{display:none}.stats.on{display:block;box-shadow:0 6px 14px rgba(0,0,0,.35);background:#141217;border:1px solid var(--line);border-radius:14px;padding:8px 10px;margin:10px 0 8px}
 .sb1{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px;margin-bottom:6px;flex-wrap:wrap}
 .sctl{display:flex;gap:4px}.sctl button{min-height:32px;min-width:36px;padding:2px 8px;font-size:13px;border-radius:8px}.sctl button.on{background:var(--saf);color:#1d1406;border-color:var(--saf)}
@@ -219,9 +220,17 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
 </style>
 </head>
 <body>
-<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button></span></header>
+<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
 <dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-top"></div><div class="scr-mid"><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div></div><div class="scr-f"><button id="scrX">Свернуть свиток</button></div></div><div class="scr-bot"></div></div></dialog>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
+<dialog id="fb" aria-labelledby="fbT"><div class="hbox"><div class="hhead"><h2 id="fbT">Отзыв о версии</h2><button id="fbX" aria-label="Закрыть">✕</button></div>
+<p class="now" style="margin-top:0">Игра в работе, и каждый отзыв помогает. Пишите обо всём: что сломалось, что непонятно, что слишком легко или трудно, что понравилось.</p>
+<label class="fbl">О чём отзыв<select id="fbK"><option>Ошибка</option><option>Непонятно, что делать</option><option>Баланс: слишком легко или трудно</option><option>Идея</option><option>Понравилось</option><option>Другое</option></select></label>
+<label class="fbl">Что случилось или что вы думаете<textarea id="fbTx" rows="6" placeholder="Например: в Хотане после покупки верблюда пропала кнопка «В путь»"></textarea></label>
+<label class="fbl">Как с вами связаться (по желанию)<input id="fbC" type="text" placeholder="Telegram, почта или имя"></label>
+<label class="fbc"><input id="fbD" type="checkbox" checked> Приложить данные игры: версия, дата и место в игре, уровень, устройство — это помогает найти ошибку</label>
+<div class="row" style="margin-top:12px"><button class="go" id="fbSend">Отправить письмом</button><button id="fbCopy">Скопировать текст</button></div>
+<p class="now" id="fbNote">Откроется ваша почта с готовым письмом на <b>hello@silkpass.uz</b>. Если почта не открылась, нажмите «Скопировать текст» и отправьте его на этот адрес сами.</p></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
 <dl class="rules">
 <dt>Два режима — две цели</dt><dd><b>Великий путь.</b> Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Константинополя.<br><b>Вольный купец.</b> Вы рождаетесь в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке пути, богатейте, живите до старости — так торговало большинство купцов.<br>В обоих режимах партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
@@ -2574,7 +2583,15 @@ $('burger').onclick=e=>{e.stopPropagation();const m=$('hmenu');const o=!m.classL
 $('hmenu').addEventListener('click',e=>{if(e.target.closest('button')){setTimeout(()=>{$('hmenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')},0)}});
 // Выбор языка — заглушка: игра пока только на русском.
 $('langBtn').onclick=()=>showInfo('Язык игры','<p>Сейчас игра только на русском.</p><p class="now">Готовим: English, Oʻzbekcha. Когда переводы будут готовы, язык можно будет выбрать здесь.</p>');
-$('helpBtn').onclick=()=>$('help').showModal();$('helpX').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').close()});
+$('helpBtn').onclick=()=>$('help').showModal();
+/* Отзыв: письмо на hello@silkpass.uz с данными игры (без сервера) */
+function fbText(){const v=($('ver')||{}).textContent||'';let ctx='';
+ if($('fbD').checked){const g=S&&S.nat?['Версия: '+v,'Экран: '+S.screen,'Уровень: '+(DIFF[S.diff]||{}).n,'Народ: '+(NAT[S.nat]||{}).n,'Дата в игре: '+dstr(S.day),'Где: '+(S.trip?C[S.trip.a].n+' → '+C[S.trip.b].n+', день '+S.trip.i+' из '+S.trip.len:C[S.city].n),'Серебро: '+fmt(S.silver)+', запас: '+Math.floor(S.food)+' дн., здоровье: '+Math.round(S.health)]:['Версия: '+v,'Игра ещё не начата'];
+  ctx='\n\n--- данные игры ---\n'+g.join('\n')+'\nУстройство: '+innerWidth+'×'+innerHeight+', '+navigator.userAgent}
+ return 'Тема: '+$('fbK').value+'\n\n'+$('fbTx').value.trim()+($('fbC').value.trim()?'\n\nСвязь: '+$('fbC').value.trim():'')+ctx}
+$('fbBtn').onclick=()=>{$('fb').showModal();$('fbTx').focus()};$('fbX').onclick=()=>$('fb').close();
+$('fbSend').onclick=()=>{if(!$('fbTx').value.trim()){$('fbTx').focus();return}const sub='Караван-баши, '+(($('ver')||{}).textContent||'')+': '+$('fbK').value;location.href='mailto:hello@silkpass.uz?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(fbText().slice(0,1800))};
+$('fbCopy').onclick=()=>{const b=$('fbCopy');(navigator.clipboard?navigator.clipboard.writeText('Кому: hello@silkpass.uz\n'+fbText()):Promise.reject()).then(()=>{b.textContent='Скопировано'},()=>{b.textContent='Не удалось'})};$('helpX').onclick=()=>$('help').close();$('help').addEventListener('click',e=>{if(e.target.id==='help')$('help').close()});
 $('maptog').onclick=()=>setMap($('mapband').classList.contains('hide'));
 try{const v=localStorage.getItem('sarban_map');if(v==='0'||(v===null&&innerWidth<600))setMap(false)}catch(e){}
 
