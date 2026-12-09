@@ -2607,7 +2607,7 @@ function sceneMode(){
  else if(nightMarch?(f>0.12&&f<0.62):(f>0.7&&f<0.98))k='camp';
  return {k,ter,dir,f,nightMarch};
 }
-function tent(x,y,l,yurt,i){const t=S.trip&&S.trip.ter;let n=yurt?'yurt':'tent';if(!yurt&&i===1&&SPR.camp_canopy){n=t==='mountain'?'camp_fur':t==='corridor'?'camp_dark':(t==='desert'||t==='oasis')?'camp_canopy':'tent'}prop(n,x,y,l,1)}
+function tent(x,y,l,yurt,i){const t=S.trip&&S.trip.ter;let n=yurt?'yurt':'tent';if(!yurt&&i===1&&SPR.camp_canopy){const rg=regOf(S.trip.b);n=rg==='iraq'&&SPR.hut_reed?'hut_reed':rg==='rum'&&SPR.shed_stone?'shed_stone':(t==='corridor'||rg==='east')&&SPR.hut_clay?'hut_clay':t==='mountain'?'camp_fur':['khor','jibal','syria'].includes(rg)?'camp_dark':(t==='desert'||t==='oasis')?'camp_canopy':'tent'}prop(n,x,y,l,1)}
 function fire(x,y,ts){if(SPR.fire){const fl=Math.sin(ts/90)*2,cy=y-bH()*0.06,r=bH()*0.2+fl,gr=ctx.createRadialGradient(x,cy,0,x,cy,r);gr.addColorStop(0,'rgba(255,170,60,.38)');gr.addColorStop(1,'rgba(255,150,50,0)');ctx.fillStyle=gr;ctx.beginPath();ctx.arc(x,cy,r,0,7);ctx.fill();sprite('fire',Math.floor(ts/110),x,y,bH()*SPS.fire,1,1)}}
 
 /* ---- painted backgrounds (assets/scene/bg) ---- */
@@ -2649,10 +2649,10 @@ function artBG(ter,W,H,hz,l,dir,f){
 }
 
 /* ---- painted sprites (assets/scene/sprites): [cell w, cell h, frames] ---- */
-const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[109,188,8],scholar_walk:[107,188,8],tang_soldier:[96,193,8],abbasid_ride:[204,199,6],tibet_ride:[194,159,6],turk_ride:[194,158,6],people_sit:[259,172,2],camp_canopy:[242,152,1],camp_fur:[236,142,1],camp_dark:[242,112,1],yak_walk:[181,150,8],drom_walk:[161,152,8],priest_walk:[100,186,8],donkey_walk:[117,120,8],fire:[124,130,6],
+const SPM={camel_walk:[150,152,8],camel_walk_empty:[151,153,8],camel_rest:[148,98,1],bale:[110,77,1],horse_walk:[154,146,8],merchant_walk:[113,186,8],guard_walk:[120,191,8],monk_walk:[109,188,8],scholar_walk:[107,188,8],tang_soldier:[96,193,8],abbasid_ride:[204,199,6],tibet_ride:[194,159,6],turk_ride:[194,158,6],people_sit:[259,172,2],camp_canopy:[242,152,1],camp_fur:[236,142,1],camp_dark:[242,112,1],hut_clay:[233,132,1],hut_reed:[218,144,1],shed_stone:[238,126,1],yak_walk:[181,150,8],drom_walk:[161,152,8],priest_walk:[100,186,8],donkey_walk:[117,120,8],fire:[124,130,6],
  donkey_rest:[165,110,1],yak_rest:[179,107,1],tent:[186,131,1],yurt:[185,116,1],well:[140,147,1],watchpost:[113,182,1],beacon:[119,154,1],ruins:[194,96,1],ferry:[192,84,1],bandit_ride:[182,146,6],guard_watch:[99,191,4],elect_walk:[82,186,8],mobed_walk:[88,186,8]};
 /* высота неподвижных деталей — доля высоты сцены */
-const SPS={donkey_rest:0.2,yak_rest:0.214,tent:0.302,yurt:0.268,well:0.315,watchpost:0.455,beacon:0.359,ruins:0.208,ferry:0.183,fire:0.17,camp_canopy:0.29,camp_fur:0.27,camp_dark:0.21};
+const SPS={donkey_rest:0.2,yak_rest:0.214,tent:0.302,yurt:0.268,well:0.315,watchpost:0.455,beacon:0.359,ruins:0.208,ferry:0.183,fire:0.17,camp_canopy:0.29,camp_fur:0.27,camp_dark:0.21,hut_clay:0.26,hut_reed:0.27,shed_stone:0.24};
 function prop(n,x,y,l,dir,k){return sprite(n,0,x,y,bH()*SPS[n]*(k||1),dir||1,l)}
 const SPR={};Object.keys(SPM).forEach(n=>{const im=new Image();im.onload=()=>{SPR[n]=im};im.src='assets/scene/sprites/'+n+'.webp'});
 const SPH={camel:0.34,horse:0.31,person:0.27};/* display height as share of banner height, for the family's reference cell */

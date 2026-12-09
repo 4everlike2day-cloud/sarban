@@ -925,7 +925,7 @@ BACKGROUND: one flat solid pure chroma-key green #00FF00 everywhere behind the f
 Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letters, grid lines, cell borders, a frame around the image, a watermark, ground, shadows. No dromedary or one-humped camel, no gunpowder weapons, no modern objects, no blue tiled domes, no minarets, no Ottoman turbans.
 ```
 
-### 5б. Новые ночлеги по землям — одним холстом 3×2 (новое, v0.48)
+### 5б. Новые ночлеги по землям — одним холстом 3×2 (новое, v0.48) — ✅ в игре (v0.62.3): навес — пустыня и оазисы, войлок — горы, чёрный шатёр — Хорасан, Джибаль, Шам, глинобитная станция — коридор Хэси, тростниковый шалаш — Ирак, каменный навес — Рум
 
 Сейчас на стоянке стоят палатка и юрта (только в степи). Нужны ночлеги по землям, чтобы стоянка в пустыне, горах и на нагорье не выглядела одинаково. Один холст на все шесть, каждая фигурка отдельно в своей ячейке. Кадр в игре: около 150×130 · Статус: нужен · Файлы: `awning_tarim`, `windbreak_mtn`, `blacktent_iran`, `station_hexi`, `reedhut_iraq`, `stonefold_rum`. Подключу по землям, когда придут.
 
