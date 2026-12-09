@@ -1891,7 +1891,7 @@ function cardHTML(c){
 }
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid cgrid"><div>'+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+plqHTML(S.city)+cardHTML(S.city)+'</div></div>';
+ return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
 }
 function cargoList(){const ks=Object.keys(S.cargo);return ks.length?ks.map(g=>gN(g)+': '+fmtQ(g,S.cargo[g])).join(', '):'Своего груза нет.'}
 function tabBazaar(){
@@ -2197,7 +2197,7 @@ function tabsFix(tx){const tb=document.querySelector('#main>.tabwrap>.tabs');if(
 function logHTML(){if(S.log.length>200)S.log=S.log.slice(-200);return '<p class="now" style="margin:0 0 6px">Новые записи сверху.</p><div class="log">'+S.log.slice().reverse().map((l,i)=>'<p class="'+(i===0?'k':'')+'">'+l+'</p>').join('')+'</div>'}
 function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'шанс высокий':p>=0.45?'шанс средний':'шанс низкий';
  const B=[];if(S.comp)B.push('<button id="talk" '+(compTalkOK()?'':'disabled')+'><b>Беседа у костра</b><small>'+(compTalkOK()?'история спутника':'уже говорили')+'</small></button>');
- B.push('<button id="rd" '+(S.flags.rd===S.day?'disabled':'')+'><b>Днёвка</b><small>+1 день, отдых</small></button>');
+ if(DF().fat)B.push('<button id="rd" '+(S.flags.rd===S.day?'disabled':'')+'><b>Днёвка</b><small>+1 день, отдых</small></button>');
  B.push('<button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Добыть провиант</b><small>+½ дня, '+lbl+'</small></button>');
  if(S.diff==='hard'&&ANK.reduce((a,k)=>a+nA(k),0)>1)B.push('<button id="slg" class="neg"><b>Забить скот</b><small>мясо, −1 животное</small></button>');
  B.push('<button id="tb" class="neg"><b>Повернуть назад</b><small>в '+C[t.a].n+'</small></button>');
@@ -2205,7 +2205,7 @@ function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'ш�
 function waterChance(){const t=S.trip;let p={oasis:.85,corridor:.55,steppe:.6,mountain:.7,desert:.25}[t.ter]||.5;
  if(summer(S.day))p*=t.ter==='mountain'?1.1:0.6;if(winter(S.day)&&t.ter==='mountain')p=Math.max(p,0.9);if([2,3,4].includes(mon(S.day)))p*=1.15;
  if(S.flags.wellHint)p+=0.25;if(natHere(t.a)||natHere(t.b))p+=0.1;return Math.min(0.95,p)}
-function restDay(){const t=S.trip;if(!t||S.flags.rd===S.day)return;S.flags.rd=S.day;t.len+=1;spirit(-12,4);S.health=Math.min(100,S.health+2);
+function restDay(){const t=S.trip;if(!t||S.flags.rd===S.day||!DF().fat)return;S.flags.rd=S.day;t.len+=1;spirit(-12,4);S.health=Math.min(100,S.health+2);
  S.log.push('<b>'+dstr(S.day)+'</b> Днёвка: караван стоял день, люди и животные отдохнули.');toast('Днёвка: караван отдыхает день');render()}
 function slaughter(){const b=$('slg');if(!b.dataset.ok){b.dataset.ok=1;b.innerHTML='<b>Точно забить?</b><small>нажмите ещё раз</small>';setTimeout(()=>{if(b.isConnected){delete b.dataset.ok;b.innerHTML='<b>Забить скот</b><small>мясо, −1 животное</small>'}},4000);return}
  const k=['donkey','phorse','yak','drom','camel'].find(x=>nA(x)>0);if(!k||ANK.reduce((a,x)=>a+nA(x),0)<=1)return;const meat={camel:7,drom:7,yak:6,phorse:4,donkey:3}[k];
@@ -2224,7 +2224,7 @@ function renderTravel(){
  const pct=Math.min(100,t.i/t.len*100);
  $('main').innerHTML=tourTip()+'<div class="grid"><div class="panel"><h2>'+cN(t.a)+' → '+cN(t.b)+'</h2><p class="now">'+TER[t.ter]+'; день '+t.i+' из '+Math.ceil(t.len)+'</p><div class="bar"><i style="width:'+pct+'%"></i></div>'+(timer?'':'<p class="now" style="margin:8px 0 0">Пауза. Нажмите ▶ вверху, чтобы идти дальше.</p>')+travelActs()+(S.comp?'<p class="now" style="margin:8px 0 0">С вами '+COMP[S.comp.rel].n+', идёт до '+cG(S.comp.goal)+'. '+(compStrong()?COMP[S.comp.rel].help:'Здесь его вера не сильна: помощи от него мало, а ест он как обычно.')+'</p>':'')+'<p style="margin-top:12px">'+cargoList()+'</p></div>'+
  '<div class="panel jpan"><h3>Журнал</h3>'+logHTML()+'</div></div>';
- $('sw').onclick=searchWater;if($('slg'))$('slg').onclick=slaughter;$('rd').onclick=restDay;$('tb').onclick=turnBack;if($('talk'))$('talk').onclick=compTalk;
+ $('sw').onclick=searchWater;if($('slg'))$('slg').onclick=slaughter;if($('rd'))$('rd').onclick=restDay;$('tb').onclick=turnBack;if($('talk'))$('talk').onclick=compTalk;
 }
 function tagHTML(t){return '<span class="tag '+t+'">'+({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[t]+'</span>'}
 function renderEvent(){
