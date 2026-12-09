@@ -714,7 +714,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `monk_walk.png` — Буддийский монах идёт
-Кадр в игре: 56×110 · Статус: нужен (попутчик; сейчас в игре временный спрайт на 5 кадров)
+Кадр в игре: 56×110 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Buddhist pilgrim monk: plain dark ochre robe, shaved head, straw sandals, wooden backpack frame with sutra scrolls, tall wooden staff (khakkhara) with a small metal top with jingling rings - no blade, no spear point, unarmed. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -798,7 +798,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `scholar_walk.png` — Учёный, собирающий хадисы, идёт
-Кадр в игре: 56×110 · Статус: нужен (попутчик, v0.36)
+Кадр в игре: 56×110 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME young early Abbasid Muslim scholar travelling in search of knowledge: off-white long shirt (qamis) under a plain dark woollen cloak, a modest small white turban wound simply around a cap, short dark beard, leather sandals, a reed-pen case and a small inkwell hanging at the belt, a bundle of paper notebooks tied with cord under one arm, a plain walking stick. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -905,7 +905,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `people_sit.png` — Двое сидят у костра
-Кадр в игре: 120×80 · Статус: нужен
+Кадр в игре: 120×80 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 2 animation frames of the SAME pair of travellers sitting cross-legged side by side, warming their hands (no fire drawn). This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -979,7 +979,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `tibet_ride.png` — Тибетский всадник скачет
-Кадр в игре: 150×130 · Статус: нужен (облик к проверке)
+Кадр в игре: 150×130 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME Tibetan Empire cavalryman of the 8th century on horseback. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -1000,7 +1000,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `turk_ride.png` — Тюркский всадник скачет
-Кадр в игре: 150×130 · Статус: нужен (облик к проверке)
+Кадр в игре: 150×130 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME Turkic nomad horseman of the 8th century, bow case at the saddle. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -1021,7 +1021,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `abbasid_rider.png` — Всадник Аббасидов скачет
-Кадр в игре: 150×130 · Статус: нужен (облик к проверке)
+Кадр в игре: 150×130 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 6 animation frames of the SAME Khorasani horseman of the Abbasid revolution of 749, black clothing, holding a small black banner. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
@@ -1042,7 +1042,7 @@ Do NOT draw: a scene, a landscape, a poster, frame numbers, labels, text, letter
 ```
 
 #### `tang_soldier.png` — Танский пехотинец идёт
-Кадр в игре: 56×110 · Статус: нужен (облик к проверке)
+Кадр в игре: 56×110 · Статус: ✅ в игре
 
 ```
 SPRITE SHEET for a 2D side-scrolling browser game. ONE image file that contains 8 animation frames of the SAME Tang dynasty foot soldier in lamellar armour carrying a spear. This is not a scene and not an illustration: it is a set of separate frames that I will cut apart myself and play one after another.
