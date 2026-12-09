@@ -1499,7 +1499,7 @@ function compArrive(c){const p=S.comp;if(!p||p.goal!==c)return;const cm=COMP[p.r
  S.letters=S.letters||{};S.letters[lc]=p.rel;S.compDone=S.compDone||{};S.compDone[p.rel]=1;
  ach('comp');if(Object.keys(COMP).every(r=>S.compDone[r]))ach('faiths');unlock('p_'+p.rel,'попутчик: '+cm.n);
  S.log.push(up(cm.n)+' дошёл с вами до '+cG(c)+' и дал письмо к единоверцам в '+cP(lc)+': ночлег там будет дешевле.');
- showScroll('Письмо к общине',[cm.w+' прощается у ворот '+cG(c)+'. «Ты довёл меня, куда я шёл. Возьми это письмо: в '+cP(lc)+' наши люди примут тебя как своего».','Ночлег в '+cP(lc)+' теперь на 12% дешевле — до конца этого путешествия.'],cm.w+' — '+C[c].n)}
+ showScroll('Письмо к общине',[cm.w+' прощается у ворот '+cG(c)+'. «Ты довёл меня, куда я шёл. Возьми это письмо: в '+cP(lc)+' наши люди примут тебя как своего».','Ночлег в '+cP(lc)+' теперь на 12% дешевле — до конца этого путешествия.'],cm.w+' — '+C[c].n,{mat:'paper'})}
 function compTalkOK(){return !!(S.comp&&S.trip&&S.comp.tk!==S.path.length)}
 function compTalk(){if(!compTalkOK())return;const c=S.comp,arr=STORY[c.rel];c.tk=S.path.length;spirit(-6,3);
  let st=arr.find(s=>!cx['s_'+s.id]&&!(c.told||[]).includes(s.id))||arr.find(s=>!(c.told||[]).includes(s.id));
@@ -1511,13 +1511,13 @@ function storyById(id){for(const r in STORY){const s=STORY[r].find(x=>x.id===id)
 let resumeAfter=false;
 /* материал дневника по народу купца (см. fact-registry: «На чём писали около 750 года») */
 const DMAT={han:'paper',sog:'paper',saka:'paper',turk:'paper',jew:'paper',rum:'parchment',aram:'parchment',arab:'papyrus',pers:'leather',kuch:'wood'};
-function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!opt.diary);['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
+function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!(opt.diary||opt.mat));['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.mat){if(opt.mat!=='page')d.classList.add('dm-'+opt.mat)}else if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
  /* пока свиток открыт, караван стоит; закрыли — идём дальше */
  if(timer){stop();resumeAfter=true}
  /* свитки сохраняются: из журнала можно открыть снова */
- if(!opt.again&&!opt.nolog&&S){S.scrolls=S.scrolls||[];const id=(S.scrolls.length?S.scrolls[S.scrolls.length-1].id:0)+1;S.scrolls.push({id,t,p:ps,who:who||'',day:S.day});if(S.scrolls.length>40)S.scrolls.shift();S.log.push('Свиток «'+t+'» <button class="chip" data-scr="'+id+'">Показать</button>')}
+ if(!opt.again&&!opt.nolog&&S){S.scrolls=S.scrolls||[];const id=(S.scrolls.length?S.scrolls[S.scrolls.length-1].id:0)+1;S.scrolls.push({id,t,p:ps,who:who||'',day:S.day,o:(opt.diary||opt.mat)?{diary:opt.diary?1:0,mat:opt.mat||0}:0});if(S.scrolls.length>40)S.scrolls.shift();S.log.push('Свиток «'+t+'» <button class="chip" data-scr="'+id+'">Показать</button>')}
  d.classList.remove('open');if(!d.open)d.showModal();requestAnimationFrame(()=>d.classList.add('open'));$('scrB').scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-scr]');if(!b||!S)return;const r=(S.scrolls||[]).find(x=>x.id==b.dataset.scr);if(r)showScroll(r.t,r.p,r.who,{again:1})});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-scr]');if(!b||!S)return;const r=(S.scrolls||[]).find(x=>x.id==b.dataset.scr);if(r)showScroll(r.t,r.p,r.who,Object.assign({again:1},r.o||{}))});
 document.addEventListener('close',e=>{if(e.target&&e.target.id==='scroll'&&resumeAfter){resumeAfter=false;if(S&&S.screen==='travel'&&S.trip)run()}},true)
 
 /* ---------- travel ---------- */
@@ -2879,9 +2879,9 @@ document.addEventListener('click',e=>{
  if(d.help){$('help').showModal();return}
  if(d.info&&INFO[d.info]){const [t,h]=INFO[d.info]();showInfo(t,h);return}
  // Путевая записка земли — по нажатию на её название над картой
- if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r,{nolog:1});return}
+ if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r,{nolog:1,mat:'paper'});return}
  if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
- if(d.bag){const x=bagItems().find(i=>i.k===d.bag);if(x)showInfo(x.t,x.d);return}
+ if(d.bag){const x=bagItems().find(i=>i.k===d.bag);if(x){const m=x.k==='lost_diary'?'page':['pass','letters'].includes(x.k)?'paper':0;if(m)showScroll(x.t,[x.d],'Дорожная сумка',{nolog:1,mat:m});else showInfo(x.t,x.d)}return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
  if(d.map){const p=mapPrice(d.map);if(S.silver<p||S.maps.includes(d.map)||(d.map==='rum'&&S.city!=='DM'))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта земли '+REG[d.map].r+' '+mapName(d.map)+' ('+REG[d.map].n+'). Путевая записка: «'+REG[d.map].d+'»');toast('Карта '+REG[d.map].r+': '+REG[d.map].t);render();return}
