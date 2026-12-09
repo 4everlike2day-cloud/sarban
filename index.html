@@ -242,7 +242,7 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.61.1</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.0</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -2710,10 +2710,11 @@ function cityIn(W,H,l){
  const rg=regOf(c);const POOL={east:[],rum:[],tarim:['out_wall','out_outskirts','in_bazaar'],west:['in_bazaar','in_caravanserai','in_street','out_wall','out_gate','out_outskirts'],
   khor:['in_caravanserai','in_bazaar','in_street','out_wall','out_gate','out_outskirts'],jibal:['in_street','in_caravanserai','in_square','out_wall','out_gate','out_ruins','out_outskirts'],
   iraq:['in_square','in_caravanserai','in_bazaar','out_wall','out_gate','out_ruins','out_outskirts'],syria:['in_bazaar','in_square','in_street','out_wall','out_gate','out_ruins','out_outskirts']};
- const pool=POOL[rg]||[];if(!pool.length)return;
+ const REGV={east:1,tarim:1,west:1};const pool=REGV[rg]?['in_bazaar_'+rg,'in_caravanserai_'+rg,'out_gate_'+rg,'out_outskirts_'+rg]:(POOL[rg]||[]);if(!pool.length)return;
  const k=pool[S._bgv%pool.length];
- const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;let h=H*0.66,w=im.width*h/im.height;if(w>W*0.96){w=W*0.96;h=im.height*w/im.width}
- dimDraw(()=>{citySh(W/2,H*0.86,w,h);ctx.drawImage(fadedImg(k,im),(W-w)/2,H*0.86-h,w,h)},l)}
+ const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;/* полоса растягивается на всю ширину сцены; высота — не больше 2/3 сцены */
+ const h=Math.min(H*0.66,im.height*W/im.width*1.25),w=W;
+ dimDraw(()=>{citySh(W/2,H*0.86,w,h);ctx.drawImage(fadedImg(k,im),0,H*0.86-h,w,h)},l)}
 const FADE={};
 function fadedImg(k,im){let c=FADE[k];if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='destination-in';const gr=g.createLinearGradient(0,0,im.width,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(0.1,'rgba(0,0,0,1)');gr.addColorStop(0.9,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,im.width,im.height);FADE[k]=c;return c}
 const OUTIMG={};
