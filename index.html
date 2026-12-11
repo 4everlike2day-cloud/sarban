@@ -127,15 +127,15 @@ details summary{cursor:pointer;font-weight:800;color:var(--saf);min-height:28px}
 .scr-f{text-align:center;padding:4px 0 12px}.bag{margin-top:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bag>small{color:var(--mut);font-size:12px;display:inline-flex;align-items:center;gap:4px}.bagh{width:18px;height:18px}.bagl{display:flex;flex-wrap:wrap;gap:6px}
 .bagi{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:3px 10px 3px 6px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font-size:13px;cursor:pointer}.bagi:hover{border-color:var(--saf)}.bagi img{width:22px;height:22px;object-fit:contain}
 span.scr-fact{display:block;font-size:15px;line-height:1.5;color:#5a4426;border-top:1px solid rgba(90,60,30,.3);padding-top:10px;margin-top:4px}ul.lxh{margin:4px 0 10px;padding-left:20px}ul.lxh li{margin:2px 0}#scrX{background:#6e4a26;color:#f3e6c8;border:0;border-radius:18px;padding:8px 20px;min-height:40px;font:inherit;cursor:pointer}#scrX:hover{background:#86592e}
-.diary .scr-top,.diary .scr-bot{display:none}.diary .scr-mid{filter:none;margin:0 auto;width:min(540px,calc(88vh * .775),100%);aspect-ratio:900/1162;background:url(assets/ui/diary_page.webp) center/100% 100% no-repeat;display:flex;flex-direction:column}.diary .scr-in{flex:1;min-height:0;padding:9% 9% 2% 17%;max-height:none}.diary .scr-f{padding:0 0 12%}.diary img.dd{width:26px;height:26px;vertical-align:-7px;margin-right:6px}.diary .scr-in{font-family:'Segoe Script','Bradley Hand','Comic Sans MS',Georgia,cursive;font-style:italic}.diary .scr-in p{font-size:16px;line-height:1.7}.diary .scr-w{text-transform:none;letter-spacing:0;font-size:14px}.diary .scr-in h2{font-size:21px;border-bottom:1px dashed #7a5a32;padding-bottom:6px}
-.diary[class*=dm-] .scr-in{padding:11% 12% 3% 12%}
+.diary .scr-top,.diary .scr-bot{display:none}.diary .scr-mid{filter:none;margin:0 auto;width:min(540px,calc(88vh * .775),100%);aspect-ratio:900/1162;background:url(assets/ui/diary_page.webp) center/100% 100% no-repeat;display:flex;flex-direction:column}.diary .scr-mid{padding:9% 9% 0 17%;box-sizing:border-box}.diary .scr-in{flex:1;min-height:0;padding:0 6px 0 0!important;max-height:none;-webkit-mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(transparent,#000 12px,#000 calc(100% - 16px),transparent)}.diary .scr-f{padding:6px 0 7%}.diary img.dd{width:26px;height:26px;vertical-align:-7px;margin-right:6px}.diary .scr-in{font-family:'Segoe Script','Bradley Hand','Comic Sans MS',Georgia,cursive;font-style:italic}.diary .scr-in p{font-size:16px;line-height:1.7}.diary .scr-w{text-transform:none;letter-spacing:0;font-size:14px}.diary .scr-in h2{font-size:21px;border-bottom:1px dashed #7a5a32;padding-bottom:6px}
+.diary[class*=dm-] .scr-mid{padding:14% 12% 0 12%}
 .dm-paper .scr-mid{background-image:url(assets/ui/diary_paper.webp)!important;aspect-ratio:900/1150!important}
 .dm-parchment .scr-mid{background-image:url(assets/ui/diary_parchment.webp)!important;aspect-ratio:900/1150!important}
 .dm-papyrus .scr-mid{background-image:url(assets/ui/diary_papyrus.webp)!important;aspect-ratio:900/1155!important}
 .dm-papyrus .scr-in p{text-shadow:0 0 6px rgba(245,225,180,.9)}
-.dm-leather .scr-mid{background-image:url(assets/ui/diary_leather.webp)!important;aspect-ratio:900/1132!important}.diary.dm-leather .scr-in{padding:13% 14% 3% 14%}
-.dm-wood .scr-mid{background-image:url(assets/ui/diary_wood.webp)!important;aspect-ratio:900/1404!important;width:min(480px,calc(88vh * .64),100%)!important}.diary.dm-wood .scr-in{padding:30% 13% 3% 13%}
-@media (max-width:600px){.scr-in{padding:18px 18px 14px}.scr-in p{font-size:16px}.scr-in h2{font-size:21px}}
+.dm-leather .scr-mid{background-image:url(assets/ui/diary_leather.webp)!important;aspect-ratio:900/1132!important}.diary.dm-leather .scr-mid{padding:16% 14% 0 14%}
+.dm-wood .scr-mid{background-image:url(assets/ui/diary_wood.webp)!important;aspect-ratio:900/1404!important;width:min(480px,calc(88vh * .64),100%)!important}.diary.dm-wood .scr-mid{padding:32% 13% 0 13%}
+.scr-in:focus{outline:none}@media (max-width:600px){.scr-in{padding:18px 18px 14px}.scr-in p{font-size:16px}.scr-in h2{font-size:21px}}
 @media (prefers-reduced-motion:reduce){.scr{transition:none}}
 #info{border:1px solid var(--line);border-radius:16px;background:#211e26;color:var(--ink);padding:0;max-width:560px;width:calc(100% - 24px)}#info::backdrop{background:rgba(5,10,25,.7)}#info .hbox{padding:22px 26px}
 .pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}.pgrid div{display:flex;flex-direction:column;min-width:0}.pgrid small{color:var(--mut);font-size:13px}.pgrid b{font-weight:700}
@@ -160,7 +160,7 @@ button.danger{border-color:var(--cin)}
 button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}button.neg:hover{background:rgba(170,52,40,.42)}button.neg small{color:#e3a99d}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 14px;align-items:center}
-.svc>span small{color:var(--mut);display:block;font-size:13px}
+.svc>span small{color:var(--mut);display:block;font-size:13px}@media (max-width:600px){.svc{grid-template-columns:minmax(0,1fr);gap:4px}.svc>.row{flex-wrap:wrap;margin-bottom:10px}}
 .log{max-height:260px;overflow:auto;font-size:15px}
 .log p{margin:.25em 0;color:var(--mut)}
 .log p.k{color:var(--ink)}
@@ -221,7 +221,7 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
-<dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-top"></div><div class="scr-mid"><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div></div><div class="scr-f"><button id="scrX">Свернуть свиток</button></div></div><div class="scr-bot"></div></div></dialog>
+<dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-top"></div><div class="scr-mid"><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div></div><div class="scr-f"><button id="scrX">Свернуть</button></div></div><div class="scr-bot"></div></div></dialog>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="fb" aria-labelledby="fbT"><div class="hbox"><div class="hhead"><h2 id="fbT">Отзыв о версии</h2><button id="fbX" aria-label="Закрыть">✕</button></div>
 <p class="now" style="margin-top:0">Игра в работе, и каждый отзыв помогает. Пишите обо всём: что сломалось, что непонятно, что слишком легко или трудно, что понравилось.</p>
@@ -253,7 +253,7 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.4</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.5</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -1002,6 +1002,9 @@ const EV=[
  {id:'night',t:'Ночные переходы',tag:'typ',ter:['desert'],w:3,cond:()=>summer(S.day),
   txt:()=>'Днём песок обжигает. Проводник предлагает идти ночами, по звёздам.',
   ch:[['Идти ночью',()=>{S.food+=2;if(rnd()<0.25){S.trip.len+=2;return 'Звёзды подвели в облачную ночь: два дня потеряно, но вода сбережена.'}return 'Прохладно и быстро: вы сберегли два дня воды.'}],['Идти днём',()=>{hurt(15);S.food-=2;return 'Жара выматывает людей и животных.'},'−15 здоровья, −2 дня запасов']]},
+ {id:'station',t:'Стоянка',tag:'typ',ter:['any'],w:0,rep:1,cond:()=>false,
+  txt:()=>{const o=S.stOff;if(!o)return '';return up(o.n)+'. Здесь продают воду, ячмень и сушёное мясо: '+fmt(o.pr)+' серебра за день на весь караван — дороже, чем в городе. '+(o.max<Math.floor(maxFood()-S.food)?'Взять можно не больше чем на '+pl(o.max,'день','дня','дней')+': запасы здесь скудные. ':'')+'Сейчас у вас запас на '+pl(Math.floor(S.food),'день','дня','дней')+', до '+cG(S.trip.b)+' идти ещё '+pl(Math.ceil(S.trip.len-S.trip.i),'день','дня','дней')+'.'+(S.silver<o.pr?' Серебра не хватает даже на день.':'')},
+  ch:()=>stOpts()},
  {id:'loss',t:'Дурная весть',tag:'typ',ter:['any'],w:0,rep:1,
   txt:()=>S.lossTxt||'',
   ch:[['Идти дальше',()=>{S.lossTxt=null;return 'Караван трогается дальше.'}]]},
@@ -1496,7 +1499,7 @@ function compArrive(c){const p=S.comp;if(!p||p.goal!==c)return;const cm=COMP[p.r
  S.letters=S.letters||{};S.letters[lc]=p.rel;S.compDone=S.compDone||{};S.compDone[p.rel]=1;
  ach('comp');if(Object.keys(COMP).every(r=>S.compDone[r]))ach('faiths');unlock('p_'+p.rel,'попутчик: '+cm.n);
  S.log.push(up(cm.n)+' дошёл с вами до '+cG(c)+' и дал письмо к единоверцам в '+cP(lc)+': ночлег там будет дешевле.');
- showScroll('Письмо к общине',[cm.w+' прощается у ворот '+cG(c)+'. «Ты довёл меня, куда я шёл. Возьми это письмо: в '+cP(lc)+' наши люди примут тебя как своего».','Ночлег в '+cP(lc)+' теперь на 12% дешевле — до конца этого путешествия.'],cm.w+' — '+C[c].n)}
+ showScroll('Письмо к общине',[cm.w+' прощается у ворот '+cG(c)+'. «Ты довёл меня, куда я шёл. Возьми это письмо: в '+cP(lc)+' наши люди примут тебя как своего».','Ночлег в '+cP(lc)+' теперь на 12% дешевле — до конца этого путешествия.'],cm.w+' — '+C[c].n,{mat:'paper'})}
 function compTalkOK(){return !!(S.comp&&S.trip&&S.comp.tk!==S.path.length)}
 function compTalk(){if(!compTalkOK())return;const c=S.comp,arr=STORY[c.rel];c.tk=S.path.length;spirit(-6,3);
  let st=arr.find(s=>!cx['s_'+s.id]&&!(c.told||[]).includes(s.id))||arr.find(s=>!(c.told||[]).includes(s.id));
@@ -1508,13 +1511,13 @@ function storyById(id){for(const r in STORY){const s=STORY[r].find(x=>x.id===id)
 let resumeAfter=false;
 /* материал дневника по народу купца (см. fact-registry: «На чём писали около 750 года») */
 const DMAT={han:'paper',sog:'paper',saka:'paper',turk:'paper',jew:'paper',rum:'parchment',aram:'parchment',arab:'papyrus',pers:'leather',kuch:'wood'};
-function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!opt.diary);['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
+function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!(opt.diary||opt.mat));['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.mat){if(opt.mat!=='page')d.classList.add('dm-'+opt.mat)}else if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
  /* пока свиток открыт, караван стоит; закрыли — идём дальше */
  if(timer){stop();resumeAfter=true}
  /* свитки сохраняются: из журнала можно открыть снова */
- if(!opt.again&&!opt.nolog&&S){S.scrolls=S.scrolls||[];const id=(S.scrolls.length?S.scrolls[S.scrolls.length-1].id:0)+1;S.scrolls.push({id,t,p:ps,who:who||'',day:S.day});if(S.scrolls.length>40)S.scrolls.shift();S.log.push('Свиток «'+t+'» <button class="chip" data-scr="'+id+'">Показать</button>')}
+ if(!opt.again&&!opt.nolog&&S){S.scrolls=S.scrolls||[];const id=(S.scrolls.length?S.scrolls[S.scrolls.length-1].id:0)+1;S.scrolls.push({id,t,p:ps,who:who||'',day:S.day,o:(opt.diary||opt.mat)?{diary:opt.diary?1:0,mat:opt.mat||0}:0});if(S.scrolls.length>40)S.scrolls.shift();S.log.push('Свиток «'+t+'» <button class="chip" data-scr="'+id+'">Показать</button>')}
  d.classList.remove('open');if(!d.open)d.showModal();requestAnimationFrame(()=>d.classList.add('open'));$('scrB').scrollTop=0}
-document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-scr]');if(!b||!S)return;const r=(S.scrolls||[]).find(x=>x.id==b.dataset.scr);if(r)showScroll(r.t,r.p,r.who,{again:1})});
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button[data-scr]');if(!b||!S)return;const r=(S.scrolls||[]).find(x=>x.id==b.dataset.scr);if(r)showScroll(r.t,r.p,r.who,Object.assign({again:1},r.o||{}))});
 document.addEventListener('close',e=>{if(e.target&&e.target.id==='scroll'&&resumeAfter){resumeAfter=false;if(S&&S.screen==='travel'&&S.trip)run()}},true)
 
 /* ---------- travel ---------- */
@@ -1542,9 +1545,16 @@ function convoyWait(i){const e=E[i];const c=S.city,to=e[0]===c?e[1]:e[0];const n
  ask('Пришёл караван сарбана '+nm+': полсотни верблюдов, идут в '+cA(to)+'. Он берёт вас с собой за '+fee+' серебра: его проводник знает все колодцы, у стоянок вода будет всегда. Выходят сегодня.'+(S.silver<fee?' <b>Серебра у вас не хватает.</b>':''),()=>{if(S.silver<fee){toast('Не хватает серебра');return}S.silver-=fee;S.nextConv=1;startTrip(i)});render()}
 function stationTick(t){const st=(t.st||[]).find(x=>x.d===t.i);if(!st)return;if(st.n==='форт Эндере'&&!S.seen.endere)return;const P=STNP[S.diff||'normal'];const room=Math.max(0,maxFood()-S.food);
  if(!t.conv&&rnd()<P.dry){S.log.push('<b>'+dstr(S.day)+'</b> '+up(st.n)+': колодец пересох, воды нет.');toast(up(st.n)+': воды нет',4000);return}
- const want=Math.floor(room*(t.conv?1:P.fill));const pr=foodPrice()*1.3;const g=t.conv?want:Math.min(want,Math.floor(S.silver/pr));const cost=t.conv?0:Math.round(g*pr*100)/100;S.silver-=cost;S.food+=g;if(g>0)S.dry=0;
- const tx=want<=0?'запас и так полон.':g<=0?'воду и еду продают, но серебра не хватило.':(t.conv?'проводник каравана набрал воды на всех: запаса +'+pl(g,'день','дня','дней')+'.':'купили воды и еды на '+pl(g,'день','дня','дней')+' за '+fmt(cost)+' серебра'+(g<want?' — на большее не хватило':'')+'.');
- S.log.push('<b>'+dstr(S.day)+'</b> '+up(st.n)+': '+tx);if(want>0)toast(up(st.n)+': '+(g>0?'+'+pl(g,'день','дня','дней')+(cost?' за '+fmt(cost):''):'не хватило серебра'),3500)}
+ if(t.conv){const g=Math.floor(room);S.food+=g;if(g>0){S.dry=0;S.log.push('<b>'+dstr(S.day)+'</b> '+up(st.n)+': проводник каравана набрал воды на всех: запаса +'+pl(g,'день','дня','дней')+'.');toast(up(st.n)+': +'+pl(g,'день','дня','дней'),3500)}return}
+ const max=Math.floor(room*P.fill);if(max<1){S.log.push('<b>'+dstr(S.day)+'</b> '+up(st.n)+': запас и так полон.');return}
+ S.stOff={n:st.n,max,pr:Math.round(foodPrice()*1.3*100)/100}}
+function stBuy(n){const o=S.stOff;S.stOff=null;if(!o)return '';const c=Math.round(n*o.pr*100)/100;S.silver-=c;S.food+=n;if(n>0)S.dry=0;
+ const tx=up(o.n)+': купили воды и еды на '+pl(n,'день','дня','дней')+' за '+fmt(c)+' серебра.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);return tx}
+function stOpts(){const o=S.stOff;if(!o)return [['Идти дальше',()=>'Караван идёт дальше.']];const aff=Math.min(o.max,Math.floor(S.silver/o.pr+1e-9));const L=[];
+ const add=n=>{if(n>=1&&!L.some(x=>x[3]===n))L.push(['Взять на '+pl(n,'день','дня','дней'),()=>stBuy(n),'−'+fmt(Math.round(n*o.pr*100)/100)+' серебра, запас +'+n,n])};
+ add(Math.min(5,aff));add(Math.min(10,aff));add(aff);
+ L.sort((a,b)=>a[3]-b[3]);const r=L.map(x=>x.slice(0,3));
+ r.push(['Не покупать',()=>{const n=o.n;S.stOff=null;S.log.push('<b>'+dstr(S.day)+'</b> '+up(n)+': прошли мимо, ничего не купив.');return 'Караван проходит мимо '+n.replace(/^(оазис|форт|колодец)/,m=>({оазис:'оазиса',форт:'форта',колодец:'колодца'})[m])+', не задерживаясь.'}]);return r}
 function startTrip(i,go){{const e0=E[i],a0=S.city,b0=e0[0]===a0?e0[1]:e0[0];
  if(!go&&((a0==='DH'&&b0==='HT')||(a0==='HT'&&b0==='DH'))&&!S.flags.oldSarban){S.flags.oldSarban=1;S.log.push('<b>'+dstr(S.day)+'</b> У ворот '+cG(a0)+' седой сарбан предупредил: дорога в '+cA(b0)+' — самая страшная из всех, что он знает.');
   ask('<b>Старый сарбан.</b> У ворот '+cG(a0)+' вас окликает седой сарбан с обветренным лицом: «Идёшь вдоль песков в '+cA(b0)+'? Это самая страшная дорога, какую я знаю: полтора месяца пустыни. Воду берут у колодцев и в редких оазисах, а между ними — только песок. Бери больше верблюдов, чем нужно для товара. Не жалей дня у колодца. А если можешь — иди с большим караваном.»',()=>startTrip(i,true),{yes:'Всё равно идти',no:'Проверить запасы'});return}}
@@ -1596,7 +1606,7 @@ function tick(){
  {const left=Math.ceil(t.len-t.i),need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
- let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
+ let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev&&S.stOff)ev=evById('station');if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
  if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';sban('Событие в пути: <b>'+ev.t+'</b> — выберите действие ниже');render();setTimeout(()=>{try{document.querySelector('.panel.ev').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return}
  if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back)S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
  renderTravel();renderStats();drawMap();
@@ -1631,7 +1641,8 @@ function trade(g,n){
  else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
  if(worth()>=S.startWorth*3)ach('x3');
 }
-function sellAll(){for(const g of Object.keys(S.cargo)){let k=0;while(S.cargo[g]&&k++<200)trade(g,-1)}render()}
+function govRes(g){const o=S.gov;if(!o||o.g!==g)return 0;return Math.min(S.cargo[g]||0,Math.max(0,o.need-o.done))}
+function sellAll(){for(const g of Object.keys(S.cargo)){let k=0;while(S.cargo[g]>govRes(g)+1e-9&&k++<200)trade(g,-1)}render()}
 function svc(k){
  const c=C[S.city];
  if(k==='food5'){const n=Math.min(5,maxFood()-Math.floor(S.food));const p=n*foodPrice();if(n<=0||S.silver<p)return;S.silver-=p;S.food+=n}
@@ -1843,7 +1854,7 @@ function renderStats(){
  const bar=(a,v,pct,col,st,note)=>{const bad=st==='bad';return '<div class="sc '+st+'"><small>'+a+'</small><b>'+v+'</b><span class="sbar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%;background:'+(bad?'var(--cin)':col)+'"></i></span>'+(note?'<em>'+note+'</em>':'')+'</div>'};
  const fd=Math.max(0,Math.floor(S.food)),fpct=fd/maxFood()*100;const fnote=/не хватит|до цели/.test(fc[1])?fc[1].replace(/^\d+ дн\. · /,''):'';
  $('stats').innerHTML='<div class="sb1"><span><b>'+dstr(S.day)+'</b>'+(S.age0?' · '+pl(age(),'год','года','лет'):'')+(S.trip?' · идёт в '+cA(S.trip.b):S.screen==='city'?' · находится в '+cP(S.city):'')+'</span>'+ctr+'</div>'+
- '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<15)+cell('Караван',herdHTML())+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+numR(used())+' / '+numR(cap()),used()>0?'load':'ok')+(S.debt>0?cell('Долг',fmt(S.debt),true):'')+'</div>'+
+ '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<15)+cell('Караван',herdHTML())+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+numR(used())+' / '+numR(cap()),used()>0?'load':'ok')+'</div>'+
  '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',lv(fc[2],fpct<40),fnote)+bar('Здоровье',h,h,'#57c7a6',lv(h<35,h<65))+(DF().fat?bar('Усталость',f,f,'#d9a441',lv(f>=70,f>=40)):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',lv(m<30,m<55)):'')+'</div>'+bagHTML();
 }
 function renderRoads(){
@@ -1916,15 +1927,15 @@ function tabBazaar(){
  const sub='<div class="bztabs" role="tablist">'+[['trade','Моя торговля'],['known','Известные цены']].map(([v,t])=>'<button data-bz="'+v+'" class="'+(bz===v?'on':'')+'" role="tab" aria-selected="'+(bz===v)+'">'+t+'</button>').join('')+'</div>';
  if(bz==='known')return sub+knownTable();
  const goods=G.filter(g=>k.sells.includes(g.id)||S.cargo[g.id]);
- const total=Object.keys(S.cargo).filter(g=>GI[g]).reduce((a,g)=>a+sellP(g)*S.cargo[g],0);
+ const total=Object.keys(S.cargo).filter(g=>GI[g]).reduce((a,g)=>a+sellP(g)*Math.max(0,S.cargo[g]-govRes(g)),0);
  const tag=g=>(VIA[S.city]||[]).includes(g)?' <span class="tag via" title="Завозят из земель за пределами пути; отсюда товар расходится по дороге, здесь он дешевле всего">издалека</span>':k.own.includes(g)?' <span class="tag own" title="Здесь его делают: дешевле, чем где-либо">свой</span>':isImp(S.city,g)?' <span class="tag imp" title="Привезли другие купцы из соседних городов пути: цена с дорогой и наценкой за риск, запас мал">привоз · '+impLeft(g)+'</span>':'';
  const prof=g=>{const bs=S.basis[g];if(!S.cargo[g]||!bs)return '';const d=sellP(g)-bs;const pc=Math.round(100*d/bs);return '<span class="pf '+(d>0?'up':d<0?'dn':'')+'" title="Цена продажи здесь против вашей цены покупки">'+(d>0?'▲ +':d<0?'▼ ':'= ')+pc+'%</span>'};
  return sub+'<div class="bzsum"><span>Свободно в караване: <b>'+fmtQ('silk',Math.max(0,cap()-used()))+'</b></span>'+(total?'<span>Весь груз здесь стоит: <b>'+fmt(Math.round(total))+'</b></span>':'')+'</div>'+
  '<div class="scroll"><table class="bzt"><thead><tr><th>Товар</th><th class="n">Купить<br><small>у торговца</small></th><th class="n">Продать<br><small>торговцу</small></th><th class="n">В караване</th><th></th></tr></thead><tbody>'+
  goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;
-  return '<tr'+(have?' class="have"':'')+'><td>'+gN(g.id)+tag(g.id)+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+(have?'<br>'+prof(g.id):'')+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?'<br><span class="now">куплено по '+fmt(S.basis[g.id])+'</span>':''):'—')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
+  return '<tr'+(have?' class="have"':'')+'><td>'+gN(g.id)+tag(g.id)+(govRes(g.id)?' <span class="tag" title="Этот товар везёте по поручению: сдать его нужно в канцелярии '+cG(S.gov.to)+'. «Продать весь груз» его не трогает.">по поручению</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+(have?'<br>'+prof(g.id):'')+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?'<br><span class="now">куплено по '+fmt(S.basis[g.id])+'</span>':''):'—')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
   '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+(can&&QFR[buyQ(g.id)]?' title="Места меньше вьюка: '+QFR[buyQ(g.id)]+' вьюка за '+Math.ceil(buyP(g.id)*buyQ(g.id))+' серебра"':'')+' aria-label="Купить '+g.n+'">'+(QFR[buyQ(g.id)]&&can?'+'+QFR[buyQ(g.id)]:'+1')+'</button></div></td></tr>'}).join('')+
- '</tbody></table></div><div class="row" style="margin-top:12px;align-items:center"><button data-sellall="1" '+(Object.keys(S.cargo).length?'':'disabled')+'>Продать весь груз'+(total?' ≈ '+fmt(Math.round(total)):'')+'</button><span class="now" style="margin:0">Цены в серебре за вьюк (80 кг), кони — за голову. ▲ — продажа в прибыль, ▼ — в убыток. <button class="lnk" data-info="market">Как устроен рынок</button></span></div>';
+ '</tbody></table></div><div class="row" style="margin-top:12px;align-items:center"><button data-sellall="1" '+(Object.keys(S.cargo).some(g=>S.cargo[g]>govRes(g)+1e-9)?'':'disabled')+'>Продать весь груз'+(total?' ≈ '+fmt(Math.round(total)):'')+'</button><span class="now" style="margin:0">Цены в серебре за вьюк (80 кг), кони — за голову. ▲ — продажа в прибыль, ▼ — в убыток. <button class="lnk" data-info="market">Как устроен рынок</button></span></div>';
 }
 function knownTable(){
  const cs=Object.keys(S.known).filter(c=>c!==S.city);if(!cs.length)return '<p class="now">О ценах в других городах пока ничего не известно. Сведения приносят встречные караваны и слухи.</p>';
@@ -2868,9 +2879,9 @@ document.addEventListener('click',e=>{
  if(d.help){$('help').showModal();return}
  if(d.info&&INFO[d.info]){const [t,h]=INFO[d.info]();showInfo(t,h);return}
  // Путевая записка земли — по нажатию на её название над картой
- if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r,{nolog:1});return}
+ if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r,{nolog:1,mat:'paper'});return}
  if(d.mv!==undefined&&b.closest('#mapnav')){if(d.mv){S.mapView=d.mv;drawMap()}return}
- if(d.bag){const x=bagItems().find(i=>i.k===d.bag);if(x)showInfo(x.t,x.d);return}
+ if(d.bag){const x=bagItems().find(i=>i.k===d.bag);if(x){const m=x.k==='lost_diary'?'page':['pass','letters'].includes(x.k)?'paper':0;if(m)showScroll(x.t,[x.d],'Дорожная сумка',{nolog:1,mat:m});else showInfo(x.t,x.d)}return}
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
  if(d.map){const p=mapPrice(d.map);if(S.silver<p||S.maps.includes(d.map)||(d.map==='rum'&&S.city!=='DM'))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта земли '+REG[d.map].r+' '+mapName(d.map)+' ('+REG[d.map].n+'). Путевая записка: «'+REG[d.map].d+'»');toast('Карта '+REG[d.map].r+': '+REG[d.map].t);render();return}
@@ -2896,7 +2907,7 @@ document.addEventListener('click',e=>{
  if(d.reissue){const fee=S.nat==='han'?0:(S.pass?2:5);if(S.silver<fee)return;S.silver-=fee;passDays(1);S.pass=passNew(S.city);S.log.push('Гуосо переоформлен в '+cP(S.city)+'.');render();return}
  if(d.tab){S.tab=d.tab;S.tabc=S.tabc||{};S.tabc[d.tab]=(S.tabc[d.tab]||0)+1;render()}
  else if(d.buy){trade(d.buy,1);render()}
- else if(d.sell){trade(d.sell,-1);render()}
+ else if(d.sell){const g=d.sell;if(govRes(g)&&(S.cargo[g]||0)-1<govRes(g)-1e-9){ask('Этот товар вы везёте по поручению канцелярии '+cG(S.gov.from)+'. Сдать его нужно в канцелярии '+cG(S.gov.to)+'. Всё равно продать на базаре?',()=>{trade(g,-1)},{yes:'Продать',no:'Оставить'});return}trade(g,-1);render()}
  else if(d.sellall)sellAll();
  else if(d.s)svc(d.s);
  else if(d.go)tryTrip(+d.go);
