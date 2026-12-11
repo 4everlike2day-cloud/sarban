@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=11"></script>
+<script src="data.js?v=12"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -253,20 +253,6 @@ const E=[
 ];
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
-/* languages, religions, peoples of 750 (sources: docs/fact-registry.md) */
-const NAT={
- han:{n:'ханец',pl:'ханьцы',lang:'zh',rel:{buddh:65,dao:35},names:['Ли Чэн','Ван Мин','Чжан Шоу','Чэнь Лян','Лю Фан','Чжао Юань']},
- sog:{n:'согдиец',pl:'согдийцы',lang:'sog',rel:{zor:60,buddh:15,manich:10,christ:15},names:['Кан Фарнвандак','Кан Нанайвандак','Ань Вагиврт','Ши Дхутак','Хэ Вандак']},
- kuch:{n:'кучанец',pl:'кучанцы (тохары)',lang:'toch',rel:{buddh:100},names:['Суварнадева','Ратнадхара','Дхармасена']},
- saka:{n:'сак',pl:'саки (хотанцы, кашгарцы)',lang:'saka',rel:{buddh:100},names:['Виджая Сангхадатта','Видьядатта','Шура Нандака']},
- turk:{n:'тюрк',pl:'тюрки (тюргеши, карлуки)',lang:'turk',rel:{tengri:85,christ:10,buddh:5},names:['Кутлуг Бёри','Алп Тархан','Сенгир','Бёке']},
- arab:{n:'араб',pl:'арабы',lang:'ar',rel:{islam:100},names:['Абдаллах ибн Сайд','Халид ибн Амр','Умар ибн Хафс']},
- rum:{n:'ромей',pl:'ромеи',lang:'gr',rel:{christ:100},names:['Феодор','Иоанн','Стефан','Михаил','Никита']},
- aram:{n:'арамей',pl:'арамеи',lang:'syr',rel:{christ:80,islam:20},names:['Ишоъяб','Сабришо','Гиваргис','Йоханнан','Аба']},
- jew:{n:'еврей',pl:'евреи',lang:'fa',rel:{jud:100},names:['Йосеф','Яаков','Шмуэль','Ицхак','Натан']},
- // Персы Хорасана. Доли вер — игровая условность; имена вымышленные, в духе эпохи.
- pers:{n:'перс',pl:'персы',lang:'fa',rel:{zor:55,islam:30,christ:15},names:['Бахрам','Михран','Фаррухзад','Хуршид','Азадмард']}
-};
 // Свой товар города и привозное. Привозное подбирается само: ближайшие по дороге товары, в пределах 3 товаров (4 в крупных городах).
 // Транзитные узлы (Амуль, Керманшах, Анбар, Никея) своего не делают и торгуют только привозным.
 // v0.27 — набор товаров по таблице и доске Miro владельца (4 декабря 2026).
