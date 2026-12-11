@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=10"></script>
+<script src="data.js?v=11"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -254,8 +254,6 @@ const E=[
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
 /* languages, religions, peoples of 750 (sources: docs/fact-registry.md) */
-const LANG={zh:'китайский',sog:'согдийский',turk:'тюркский',toch:'тохарский (кучанский)',saka:'сакский (хотанский)',ar:'арабский',fa:'персидский',syr:'сирийский (арамейский)',gr:'греческий'};
-const REL={jud:'иудаизм',buddh:'буддизм',dao:'даосизм',zor:'зороастризм',manich:'манихейство',christ:'Церковь Востока (христианство)',islam:'ислам',tengri:'вера в Тенгри'};
 const NAT={
  han:{n:'ханец',pl:'ханьцы',lang:'zh',rel:{buddh:65,dao:35},names:['Ли Чэн','Ван Мин','Чжан Шоу','Чэнь Лян','Лю Фан','Чжао Юань']},
  sog:{n:'согдиец',pl:'согдийцы',lang:'sog',rel:{zor:60,buddh:15,manich:10,christ:15},names:['Кан Фарнвандак','Кан Нанайвандак','Ань Вагиврт','Ши Дхутак','Хэ Вандак']},
