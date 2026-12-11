@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=9"></script>
+<script src="data.js?v=10"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -670,8 +670,6 @@ function loseCargo(n,balesOnly){const out=[];for(let i=0;i<n;i++){const ks=Objec
 function fitCargo(){let t='';while(used()>cap()+1e-9){if(Object.keys(S.cargo).some(k=>!isHead(k)))t+=' Пришлось бросить: '+loseCargo(1,true).replace('Потеряно: ','');else{const i=S.freight.map(f=>!isHead(f.g)).lastIndexOf(true);if(i<0)break;const f=S.freight[i];f.u--;if(f.u<=0)S.freight.splice(i,1);t+=' Пришлось бросить чужой фрахт.'}}return t}
 function loseCamel(){if(camN()<=0)return 'Пал последний верблюд.';if(S.camels>0&&(!nA('drom')||rnd()<0.5))S.camels--;else setA('drom',nA('drom')-1);S.food=Math.min(S.food,maxFood());return 'Пал верблюд.'+fitCargo()}
 function pay(n){n=fmt(n);if(S.silver>=n){S.silver-=n;return ''}let lack=n-S.silver;const had=fmt(S.silver);S.silver=0;const gave=[];while(lack>0){const g=cheapG();if(!g)break;const q=Math.min(1,S.cargo[g]);const v=sellP(g,S.city)*q;takeQ(g,q);gave.push(gl(g)+' ('+fmtQ(g,q)+')');lack-=v}let tx=' Серебра не хватило ('+had+')'+(gave.length?', взяли самый дешёвый товар: '+gave.join(', '):'');if(lack>0){const d=fmt(lack*1.15);S.debt+=d;S.borrowed=1;tx+=(gave.length?'; остаток записан':'; сумма записана')+' в долг ростовщику: '+d+' серебра'}else if(lack<0){S.silver+=fmt(-lack);tx+='; сдачу '+fmt(-lack)+' вернули серебром'}return tx+'.'}
-/* гуосо записывает всех вьючных животных и охрану; кони на продажу идут как товар */
-const PASSK=['camel','drom','donkey','phorse','yak'];
 const PASSF={camel:['верблюд','верблюда','верблюдов']};
 const herdNow=()=>Object.fromEntries(PASSK.map(k=>[k,nA(k)]));
 const passHerd=p=>p.an||{camel:p.camels||0,donkey:p.donkeys||0};
