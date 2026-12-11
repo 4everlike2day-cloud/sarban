@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=4"></script>
+<script src="data.js?v=5"></script>
 <script>
 {
 // Уровни сложности. Лёгкий — история и вайб путешествия, средний — баланс, тяжёлый — игровые и стратегические механики.
@@ -84,9 +84,6 @@ const DIFF={
   d:'Учитываются усталость и дух каравана: уныние, обиды, страх. Недовольные спутники могут покинуть отряд, а усталость осложняет путешествие. Слухи не всегда достоверны, поэтому решения придётся принимать с осторожностью. Любая ошибка может стать роковой. Пять видов вьючных животных — бактрианы, дромадеры, ослы, кони и яки; в непривычной местности животное может пасть, но не больше одного за переход. Без жалованья охрана доводит караван до города и там требует расчёта.',
   fat:true,mood:true,soft:false,rumor:0.6,sell:0.78,lx:1,mapP:[10,15],study:4,an:['camel','drom','donkey','phorse','yak']}};
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
-// Спред рынка: лучший продавец (свой язык, свой народ, единоверцы) продаёт по 0,92 от «ядра», а покупает не дешевле 0,98.
-// Сдвиг цены от одной сделки — 2% в обе стороны. Круг «купил→продал» всегда в минус: 0,92×1,02 < 0,98.
-const IMPACT=0.02;
 
 // Товары v0.26: у каждого города свой товар (см. docs/goods-research.md и таблицу «Караван-баши — товары по городам»).
 // src: [город-производитель, множитель, доп. км]. Дешевле всего товар у производителя; дальше цена растёт с расстоянием.
@@ -466,6 +463,7 @@ const LVLN=['не знаете','немного','сносно','свободн�
 function cityLvl(c){let L=0;CLANG[c].forEach(l=>{L=Math.max(L,lvl(l));if(S.interp&&S.interp.langs.includes(l))L=Math.max(L,S.interp.q)});if(lvl('sog')>=2&&L<1)L=1;return L}
 const natHere=c=>CNAT[c].includes(S.nat);
 const relHere=c=>CREL[c].includes(S.rel);
+// Спред рынка: лучший продавец (свой язык, свой народ, единоверцы) продаёт по 0,92 от «ядра», а покупает не дешевле 0,98.
 function oMod(city){return (DF().sell+0.03*cityLvl(city)+(natHere(city)?0.03:0)+(relHere(city)?0.02:0))/SELLF}
 function bMod(city){return (1+0.02*(3-cityLvl(city))-(natHere(city)?0.02:0))*(S.priv&&S.priv[city]?0.97:1)}
 function buyP(g){const c=S.city;let p=core(c,g)*(S.noise[g]||1)*(S.adj[g]||1)*bMod(c)*hMod(c,'b');if(isImp(c,g)&&impMark(c,g)<=1)p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
