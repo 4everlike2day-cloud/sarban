@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=12"></script>
+<script src="data.js?v=13"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -271,10 +271,7 @@ CK.forEach(c=>{const own=OWN[c]||[];
 const RISK={east:0.15,tarim:0.2,west:0.15,khor:0.2,jibal:0.2,iraq:0.15,syria:0.15,rum:0.15};
 const isImp=(c,g)=>IMP[c]&&IMP[c].includes(g);
 const IMPQ=2; // привозного на рынке немного: 2 вьюка (или 2 коня), запас восстанавливается за месяц
-const CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab'],BK:['sog','arab'],AM:['pers','sog'],MV:['pers','arab','sog'],NS:['pers','arab'],RY:['pers','arab'],HM:['pers','arab','jew'],KR:['pers','arab'],CT:['aram','arab','pers'],KF:['arab','aram'],AN:['arab','aram','jew','pers'],RQ:['arab','aram'],AL:['arab','aram','rum'],AT:['rum','aram','arab'],DM:['arab','rum','aram'],AMR:['rum'],NIC:['rum'],CP:['rum','aram']};
-const CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar'],BK:['sog','ar'],AM:['fa','sog'],MV:['fa','ar'],NS:['fa','ar'],RY:['fa','ar'],HM:['fa','ar'],KR:['fa','ar'],CT:['syr','ar','fa'],KF:['ar','syr'],AN:['ar','syr','fa'],RQ:['ar','syr'],AL:['ar','syr','gr'],AT:['gr','syr','ar'],DM:['ar','gr','syr'],AMR:['gr'],NIC:['gr'],CP:['gr','syr']};
 const CREL={};for(const c in CNAT){const set=new Set();CNAT[c].forEach(n=>Object.keys(NAT[n].rel).forEach(r=>set.add(r)));if(c==='CA'){set.add('zor');set.add('manich')}if(['SM','CH','OS'].includes(c))set.add('islam');CREL[c]=[...set]}
-const SOGISL=['SM','CH','OS'];
 const ACH=[
  ['scribe','Знаток письмён: прочесть все документы на подработке писарем'],['honest','Честное перо: отказаться подделать пропуск'],['goodguide','Добрый проводник: вернуться за отставшим паломником'],['gift','Дар монастырю: отдать находку монахам'],
  ['comp','Добрый спутник: довести попутчика до его цели'],['faiths','Пять вер: довести до цели попутчиков всех пяти вер'],

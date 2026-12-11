@@ -93,3 +93,6 @@ var NAT={
  // Персы Хорасана. Доли вер — игровая условность; имена вымышленные, в духе эпохи.
  pers:{n:'перс',pl:'персы',lang:'fa',rel:{zor:55,islam:30,christ:15},names:['Бахрам','Михран','Фаррухзад','Хуршид','Азадмард']}
 };
+var CNAT={CA:['han','sog'],LZ:['han','sog'],DH:['han','sog'],TF:['han','sog'],KU:['kuch','han'],HT:['saka','han'],KS:['saka','han'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','arab'],BK:['sog','arab'],AM:['pers','sog'],MV:['pers','arab','sog'],NS:['pers','arab'],RY:['pers','arab'],HM:['pers','arab','jew'],KR:['pers','arab'],CT:['aram','arab','pers'],KF:['arab','aram'],AN:['arab','aram','jew','pers'],RQ:['arab','aram'],AL:['arab','aram','rum'],AT:['rum','aram','arab'],DM:['arab','rum','aram'],AMR:['rum'],NIC:['rum'],CP:['rum','aram']};
+var CLANG={CA:['zh'],LZ:['zh','sog'],DH:['zh','sog'],TF:['zh','sog'],KU:['toch','zh'],HT:['saka','zh'],KS:['saka','zh'],SY:['sog','turk'],OS:['sog','turk'],CH:['sog','turk'],SM:['sog','ar'],BK:['sog','ar'],AM:['fa','sog'],MV:['fa','ar'],NS:['fa','ar'],RY:['fa','ar'],HM:['fa','ar'],KR:['fa','ar'],CT:['syr','ar','fa'],KF:['ar','syr'],AN:['ar','syr','fa'],RQ:['ar','syr'],AL:['ar','syr','gr'],AT:['gr','syr','ar'],DM:['ar','gr','syr'],AMR:['gr'],NIC:['gr'],CP:['gr','syr']};
+var SOGISL=['SM','CH','OS'];
