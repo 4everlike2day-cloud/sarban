@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=14"></script>
+<script src="data.js?v=15"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -2138,6 +2138,7 @@ function encItems(){
  src.replace(/\[\[([А-ЯЁA-Z][^\]|'\n]*)(?:\|([^\]'\n]*))?\]\]/g,(m,a,b)=>{if(C[a]||/^[A-Za-z]+$/.test(a))return m;const [d,t]=nm(a,b);if(cityN.has(d)||cityN.has(a))return m;if(!pl2[d])pl2[d]=t;return m});
  return {pers,pl2};
 }
+function encList(){const pers={},pl2={};ENCP.forEach(([n,t])=>{pers[n]=t===undefined?n:t});ENCL.forEach(([n,t])=>{pl2[n]=t===undefined?n:t});return {pers,pl2}}
 function renderEnc(){
  const {pers,pl2}=encItems();const lnk=(n,t)=>t?'<a href="'+wl(t)+'" target="_blank" rel="noopener">'+n+'</a>':n;
  let body='';
