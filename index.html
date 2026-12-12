@@ -2130,14 +2130,6 @@ const GLOSS=[
  ['Путевые записки','Ваш дневник между партиями: встреченные события, открытые города, достижения.']
 ];
 let encTab='terms';
-function encItems(){
- const src=([...document.scripts].find(x=>x.textContent.includes('function encItems'))||{}).textContent||'';const pers={},pl2={};
- const cyr=/^[А-ЯЁа-яё]/,NOM={'Ши Жаньдяня':'Ши Жаньдянь'},cityN=new Set();CK.forEach(k=>{cityN.add(C[k].n);(C[k].alt+' '+(C[k].w||'')).split(/[^А-ЯЁа-яё-]+/).forEach(x=>x&&cityN.add(x))});
- const nm=(a,b)=>{const t=b===undefined?a:b;let d=t?t.replace(/\s*\(.*$/,''):a;if(/,/.test(d))d=a;return [d,t]};
- src.replace(/\(\(([^)|]+)(?:\|((?:[^()]|\([^()]*\))*))?\)\)/g,(m,a,b)=>{let [d,t]=nm(a,b);if(!cyr.test(d))return m;d=NOM[d]||d;d=d[0].toUpperCase()+d.slice(1);if(!pers[d])pers[d]=t;return m});
- src.replace(/\[\[([А-ЯЁA-Z][^\]|'\n]*)(?:\|([^\]'\n]*))?\]\]/g,(m,a,b)=>{if(C[a]||/^[A-Za-z]+$/.test(a))return m;const [d,t]=nm(a,b);if(cityN.has(d)||cityN.has(a))return m;if(!pl2[d])pl2[d]=t;return m});
- return {pers,pl2};
-}
 function encList(){const pers={},pl2={};ENCP.forEach(([n,t])=>{pers[n]=t===undefined?n:t});ENCL.forEach(([n,t])=>{pl2[n]=t===undefined?n:t});return {pers,pl2}}
 function renderEnc(){
  const {pers,pl2}=encList();const lnk=(n,t)=>t?'<a href="'+wl(t)+'" target="_blank" rel="noopener">'+n+'</a>':n;
