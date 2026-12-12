@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=20"></script>
+<script src="data.js?v=21"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1072,22 +1072,6 @@ let pending=null;
 function ask(text,fn,lb){pending={text,fn,lb:lb||{}};render();const a=document.querySelector('.ask');if(a){const r=a.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)a.scrollIntoView({block:'nearest',behavior:'smooth'})}}
 
 /* ---------- попутчики разных вер и истории у костра (v0.36) ---------- */
-const COMP={
- buddh:{n:'буддийский монах',w:'Монах',spr:'monk_walk',rg:['east','tarim','west'],eat:0.15,
-  meet:'У дороги сидит монах в выцветшей рясе, с котомкой сутр за спиной. Он кланяется и просит взять его с караваном.',
-  help:'Монах знает травы: в землях, где сильна его вера, люди в караване понемногу выздоравливают.'},
- christ:{n:'священник Церкви Востока',w:'Священник',spr:'priest_walk',rg:['east','tarim','west','khor','jibal','iraq','syria'],eat:0.15,
-  meet:'Человек в тёмной одежде, с деревянным крестом на шее и сумкой книг на сирийском, просит разрешения идти с вами.',
-  help:'Священник грамотен и знает языки: в землях его веры вы быстрее учите местный язык.'},
- manich:{n:'манихейский «избранный»',w:'Избранный',spr:'elect_walk',rg:['east','tarim','west'],eat:0.25,
-  meet:'Человек в белых одеждах, худой и тихий, просит взять его с караваном. Сам он не работает и не готовит еды: по его вере «избранного» кормят миряне.',
-  help:'«Избранный» поёт гимны света: в землях его веры дух каравана крепнет. Ест он больше обычного спутника.'},
- zor:{n:'мобед, зороастрийский жрец',w:'Мобед',spr:'mobed_walk',rg:['west','khor','jibal'],eat:0.15,
-  meet:'Жрец в белом, с повязкой-падамом у пояса, идёт к храму огня и просит взять его с караваном.',
-  help:'Мобед знает колодцы и дома огня, где принимают путников: в землях его веры караван меньше устаёт.'},
- islam:{n:'учёный, собирающий хадисы',w:'Учёный',spr:'scholar_walk',rg:['khor','jibal','iraq','syria'],eat:0.15,
-  meet:'Молодой учёный с чернильницей у пояса и связкой записей идёт от учителя к учителю, собирая предания о Пророке. Он просит взять его с караваном.',
-  help:'Учёный знает арабский и обычаи халифата: в землях его веры вы быстрее учите арабский.'}};
 const STN=Object.values(STORY).reduce((a,v)=>a+v.length,0);
 function gdist(src){const d={[src]:0},q=[src];while(q.length){const c=q.shift();for(const [a,b] of E){const n=a===c?b:b===c?a:null;if(n&&d[n]==null){d[n]=d[c]+1;q.push(n)}}}return d}
 function compGoal(rel){const t=S.trip;if(!t)return null;const dA=gdist(t.a),dB=gdist(t.b),cm=COMP[rel];
