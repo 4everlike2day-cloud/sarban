@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=23"></script>
+<script src="data.js?v=24"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1128,9 +1128,6 @@ function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.da
  if(ws.length)ask('Перед дорогой в '+cA(to)+': '+ws.join('; ')+'. Всё равно выходить?',()=>startTrip(i));else startTrip(i);
 }
 /* Стоянки с водой на длинных переходах: чем легче уровень, тем чаще и щедрее */
-const STNP={easy:{min:16,gap:7,fill:1,dry:0},normal:{min:20,gap:10,fill:0.5,dry:0.1},hard:{min:24,gap:11,fill:0.4,dry:0.2}};
-const STNN={'DH-HT':['оазис Шаньшань','оазис Черчен','форт Эндере','колодец у развалин','колодец']};
-const STNT={corridor:'почтовая станция',desert:'колодец',oasis:'селение у арыка',mountain:'родник',steppe:'колодец кочевников'};
 function stations(a,b,len,ter){const P=STNP[S.diff||'normal'];if(len<P.min)return [];const n=Math.floor((len-1)/P.gap),nm=STNN[a+'-'+b]||STNN[b+'-'+a];const out=[];for(let k=1;k<=n;k++)out.push({d:Math.round(len*k/(n+1)),n:nm?(a==='DH'?nm[k-1]:nm[n-k])||STNT[ter]:STNT[ter]});return out}
 function convoyHTML(){if(S.diff==='easy')return '';const c=S.city;const L=E.map((e,i)=>[e,i]).filter(([e])=>(e[0]===c||e[1]===c)&&e[2]>=20);
  return L.map(([e,i])=>{const to=e[0]===c?e[1]:e[0];const fee=Math.round(e[2]*0.6)+5;return '<span>Ждать попутный караван в '+cA(to)+'<small>5–15 дней в караван-сарае; проводник большого каравана знает колодцы, разбойники нападают реже; взнос около '+fee+' серебра</small></span><div class="row"><button data-conv="'+i+'">Ждать</button></div>'}).join('')}
