@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=17"></script>
+<script src="data.js?v=18"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -253,15 +253,6 @@ const E=[
 ];
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
-// Свой товар города и привозное. Привозное подбирается само: ближайшие по дороге товары, в пределах 3 товаров (4 в крупных городах).
-// Транзитные узлы (Амуль, Керманшах, Анбар, Никея) своего не делают и торгуют только привозным.
-// v0.27 — набор товаров по таблице и доске Miro владельца (4 декабря 2026).
-// OWN — что продаётся дешевле всего: своё производство и «привоз издалека» (VIA: завозят из-за края карты, отсюда расходится по пути).
-// PIMP — что уже привезли другие купцы (ромбики на доске): цена = цена у производителя + дорога + наценка за риск, запас мал.
-// Норма: обычный город — 2 товара, крупный — 3–4, торговый узел — 3. Ромейский шёлк — эксклюзив Константинополя, в привоз не попадает.
-const OWN={CA:['paper','mirror','tceram','camphor'],LZ:['silk','agar'],DH:['dyes','camphor'],TF:['cotton','wine'],KU:['naosha'],HT:['jade','musk'],KS:['carpet'],SY:['fur'],OS:['horse','wine'],CH:['silver'],SM:['sogsilk','lapis'],BK:['brass'],AM:[],MV:['mulham'],NS:['turq'],RY:['carpet'],HM:['saff'],KR:[],CT:['dibaj','pepper'],KF:['dates','incense','pearls','amber'],AN:[],RQ:['ceramics'],AL:['oil'],AT:['papyrus','coral'],DM:['glass','linen','myrrh'],AMR:['wine'],NIC:[],CP:['bsilk','fur']};
-const VIA={CA:['mirror','tceram','camphor'],LZ:['agar'],DH:['dyes','camphor'],HT:['musk'],SM:['lapis'],CT:['dibaj','pepper'],KF:['incense','pearls','amber'],AT:['papyrus','coral'],DM:['myrrh'],CP:['fur']};
-const PIMP={AMR:['linen'],KU:['agar'],KS:['mirror'],SY:['jade'],CH:['fur'],SM:['silver','dyes'],BK:['carpet'],AM:['pearls','naosha','saff'],MV:['cotton','oil','camphor'],NS:['musk'],RY:['amber','sogsilk'],HM:['brass'],KR:['glass','lapis','wine'],CT:['papyrus','mulham'],AN:['coral','dates'],RQ:['turq'],AL:['carpet'],DM:['saff'],NIC:['glass','oil','dibaj'],CP:['myrrh','incense']};
 const IMP={};
 const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff','pepper']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','wine','horse']]];
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
