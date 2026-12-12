@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=21"></script>
+<script src="data.js?v=22"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -431,14 +431,6 @@ function beginGame(){
 }
 /* размер города: большой (до 4 фрахтов), узел (2–3, три и больше дорог), малый (1–2) */
 function cityClass(c){return C[c].big?'big':(E.filter(e=>e[0]===c||e[1]===c).length>=3?'node':'small')}
-const NOBLES={
- syria:{n:'омейядский царевич Абд ар-Рахман ибн Муавия, внук халифа Хишама (в 750 году аббасиды истребляют род Омейядов)',bio:'Молодой беглец, за которым охотятся люди аббасидов.'},
- iraq:{n:'вельможа из окружения свергнутого халифа, которого ищут люди аббасидов',bio:'Прячет лицо под платком и не снимает перстней.'},
- khor:{n:'знатный перс, чей дом поддержал не ту сторону в войне',bio:'Говорит мало и не любит, когда его разглядывают.'},
- jibal:{n:'знатная женщина из старого дома Михранов с малолетним сыном',bio:'Одета как жена купца, но держится как госпожа.'},
- west:{n:'сын согдийского правителя, бежавший от осады',bio:'Скрывает княжеские знаки под купеческим халатом.'},
- east:{n:'танский чиновник, бегущий от мятежников',bio:'Выдаёт себя за торговца шёлком, но руки у него не торговца.'},
- rum:{n:'ромейский вельможа, попавший в немилость при дворе',bio:'Говорит по-гречески с придворным выговором.'}};
 function genPax(c){S.pax=S.pax||[];const h=hNow(c,S.day);const r=regOf(c);
  if(S.diff==='hard'&&rnd()<0.5&&!S.pax.some(p=>p.k==='smug')){const ts=CK.filter(k=>k!==c&&D[c][k]>=450&&D[c][k]<2200);if(ts.length){const to=pick(ts);S.offers.push({pax:'smug',to,pay:fmt(60+D[c][to]/8),due:S.day+Math.round(D[c][to]/27*1.7+12),id:22})}}
  if(C[c].big&&h&&['war','siege'].includes(h.st)&&rnd()<0.45&&!S.pax.some(p=>p.k==='noble')&&nobleFor(r)){
@@ -473,7 +465,6 @@ function futOf(c){const t=C[c].fut||'';const y0=yr(S&&S.start!=null?S.start:0);
  const ps=t.split('. ').filter(x=>{const m=x.match(/\b(\d{3,4})\b/);return !m||+m[1]>=y0});
  return (ps.length?ps:[t.split('. ').pop()]).join('. ')}
 const nobleFor=(r)=>{const n=NOBLES[r];if(r==='syria'&&S.day>=HD(755,7,1))return {n:'омейядский вельможа, потерявший всё при Аббасидах и ищущий убежища на западе',bio:'Прячет перстни под рукавом и вздрагивает от каждого окрика.'};return n};
-const HST={war:{n:'Война рядом',b:1.15,s:1.05},siege:{n:'Осада',b:1.35,s:0.85},ruins:{n:'Город разорён',b:1.2,s:0.8},unrest:{n:'Смута',b:1.1,s:1},plague:{n:'Мор',b:1.1,s:0.8}};
 const HIST=[
  /* До 750 года: сработают, когда у среднего и тяжёлого уровня появится старт 744–750 */
  {id:'plague747',c:['CP','NIC'],a:HD(747,1,1),z:HD(748,6,30),st:'plague',t:'В Константинополе мор: чума, пришедшая из Сицилии и Калабрии, косит горожан. Император велел многим покинуть город.'},
@@ -495,8 +486,6 @@ function hNews(){S.news=S.news||{};const out=[];HIST.forEach(h=>{if(S.news[h.id]
  out.forEach(t=>S.log.push('<b>Вести</b> '+t));if(out.length)note('Вести с дороги',out.length>1?'<ul class="nl">'+out.map(t=>'<li>'+t+'</li>').join('')+'</ul>':out[0])}
 function hBanner(){const h=hNow(S.city,S.day);if(!h)return '';return '<div class="hst st-'+h.st+'"><b>'+HST[h.st].n+'</b> '+h.t+(S.diff==='easy'?'':' Цены здесь сейчас выше обычного.')+'</div>'}
 /* ---------- находки: потерянные вещи с именем владельца (v0.58) ---------- */
-const LOSTK={diary:{n:'путевой дневник',ic:'diary'},seal:{n:'печать-тамга',ic:'seal'},tablet:{n:'глиняная табличка',ic:'tablet'}};
-const RULERN={east:'танский наместник',tarim:'протектор Аньси',west:'ихшид',khor:'наместник Хорасана',jibal:'наместник Джибаля',iraq:'вазир халифа',syria:'наместник Шама',rum:'стратиг фемы'};
 function lostMake(k){const here=S.city||(S.trip&&S.trip.a);let to,who,lang;
  if(k==='diary'){to=pick(CK.filter(c=>c!==here));const n=pick(CNAT[to]);who=pick(['учёный','знатный купец','монах-переводчик','лекарь'])+' '+pick(NAT[n].names);lang=NAT[n].lang}
  else if(k==='seal'){const rh=regOf(here);let ts=CK.filter(c=>C[c].big&&regOf(c)!==rh);if(!ts.length)ts=CK.filter(c=>c!==here);to=pick(ts);who=RULERN[regOf(to)]}
@@ -524,7 +513,6 @@ function drove(i){const e=E[i];if(!e)return;const to=e[0]===S.city?e[1]:e[0],day
  if(S.diff==='hard'&&rnd()<0.08){S.health=Math.max(10,S.health-15);t+=' В пути на караван напали, хозяин разорён и платить нечем.'}else{S.silver+=wage;t+=' Плата: '+wage+' серебра.'}
  S.log.push('<b>'+dstr(S.day)+'</b> '+t);arrive(to);setTimeout(()=>showScroll('Запись в дневнике',[t],dstr(S.day)+' · '+C[from].n+' → '+C[to].n,{diary:true}),300);render()}
 /* ---------- поручения канцелярии (v0.56): наладить торговлю, доставив около тонны товара ---------- */
-const GOVN={east:'танская управа',tarim:'управа Аньси',west:'двор местного правителя',khor:'диван наместника',jibal:'диван наместника',iraq:'диван халифа',syria:'диван наместника',rum:'канцелярия логофета'};
 const govNeed=()=>S.diff==='easy'?10:13;
 function govOffer(c){
  if(!C[c].big||S.gov)return null;S.govSeen=S.govSeen||{};S.govOf=S.govOf||{};
