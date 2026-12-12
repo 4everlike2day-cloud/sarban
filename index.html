@@ -2140,7 +2140,7 @@ function encItems(){
 }
 function encList(){const pers={},pl2={};ENCP.forEach(([n,t])=>{pers[n]=t===undefined?n:t});ENCL.forEach(([n,t])=>{pl2[n]=t===undefined?n:t});return {pers,pl2}}
 function renderEnc(){
- const {pers,pl2}=encItems();const lnk=(n,t)=>t?'<a href="'+wl(t)+'" target="_blank" rel="noopener">'+n+'</a>':n;
+ const {pers,pl2}=encList();const lnk=(n,t)=>t?'<a href="'+wl(t)+'" target="_blank" rel="noopener">'+n+'</a>':n;
  let body='';
  if(encTab==='terms')body=GLOSS.map(([a,b])=>'<div><b>'+a+'</b><p class="now" style="font-size:14px">'+b+'</p></div>').join('');
  if(encTab==='mech')body=MECH.map(([a,b])=>'<div><b>'+a+'</b><p class="now" style="font-size:14px">'+b+'</p></div>').join('');
