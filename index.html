@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=25"></script>
+<script src="data.js?v=26"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1266,12 +1266,6 @@ function svc(k){
 const spyLvl=()=>Math.max(0,(S.spy||0)-(S.day-(S.spyDay||S.day))/30);
 const suspect=()=>S.diff!=='easy'&&spyLvl()>=3;
 const REGI=r=>Object.keys(REG).indexOf(r);
-const INTEL_T=[
- ['war','война','собирают ополчение и ждут нападения с границы',1.5],
- ['coup','переворот','в военных кругах шепчутся о заговоре против наместника',1.6],
- ['betray','предательство','один из местных начальников тайно сносится с чужой стороной',1.5],
- ['pol','политика','наместника вызывают ко двору: говорят, его сменят',1.2],
- ['raid','набеги','на дорогах шалят всадники, караваны ходят вместе',1.1]];
 function gatherIntel(){S.intel=S.intel||[];const c=S.city,r=regOf(c),k=pick(INTEL_T);const cs=REG[r].c,t=pick(cs);
  const txt=k[0]==='raid'?'В округе '+cG(t)+' '+k[2]+'.':'В '+cP(t)+' '+k[2]+'.';
  S.intel.push({k:k[0],kn:k[1],m:k[3],land:r,t:txt,day:S.day,src:c});if(S.intel.length>10)S.intel.shift()}
