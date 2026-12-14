@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=30"></script>
+<script src="data.js?v=31"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -633,10 +633,10 @@ const EV=[
  {id:'herders',t:EVTX.herders.t,tag:'typ',ter:['oasis','steppe','corridor'],w:2,rep:1,cond:()=>S.food<maxFood()-3,
   txt:()=>EVTX.herders.txt,
   ch:[[EVTX.herders.ch[0],()=>{const n=Math.min(8,maxFood()-Math.floor(S.food));const p=Math.ceil(n*foodPrice()*1.3);S.silver-=p;S.food+=n;return '+'+n+' дн. запаса за '+p+' серебра.'},EVTX.herders.hint[0],()=>Math.ceil(8*foodPrice()*1.3)],[EVTX.herders.ch[1],()=>{const ks=Object.keys(S.cargo);if(!ks.length)return 'Менять нечего.';const r=loseCargo(1).replace('Потеряно: ','');S.food=maxFood();return 'Отдали '+r.replace('.','')+', запасы пополнены доверху.'},EVTX.herders.hint[1]],[EVTX.herders.ch[2],()=>'Вы идёте дальше.']]},
- {id:'station',t:EVTX.station_post.t,tag:'doc',ter:['corridor','oasis','desert'],w:3,rep:1,cond:()=>C[S.trip.a].tang&&C[S.trip.b].tang&&S.food<maxFood()-2,
-  txt:()=>EVTX.station_post.txt,
-  ch:[[EVTX.station_post.ch[0],()=>{const n=Math.min(5,maxFood()-Math.floor(S.food));const p=Math.ceil(n*foodPrice());S.silver-=p;S.food+=n;return '+'+n+' дн. запаса за '+p+' серебра.'},EVTX.station_post.hint[0],()=>Math.ceil(5*foodPrice())],[EVTX.station_post.ch[1],()=>{S.food=Math.min(maxFood(),S.food+1);return '+1 день запаса.'}]],
-  fact:EVTX.station_post.fact},
+ {id:'post_station',t:EVTX.post_station.t,tag:'doc',ter:['corridor','oasis','desert'],w:3,rep:1,cond:()=>C[S.trip.a].tang&&C[S.trip.b].tang&&S.food<maxFood()-2,
+  txt:()=>EVTX.post_station.txt,
+  ch:[[EVTX.post_station.ch[0],()=>{const n=Math.min(5,maxFood()-Math.floor(S.food));const p=Math.ceil(n*foodPrice());S.silver-=p;S.food+=n;return '+'+n+' дн. запаса за '+p+' серебра.'},EVTX.post_station.hint[0],()=>Math.ceil(5*foodPrice())],[EVTX.post_station.ch[1],()=>{S.food=Math.min(maxFood(),S.food+1);return '+1 день запаса.'}]],
+  fact:EVTX.post_station.fact},
  {id:'sick',t:EVTX.sick.t,tag:'typ',ter:['any'],w:2,rep:1,
   txt:()=>EVTX.sick.txt,
   ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;S.food-=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},EVTX.sick.hint[2]]]},
@@ -1048,7 +1048,7 @@ function choose(k){
  if(ev.id==='talas')ach('talas');
  unlock('e_'+ev.id,ev.t);
  S.food=Math.max(0,S.food);S.silver=Math.max(0,S.silver);
- let out2=out;if((S.pax||[]).some(p=>p.k==='smug')&&['guosuo','border','post','station','tax','patrol'].includes(ev.id)&&rnd()<0.15){const t=smugCaught('на заставе');if(t)out2=out+' '+t}
+ let out2=out;if((S.pax||[]).some(p=>p.k==='smug')&&['guosuo','border','post','station','post_station','tax','patrol'].includes(ev.id)&&rnd()<0.15){const t=smugCaught('на заставе');if(t)out2=out+' '+t}
  S.evTxt=null;S.log.push(ev.t+': '+out2);
  sban('');{const plain=x=>(x||'').replace(/<[^>]+>/g,'').replace(/\(\(([^)|]*)\|?(?:[^()]|\([^()]*\))*\)\)/g,'$1');const fct=typeof ev.fact==='string'?ev.fact:'';
   /* большие тексты и легенды — в свитке, короткие — в уведомлении */
@@ -2218,7 +2218,7 @@ function drawScene(ts){
    ctx.save();try{if(l<1)ctx.filter='brightness('+(0.25+0.75*l).toFixed(2)+')'}catch(x){}
    for(let x=-o1;x<W;x+=ww)ctx.drawImage(rw,Math.floor(x),gy-18,Math.ceil(ww)+1,wh);ctx.restore()}prop('ferry',W*(dir<0?0.86:0.14)+Math.sin(ts/900)*6,gy+bH()*0.03,l,-dir);}
   if(['well','well2','dry'].includes(e))prop('well',W*(dir<0?0.14:0.86),gy,l,-dir);
-  if(['guosuo','border','post','station','tax'].includes(e))prop('watchpost',W*(dir<0?0.13:0.87),gy,l,1);
+  if(['guosuo','border','post','station','post_station','tax'].includes(e))prop('watchpost',W*(dir<0?0.13:0.87),gy,l,1);
   if(e==='ruins'&&SPR.ruins){prop('ruins',W*0.12,gy,l,1);prop('ruins',W*0.88,gy,l,-1,0.75)}else if(e==='ruins'){ctx.fillStyle=shade('#b09266',l*0.9);[[0.12,40],[0.2,24],[0.82,34],[0.9,18]].forEach(([p,h])=>ctx.fillRect(W*p,gy-h,20,h))}
   if(e==='storm'){ctx.fillStyle='rgba(196,150,90,.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='rgba(230,190,130,.5)';for(let i=0;i<120;i++){const x=(hsh(i)*W+ts*0.6*(1+hsh(i+3)))%W;ctx.fillRect(dir<0?x:W-x,hsh(i+9)*H,10,1.5)}}
   if(e==='snow'){ctx.fillStyle='rgba(220,230,245,.35)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';for(let i=0;i<140;i++){const x=(hsh(i)*W+ts*0.25)%W,y=(hsh(i+4)*H+ts*0.08*(1+hsh(i)))%H;ctx.fillRect(x,y,2,2)}}
