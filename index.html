@@ -50,7 +50,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.8</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.9</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -2302,7 +2302,7 @@ const SAVEK='sarban_save';let svT=0;
 let prefDiff='easy';try{prefDiff=localStorage.getItem('sarban_diff')||'easy'}catch(e){}
 function saveGame(force){if(!S)return;const now=Date.now();if(!force&&now-svT<1500)return;svT=now;
  try{if(!S.nat||S.screen==='end'||S.screen==='create')localStorage.removeItem(SAVEK);else localStorage.setItem(SAVEK,JSON.stringify(S))}catch(e){}}
-function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVEK)||'null');if(v&&v.nat&&v.screen!=='end'&&v.screen!=='create'){if(v.trip&&v.trip.len%1){v.trip.len=Math.ceil(v.trip.len)}return v}}catch(e){}return null}
+function loadSave(){try{const v=JSON.parse(localStorage.getItem(SAVEK)||'null');if(v&&v.nat&&v.screen!=='end'&&v.screen!=='create'){if(v.trip&&v.trip.len%1){v.trip.len=Math.ceil(v.trip.len)}if(v.mk&&v.mk[v.city]){v.adj=v.mk[v.city].a;v.noise=v.mk[v.city].n}return v}}catch(e){}return null}
 addEventListener('pagehide',()=>saveGame(true));document.addEventListener('visibilitychange',()=>{if(document.hidden)saveGame(true)});
 function boot(data){
  if(!(data&&data.S)){const sv=loadSave();if(sv){data={S:sv,resumed:1}}}
