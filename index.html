@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=1">
+<link rel="stylesheet" href="game.css?v=2">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=33"></script>
+<script src="data.js?v=34"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1258,7 +1258,7 @@ function renderStats(){
  const ctr=tv?'<div class="sctl"><button data-pp="1" aria-label="'+(timer?'Пауза':'Дальше')+'">'+(timer?'❚❚':'▶')+'</button>'+SPEEDS.map(v=>'<button data-spd="'+v+'"'+(speed===v?' class="on" aria-pressed="true"':'')+'>'+v+'×</button>').join('')+'</div>':'';
  const COIN=IC('coin');
  const CAM='<img class="ic" src="assets/icons/camel.webp" width="20" height="20" alt="">';
- const herdHTML=()=>{const it=[['camel','camel','бактрианы'],['drom','camel','дромадеры'],['donkey','donkey','ослы'],['phorse','horse','вьючные кони'],['yak','yak','яки']].filter(([k])=>nA(k)>0).map(([k,ic,t])=>'<span class="hd'+(k==='drom'?' dr':'')+'" title="'+up(t)+': '+nA(k)+'">'+IC(ic,20)+nA(k)+'</span>');
+ const herdHTML=()=>{const it=[['camel','camel','бактрианы'],['drom','drom','дромадеры'],['donkey','donkey','ослы'],['phorse','horse','вьючные кони'],['yak','yak','яки']].filter(([k])=>nA(k)>0).map(([k,ic,t])=>'<span class="hd" title="'+up(t)+': '+nA(k)+'">'+IC(ic,20)+nA(k)+'</span>');
   if(S.cargo.horse)it.push('<span class="hd sale" title="Кони на продажу: '+S.cargo.horse+'">'+IC('horse',20)+S.cargo.horse+'</span>');return it.length?'<span class="hds">'+it.join('')+'</span>':'<span class="hds" title="Животных нет">—</span>'};
  const cell=(a,b,bad)=>'<div class="sc'+(bad===true?' bad':bad?' '+bad:'')+'"><small>'+a+'</small><b>'+b+'</b></div>';
  const lv=(bad,mid)=>bad?'bad':mid?'mid':'ok';
@@ -1412,7 +1412,7 @@ function innAnimals(){
  const u=used(),c=cap();
  return '<p class="now" style="margin:0 0 8px">Ваши животные везут до '+fmt(c)+' вьюков, сейчас груза '+fmt(u)+'. Продают по рыночной цене этого города; животное, которого здесь не разводят, купить нельзя, но продать можно дешевле.</p><div class="svc">'+
  '<span><img class="anic" src="assets/icons/camel.webp" alt="">'+(anOK('drom')?'Бактриан':'Верблюд-бактриан')+' <small>у вас: '+S.camels+'</small><small>купить '+anPrice('camel')+', продать '+anSell('camel')+'. '+AN.camel.note+'</small></span><div class="row"><button data-s="camel-">−1</button><button data-s="camel+">+1</button></div>'+
- ['drom','donkey','phorse','yak'].map(a=>{const p=anPrice(a);if(!p&&!nA(a))return '';return '<span><img class="anic" src="assets/icons/'+({drom:'camel',phorse:'set/horse'}[a]||a)+'.webp" alt="">'+up(AN[a].n)+' <small>у вас: '+nA(a)+'</small><small>'+(p?'купить '+p+', ':'здесь не продают; ')+'продать '+anSell(a)+'. '+AN[a].note+'</small></span><div class="row"><button data-s="'+a+'-" '+(nA(a)?'':'disabled')+'>−1</button><button data-s="'+a+'+" '+(p?'':'disabled')+'>+1</button></div>'}).join('')+
+ ['drom','donkey','phorse','yak'].map(a=>{const p=anPrice(a);if(!p&&!nA(a))return '';return '<span><img class="anic" src="assets/icons/'+({drom:'set/drom',phorse:'set/horse'}[a]||a)+'.webp" alt="">'+up(AN[a].n)+' <small>у вас: '+nA(a)+'</small><small>'+(p?'купить '+p+', ':'здесь не продают; ')+'продать '+anSell(a)+'. '+AN[a].note+'</small></span><div class="row"><button data-s="'+a+'-" '+(nA(a)?'':'disabled')+'>−1</button><button data-s="'+a+'+" '+(p?'':'disabled')+'>+1</button></div>'}).join('')+
  '</div>'}
 function tabLend(){
  const lim=debtLimit();const room=Math.max(0,lim-S.debt);
@@ -1797,7 +1797,7 @@ function renderCodex(){
   (open?'<div class="now">'+rt(C[k].alt)+'</div>'+
    '<details><summary>Подробнее</summary><dl><dt>Земля</dt><dd>'+REG[r].r+' · '+REG[r].t+'</dd><dt>Говорят</dt><dd>'+CLANG[k].map(l=>LANG[l]).join(', ')+'</dd><dt>Товары</dt><dd>'+(C[k].sells.map(g=>GI[g].n.toLowerCase()).join(', ')||'своего товара нет')+'</dd></dl><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>'
    :'<div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'. Побывайте здесь, чтобы открыть.</div>')+'</div></div>'};
- const achRow=a=>'<div class="cxr'+(cx['a_'+a[0]]?'':' off')+'"><div class="cxh"><b>'+a[1]+'</b>'+(cx['a_'+a[0]]?'<span class="tag ok">получено</span>':'')+'</div></div>';
+ const achRow=a=>'<div class="cxr'+(cx['a_'+a[0]]?'':' off')+'"><div class="cxh"><b class="achn">'+IC('ach_'+a[0],32)+a[1]+'</b>'+(cx['a_'+a[0]]?'<span class="tag ok">получено</span>':'')+'</div></div>';
  const pick=(arr,f)=>cxHid?arr:arr.filter(f);
  let body='',shown=0,of=0;
  const evs=t=>{const a=all.filter(e=>!t||e.tag===t);of+=a.length;const v=pick(a,e=>cx['e_'+e.id]);shown+=v.filter(e=>cx['e_'+e.id]).length;return v};
