@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=4">
+<link rel="stylesheet" href="game.css?v=5">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -947,7 +947,7 @@ function storyById(id){for(const r in STORY){const s=STORY[r].find(x=>x.id===id)
 let resumeAfter=false;
 /* материал дневника по народу купца (см. fact-registry: «На чём писали около 750 года») */
 const DMAT={han:'paper',sog:'paper',saka:'paper',turk:'paper',jew:'paper',rum:'parchment',aram:'parchment',arab:'papyrus',pers:'leather',kuch:'wood'};
-function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!(opt.diary||opt.mat));['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.mat){if(opt.mat!=='page')d.classList.add('dm-'+opt.mat)}else if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
+function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!(opt.diary||opt.mat));Object.keys(NAT).forEach(k=>d.classList.remove('nf-'+k));if(S&&S.nat&&NAT[S.nat])d.classList.add('nf-'+S.nat);['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.mat){if(opt.mat!=='page')d.classList.add('dm-'+opt.mat)}else if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
  /* пока свиток открыт, караван стоит; закрыли — идём дальше */
  if(timer){stop();resumeAfter=true}
  /* свитки сохраняются: из журнала можно открыть снова */
