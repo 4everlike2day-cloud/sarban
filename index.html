@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=32"></script>
+<script src="data.js?v=33"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -205,7 +205,6 @@ const PA=1.0,PB=1.5,PS=8000;
 const PBB=1.8,PSB=3500;
 function core(city,g){const bk=GI[g].base<=7,pb=bk?PBB:PB,ps=bk?PSB:PS;return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(PA+pb*(1-Math.exp(-(D[s0][city]+(ex||0)*0.25)/ps)))))*impMark(city,g)*demand(city,g)*((VIA[city]||[]).includes(g)?0.82:1)}
 // Языковой опыт = «дни живой практики». Пороги: немного 60, сносно 300, свободно 900 (≈2,5 года в среде).
-const LXT=[60,300,900];
 const lvl=l=>{const x=(S.lx&&S.lx[l])||0;return x>=900?3:x>=300?2:x>=60?1:0};
 const LVLN=['не знаете','немного','сносно','свободно'];
 function cityLvl(c){let L=0;CLANG[c].forEach(l=>{L=Math.max(L,lvl(l));if(S.interp&&S.interp.langs.includes(l))L=Math.max(L,S.interp.q)});if(lvl('sog')>=2&&L<1)L=1;return L}
@@ -2123,8 +2122,6 @@ function tripIns(t){
 function dimDraw(draw,l){if(l>=0.98){draw();return}ctx.save();try{ctx.filter='brightness('+(0.25+0.75*l).toFixed(2)+')'}catch(e){}draw();ctx.restore()}
 const INIMG={};
 function inImg(k){let o=INIMG[k];if(!o){o=INIMG[k]={im:new Image(),ok:false};o.im.onload=()=>{o.ok=true};o.im.src='assets/scene/in/'+k+'.webp'}return o.ok?o.im:null}
-const INKIND={SM:'in_bazaar',BK:'in_bazaar',KS:'in_bazaar',DM:'in_bazaar',AM:'in_caravanserai',MV:'in_caravanserai',NS:'in_caravanserai',HM:'in_street',RY:'in_street',KR:'in_street'};
-const OUTK=['out_wall','out_gate','out_ruins','out_outskirts'];
 function cityIn(W,H,l){
  const c=S&&S.city;if(!c)return;
  if(S._bgc!==c){S._bgc=c;S._bgv=Math.floor(Math.random()*1000)}
