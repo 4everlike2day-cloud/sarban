@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=3">
+<link rel="stylesheet" href="game.css?v=4">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -2159,7 +2159,7 @@ function cityIn(W,H,l){
  const k=pool[S._bgv%pool.length];
  const isIn=k.startsWith('in_');const im0=isIn?inImg(k):outImg(k);if(!im0)return;const im=im0;/* полоса растягивается на всю ширину сцены; высота — не больше 2/3 сцены */
  const h=Math.min(H*0.66,im.height*W/im.width*1.25),w=W;
- dimDraw(()=>{citySh(W/2,H*0.86,w,h);ctx.drawImage(fadedImg(k,im),0,H*0.86-h,w,h)},l)}
+ dimDraw(()=>{citySh(W/2,H*0.86,w,h);ctx.drawImage(im,0,H*0.86-h,w,h)},l)}
 const FADE={};
 function fadedImg(k,im){let c=FADE[k];if(c)return c;c=document.createElement('canvas');c.width=im.width;c.height=im.height;const g=c.getContext('2d');g.drawImage(im,0,0);g.globalCompositeOperation='destination-in';const gr=g.createLinearGradient(0,0,im.width,0);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(0.1,'rgba(0,0,0,1)');gr.addColorStop(0.9,'rgba(0,0,0,1)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,im.width,im.height);FADE[k]=c;return c}
 const OUTIMG={};
