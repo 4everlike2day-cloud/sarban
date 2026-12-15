@@ -50,7 +50,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.62.9</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.63.0</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=34"></script>
+<script src="data.js?v=35"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1586,10 +1586,10 @@ const FAMETX={1:'Здесь вам верят: фрахт платят на де
 function fameArrive(){if(!HARD())return;const g=regOf(S.city),f=fame();S.fameSeen=S.fameSeen||{};if(!f||S.fameSeen[g]===f)return;S.fameSeen[g]=f;
  const t='Молва обогнала вас: в землях «'+REG[g].t+'» '+(f>0?'о вас говорят как о надёжном купце.':'о вас говорят дурное.');
  S.log.push('<b>'+dstr(S.day)+'</b> '+t);setTimeout(()=>toast(t,5000),1200)}
-function molvaHTML(){const here=regOf(S.city),sg=v=>(v>0?'+':v<0?'−':'')+String(Math.abs(Math.round(v*10)/10)).replace('.',',');
+function molvaHTML(){const here=regOf(S.city),sg=v=>{const r=Math.round(v);return r>=3?'вам верят':r>=1?'говорят о вас доброе':r<=-2?'о вас дурная слава':r<=-1?'о вас шепчутся':v>0?'слышали о вас немного доброго':'слышали о вас немного худого'};
  const rows=Object.keys(REG).map(g=>{let v=0,pv=0,pd=Infinity;(S.molva||[]).forEach(m=>{const a=molvaAt(m,g);if(!a)return;if(a.arr<=S.day)v+=a.v;else{pv+=a.v;pd=Math.min(pd,a.arr)}});
   if(Math.abs(v)<0.05&&Math.abs(pv)<0.05)return '';
-  return '<li><b>'+REG[g].t+'</b>'+(g===here?' (вы здесь)':'')+': '+(Math.abs(v)<0.05?'о вас не слышали':sg(v))+(Math.abs(pv)>=0.05?'; идёт весть '+sg(pv)+', дойдёт '+(pd-S.day<=7?'на днях':'примерно через '+pl(Math.max(10,Math.round((pd-S.day)/5)*5),'день','дня','дней')):'')+'</li>'}).join('');
+  return '<li><b>'+REG[g].t+'</b>'+(g===here?' (вы здесь)':'')+': '+(Math.abs(v)<0.05?'о вас не слышали':sg(v))+(Math.abs(pv)>=0.05?'; идёт '+(pv>0?'добрая':'недобрая')+' весть, дойдёт '+(pd-S.day<=7?'на днях':'примерно через '+pl(Math.max(10,Math.round((pd-S.day)/5)*5),'день','дня','дней')):'')+'</li>'}).join('');
  const f=fame();
  return '<div class="prof"><div class="lab">Молва</div>'+(rows?'<ul class="molva">'+rows+'</ul>':'<p class="now">О ваших делах пока нигде не говорят.</p>')+(f?'<p class="now" style="margin:8px 0 0"><b>'+FAMETX[f]+'</b></p>':'')+'<p class="now" style="margin:8px 0 0">На сложном уровне слава у каждой области своя. Где вы что-то сделали, там об этом знают сразу. В соседние земли весть приходит с караванами, примерно за месяц на каждую область, и по дороге слабеет. О том, что случилось в пути, рассказывают только ваши люди, и весть выходит вдвое слабее. Добрая слава в области начинается от +3, дурная — от −2.</p></div>'}
 function repStatus(){const r=repHere();return r>=6?'Купец, которому верят на слово':r>=3?'Надёжный купец':r>=1?'Купец с доброй славой':r===0?'Купец без громкого имени':r>=-2?'О купце шепчутся':'Купец с дурной славой'}
