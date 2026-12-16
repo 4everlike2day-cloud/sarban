@@ -448,10 +448,22 @@ function arrive(c,first){
  if(c==='SM'&&!first&&S.mode==='path'&&!S.flags.pathSM){S.flags.pathSM=1;toast('Самарканд! Половина Великого пути позади — дальше на запад, к Константинополю')}
  if(c==='CP'&&!first&&S.mode==='path'&&!S.flags.pathDone){S.flags.pathDone=1;ach('path');setTimeout(()=>ask('Великий путь пройден: вы дошли от Врат Поднебесной до Константинополя! Подвести итог пути? (Иначе можно торговать дальше вольным купцом.)',()=>finish('path')),50)}
  if(c==='SM'&&!first){ach('sm');if(!S.hadGuard)ach('noguard');if(S.borrowed&&S.debt<=0)ach('debtfree');if(S.flags.letter===1){S.flags.letter=2;S.silver+=25;ach('letter');S.log.push('Семья в Самарканде благодарит за письмо: +25 серебра.')}}
+ if(!first)letterArrive(c);
  genOffers();
  if(!first){const ce=cityEvent();if(ce){S.evTxt=null;S.ev=ce.id;S.screen='event'}}
  render();
 }
+/* письма-поручения (v0.63.1): см. LETTERS в data.js */
+function routeDays(a,b){const d={[a]:0},q=[a],seen={};while(q.length){q.sort((x,y)=>d[x]-d[y]);const u=q.shift();if(seen[u])continue;seen[u]=1;if(u===b)return d[u];E.forEach(([x,y,n])=>{const v=x===u?y:y===u?x:null;if(v&&(d[v]==null||d[u]+n<d[v])){d[v]=d[u]+n;q.push(v)}})}return 120}
+const letDue=(a,b)=>S.day+Math.round(routeDays(a,b)*1.6)+20;
+function letAvail(c){return LETTERS.find(L=>L.from.includes(c)&&L.to!==c&&!(S.letDone||{})[L.id]&&!(S.lets||[]).some(x=>x.id===L.id))}
+function letterArrive(c){const here=(S.lets||[]).filter(x=>x.to===c);if(!here.length)return;S.lets=S.lets.filter(x=>x.to!==c);S.letDone=S.letDone||{};const tx=[];let reply=null;
+ here.forEach(x=>{const L=LETTERS.find(l=>l.id===x.id);if(!L)return;const T=x.reply?L.reply:L;const late=S.day>x.due;const p=late?fmt(x.pay/2):x.pay;S.silver+=p;S.rep=(S.rep||0)+(late?-1:1);S.letDone[x.id]=1;stAct('q');
+  tx.push(late?T.late+' Срок вышел '+pl(S.day-x.due,'день','дня','дней')+' назад.':T.ok);S.log.push('<b>'+dstr(S.day)+'</b> Письмо доставлено в '+C[c].n+(late?' с опозданием':'')+': +'+p+' серебра.');
+  if(!late){ach('letter');S.flags.letter=2}
+  if(!late&&L.reply&&!x.reply)reply={L,from:c,to:x.from}});
+ if(tx.length)setTimeout(()=>{showScroll('Письмо доставлено',tx,dstr(S.day)+' · '+C[c].n,{diary:true,nolog:true});
+  if(reply){const r=reply,due=letDue(r.from,r.to);ask(r.L.reply.offer+' Отвезти в '+cA(r.to)+' до '+dstr(due)+' за '+r.L.reply.pay+' серебра?',()=>{S.lets=S.lets||[];S.lets.push({id:r.L.id,reply:1,to:r.to,from:r.from,due,pay:r.L.reply.pay});S.letDone[r.L.id]=0;S.log.push('<b>'+dstr(S.day)+'</b> Взят ответ: в '+cA(r.to)+' до '+dstr(due)+'.');render()},{yes:'Взять ответ',no:'Отказаться'})}},300)}
 function ach(k){if(S.ach[k])return;S.ach[k]=1;const a=ACH.find(x=>x[0]===k);unlock('a_'+k,a?a[1]:k)}
 
 function cheapG(){const ks=Object.keys(S.cargo).filter(k=>S.cargo[k]>0&&!isHead(k));ks.sort((a,b)=>sellP(a,S.city)-sellP(b,S.city));return ks[0]}
@@ -806,10 +818,9 @@ const CEV=[
    ch:[[CVTX.k_purse.ch[0],()=>{S.rep=(S.rep||0)+1;if(rnd()<0.5){S.silver+=5;return 'Хозяин двора благодарит и даёт 5 серебра «за честность». Об этом рассказывают постояльцам.'}return 'Хозяин двора прячет кошелёк и благодарит. Постояльцы видели.'},CVTX.k_purse.hint[0]],
        [CVTX.k_purse.ch[1],()=>{passDays(2);S.rep=(S.rep||0)+1;S.silver+=15;return 'Два дня вы расспрашивали по рынку и нашли владельца: торговец кожами ещё не уехал. Он отдаёт вам 15 серебра и рассказывает о вас всем.'},CVTX.k_purse.hint[1]],
        [CVTX.k_purse.ch[2],()=>{S.silver+=20;if(rnd()<(HARD()?0.5:0.4)){S.rep=(S.rep||0)-2;return '20 серебра в вашем поясе. Но служка видел, как вы подняли кошелёк: к вечеру об этом говорит весь двор.'}return '20 серебра в вашем поясе. Кажется, никто не видел.'},CVTX.k_purse.hint[2]]]},
-  {id:'letter',t:CVTX.letter.t,tag:'typ',city:['LZ','DH','TF'],w:5,cond:()=>!S.flags.letter,
-  txt:()=>'Согдийка из местной общины просит отвезти письмо семье в '+cP('SM')+'. За доставку там заплатят.',
-  ch:[[CVTX.letter.ch[0],()=>{S.flags.letter=1;return 'Письмо зашито в ваш пояс.'}],[CVTX.letter.ch[1],()=>'Она ищет другого купца.']],
-  fact:CVTX.letter.fact},
+  {id:'letter',t:CVTX.letter.t,tag:'typ',city:[...new Set(LETTERS.flatMap(l=>l.from))],w:5,rep:1,cond:()=>S.flags.letter!==1&&(S.lets||[]).length<2&&!!letAvail(S.city),
+  txt:()=>{const L=letAvail(S.city);S.letOff=L.id;return L.offer+' Срок — до '+dstr(letDue(S.city,L.to))+', за доставку обещают '+L.pay+' серебра.'+(L.fact?'<span class="scr-fact" style="display:block;margin-top:8px">'+L.fact+'</span>':'')},
+  ch:[[CVTX.letter.ch[0],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.lets=S.lets||[];const due=letDue(S.city,L.to);S.lets.push({id:L.id,to:L.to,from:S.city,due,pay:L.pay});return 'Письмо зашито в ваш пояс. Доставить в '+cA(L.to)+' до '+dstr(due)}],[CVTX.letter.ch[1],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.letDone=S.letDone||{};S.letDone[L.id]=-1;return up(L.who)+' ищет другого купца.'}]]},
  {id:'silkmoney',t:CVTX.silkmoney.t,tag:'doc',city:['TF'],w:5,cond:()=>(S.cargo.silk||0)>=1,
   txt:()=>CVTX.silkmoney.txt,
   ch:[[CVTX.silkmoney.ch[0],()=>{const n=Math.min(2,Math.floor(S.cargo.silk));const p=sellP('silk',S.city)+4;S.silver+=n*p;takeQ('silk',n);return 'Продано '+n+' по '+p+'.'},CVTX.silkmoney.hint[0]],[CVTX.silkmoney.ch[1],()=>'Чиновник недоволен, но не настаивает.']],
@@ -1376,7 +1387,7 @@ function cardHTML(c){
 }
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
+ return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
 }
 function cargoList(){const ks=Object.keys(S.cargo);return ks.length?ks.map(g=>gN(g)+': '+fmtQ(g,S.cargo[g])).join(', '):'Своего груза нет.'}
 function tabBazaar(){

@@ -357,3 +357,8 @@
 | Тан платила гарнизонам Западного края шёлком; своевременная доставка налогового шёлка из центральных областей была жизненно важна | ✅ | https://cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/transportation-of-tax-textiles-to-the-northwest-as-part-of-the-tangdynasty-military-shipment-system/9731AFA8433FB10C5908AAE23B2C7DA5 |
 | В Турфане ткани служили деньгами (273–769) | ✅ | https://cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/how-the-residents-of-turfan-used-textiles-as-money-273796-ce/09D9593770765FC5105C581A2F142392 |
 | В 124/741–742 г. писарь Исхак ибн Тулайк перевёл финансовые диваны Хорасана на арабский (при Насре ибн Сайяре) | ✅ | https://www.iranicaonline.org/articles/eshaq-b-tolayq/ |
+| «Древние письма» согдийцев начала IV в. найдены под Дуньхуаном в 1907 г.; Мевнай пишет матери и мужу, который бросил её с дочерью в Дуньхуане | ✅ | https://en.wikipedia.org/wiki/Sogdian_Ancient_Letters |
+| Иудео-персидское письмо из Дандан-Уйлика (под Хотаном), VIII в.: купец жалуется на негодных овец и просит помочь их сбыть | ✅ | https://geniza.princeton.edu/documents/35175 ; https://forward.com/culture/427321/what-a-1-200-year-old-jewish-prayer-found-in-a-chinese-temple-suggests |
+| Пленных между халифатом и ромеями выкупали и обменивали; позже обмены шли на реке Ламос в Киликии | ✅ (общее) | https://en.wikipedia.org/wiki/Arab%E2%80%93Byzantine_prisoner_exchanges |
+| Истории писем о невесте из Кучи, приказчике из Мерва и матери пленника — придуманы, типичны для эпохи | типично | — |
+
