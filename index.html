@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=36"></script>
+<script src="data.js?v=37"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -433,7 +433,7 @@ function arrive(c,first){
   else{const g=S.guards,had=Math.floor(S.silver)>0;S.silver=0;S.guards=0;if(S.pass)S.pass.guards=0;S.log.push('<b>'+dstr(S.day)+'</b> Охране заплатить нечем, и охранники ушли.');setTimeout(()=>note('Охрана ушла',up(pl(g,'охранник','охранника','охранников'))+(had?' забрали остаток серебра в счёт долга и остались в городе:':' ушли без расчёта и остались в городе:')+' здесь они наймутся к другому каравану. Новых можно нанять в караван-сарае, когда появятся деньги.'),400)}}
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
  govFail();if(!first&&S.gov&&S.gov.to===c&&(S.cargo[S.gov.g]||0)>0)setTimeout(()=>toast('Товар по поручению можно сдать: Канцелярия → Поручения',4500),600);else if(!first&&!S.gov&&C[c].big&&govOffer(c))setTimeout(()=>toast('В канцелярии есть поручение',3500),900);
- S.mapView=null;S.rumor=null;S.heard=false;S.screen='city';S.trip=null;S.worked={};S.tab='city';fameArrive();if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
+ S.mapView=null;S.rumor=null;S.heard=false;S.walkN=0;S.wSeen=[];S.screen='city';S.trip=null;S.worked={};S.tab='city';fameArrive();if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
  if(!first&&S.diff!=='easy'){let v=0;for(const g in S.cargo)if(!isHead(g)&&S.cargo[g]>0&&!(S.gov&&S.gov.g===g))v+=S.cargo[g]*sellP(g,c);if(S.priv&&S.priv[c])v=0;const du=Math.min(S.silver,Math.round(v*(S.diff==='hard'?0.04:0.03)));if(du>=1){S.silver-=du;S.log.push('Ввозная пошлина при въезде: '+du+' серебра.');setTimeout(()=>toast('Ввозная пошлина: −'+du+' серебра',3500),300)}}
  unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);if(!first)compArrive(c);if(!first&&S.flags.forger&&C[c].tang&&rnd()<0.25){S.flags.forger=0;const f=pay(20);S.log.push('На заставе схватили человека с поддельным гуосо, и он назвал вас. Штраф — 20 серебра.'+f);note('Подделка раскрыта','Человек с переписанным вами пропуском попался и назвал ваше имя. Штраф — 20 серебра.'+f)}
  {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=S.diff==='easy'?5:15;S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
@@ -819,6 +819,18 @@ const CEV=[
    ch:[[CVTX.k_purse.ch[0],()=>{S.rep=(S.rep||0)+1;if(rnd()<0.5){S.silver+=5;return 'Хозяин двора благодарит и даёт 5 серебра «за честность». Об этом рассказывают постояльцам.'}return 'Хозяин двора прячет кошелёк и благодарит. Постояльцы видели.'},CVTX.k_purse.hint[0]],
        [CVTX.k_purse.ch[1],()=>{passDays(2);S.rep=(S.rep||0)+1;S.silver+=15;return 'Два дня вы расспрашивали по рынку и нашли владельца: торговец кожами ещё не уехал. Он отдаёт вам 15 серебра и рассказывает о вас всем.'},CVTX.k_purse.hint[1]],
        [CVTX.k_purse.ch[2],()=>{S.silver+=20;if(rnd()<(HARD()?0.5:0.4)){S.rep=(S.rep||0)-2;return '20 серебра в вашем поясе. Но служка видел, как вы подняли кошелёк: к вечеру об этом говорит весь двор.'}return '20 серебра в вашем поясе. Кажется, никто не видел.'},CVTX.k_purse.hint[2]]]},
+  {id:'w_words',t:WTX.w_words.t,tag:'typ',city:CK,w:5,rep:1,walk:1,
+   txt:()=>{const l=CLANG[S.city][0];return lvl(l)>=2?'Вы торгуетесь за провиант. Двое торговцев переговариваются '+LADV[l]+', думая, что чужак не поймёт: «Накинем ему треть, всё равно не разберёт». Вы понимаете каждое слово.':'Вы торгуетесь за провиант. Двое торговцев переговариваются '+LADV[l]+' и посмеиваются. Вы не понимаете ни слова, но цена явно выросла.'},
+   ch:()=>{const l=CLANG[S.city][0],kn=lvl(l)>=2,room=Math.max(0,Math.min(5,maxFood()-Math.floor(S.food)));const r=[];
+    if(kn)r.push([WTX.w_words.ch[0],()=>{if(S.silver<5)return 'Серебра не хватает даже на честную цену.';S.silver-=5;S.food+=room;xp(l,15);return 'Вы отвечаете им '+LADV[l]+'. Торговцы смущённо смеются и отдают провиант по честной цене: '+pl(room,'день','дня','дней')+' запаса за 5 серебра.'},WTX.w_words.hint[0]]);
+    r.push([WTX.w_words.ch[1],()=>{if(S.silver<8)return 'Серебра не хватает.';S.silver-=8;S.food+=room;return 'Вы платите 8 серебра за '+pl(room,'день','дня','дней')+' запаса. Торговцы довольны.'},WTX.w_words.hint[1]]);
+    r.push([WTX.w_words.ch[2],()=>'Вы уходите. За спиной смеются.']);return r}},
+  {id:'w_goods',t:WTX.w_goods.t,tag:'typ',city:CK,w:4,rep:1,walk:1,cond:()=>C[S.city].sells.some(g=>GI[g]&&!isHead(g)),
+   txt:()=>{const g=C[S.city].sells.find(g=>GI[g]&&!isHead(g));S.wGood=g;return 'В переулке за базаром человек тихо предлагает вьюк товара ('+GI[g].n.toLowerCase()+') за полцены. На мешковине — чужая тамга, а на краю ткани бурые пятна. Говорит, что купил у погонщиков с разбитого каравана.'},
+   ch:[[WTX.w_goods.ch[0],()=>{const g=S.wGood,p=Math.ceil(buyP(g)*0.5);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Вашим животным некуда взять ещё вьюк.';S.silver-=p;addBuy(g,1,p);
+      if(rnd()<(S.diff==='easy'?0.15:0.35)){takeQ(g,1);S.rep=(S.rep||0)-1;return 'Через два дня у вас в караван-сарае появляются люди хозяина тамги. Вьюк забирают, серебро не возвращают, а о вас говорят как о скупщике краденого.'}return 'Вьюк ваш за '+p+' серебра. Тамгу вы срезаете ножом.'},WTX.w_goods.hint[0]],
+    [WTX.w_goods.ch[1],()=>{S.rep=(S.rep||0)+1;if(rnd()<0.3){S.silver+=15;return 'Смотритель хватает продавца. Через день приходит хозяин товара — купец, которого ограбили в пути. Он благодарит вас и даёт 15 серебра.'}return 'Смотритель хватает продавца и уводит. На базаре говорят, что вы честный купец.'},WTX.w_goods.hint[1]],
+    [WTX.w_goods.ch[2],()=>'Вы качаете головой. Продавец исчезает в толпе.']]},
   {id:'letter',t:CVTX.letter.t,tag:'typ',city:[...new Set(LETTERS.flatMap(l=>l.from))],w:5,rep:1,cond:()=>S.flags.letter!==1&&(S.lets||[]).length<2&&!!letAvail(S.city),
   txt:()=>{const L=letAvail(S.city);S.letOff=L.id;return L.offer+' Срок — до '+dstr(letDue(S.city,L.to))+', за доставку обещают '+L.pay+' серебра.'+(L.fact?'<span class="scr-fact" style="display:block;margin-top:8px">'+L.fact+'</span>':'')},
   ch:[[CVTX.letter.ch[0],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.lets=S.lets||[];const due=letDue(S.city,L.to);S.lets.push({id:L.id,to:L.to,from:S.city,due,pay:L.pay});return 'Письмо зашито в ваш пояс. Доставить в '+cA(L.to)+' до '+dstr(due)}],[CVTX.letter.ch[1],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.letDone=S.letDone||{};S.letDone[L.id]=-1;return up(L.who)+' ищет другого купца.'}]]},
@@ -937,7 +949,7 @@ function roadEvent(){const ter=S.trip.ter;const L=EV.filter(e=>e.w>0&&(e.ter.inc
 const endereSt=()=>{const t=S.trip;return !!(t&&(t.st||[]).some(x=>x.n==='форт Эндере'))};
 const endereNow=()=>{const t=S.trip;return !!(t&&(t.st||[]).some(x=>x.n==='форт Эндере'&&x.d===t.i))};
 function forced(){return EV.find(e=>(e.w>=20||(e.id==='endere'&&endereNow()))&&!S.seen[e.id]&&e.ter.includes(S.trip.ter)&&e.cond&&e.cond())}
-function cityEvent(){const L=CEV.filter(e=>e.city.includes(S.city)&&(!S.seen[e.id]||e.rep)&&(!e.cond||e.cond()));const f=L.find(e=>e.w>=30);if(f)return f;if(!L.length||rnd()>0.6)return null;return pickW(L)}
+function cityEvent(){const L=CEV.filter(e=>!e.walk&&e.city.includes(S.city)&&(!S.seen[e.id]||e.rep)&&(!e.cond||e.cond()));const f=L.find(e=>e.w>=30);if(f)return f;if(!L.length||rnd()>0.6)return null;return pickW(L)}
 
 /* ---------- confirm ---------- */
 let pending=null;
@@ -1393,8 +1405,22 @@ function cardHTML(c){
 }
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
+ return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+walkPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
 }
+/* Прогулка по городу: день на квартал, до трёх прогулок за приезд. Находки — WALK (data.js); иногда вместо находки — уличное событие (CEV с walk:1). */
+function walkLeft(){return 3-(S.walkN||0)}
+function walkPanel(){const W=WALK[S.city];if(!W)return '';const left=walkLeft();
+ const B=Object.keys(W.d).map(k=>{const fs=W.f.filter(f=>f.d===k),n=fs.filter(f=>cx['w_'+f.id]).length;return '<button data-walk="'+k+'" '+(left>0?'':'disabled')+'><b>'+W.d[k]+'</b><small>открыто '+n+' из '+fs.length+'</small></button>'}).join('');
+ return '<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Прогулка по городу</h3><p class="now">День на один квартал: смотреть, слушать, расспрашивать. '+(left>0?'Можно ещё '+pl(left,'прогулку','прогулки','прогулок')+' за этот приезд.':'На этот приезд прогулок хватит.')+(HARD()?' На базаре берегите кошелёк.':'')+'</p><div class="acts2">'+B+'</div></div>'}
+function walk(k){const W=WALK[S.city];if(!W||!W.d[k]||walkLeft()<=0)return;S.walkN=(S.walkN||0)+1;passDays(1,false);if(S.end)return;spirit(3,6);xp(CLANG[S.city][0],5);
+ let pick2='';if(k==='bazaar'&&HARD()&&rnd()<0.1){const n=Math.min(Math.floor(S.silver),ri(3,8));if(n>0){S.silver-=n;pick2='В толчее у вас срезали кошелёк с мелочью: −'+n+' серебра.'}}
+ const fs=W.f.filter(f=>f.d===k),fresh=fs.filter(f=>!cx['w_'+f.id]),here=fs.filter(f=>!(S.wSeen||[]).includes(f.id));
+ const evs=CEV.filter(e=>e.walk&&e.city.includes(S.city)&&(!e.cond||e.cond()));
+ if(evs.length&&(rnd()<(fresh.length?0.25:0.5))){const e=pickW(evs);S.log.push('<b>'+dstr(S.day)+'</b> Прогулка ('+C[S.city].n+', '+W.d[k].toLowerCase()+').'+(pick2?' '+pick2:''));if(pick2)toast(pick2,3500);S.evTxt=null;S.ev=e.id;S.screen='event';render();return}
+ const f=pick(fresh.length?fresh:here.length?here:fs);S.wSeen=(S.wSeen||[]).concat(f.id);const neu=!cx['w_'+f.id];unlock('w_'+f.id,neu?'прогулка «'+f.t+'»':null);
+ S.log.push('<b>'+dstr(S.day)+'</b> Прогулка ('+C[S.city].n+', '+W.d[k].toLowerCase()+'): «'+f.t+'».'+(pick2?' '+pick2:''));
+ showScroll(f.t,[f.txt,'<p><span class="scr-fact">'+tagHTML(f.tag)+' '+f.fact+'</span></p>'].concat(pick2?['<p><i>'+pick2+'</i></p>']:[]),'Прогулка · '+C[S.city].n+' · '+W.d[k],{nolog:1});
+ render()}
 function cargoList(){const ks=Object.keys(S.cargo);return ks.length?ks.map(g=>gN(g)+': '+fmtQ(g,S.cargo[g])).join(', '):'Своего груза нет.'}
 function tabBazaar(){
  const k=C[S.city];const bz=S.bzTab||'trade';
@@ -1874,7 +1900,7 @@ function makeCard(d){const W=1080,H=1350,cv=document.createElement('canvas');cv.
  if(img.complete)draw();else{img.onload=draw;img.onerror=draw}}
 let cxTab='all',cxHid=false;
 function renderCodex(){
- const n=Object.keys(cx).length;const tot=CK.length+EV.length+CEV.length+ACH.length+STN+DOCS.length+Object.keys(COMP).length;
+ const n=Object.keys(cx).length;const WF=Object.keys(WALK).flatMap(c=>WALK[c].f.map(f=>Object.assign({c},f)));const tot=CK.length+EV.length+CEV.length+ACH.length+STN+DOCS.length+Object.keys(COMP).length+WF.length;
  const sN=[...Object.values(STORY).flat(),...DOCS].filter(x=>cx['s_'+x.id]).length;
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
  const CART=Object.keys(C);
@@ -1898,9 +1924,12 @@ function renderCodex(){
   const grp=(h,a,by)=>{const v=pick(a,x=>cx['s_'+x.id]);return v.length?'<h3 class="cxsub">'+h+'</h3>'+v.map(x=>row(x,by)).join(''):''};
   body='<div class="cxl">'+Object.keys(STORY).map(r=>grp(up(COMP[r].n)+(cx['p_'+r]?' <span class="tag ok">доведён до цели</span>':''),STORY[r],'История ещё не рассказана')).join('')+grp('Документы, прочитанные писарем',DOCS,'Документ ещё не прочитан')+'</div>';
   if(!sN&&!cxHid)body='<p class="now">Историй пока нет. Возьмите в караван попутчика и расспросите его ночью у костра, поработайте писарем или проводником паломников.</p>'}
+ if(cxTab==='walk'){of=WF.length;shown=WF.filter(f=>cx['w_'+f.id]).length;
+  body='<div class="cxl">'+Object.keys(WALK).map(c=>{const v=pick(WALK[c].f,f=>cx['w_'+f.id]);return v.length?'<h3 class="cxsub">'+C[c].n+'</h3>'+v.map(f=>cx['w_'+f.id]?'<div class="cxr"><div class="cxh"><b>'+f.t+'</b>'+tagHTML(f.tag)+'</div><p>'+rt(f.fact)+'</p></div>':'<div class="cxr off">Ещё не найдено на прогулке</div>').join(''):''}).join('')+'</div>';
+  if(!shown&&!cxHid)body='<p class="now">Находок пока нет. В больших городах на вкладке «Город» можно пойти на прогулку по кварталам.</p>'}
  if(cxTab==='ach'){const as=pick(ACH,a=>cx['a_'+a[0]]);shown=aN;of=ACH.length;body='<div class="cxl">'+(as.map(achRow).join('')||'<p class="now">Достижений пока нет.</p>')+'</div>'}
  const st=(v,t,cl)=>'<div class="cxs"><b class="'+cl+'">'+v+'</b><small>'+t+'</small></div>';
- const F=[['all','Все открытые'],['doc','Задокументировано'],['typ','Типично для эпохи'],['leg','Легенды'],['city','Города'],['story','Истории'],['ach','Достижения']];
+ const F=[['all','Все открытые'],['doc','Задокументировано'],['typ','Типично для эпохи'],['leg','Легенды'],['city','Города'],['story','Истории'],['walk','Прогулки'],['ach','Достижения']];
  $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Коллекция открытий вашего путешествия. Сохраняется между партиями в этом браузере.</p>'+
  '<div class="cxstat">'+st(evN,'событий из '+all.length,'g1')+st(cN2,'городов из '+CK.length,'g2')+st(aN,'достижений из '+ACH.length,'g3')+st(sN,'историй из '+(STN+DOCS.length),'g1')+'</div>'+
  '<div class="cxprog"><span>Общий прогресс</span><small>'+n+' из '+tot+'</small></div><div class="hb cxbar"><i style="width:'+Math.round(100*n/tot)+'%"></i></div>'+
@@ -2345,6 +2374,7 @@ document.addEventListener('click',e=>{
  if(d.pp){timer?stop():run();renderTravel();renderStats();return}
  if(d.spd){const old=dayMs();speed=+d.spd;acc=acc/old*dayMs();renderStats();return}
  if(d.map){const p=mapPrice(d.map);if(S.silver<p||S.maps.includes(d.map)||(d.map==='rum'&&S.city!=='DM'))return;S.silver-=p;S.maps.push(d.map);S.log.push('Куплена карта земли '+REG[d.map].r+' '+mapName(d.map)+' ('+REG[d.map].n+'). Путевая записка: «'+REG[d.map].d+'»');toast('Карта '+REG[d.map].r+': '+REG[d.map].t);render();return}
+ if(d.walk){walk(d.walk);return}
  if(d.bz){S.bzTab=d.bz;render();return}
  if(d.dz){S.dzTab=d.dz;render();return}
  if(d.inn){S.innTab=d.inn;render();return}
