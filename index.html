@@ -1124,7 +1124,7 @@ function trade(g,n){
 }
 function govRes(g){const o=S.gov;if(!o||o.g!==g)return 0;return Math.min(S.cargo[g]||0,Math.max(0,o.need-o.done))}
 function sellAll(){for(const g of Object.keys(S.cargo)){let k=0;while(S.cargo[g]>govRes(g)+1e-9&&k++<200)trade(g,-1)}render()}
-function svc(k){
+function svc(k,arg){
  const c=C[S.city];
  if(k==='food5'){const n=Math.min(5,maxFood()-Math.floor(S.food));const p=n*foodPrice();if(n<=0||S.silver<p)return;S.silver-=p;S.food+=n}
  if(k==='foodmax'){const n=maxFood()-Math.floor(S.food);const can=Math.min(n,Math.floor(S.silver/foodPrice()));if(can<=0)return;S.silver-=can*foodPrice();S.food+=can}
@@ -1141,7 +1141,7 @@ function svc(k){
  if(k==='guard+'){if(S.silver<6)return;S.silver-=6;S.guards++}
  if(k==='guard-'){if(S.guards>0)S.guards--}
  if(k==='roads'||k==='roads2'){const full=k==='roads2',pr=full?6:1;if(S.silver<pr)return;S.silver-=pr;setTimeout(()=>showScroll('Дороги из '+cG(S.city).replace(/<[^>]+>/g,''),roadBrief(full),full?'Рассказ бывалого караван-баши':'Расспросы погонщиков'),0)}
- if(k==='rest'){const p=restCost();if(S.silver<p||(S.health>=100&&S.fat<=0&&S.mood>=100))return;S.silver-=p;passDays(5);spirit(-25,10);S.health=Math.min(100,S.health+30);if(rnd()<0.07){const f=lostFind();if(f)setTimeout(()=>showScroll('Находка в караван-сарае',[f],'Запись в дневнике',{diary:true}),200)}}
+ if(k==='rest'){const j=arg==null?1:+arg,R=REST[j]||REST[1],p=restPrice(j);if(S.silver<p||(S.health>=100&&S.fat<=0&&S.mood>=100))return;S.silver-=p;passDays(5);spirit(R.fat+20,R.mood-5);S.health=Math.min(100,S.health+R.hp);if(j===0&&S.diff!=='easy'&&rnd()<0.1){const f=Math.min(S.silver,ri(3,8));S.silver-=f;S.log.push('<b>'+dstr(S.day)+'</b> Ночью во дворе караван-сарая из сумы пропало '+f+' серебра.');setTimeout(()=>toast('Ночью во дворе у вас украли '+f+' серебра',4500),200)}if(rnd()<0.07){const f=lostFind();if(f)setTimeout(()=>showScroll('Находка в караван-сарае',[f],'Запись в дневнике',{diary:true}),200)}}
  if(k==='wait'){const p=3;if(S.silver<p)return;S.silver-=p;passDays(15);if(rnd()<0.12){const f=lostFind();if(f)setTimeout(()=>showScroll('Находка в караван-сарае',[f],'Запись в дневнике',{diary:true}),200)}S.health=Math.min(100,S.health+20);const mk=mkGet(S.city);S.noise=mk.n;S.adj=mk.a;learn(S.city,'вы сами',0);genOffers()}
  if(k==='rumor'){if(S.heard)return;S.heard=true;cityXP(1);if(S.diff!=='easy')gatherIntel();const ri0=Object.keys(REG).indexOf(regOf(S.city));
   if(!S.maps.includes('rum')&&['syria','iraq'].includes(regOf(S.city))&&S.city!=='DM'&&rnd()<0.4){S.rumor='Купцы говорят: карту земель ромеев, «Золотой Рог», продают только в Дамаске, и стоит она дорого.'}else{
@@ -1169,6 +1169,11 @@ function sellIntel(i,forRep){const it=(S.intel||[])[i];if(!it)return;const p=int
   else if(v>=5&&rnd()<0.5){const f=Math.min(S.silver,fmt(10+S.silver*0.15));S.silver-=f;S.log.push('Писарь донёс на вас: штраф '+f+' серебра за торговлю чужими тайнами.')}}
  if(v>=3&&v<4)S.log.push('Писари косятся на вас: частые торговцы слухами похожи на шпионов.');
  render()}
+/* Место под крышей (v0.63.1): двор, общая комната, отдельная комната. fat/mood/hp — итог за 5 дней (passDays сам даёт fat −20, mood +5) */
+const REST=[{n:'Ночлег во дворе',k:0.3,hp:12,fat:-30,mood:5,d:'Под навесом у верблюдов: дёшево, но холодно и шумно; на среднем и сложном уровне ночью могут обокрасть.'},
+ {n:'Общая комната',k:1,hp:30,fat:-45,mood:15,d:'Циновки вдоль стен, соседи-купцы.'},
+ {n:'Отдельная комната',k:2.5,hp:45,fat:-60,mood:25,d:'Своя дверь, тёплый очаг, слуга приносит воду.'}];
+const restPrice=j=>Math.max(0.5,Math.round(restCost()*REST[j].k*10)/10);
 function restCost(){let c=(S.rel==='buddh'&&CREL[S.city].includes('buddh'))?1.5:3;if((S.letters||{})[S.city])c*=0.88;if(S.diff!=='easy'){const v=spyLvl();if(v>=5)c*=1.6;else if(v>=3)c*=1.3}return Math.round(c*10)/10}
 function xp(l,n){if(!l)return;S.lx[l]=(S.lx[l]||0)+n*DF().lx;checkPoly()}
 function cityXP(n){CLANG[S.city].forEach(l=>xp(l,n))}
@@ -1459,7 +1464,7 @@ function tabInn(){
  '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные (осёл — 0)</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
  '<span>Расспросить о дорогах<small>Погонщики — сколько идти, какая погода, хватит ли запаса: 1 серебро. Бывалый караван-баши — ещё и животные, расход запасов, разбойники, беды в городах: 6 серебра</small></span><div class="row"><button data-s="roads" '+(S.silver>=1?'':'disabled')+'>Погонщиков · 1</button><button data-s="roads2" '+(S.silver>=6?'':'disabled')+'>Караван-баши · 6</button></div>'+
- '<span>Отдохнуть 5 дней<small>'+rp+' серебра</small><small class="effs">'+effHTML({hp:30,fat:-45,mood:15,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest">Отдыхать</button></div>'+
+ REST.map((r,j)=>'<span>'+r.n+', 5 дней<small>'+restPrice(j)+' серебра. '+r.d+'</small><small class="effs">'+effHTML({hp:r.hp,fat:r.fat,mood:r.mood,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest" data-r="'+j+'" '+(S.silver>=restPrice(j)?'':'disabled')+'>Отдыхать</button></div>').join('')+
  convoyHTML()+'<span>Переждать 15 дней<small>ждать сезона; цены и фрахты обновятся; 3 серебра</small><small class="effs">'+effHTML({hp:20,fat:-60,mood:15,xp:'+'+15*DF().lx})+'</small></span><div class="row"><button data-s="wait">Ждать</button></div>'+
  droveOffers().map(([to,i,days])=>'<span>Наняться погонщиком: караван в '+cA(to)+'<small>≈'+pl(days,'день','дня','дней')+'; плата '+fmt(days*0.35+2)+' серебра в конце пути, кормят хозяева. Ваш груз — только то, что везут ваши животные. Событий в пути нет.</small></span><div class="row"><button data-drove="'+i+'" '+(used()>cap()+1e-9?'disabled title="Груза больше, чем везут ваши животные"':'')+'>Наняться</button></div>').join('')+
  '<span>Собирать слухи на базаре<small>'+(S.rumor||'Слухи о ценах в других городах. Верить им можно не всегда.')+'</small><small class="effs">'+effHTML({xp:'+'+DF().lx})+'</small></span><div class="row"><button data-s="rumor" '+(S.heard?'disabled':'')+'>Расспросить</button></div>'+
@@ -2363,7 +2368,7 @@ document.addEventListener('click',e=>{
  else if(d.buy){trade(d.buy,1);render()}
  else if(d.sell){const g=d.sell;if(govRes(g)&&(S.cargo[g]||0)-1<govRes(g)-1e-9){ask('Этот товар вы везёте по поручению канцелярии '+cG(S.gov.from)+'. Сдать его нужно в канцелярии '+cG(S.gov.to)+'. Всё равно продать на базаре?',()=>{trade(g,-1)},{yes:'Продать',no:'Оставить'});return}trade(g,-1);render()}
  else if(d.sellall)sellAll();
- else if(d.s)svc(d.s);
+ else if(d.s)svc(d.s,d.r);
  else if(d.go)tryTrip(+d.go);
  else if(d.end)ask('Осесть в '+cP(S.city)+' и закончить путь? Партия завершится.',()=>finish('settle'));
  else if(d.ch!==undefined)choose(+d.ch);
