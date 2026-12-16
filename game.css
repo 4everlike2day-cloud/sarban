@@ -216,3 +216,6 @@ button.neg{background:rgba(170,52,40,.28);border-color:var(--cin);color:#f3c2b8}
 #scroll.nf-han{--nf:'Marck Script'}#scroll.nf-sog{--nf:'Asia AS'}#scroll.nf-kuch{--nf:'Philosopher'}#scroll.nf-saka{--nf:'Philosopher'}#scroll.nf-turk{--nf:'Irch'}#scroll.nf-arab{--nf:'Pehlevi'}#scroll.nf-pers{--nf:'Pehlevi'}#scroll.nf-rum{--nf:'Stylish Journal Serif'}#scroll.nf-aram{--nf:'Pattaya'}#scroll.nf-jew{--nf:'Hummus'}
 #scroll[class*=nf-] #scrT{font-family:var(--nf),Forum,Georgia,serif;font-style:normal}
 #scroll[class*=nf-] #scrB>p:first-child::first-letter{font-family:var(--nf),Forum,Georgia,serif;font-style:normal;float:left;font-size:2.7em;line-height:.85;margin:.06em .12em 0 0;color:#8a2b17}
+
+#scroll.nocap[class*=nf-] #scrB>p:first-child::first-letter{font-family:inherit;float:none;font-size:inherit;line-height:inherit;margin:0;color:inherit}
+#scroll .tag{font-size:12px;font-weight:600;background:rgba(255,250,235,.55)}#scroll .tag.doc{color:#1d5e52;border-color:#1d5e52}#scroll .tag.typ{color:#6e4f0e;border-color:#6e4f0e}#scroll .tag.leg{color:#6f2a7a;border-color:#6f2a7a}

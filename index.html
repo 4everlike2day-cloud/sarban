@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=5">
+<link rel="stylesheet" href="game.css?v=6">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=37"></script>
+<script src="data.js?v=38"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1000,13 +1000,13 @@ function compTalk(){if(!compTalkOK())return;const c=S.comp,arr=STORY[c.rel];c.tk
  let st=arr.find(s=>!cx['s_'+s.id]&&!(c.told||[]).includes(s.id))||arr.find(s=>!(c.told||[]).includes(s.id));
  spirit(-2,5);if(!st){S.log.push('Ночью у костра '+COMP[c.rel].n+' молча смотрит на огонь: все свои истории он уже рассказал.');toast('Истории закончились');renderTravel();return}
  c.told=(c.told||[]).concat(st.id);unlock('s_'+st.id,'история «'+st.t+'»');S.log.push('Ночью у костра '+COMP[c.rel].n+' рассказал историю «'+st.t+'».');
- showScroll(st.t,st.p,'Рассказывает '+COMP[c.rel].n);renderTravel();renderStats()}
+ showScroll(st.t,st.p,'Рассказывает '+COMP[c.rel].n,{nocap:1});renderTravel();renderStats()}
 function storyById(id){for(const r in STORY){const s=STORY[r].find(x=>x.id===id);if(s)return [s,r]}const d=DOCS.find(x=>x.id===id);return d?[d,'docs']:[null]}
 /* свиток для больших текстов: легенды, истории, путевые записки */
 let resumeAfter=false;
 /* материал дневника по народу купца (см. fact-registry: «На чём писали около 750 года») */
 const DMAT={han:'paper',sog:'paper',saka:'paper',turk:'paper',jew:'paper',rum:'parchment',aram:'parchment',arab:'papyrus',pers:'leather',kuch:'wood'};
-function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!(opt.diary||opt.mat));Object.keys(NAT).forEach(k=>d.classList.remove('nf-'+k));if(S&&S.nat&&NAT[S.nat])d.classList.add('nf-'+S.nat);['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.mat){if(opt.mat!=='page')d.classList.add('dm-'+opt.mat)}else if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
+function showScroll(t,paras,who,opt){opt=opt||{};$('scrW').textContent=who||'';$('scrT').textContent=t;const ps=Array.isArray(paras)?paras:[paras];$('scrB').innerHTML=ps.map(x=>/^\s*<(p|div|ul|table)/.test(x)?rt(x):'<p>'+rt(x)+'</p>').join('');const d=$('scroll');d.classList.toggle('diary',!!(opt.diary||opt.mat));d.classList.toggle('nocap',!!opt.nocap);Object.keys(NAT).forEach(k=>d.classList.remove('nf-'+k));if(S&&S.nat&&NAT[S.nat])d.classList.add('nf-'+S.nat);['paper','parchment','papyrus','leather','wood'].forEach(m=>d.classList.remove('dm-'+m));if(opt.mat){if(opt.mat!=='page')d.classList.add('dm-'+opt.mat)}else if(opt.diary&&S&&S.nat)d.classList.add('dm-'+(DMAT[S.nat]||'paper'));if(opt.diary){const DD={'Груз.':'seal','Цены.':'pouch','Дорога.':'map','Рассказ.':'quill','Погода.':'flower','Вода.':'flower'};$('scrB').innerHTML=$('scrB').innerHTML.replace(/<b>(Груз\.|Цены\.|Дорога\.|Рассказ\.|Погода\.|Вода\.)<\/b>/g,(m,k)=>'<img class="dd" src="assets/ui/doodle_'+DD[k]+'.webp" alt="">'+m)}
  /* пока свиток открыт, караван стоит; закрыли — идём дальше */
  if(timer){stop();resumeAfter=true}
  /* свитки сохраняются: из журнала можно открыть снова */
@@ -1219,7 +1219,7 @@ function jobIncident(id){
   if(!unread.length)return false;const d=pick(unread);unlock('s_'+d.id,'документ «'+d.t+'»');if(DOCS.every(x=>cx['s_'+x.id]))ach('scribe');
   S.log.push('Переводя на базаре, вы прочли документ «'+d.t+'».');showScroll(d.t,d.p,'Документ, попавший к писарю');return true}
  if(id==='guide'){const k=pick(['legend','lost','find','join','robbers']);
-  if(k==='legend'){const rs=Object.keys(STORY).filter(r=>CREL[c].includes(r)&&STORY[r].some(s=>!cx['s_'+s.id]));if(rs.length){const r=pick(rs),st=STORY[r].find(s=>!cx['s_'+s.id]);unlock('s_'+st.id,'история «'+st.t+'»');S.log.push('Паломник рассказал по дороге историю «'+st.t+'».');showScroll(st.t,st.p,'Рассказывает паломник: '+COMP[r].n);return true}}
+  if(k==='legend'){const rs=Object.keys(STORY).filter(r=>CREL[c].includes(r)&&STORY[r].some(s=>!cx['s_'+s.id]));if(rs.length){const r=pick(rs),st=STORY[r].find(s=>!cx['s_'+s.id]);unlock('s_'+st.id,'история «'+st.t+'»');S.log.push('Паломник рассказал по дороге историю «'+st.t+'».');showScroll(st.t,st.p,'Рассказывает паломник: '+COMP[r].n,{nocap:1});return true}}
   if(k==='lost')return 'j_lost';
   if(k==='find')return 'j_find';
   if(k==='join'&&!S.comp){const rs=Object.keys(COMP).filter(r=>CREL[c].includes(r)&&COMP[r].rg.includes(regOf(c))&&!(S.compDone||{})[r]);if(rs.length){const r=pick(rs);const d=gdist(c);const gs=CK.filter(k=>d[k]>=2&&d[k]<=3&&regOf(k)!=='rum');const good=gs.filter(k=>CREL[k].includes(r));const g=good.length?pick(good):gs.length?pick(gs):null;
@@ -1938,7 +1938,7 @@ function renderCodex(){
  body+'<p class="now cxfoot">Открыто '+shown+' из '+of+'.</p>';
  $('cxHid').onchange=e=>{cxHid=e.target.checked;renderCodex()};
 }
-$('codex').addEventListener('click',e=>{const sb=e.target.closest('button[data-story]');if(sb){const [st,r]=storyById(sb.dataset.story);if(st)showScroll(st.t,st.p,r==='docs'?'Документ, прочитанный писарем':'Рассказывал '+COMP[r].n,{nolog:1});return}const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
+$('codex').addEventListener('click',e=>{const sb=e.target.closest('button[data-story]');if(sb){const [st,r]=storyById(sb.dataset.story);if(st)showScroll(st.t,st.p,r==='docs'?'Документ, прочитанный писарем':'Рассказывал '+COMP[r].n,{nolog:1,nocap:r!=='docs'});return}const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
 
 
 /* ---------- encyclopedia ---------- */
