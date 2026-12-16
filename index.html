@@ -309,7 +309,7 @@ const closedRoad=(a,b)=>!!S&&S.day>=HD(764,1,1)&&a==='DH'&&b==='LZ';
 const DET=['TF','CA',110,'steppe'],DETI=99;
 const edgeAt=i=>i===DETI?DET:E[i];
 const detourOpen=()=>!!(S&&S.city==='TF'&&closedRoad('DH','LZ'));
-const PASSES={'KU-SY':'перевал через Тянь-Шань','KS-OS':'перевалы Алая'};
+const PASSES={'KU-SY':'перевал Бедель','KS-OS':'перевалы Алая'};
 const deepWinter=d=>[11,0,1].includes(mon(d));
 const passOf=(a,b)=>PASSES[[a,b].sort().join('-')];
 /* «Что будет потом»: оставляем только то, что для даты старта ещё впереди */
