@@ -354,4 +354,6 @@
 | Длина обхода ≈110 дней — игровая оценка по 25–30 км в день, путь Турфан — Бэйтин — уйгурские кочевья — граница Тан — Чанъань | оценка | — |
 | Сюаньцзан в 630 г. перешёл Тянь-Шань из-под Кучи (через Бару́ку/Аксу) к Иссык-Кулю; в снегах погибли трое-четверо из каждых десяти спутников, скота ещё больше | ✅ | «Жизнеописание Сюаньцзана» (Хуэйли), гл. 2; https://en.wikipedia.org/wiki/Xuanzang |
 | Высокие перевалы Тянь-Шаня и Алая зимой закрывает снег | типично | — |
-
+| Тан платила гарнизонам Западного края шёлком; своевременная доставка налогового шёлка из центральных областей была жизненно важна | ✅ | https://cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/transportation-of-tax-textiles-to-the-northwest-as-part-of-the-tangdynasty-military-shipment-system/9731AFA8433FB10C5908AAE23B2C7DA5 |
+| В Турфане ткани служили деньгами (273–769) | ✅ | https://cambridge.org/core/journals/journal-of-the-royal-asiatic-society/article/how-the-residents-of-turfan-used-textiles-as-money-273796-ce/09D9593770765FC5105C581A2F142392 |
+| В 124/741–742 г. писарь Исхак ибн Тулайк перевёл финансовые диваны Хорасана на арабский (при Насре ибн Сайяре) | ✅ | https://www.iranicaonline.org/articles/eshaq-b-tolayq/ |
