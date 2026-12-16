@@ -388,7 +388,7 @@
 | Частные договоры эпохи Тан (Дуньхуан, Турфан): должник, поручитель, свидетели; поручитель платит за должника | ✅ | https://www.tsinghuachinalawreview.law.tsinghua.edu.cn/issues/info/10261 ; https://cave17.e-dunhuang.com/item/FRA.BNF.Pel@3453@WX.Chs.html |
 | Предел роста по займам — 6% в месяц (танские установления) | ✅ (к уточнению по первоисточнику) | https://cave17.e-dunhuang.com/item/FRA.BNF.Pel@2504.2@WX.Chs.html |
 | Монастыри Дуньхуана давали в долг зерно и ткани | ✅ | https://cave17.e-dunhuang.com/item/FRA.BNF.Pel@3453@WX.Chs.html |
-| Реестр слободы Цунхуа ок. 750 г.: ~300 дворов, ~1400 человек; 236 имён, 214 — «согдийские» фамилии, у 100 — некитайские имена (Икэда Он) | ✅ | https://www.iranicaonline.org/?p=1329 ; https://edoc.bbaw.de/opus4-bbaw/files/841/IV_01_Rong.pdf |
+| Реестр волости Цунхуа ок. 750 г.: ~300 дворов, ~1400 человек; 236 имён, 214 — «согдийские» фамилии, у 100 — некитайские имена (Икэда Он) | ✅ | https://www.iranicaonline.org/?p=1329 ; https://edoc.bbaw.de/opus4-bbaw/files/841/IV_01_Rong.pdf |
 | Храм сянь (зороастрийский) в согдийском поселении у Дуньхуана; молились и китайцы | ✅ | https://www.iranicaonline.org/?p=7491 |
 | Северный большой Будда (пещера 96), 35,5 м, 695 г., после указа У Цзэтянь 694 г. | ✅ | https://xxg.pages.dev/0xL01vZ2FvX0NhdmVz ; https://www.chinadailyhk.com/article/610627 |
 | Южный большой Будда (пещера 130), ок. 26 м, строили 20–30 лет в годы Кайюань–Тяньбао | ✅ | https://search.e-dunhuang.com/ |
