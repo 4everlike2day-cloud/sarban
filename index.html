@@ -299,7 +299,19 @@ function genOffers(){
 
 /* ---------- Живая хронология: состояние городов по дате (docs/timeline-720-780.md) ---------- */
 const HD=(y,m,d)=>(y-750)*365+[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d-1;
-const closedRoad=(a,b)=>S&&S.diff==='hard'&&S.day>=HD(764,1,1)&&a==='DH'&&b==='LZ';
+const closedRoad=(a,b)=>!!S&&S.day>=HD(764,1,1)&&a==='DH'&&b==='LZ';
+/* Закрытые дороги (v0.63.1).
+   1. Коридор: с 764 года тибетцы держат Ляньчжоу, дорога из Дуньхуана на восток перерезана (closedRoad).
+      Обход — из Турфана на Чанъань севернее, через уйгурские кочевья (так в 789–790 вернулся домой монах Укун).
+      У обхода нет ребра в E: это особый путь DET с номером DETI.
+   2. Зимние перевалы: в декабре–феврале снег может закрыть высокий перевал; решается при выходе (S.trip.shut),
+      событие pass_shut наступает на 40% пути. */
+const DET=['TF','CA',110,'steppe'],DETI=99;
+const edgeAt=i=>i===DETI?DET:E[i];
+const detourOpen=()=>!!(S&&S.city==='TF'&&closedRoad('DH','LZ'));
+const PASSES={'KU-SY':'перевал через Тянь-Шань','KS-OS':'перевалы Алая'};
+const deepWinter=d=>[11,0,1].includes(mon(d));
+const passOf=(a,b)=>PASSES[[a,b].sort().join('-')];
 /* «Что будет потом»: оставляем только то, что для даты старта ещё впереди */
 function nowOf(c){const k=C[c],y=yr(S&&S.start!=null?S.start:0);return (y>=764&&k.now764)||(y>=757&&k.now757)||k.now}
 function futOf(c){const t=C[c].fut||'';const y0=yr(S&&S.start!=null?S.start:0);
@@ -551,7 +563,16 @@ const EV=[
  {id:'nomads',t:EVTX.nomads.t,tag:'typ',ter:['steppe'],w:2,cond:()=>tripIn('tarim','west'),
   txt:()=>EVTX.nomads.txt,
   ch:[[EVTX.nomads.ch[0],()=>{if((S.cargo.silk||0)<1)return 'Целого вьюка шёлка нет, кочевники уезжают.';const sb=S.basis.silk||sellP('silk',S.trip.a);takeQ('silk',1);addBuy('horse',1,sb);return 'Сделка: у вас '+gl('horse')+'.'}],[EVTX.nomads.ch[1],()=>{S.food-=1;S.trip.len=Math.max(S.trip.i+1,S.trip.len-2);return 'Они показывают короткий путь: минус два дня.'}]]},
- {id:'snow',t:EVTX.snow.t,tag:'typ',ter:['mountain'],w:5,rep:1,cond:()=>winter(S.day),
+ {id:'pass_shut',t:EVTX.pass_shut.t,tag:'typ',ter:['mountain'],w:0,rep:1,cond:()=>false,
+   txt:()=>{const k=[S.trip.a,S.trip.b].sort().join('-');return 'Ночью на седловину лёг глубокий снег, '+PASSES[k]+' закрыт. Проводник говорит, что зимой такое бывает часто: снег сдувает через неделю-другую, а может и не сдуть до весны.'+(k==='KU-SY'?' Через эти горы в 630 году шёл монах Сюаньцзан: в снегах погибли трое-четверо из каждых десяти его спутников, а скота — ещё больше.':'')},
+   ch:[[EVTX.pass_shut.ch[0],()=>{const d=ri(8,18);S.day+=d;S.food-=d;hurt(6);if(S.guards)S.silver=Math.max(0,S.silver-0.15*S.guards*d);return 'Пережидали '+pl(d,'день','дня','дней')+' в каменной хижине у подножия. Ветер сдул снег с седловины, перевал открылся.'},EVTX.pass_shut.hint[0]],
+       [EVTX.pass_shut.ch[1],()=>{if(rnd()<({easy:0.75,normal:0.6,hard:0.5})[S.diff||'normal']){S.trip.len+=4;return 'Пастух провёл караван ущельем в обход седловины: четыре лишних дня, зато без ожидания.'}S.trip.len+=6;hurt(20);return 'Ущелье упёрлось в обрыв, пришлось возвращаться по своим следам. '+loseCamel()+' Люди обморожены.'},EVTX.pass_shut.hint[1]],
+       [EVTX.pass_shut.ch[2],()=>{const t=S.trip;compLeave('видит, что караван повернул назад.');S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:Math.min(t.len-1,t.len-t.i),ter:t.ter,back:1};return 'Караван повернул назад, в '+cA(t.a)+'. Перевал откроется к весне.'},EVTX.pass_shut.hint[2]]]},
+  {id:'uyghur_camp',t:EVTX.uyghur_camp.t,tag:'typ',ter:['steppe'],w:0,rep:1,cond:()=>false,
+   txt:()=>'Дорога выводит к ставке уйгурского кагана: войлочные шатры до горизонта, табуны, караваны со всех сторон. Уйгуры — союзники Тан, но за проход по своим землям берут своё.',
+   ch:[[EVTX.uyghur_camp.ch[0],()=>{if((S.cargo.silk||0)>=1){takeQ('silk',1);S.trip.len=Math.max(S.trip.i+1,S.trip.len-10);return 'Вы подносите тюк шёлка. Распорядитель ставки даёт проводника: он знает короткий путь к границе Тан, минус десять дней.'}const f=Math.min(S.silver,30);S.silver-=f;if(f>=30){S.trip.len=Math.max(S.trip.i+1,S.trip.len-10);return 'Вы подносите '+f+' серебра. Распорядитель ставки даёт проводника: минус десять дней пути.'}return 'Даров мало: распорядитель берёт '+fmt(f)+' серебра и отворачивается. Дальше идёте сами.'},EVTX.uyghur_camp.hint[0]],
+       [EVTX.uyghur_camp.ch[1],()=>{S.trip.len+=5;if(rnd()<(S.diff==='easy'?0.7:0.5))return 'Обошли ставку дальними балками: пять лишних дней, но вас никто не остановил.';return 'Дозорные кагана нагнали караван. '+loseCargo(2)},EVTX.uyghur_camp.hint[1]]]},
+  {id:'snow',t:EVTX.snow.t,tag:'typ',ter:['mountain'],w:5,rep:1,cond:()=>winter(S.day),
   txt:()=>EVTX.snow.txt,
   ch:[[EVTX.snow.ch[0],()=>{hurt(25);return rnd()<0.5?loseCamel()+' Люди обморожены.':'Прошли, но люди обморожены.'},EVTX.snow.hint[0]],[EVTX.snow.ch[1],()=>{S.trip.len+=6;S.food-=6;hurt(8);return 'Шесть дней в каменной хижине. Снег осел.'},EVTX.snow.hint[1]]]},
  {id:'headache',t:EVTX.headache.t,tag:'doc',ter:['mountain'],w:2,cond:()=>tripIn('tarim','west'),
@@ -960,8 +981,8 @@ document.addEventListener('close',e=>{if(e.target&&e.target.id==='scroll'&&resum
 let timer=null,speed=1;
 /* дорога без карты: в незнакомую землю без её карты караван через 2–3 дня сбивается с пути и возвращается */
 function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
-function tryTrip(i){{const [x,y]=E[i],to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
- const [a,b,days,ter]=E[i];const to=S.city===a?b:a;const ws=[];
+function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
+ const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
  if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
  else if(S.food<days)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+'. Купите провиант в караван-сарае');
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
@@ -988,19 +1009,21 @@ function stOpts(){const o=S.stOff;if(!o)return [['Идти дальше',()=>'К
  add(Math.min(5,aff));add(Math.min(10,aff));add(aff);
  L.sort((a,b)=>a[3]-b[3]);const r=L.map(x=>x.slice(0,3));
  r.push(['Не покупать',()=>{const n=o.n;S.stOff=null;S.log.push('<b>'+dstr(S.day)+'</b> '+up(n)+': прошли мимо, ничего не купив.');return 'Караван проходит мимо '+n.replace(/^(оазис|форт|колодец)/,m=>({оазис:'оазиса',форт:'форта',колодец:'колодца'})[m])+', не задерживаясь.'}]);return r}
-function startTrip(i,go){{const e0=E[i],a0=S.city,b0=e0[0]===a0?e0[1]:e0[0];
+function startTrip(i,go){{const e0=edgeAt(i),a0=S.city,b0=e0[0]===a0?e0[1]:e0[0];
  if(!go&&((a0==='DH'&&b0==='HT')||(a0==='HT'&&b0==='DH'))&&!S.flags.oldSarban){S.flags.oldSarban=1;S.log.push('<b>'+dstr(S.day)+'</b> У ворот '+cG(a0)+' седой сарбан предупредил: дорога в '+cA(b0)+' — самая страшная из всех, что он знает.');
   ask('<b>Старый сарбан.</b> У ворот '+cG(a0)+' вас окликает седой сарбан с обветренным лицом: «Идёшь вдоль песков в '+cA(b0)+'? Это самая страшная дорога, какую я знаю: полтора месяца пустыни. Воду берут у колодцев и в редких оазисах, а между ними — только песок. Бери больше верблюдов, чем нужно для товара. Не жалей дня у колодца. А если можешь — иди с большим караваном.»',()=>startTrip(i,true),{yes:'Всё равно идти',no:'Проверить запасы'});return}}
 
  if(used()>cap()+1e-9){toast('Груз не помещается на животных: купите вьючных животных или продайте лишнее',4500);return}
- const [a,b,days,ter]=E[i];const from=S.city,to=from===a?b:a;
- if(closedRoad(from,to))return;
+ const [a,b,days,ter]=edgeAt(i);const from=S.city,to=from===a?b:a;
+ if(closedRoad(from,to)||(i===DETI&&!detourOpen()))return;
  compCheckRoute(to);
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
  const fast=nA('phorse')>0&&ANK.every(k=>k==='phorse'||!nA(k));
  S.trip={a:from,b:to,len:fast?Math.max(1,Math.round(days*0.87)):days,i:0,ter};S.trip.st=stations(from,to,S.trip.len,ter);if(S.nextConv){S.trip.conv=1;S.nextConv=0}
-if(!roadKnown(from,to))S.trip.nomap=Math.min(ri(2,3),Math.max(1,S.trip.len-1));if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
- S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
+if(i===DETI)S.trip.detour=1;
+if(passOf(from,to)&&deepWinter(S.day+Math.round(S.trip.len*0.4)))S.trip.shut=rnd()<(S.diff==='easy'?0.35:0.6);
+if(i!==DETI&&!roadKnown(from,to))S.trip.nomap=Math.min(ri(2,3),Math.max(1,S.trip.len-1));if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
+ S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+(i===DETI?' в обход тибетцев, через уйгурские кочевья':'')+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
 function run(){if(document.getElementById('scroll')&&document.getElementById('scroll').open){resumeAfter=true;return}const was=timer;timer=1;if(!was&&S&&S.screen==='travel'&&S.trip&&$('main')){renderTravel();renderStats()}}
@@ -1039,7 +1062,7 @@ function tick(){
  {const left=Math.ceil(t.len-t.i),need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
- let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev&&S.stOff)ev=evById('station');if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
+ let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev&&S.stOff)ev=evById('station');if(!ev&&t.shut&&!t.back&&t.i>=Math.ceil(t.len*0.4)){t.shut=0;ev=evById('pass_shut')}if(!ev&&t.detour&&!t.back&&!t.camp&&t.i>=Math.ceil(t.len*0.45)){t.camp=1;ev=evById('uyghur_camp')}if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
  if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';sban('Событие в пути: <b>'+ev.t+'</b> — выберите действие ниже');render();setTimeout(()=>{try{document.querySelector('.panel.ev').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return}
  if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back)S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
  renderTravel();renderStats();drawMap();
@@ -1270,6 +1293,12 @@ function renderStats(){
  '<div class="sg">'+cell('Серебро',COIN+' '+fmt(S.silver),S.silver<15)+cell('Караван',herdHTML())+cell('Охрана',IC('guard')+' '+S.guards)+cell('Груз',IC('bale')+' '+numR(used())+' / '+numR(cap()),used()>0?'load':'ok')+'</div>'+
  '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',lv(fc[2],fpct<40),fnote)+bar('Здоровье',h,h,'#57c7a6',lv(h<35,h<65))+(DF().fat?bar('Усталость',f,f,'#d9a441',lv(f>=70,f>=40)):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',lv(m<30,m<55)):'')+'</div>'+bagHTML();
 }
+/* карточка обхода через уйгуров (только в Турфане, пока коридор перерезан) */
+function detourCard(){if(!detourOpen())return '';const [,to,days]=DET;const ws=[['ban','Прямая дорога на восток перерезана тибетцами. Этот путь идёт севернее, через Бэйтин и уйгурские кочевья: долго, зато открыт.',1]];
+ {const n=stations('TF',to,days,'steppe').length;if(n)ws.push(['water','По пути '+pl(n,'стоянка','стоянки','стоянок')+' у кочевий: там продают воду и еду.',0])}
+ if(S.food<days&&maxFood()>=days)ws.push(['water','Запасов меньше, чем дней пути: докупите провиант в караван-сарае.',1]);
+ const wic=ws.map(([k,t,lv])=>'<button class="wi'+(lv>1?' bad':'')+'" data-wt="'+t.replace(/"/g,'&quot;')+'" title="'+t.replace(/"/g,'&quot;')+'" aria-label="'+t.replace(/"/g,'&quot;')+'">'+WICO[k]+'</button>').join('');
+ return '<div class="route"><span>'+cN(to)+' <span class="tag">в обход</span><small>≈'+days+' дней, степь, через уйгурские кочевья</small><span class="wics">'+wic+'</span></span><button class="go" data-go="'+DETI+'">В путь</button></div>'}
 function renderRoads(){
  const el=$('roads');
  if(!S){el.innerHTML='';return}
@@ -1279,6 +1308,7 @@ function renderRoads(){
   h+='<div class="roads">'+E.map((e,i)=>[e,i]).filter(([e])=>e[0]===c||e[1]===c).sort((p,q)=>C[p[0][0]===c?p[0][1]:p[0][0]].lon-C[q[0][0]===c?q[0][1]:q[0][0]].lon).map(([e,i])=>{
   const to=e[0]===c?e[1]:e[0];const ws=[];/* [иконка, текст, серьёзность] */
   if(e[3]==='mountain'&&(winter(S.day)||winter(S.day+e[2])))ws.push(['snow','Зима на перевале: холод выматывает людей, яки и бактрианы держатся лучше.',1]);
+  if(passOf(c,to)&&deepWinter(S.day+Math.round(e[2]*0.4)))ws.push(['snow','С декабря по февраль '+passOf(c,to)+' часто закрывает снегом: можно застрять на неделю-другую или повернуть назад.',2]);
   if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push(['sun','Летний зной: запас воды тает быстрее, караван идёт ночами.',1]);
   if((c==='DH'&&to==='HT')||(c==='HT'&&to==='DH'))ws.push(['sun','Самый опасный переход в игре: полтора месяца пустыни. Вода — только у колодцев и в редких оазисах.',2]);
   {const n=stations(c,to,e[2],e[3]).length;if(n)ws.push(['water','По пути '+pl(n,'стоянка','стоянки','стоянок')+': там продают воду и еду, чуть дороже, чем в караван-сарае.',0])}
@@ -1289,11 +1319,11 @@ function renderRoads(){
   if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push(['map','Нет карты земли '+REG[regOf(to)].r+': без неё караван заблудится и вернётся. Карты продаются в канцелярии.',2]);
   const fr=S.freight.some(f=>f.to===to);
   // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
-  const closed=closedRoad(c,to);if(closed)ws.push(['ban','Дорога на восток перерезана тибетцами.',2]);
+  const closed=closedRoad(c,to);if(closed)ws.push(['ban','Дорога на восток перерезана тибетцами. Обход — из Турфана, через уйгурские кочевья.',2]);
   const rumLock=regOf(to)==='rum'&&regOf(c)!=='rum'&&!S.maps.includes('rum');if(rumLock)ws.push(['map','Нужна карта ромейской земли: дорогу через Тавр без неё не найти. Продаётся в Дамаске.',2]);
   const lock=closed||rumLock;
   const wic=ws.map(([k,t,lv])=>'<button class="wi'+(lv>1?' bad':'')+'" data-wt="'+t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'" title="'+t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'" aria-label="'+t.replace(/<[^>]+>/g,'').replace(/"/g,'&quot;')+'">'+WICO[k]+'</button>').join('');
-  return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(wic?'<span class="wics">'+wic+'</span>':'')+'</span><button class="go" data-go="'+i+'"'+(lock?' disabled':'')+'>В путь</button></div>'}).join('')+'</div>';}
+  return '<div class="route"><span>'+cN(to)+(S.visited.includes(to)?'':' <span class="tag">новый</span>')+(fr?' <span class="tag typ">фрахт</span>':'')+'<small>≈'+e[2]+' дней, '+TER[e[3]]+'</small>'+(wic?'<span class="wics">'+wic+'</span>':'')+'</span><button class="go" data-go="'+i+'"'+(lock?' disabled':'')+'>В путь</button></div>'}).join('')+detourCard()+'</div>';}
  el.innerHTML=h;
  if(pending){$('askY').onclick=()=>{const f=pending.fn;pending=null;f();render()};$('askN').onclick=()=>{pending=null;render()}}
 }
@@ -1680,7 +1710,7 @@ function searchWater(){const t=S.trip;if(!t||S.flags.sw===S.day)return;S.flags.s
  renderTravel();renderStats()}
 function turnBack(){const t=S.trip;if(!t)return;stop();renderTravel();ask('Повернуть назад в '+cA(t.a)+'? Обратный путь займёт около '+pl(Math.max(1,t.i),'дня','дней','дней')+'.',()=>{
  compLeave('видит, что караван повернул назад.');
- S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1};acc=0;S.log.push('<b>'+dstr(S.day)+'</b> Повернули назад в '+cA(t.a)+'.');
+ S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1,detour:t.detour};acc=0;S.log.push('<b>'+dstr(S.day)+'</b> Повернули назад в '+cA(t.a)+'.');
  if(S.trip.i>=S.trip.len){S.trip.i=S.trip.len-1}S.screen='travel';render();run()})}
 function renderTravel(){
  const t=S.trip;if(!t)return;
@@ -1924,6 +1954,7 @@ const VIEW={rum:[26.9,38.6,39.2],syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jib
   s+='<circle cx="'+x+'" cy="'+y+'" r="'+(cur?8:5.5)+'" fill="'+(v?C[k].col:'#16141a')+'" stroke="'+(v?'#f3e8d0':'#8ea2c8')+'" stroke-width="2"/>';
   const show=true;
   if(show){const below=true;s+='<text x="'+x+'" y="'+(below?y+20:y-11)+'" text-anchor="middle" font-size="'+(narrow?12:14)+'" paint-order="stroke" stroke="#16141a" stroke-width="3" stroke-opacity=".55" fill="'+C[k].col+'" font-weight="'+(cur?800:600)+'" opacity="'+(v||cur?1:.75)+'">'+C[k].n+'</text>'}});
+ if(tw&&tw.detour&&!twPts){const [x1,y1]=P(tw.a),[x2,y2]=P(tw.b),mx=(x1+x2)/2,my=Math.min(y1,y2)-110;twPts=[];for(let k=0;k<=24;k++){const u=k/24,v=1-u;twPts.push([v*v*x1+2*u*v*mx+u*u*x2,v*v*y1+2*u*v*my+u*u*y2])}s+='<path d="'+pathD(twPts)+'" fill="none" stroke="#f2a93b" stroke-width="3" stroke-dasharray="8 5" stroke-linecap="round"/>'}
  if(tw){const f=Math.min(1,tw.i/tw.len);const [x,y]=twPts?along(twPts,f):(()=>{const [x1,y1]=P(tw.a),[x2,y2]=P(tw.b);return [x1+(x2-x1)*f,y1+(y2-y1)*f]})();
   // Метка каравана: круглый значок с иконкой верблюда и «хвостиком» к точке на дороге.
   const dw=C[tw.b].lon<C[tw.a].lon?-1:1;s+=pinCar(x,y,dw,narrow,0)}
