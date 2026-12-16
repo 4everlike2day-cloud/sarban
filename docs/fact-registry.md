@@ -361,5 +361,5 @@
 | Иудео-персидское письмо из Дандан-Уйлика (под Хотаном), VIII в.: купец жалуется на негодных овец и просит помочь их сбыть | ✅ | https://geniza.princeton.edu/documents/35175 ; https://forward.com/culture/427321/what-a-1-200-year-old-jewish-prayer-found-in-a-chinese-temple-suggests |
 | Пленных между халифатом и ромеями выкупали и обменивали; позже обмены шли на реке Ламос в Киликии | ✅ (общее) | https://en.wikipedia.org/wiki/Arab%E2%80%93Byzantine_prisoner_exchanges |
 | Истории писем о невесте из Кучи, приказчике из Мерва и матери пленника — придуманы, типичны для эпохи | типично | — |
-| Рабаты — укреплённые стоянки на дорогах Хорасана и Мавераннахра | ✅ | https://www.iranicaonline.org/articles/rebat |
+| Известные рабаты-караван-сараи Хорасанской дороги (Рабат-и Шараф, Рабат-и Махи) построены при Сельджуках, в XII в.; поэтому стоянки 750-х в игре — «постоялые дворы» | ✅ | https://amaranth.unm.edu/silk-road/objects/ribat-i-sharaf/ ; https://fis.uni-bamberg.de/signposting/describedby/5dc051f6-861e-4fcc-85e7-48c7c35cd480 |
 
