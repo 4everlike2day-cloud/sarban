@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=39"></script>
+<script src="data.js?v=40"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1410,13 +1410,14 @@ function tabCity(){
 /* Прогулка по городу: день на квартал, до трёх прогулок за приезд. Находки — WALK (data.js); иногда вместо находки — уличное событие (CEV с walk:1). */
 function walkLeft(){return 3-(S.walkN||0)}
 function walkPanel(){const W=WALK[S.city];if(!W)return '';const left=walkLeft();
- const B=Object.keys(W.d).map(k=>{const fs=W.f.filter(f=>f.d===k),n=fs.filter(f=>cx['w_'+f.id]).length;return '<button data-walk="'+k+'" '+(left>0?'':'disabled')+'><b>'+W.d[k]+'</b><small>открыто '+n+' из '+fs.length+'</small></button>'}).join('');
+ const B=Object.keys(W.d).map(k=>{const fs=W.f.filter(f=>f.d===k&&(!f.till||S.day<HD(f.till[0],f.till[1],1)||cx['w_'+f.id])),n=fs.filter(f=>cx['w_'+f.id]).length;return '<button data-walk="'+k+'" '+(left>0?'':'disabled')+'><b>'+W.d[k]+'</b><small>открыто '+n+' из '+fs.length+'</small></button>'}).join('');
  return '<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Прогулка по городу</h3><p class="now">День на один квартал: смотреть, слушать, расспрашивать. '+(left>0?'Можно ещё '+pl(left,'прогулку','прогулки','прогулок')+' за этот приезд.':'На этот приезд прогулок хватит.')+(HARD()?' На базаре берегите кошелёк.':'')+'</p><div class="acts2">'+B+'</div></div>'}
 function walk(k){const W=WALK[S.city];if(!W||!W.d[k]||walkLeft()<=0)return;S.walkN=(S.walkN||0)+1;passDays(1,false);if(S.end)return;spirit(3,6);xp(CLANG[S.city][0],5);
- let pick2='';if(k==='bazaar'&&HARD()&&rnd()<0.1){const n=Math.min(Math.floor(S.silver),ri(3,8));if(n>0){S.silver-=n;pick2='В толчее у вас срезали кошелёк с мелочью: −'+n+' серебра.'}}
- const fs=W.f.filter(f=>f.d===k),fresh=fs.filter(f=>!cx['w_'+f.id]),here=fs.filter(f=>!(S.wSeen||[]).includes(f.id));
+ let pick2='';if(['bazaar','market'].includes(k)&&HARD()&&rnd()<0.1){const n=Math.min(Math.floor(S.silver),ri(3,8));if(n>0){S.silver-=n;pick2='В толчее у вас срезали кошелёк с мелочью: −'+n+' серебра.'}}
+ const fs=W.f.filter(f=>f.d===k&&(!f.till||S.day<HD(f.till[0],f.till[1],1))),fresh=fs.filter(f=>!cx['w_'+f.id]),here=fs.filter(f=>!(S.wSeen||[]).includes(f.id));
  const evs=CEV.filter(e=>e.walk&&e.city.includes(S.city)&&(!e.cond||e.cond()));
  if(evs.length&&(rnd()<(fresh.length?0.25:0.5))){const e=pickW(evs);S.log.push('<b>'+dstr(S.day)+'</b> Прогулка ('+C[S.city].n+', '+W.d[k].toLowerCase()+').'+(pick2?' '+pick2:''));if(pick2)toast(pick2,3500);S.evTxt=null;S.ev=e.id;S.screen='event';render();return}
+ if(!fs.length){S.log.push('<b>'+dstr(S.day)+'</b> Прогулка ('+C[S.city].n+', '+W.d[k].toLowerCase()+').'+(pick2?' '+pick2:''));toast(pick2||'Вы весь день бродили по улицам. Ничего нового.',3500);render();return}
  const f=pick(fresh.length?fresh:here.length?here:fs);S.wSeen=(S.wSeen||[]).concat(f.id);const neu=!cx['w_'+f.id];unlock('w_'+f.id,neu?'прогулка «'+f.t+'»':null);
  S.log.push('<b>'+dstr(S.day)+'</b> Прогулка ('+C[S.city].n+', '+W.d[k].toLowerCase()+'): «'+f.t+'».'+(pick2?' '+pick2:''));
  showScroll(f.t,[f.txt,'<p><span class="scr-fact">'+tagHTML(f.tag)+' '+f.fact+'</span></p>'].concat(pick2?['<p><i>'+pick2+'</i></p>']:[]),'Прогулка · '+C[S.city].n+' · '+W.d[k],{nolog:1});

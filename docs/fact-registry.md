@@ -397,6 +397,21 @@
 | Миншашань — поющие дюны; озеро Юэяцюань | ✅ (явление) / типично (сцена) | https://en.wikipedia.org/wiki/Singing_Sand_Dunes_(Dunhuang) |
 | «Дуньхуан» — «пылающий маяк»; сигнальные башни ханьской стены | ✅ (традиционное толкование) | https://Www.Wikipedia.org/wiki/Mogao |
 
+### Чанъань
+
+| Факт | Статус | Источник |
+|---|---|---|
+| Рыночные управы раз в 10 дней объявляли цены трёх сортов; для продажи скота, рабов, земли — свидетельство управы | ✅ | https://www.encyclopedia.com/history/news-wires-white-papers-and-books/city-life-tang |
+| «Ху цзи» — девушки-иноземки в винных лавках, героини танской поэзии (Ли Бо) | ✅ | Schafer, The Golden Peaches of Samarkand; https://sogdians.si.edu/the-sogdians-abroad/ |
+| 640 г.: завоевание Гаочана, виноград «кобылий сосок» и виноделие; Тайцзун сделал 8 сортов вина (Цэфу юаньгуй) | ✅ (к уточнению по первоисточнику) | Schafer, The Golden Peaches of Samarkand |
+| Кварталы со стенами и воротами, ночной запрет; по Танскому кодексу ночное хождение — преступление, и для чиновников | ✅ | https://www1.ihp.sinica.edu.tw/en/Publications/LegalHistoryStudy/1062/Article/379 ; https://www.encyclopedia.com/history/news-wires-white-papers-and-books/city-life-tang |
+| Абэ-но Накамаро (Чао Хэн): в Китае с 717 г., друг Ли Бо и Ван Вэя; 753 г. — кораблекрушение, плач Ли Бо; возвращение в Чанъань в 755 г.; умер в Китае | ✅ | https://en.wikipedia.org/wiki/Abe_no_Nakamaro ; https://japanese-wiki-corpus.github.io/person/ABE no Nakamaro.html |
+| Малая пагода диких гусей, 707 г., монастырь Цзяньфу; Ицзин ходил в Индию морем (671–695) и переводил там | ✅ | https://en.wikipedia.org/wiki/Small_Wild_Goose_Pagoda ; https://en.wikipedia.org/wiki/Yijing_(monk) |
+| Храмы сянь в Чанъане, в западной части у Западного рынка; должность сабао (согд. «глава каравана») | ✅ | https://en.wikipedia.org/wiki/Sabao |
+| Согдийский вихрь при дворе Сюаньцзуна; Ань Лушань танцевал его перед императором | ✅ | https://sogdians.si.edu/the-sogdians-abroad/ ; https://archaeology.org/issues/online/collection/the-new-sogdian-sound/ |
+| Поло при Тан; ок. 709–710 г. будущий Сюаньцзун вчетвером обыграл десятерых тибетцев | ✅ (к уточнению по первоисточнику) | https://en.wikipedia.org/wiki/Polo#History |
+| Сцены прогулок (кто что говорит на улице) | типично | — |
+
 ### Уличные события (все города)
 
 | Событие | Статус |
