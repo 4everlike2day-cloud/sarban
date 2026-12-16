@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=6">
+<link rel="stylesheet" href="game.css?v=7">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=42"></script>
+<script src="data.js?v=43"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1777,7 +1777,7 @@ function renderTravel(){
  '<div class="panel jpan"><h3>Журнал</h3>'+logHTML()+'</div></div>';
  $('sw').onclick=searchWater;if($('slg'))$('slg').onclick=slaughter;if($('rd'))$('rd').onclick=restDay;$('tb').onclick=turnBack;if($('talk'))$('talk').onclick=compTalk;
 }
-function tagHTML(t){return '<span class="tag '+t+'">'+({doc:'задокументировано',typ:'типично для эпохи',leg:'легенда'})[t]+'</span>'}
+function tagHTML(t){return '<span class="tag '+t+'">'+({doc:'задокументировано',chr:'по рассказу хрониста',typ:'типично для эпохи',leg:'легенда'})[t]+'</span>'}
 function renderEvent(){
  const where=S.trip?cN(S.trip.a)+' → '+cN(S.trip.b):cN(S.city);
  if(S.evOut){const o=S.evOut;
