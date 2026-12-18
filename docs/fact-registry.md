@@ -480,3 +480,20 @@
 | Йездигерд III убит у Мерва в 651 г.; версии: мельник, марзбан Махуйа, сговор с Низаком; тело извлёк христианский священник / епископ Мерва | chr | https://en.wikipedia.org/wiki/Yazdegerd_III ; https://journals.ur.edu.pl/anabasis/article/download/10251/9337/19598 ; https://harvardartmuseums.org/collections/object/98583 |
 | Мир-аб, плотины и каналы Мургаба — по описаниям X в. | typ | https://www.inkl.com/news/lost-cities-5-how-the-magnificent-city-of-merv-was-razed-and-never-recovered |
 | Не приняты из исходного плана: «Илия похоронил Йездигерда» (ат-Табари не называет епископа по имени), «могила Йездигерда в Мерве», «Махуйа лично убил шаха», «Али ибн Сахл Раббан — врач Мерва 750-х» (жил в IX в.), «Кутейба завоевал Кашгар» (поход спорен) | — | разбор GPT |
+
+### Ктесифон / аль-Мадаин (прогулка, v0.64)
+
+| Факт | Статус | Источник |
+|---|---|---|
+| 637: взятие Ктесифона; Саад устроил молельню в айване дворца (ат-Табари) | ✅ | ат-Табари; https://Www.Wikipedia.org/wiki/Mahoza |
+| «Весна Хосрова» — ковёр, разрезан и поделён при Умаре | chr | ат-Табари |
+| 762: аль-Мансур велел разбирать Белый дворец, затраты больше пользы; совет Халида ибн Бармака | chr | https://hadithunlocked.com/history:2805 ; https://hadithunlocked.com/history/5/15 |
+| Аба II (741–751), спор о школе, умер старше ста лет (Бар-Эбрей) | chr | https://en.wikipedia.org/wiki/Aba_II |
+| Сурин (753) подкупил эмира аль-Мадаина (Мари), низложен, отправлен в Басру; Яков II 753–773 | chr | https://Www.wikipedia.org/wiki/Surin_of_Seleucia-Ctesiphon ; https://en.wikipedia.com/wiki/List_of_Catholicoi_of_the_East |
+| Перенос кафедры в Багдад — 775 (по списку) / при Тимофее I (780) | ✅ (две даты) | https://bafybeiaysi4s6lnjev27ln5icwm6tueaw2vdykrtjkwiphwekaywqhcjze.ipfs.ipfs.hypha.coop/wiki/List_of_Patriarchs_of_the_Church_of_the_East |
+| Махоза — еврейское название; академия Равы (IV в.) | ✅ | https://Www.Wikipedia.org/wiki/Mahoza |
+| Куффы и келеки на Тигре | ✅ | общеизвестно |
+| Салман аль-Фариси — наместник аль-Мадаина, похоронен 656/7; Салман-Пак | ✅ | https://Www.Wikipedia.org/wiki/Mahoza |
+| Хорасанцы-«мусаввида» в Ираке после 750 | typ | — |
+| Абу Муслим убит в 755 у аль-Мадаина (Румия) по приказу аль-Мансура | ✅ | https://en.wikipedia.org/wiki/Abu_Muslim ; https://sourcebooks.web.fordham.edu/source/masoudi.asp |
+| Не принято из исходных планов: «Петион — патриарх незадолго до 750» (он до 740, в 741–751 — Аба II), «Хенанишо II перенёс кафедру» (по разным данным — 775 или Тимофей I в 780), «Халид ибн Бармак — визирь трёх халифов» (упрощение), «гробница Салмана — главная святыня уже в VIII в.» (не проверено) | — | — |
