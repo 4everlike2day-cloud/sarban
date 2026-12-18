@@ -465,3 +465,18 @@
 | Муканна: бои у Бухары с 776; гибель 779–780 (Нахшеби у Наршахи — 783); «белоодеждные» | ✅ | https://iranicaonline.org/articles/bukhara-ii ; https://www.iranicaonline.org/articles/moqanna |
 | «Луна Нахшеба» | leg | https://www.iranicaonline.org/articles/moqanna |
 | События «Семьсот замков», «Долг дома худатов», «Белые одежды» — игровые сцены на исторической основе | chr / typ | — |
+
+### Мерв (прогулка, v0.64)
+
+| Факт | Статус | Источник |
+|---|---|---|
+| Февраль 748: Абу Муслим переносит правительство и базары из Гяур-Калы к каналу Маджан; мечеть и дар аль-имара там же; дворец с купольным залом, 4 айванами и двором — по аль-Истахри (X в.) | ✅ | https://www.archnet.org/sites/2907 ; https://intarch.ac.uk/journal/issue25/1/4_4_10.html ; https://voicesoncentralasia.org/?p=7678 |
+| Мечеть Бану Махан — вторая половина VII в., центр Гяур-Калы на перекрёстке главных улиц; стала тесной, новая мечеть у Маджана | ✅ | https://iranturan.leiden.edu/cities/marv/ ; https://dergipark.org.tr/tr/download/article-file/1856684 |
+| Арабо-сасанидские драхмы с арабскими словами по краю | ✅ | общеизвестно (нумизматика) |
+| Буддийская ступа и монастырь в Гяур-Кале, рукописи на бересте в сосуде | ✅ | https://www.wikipedia.com/wiki/User:Sprigitgirl/sandbox (к уточнению по отчётам раскопок) |
+| Мерв — митрополия Церкви Востока с 554 г.; форма для отливки подвесок-крестиков | ✅ | https://en.wikipedia.com/wiki/Merv_(East_Syriac_Ecclesiastical_Province) ; https://journals.uclpress.co.uk/ai/article/905/galley/12679/view |
+| Илия Мервский: «Хроника Хузистана» (ок. 660), обращение тюрок и «царька», буря и крестное знамение; ок. 644 г.; умер после 659 г. | chr | https://en.wikipedia.org/wiki/Elias_of_Merv ; https://en.wikipedia.org/wiki/Khuzistan_Chronicle |
+| Аль-Хакам ибн Амр аль-Гифари (ум. ок. 670), Бурайда (ум. 682–683) похоронены в Мерве; мавзолей — XV в. | ✅ | разбор GPT от 18.12.2026; https://dergipark.org.tr/tr/download/article-file/1856684 |
+| Йездигерд III убит у Мерва в 651 г.; версии: мельник, марзбан Махуйа, сговор с Низаком; тело извлёк христианский священник / епископ Мерва | chr | https://en.wikipedia.org/wiki/Yazdegerd_III ; https://journals.ur.edu.pl/anabasis/article/download/10251/9337/19598 ; https://harvardartmuseums.org/collections/object/98583 |
+| Мир-аб, плотины и каналы Мургаба — по описаниям X в. | typ | https://www.inkl.com/news/lost-cities-5-how-the-magnificent-city-of-merv-was-razed-and-never-recovered |
+| Не приняты из исходного плана: «Илия похоронил Йездигерда» (ат-Табари не называет епископа по имени), «могила Йездигерда в Мерве», «Махуйа лично убил шаха», «Али ибн Сахл Раббан — врач Мерва 750-х» (жил в IX в.), «Кутейба завоевал Кашгар» (поход спорен) | — | разбор GPT |
