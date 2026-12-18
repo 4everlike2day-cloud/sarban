@@ -1129,7 +1129,7 @@ function tick(){
  if(t.ter==='desert'&&S.nat!=='saka'&&summer(S.day))hurt(0.3);
  if(S.cargo.horse||frH())S.food-=0.1*((S.cargo.horse||0)+frH());
  compTick();animalTick(t);
- {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
+ {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70&&S.food>0&&S.health>0)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
   if(S.fat>=70)hurt(0.3);
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
   if(DF().mood&&S.mood<30&&S.guards>0&&rnd()<0.03*S.guards){S.guards--;if(S.pass&&S.pass.guards>0)S.pass.guards--;const tx='Недовольный охранник ушёл ночью: поутру его место у костра пустое. Говорят, он подался назад, в '+cA(t.a)+', наниматься к другим.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}}
