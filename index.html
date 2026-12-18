@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=53"></script>
+<script src="data.js?v=54"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -856,6 +856,21 @@ const CEV=[
    ch:[[WTX.k_white.ch[0],()=>{if(S.guards>=2){S.rep=(S.rep||0)+1;return 'Охранники встают плечом к плечу, и всадники, покружив, уходят искать добычу полегче.'}return 'Охраны слишком мало. Всадники срезают вьюки и уносятся в степь. '+loseCargo(1,true)},WTX.k_white.hint[0]],
     [WTX.k_white.ch[1],()=>{const p=Math.min(30,Math.floor(S.silver));S.silver-=p;return 'Вы отдаёте '+p+' серебра. Всадники расступаются.'},WTX.k_white.hint[1]],
     [WTX.k_white.ch[2],()=>{passDays(4);return 'Вы уходите окольной дорогой через сады и арыки и теряете четыре дня.'},WTX.k_white.hint[2]]]},
+  {id:'w_tfheat',t:WTX.w_tfheat.t,tag:'typ',city:['TF'],w:6,walk:1,wd:'hills',cond:()=>summer(S.day),
+   txt:()=>'Проводник предлагает отвести вас к пещерным храмам в ущелье прямо сейчас, в полдень. От красных скал пышет жаром, воздух дрожит. «Вечером пойдём — прохладнее, но потеряете день», — говорит он.',
+   ch:[[WTX.w_tfheat.ch[0],()=>{hurt(6);const n=!cx.w_tf_toyok;unlock('w_tf_toyok',n?'прогулка «Пещеры в ущелье»':null);return 'Вы идёте по раскалённой тропе, голова гудит от жары. Зато в ущелье прохладно: ручей, виноградники, кельи в обрывах.'+(n?' Новая запись в «Прогулках».':'')},WTX.w_tfheat.hint[0]],
+    [WTX.w_tfheat.ch[1],()=>{passDays(1,false);const n=!cx.w_tf_toyok;unlock('w_tf_toyok',n?'прогулка «Пещеры в ущелье»':null);return 'Вы ждёте, пока спадёт жара, и к закату добираетесь до ущелья. Монахи зажигают светильники в пещерах.'+(n?' Новая запись в «Прогулках».':'')},WTX.w_tfheat.hint[1]],
+    [WTX.w_tfheat.ch[2],()=>'Вы благодарите проводника и возвращаетесь в тень городских стен.']]},
+  {id:'w_tfscribe',t:WTX.w_tfscribe.t,tag:'typ',city:['TF'],w:6,walk:1,wd:'market',cond:()=>Object.keys(S.cargo).some(g=>S.cargo[g]>=1&&GI[g]),
+   txt:()=>{const g=Object.keys(S.cargo).find(g=>S.cargo[g]>=1&&GI[g]);S.wGood=g;return 'Местный торговец хочет купить у вас вьюк ('+GI[g].n.toLowerCase()+') чуть дороже рыночной цены, но платить обещает через неделю. Писарь у ворот базара предлагает составить договор: с поручителями и отпечатками пальцев.'},
+   ch:[[WTX.w_tfscribe.ch[0],()=>{const g=S.wGood;if(!g||!(S.cargo[g]>=1))return 'Товара уже нет.';if(S.silver<3)return 'Серебра не хватает даже на писаря.';const v=Math.round(sellP(g)*1.15);S.silver-=3;takeQ(g,1);S.silver+=v;return 'Писарь записывает цену, имена поручителей и обводит пальцы сторон. Через неделю торговец платит '+v+' серебра — договор есть договор.'},WTX.w_tfscribe.hint[0]],
+    [WTX.w_tfscribe.ch[1],()=>{const g=S.wGood;if(!g||!(S.cargo[g]>=1))return 'Товара уже нет.';const v=Math.round(sellP(g)*1.15);takeQ(g,1);if(rnd()<(S.diff==='easy'?0.15:0.3)){const h=Math.floor(v/2);S.silver+=h;return 'Через неделю торговец разводит руками: денег нет, отдаёт только '+h+' серебра. Свидетелей у вас нет.'}S.silver+=v;return 'Торговец держит слово и платит '+v+' серебра.'},WTX.w_tfscribe.hint[1]],
+    [WTX.w_tfscribe.ch[2],()=>'Вы отказываетесь. Писарь пожимает плечами и ждёт следующего купца.']]},
+  {id:'w_tfpaper',t:WTX.w_tfpaper.t,tag:'typ',city:['TF'],w:8,walk:1,wd:'jiaohe',cond:()=>(S.cargo.paper||0)>=1,
+   txt:()=>'Монахи из святилища в Цзяохэ узнают, что у вас в грузе бумага. Им нечем переписывать сутры: пишут на обороте старых счетов. Настоятель просит продать бумагу — или пожертвовать её ради заслуги.',
+   ch:[[WTX.w_tfpaper.ch[0],()=>{if(!((S.cargo.paper||0)>=1))return 'Бумаги уже нет.';takeQ('paper',1);S.rep=(S.rep||0)+1;spirit(0,8);return 'Монахи кланяются и обещают поминать вас в молитвах. В караван-сарае говорят о щедром купце.'},WTX.w_tfpaper.hint[0]],
+    [WTX.w_tfpaper.ch[1],()=>{if(!((S.cargo.paper||0)>=1))return 'Бумаги уже нет.';const v=Math.round(sellP('paper')*1.1);takeQ('paper',1);S.silver+=v;return 'Настоятель отсчитывает '+v+' серебра из монастырской казны.'},WTX.w_tfpaper.hint[1]],
+    [WTX.w_tfpaper.ch[2],()=>'Вы отказываете. Монахи молча возвращаются к своим старым счетам.']]},
   {id:'w_words',t:WTX.w_words.t,tag:'typ',city:CK,w:5,rep:1,walk:1,
    txt:()=>{const l=CLANG[S.city][0];return lvl(l)>=2?'Вы торгуетесь за провиант. Двое торговцев переговариваются '+LADV[l]+', думая, что чужак не поймёт: «Накинем ему треть, всё равно не разберёт». Вы понимаете каждое слово.':'Вы торгуетесь за провиант. Двое торговцев переговариваются '+LADV[l]+' и посмеиваются. Вы не понимаете ни слова, но цена явно выросла.'},
    ch:()=>{const l=CLANG[S.city][0],kn=lvl(l)>=2,room=Math.max(0,Math.min(5,maxFood()-Math.floor(S.food)));const r=[];
