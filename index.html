@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=55"></script>
+<script src="data.js?v=56"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -856,6 +856,22 @@ const CEV=[
    ch:[[WTX.k_white.ch[0],()=>{if(S.guards>=2){S.rep=(S.rep||0)+1;return 'Охранники встают плечом к плечу, и всадники, покружив, уходят искать добычу полегче.'}return 'Охраны слишком мало. Всадники срезают вьюки и уносятся в степь. '+loseCargo(1,true)},WTX.k_white.hint[0]],
     [WTX.k_white.ch[1],()=>{const p=Math.min(30,Math.floor(S.silver));S.silver-=p;return 'Вы отдаёте '+p+' серебра. Всадники расступаются.'},WTX.k_white.hint[1]],
     [WTX.k_white.ch[2],()=>{passDays(4);return 'Вы уходите окольной дорогой через сады и арыки и теряете четыре дня.'},WTX.k_white.hint[2]]]},
+  {id:'w_htstone',t:WTX.w_htstone.t,tag:'typ',city:['HT'],w:6,walk:1,wd:'rivers',
+   txt:()=>'На отмели сборщик показывает вам камень в бурой корке — «в рубашке». Что внутри, не видно: может, белый нефрит, а может, простой камень. Он просит недорого. Резчик рядом предлагает за плату пропилить «окно» и посмотреть.',
+   ch:[[WTX.w_htstone.ch[0],()=>{const p=Math.ceil(buyP('jade')*0.35);if(S.silver<p)return 'Серебра не хватает.';if(used()+0.125>cap()+1e-9)return 'Животным некуда взять ещё груз.';S.silver-=p;if(rnd()<(S.diff==='easy'?0.4:0.55))return 'Дома вы колете камень: внутри серый кварц. '+p+' серебра — в реку.';addBuy('jade',0.125,p);return 'Повезло: под коркой белый нефрит. Камень ваш за '+p+' серебра.'},WTX.w_htstone.hint[0]],
+    [WTX.w_htstone.ch[1],()=>{const p=Math.ceil(buyP('jade')*0.6);if(S.silver<p+4)return 'Серебра не хватает.';if(used()+0.125>cap()+1e-9)return 'Животным некуда взять ещё груз.';S.silver-=p+4;addBuy('jade',0.125,p);return 'Резчик пропиливает окошко: внутри зеленоватый нефрит. Сборщик сразу поднимает цену, но вы берёте камень за '+p+' серебра.'},WTX.w_htstone.hint[1]],
+    [WTX.w_htstone.ch[2],()=>'Вы оставляете камень на отмели. Сборщик ищет другого покупателя.']]},
+  {id:'w_htspata',t:WTX.w_htspata.t,tag:'typ',city:['HT'],w:6,walk:1,wd:'palace',cond:()=>S.day>=HD(770,1,1),
+   txt:()=>'Сельский староста-спата останавливает вас у ворот: гарнизону не хватает зерна, и каждый, кто пользуется дорогой, должен помочь. Он просит провиант или серебро.',
+   ch:[[WTX.w_htspata.ch[0],()=>{if(S.food<4)return 'Вам самим едва хватает.';S.food-=4;S.rep=(S.rep||0)+1;return 'Писец записывает ваше имя по-хотански и по-китайски. Староста благодарит.'},WTX.w_htspata.hint[0]],
+    [WTX.w_htspata.ch[1],()=>{if(S.silver<6)return 'Серебра не хватает.';S.silver-=6;return 'Староста берёт серебро и отпускает вас.'},WTX.w_htspata.hint[1]],
+    [WTX.w_htspata.ch[2],()=>{S.rep=(S.rep||0)-1;return 'Староста хмурится и что-то говорит писцу. В караван-сарае на вас косятся.'},WTX.w_htspata.hint[2]]]},
+  {id:'w_htmerchant',t:WTX.w_htmerchant.t,tag:'typ',city:['HT'],w:5,walk:1,wd:'market',
+   txt:()=>'Персидский купец с востока Ирана подсаживается к вам в караван-сарае: давно не слышал новостей с запада. Он готов рассказать о дорогах и ценах — и, может быть, поменяться товаром.',
+   ch:()=>{const r=[[WTX.w_htmerchant.ch[0],()=>{xp('fa',15);spirit(0,5);return 'Вы проводите вечер в беседе на персидском. Купец рассказывает, какие дороги неспокойны и где нынче дорог шёлк.'},WTX.w_htmerchant.hint[0]]];
+    const g=Object.keys(S.cargo).find(g=>S.cargo[g]>=1&&GI[g]&&g!=='carpet');
+    if(g&&GI.carpet)r.push([WTX.w_htmerchant.ch[1],()=>{if(!(S.cargo[g]>=1))return 'Товара уже нет.';takeQ(g,1);addBuy('carpet',1,Math.round(buyP(g)));return 'Вы меняете вьюк ('+GI[g].n.toLowerCase()+') на хорасанский ковёр.'},WTX.w_htmerchant.hint[1]]);
+    r.push([WTX.w_htmerchant.ch[2],()=>'Вы вежливо кланяетесь и уходите спать.']);return r}},
   {id:'w_kunaosha',t:WTX.w_kunaosha.t,tag:'typ',city:['KU'],w:6,walk:1,wd:'market',
    txt:()=>'Горец из северных ущелий отводит вас в сторону: у него вьюк нашатыря прямо с гор, вдвое дешевле, чем на базаре. Кристаллы мутные — то ли сырьё, то ли наполовину соль.',
    ch:[[WTX.w_kunaosha.ch[0],()=>{const p=Math.ceil(buyP('naosha')*0.5);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;if(rnd()<(S.diff==='easy'?0.2:0.4)){return 'Дома вы растворяете кристалл в воде: почти одна соль. Вьюк годится только на выброс. Вы потеряли '+p+' серебра.'}addBuy('naosha',1,p);return 'Повезло: нашатырь чистый. Вьюк ваш за '+p+' серебра.'},WTX.w_kunaosha.hint[0]],
