@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=59"></script>
+<script src="data.js?v=60"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -856,6 +856,20 @@ const CEV=[
    ch:[[WTX.k_white.ch[0],()=>{if(S.guards>=2){S.rep=(S.rep||0)+1;return 'Охранники встают плечом к плечу, и всадники, покружив, уходят искать добычу полегче.'}return 'Охраны слишком мало. Всадники срезают вьюки и уносятся в степь. '+loseCargo(1,true)},WTX.k_white.hint[0]],
     [WTX.k_white.ch[1],()=>{const p=Math.min(30,Math.floor(S.silver));S.silver-=p;return 'Вы отдаёте '+p+' серебра. Всадники расступаются.'},WTX.k_white.hint[1]],
     [WTX.k_white.ch[2],()=>{passDays(4);return 'Вы уходите окольной дорогой через сады и арыки и теряете четыре дня.'},WTX.k_white.hint[2]]]},
+  {id:'w_kfdates',t:WTX.w_kfdates.t,tag:'typ',city:['KF'],w:6,walk:1,wd:'market',cond:()=>{const m=mon(S.day);return m>=7&&m<=9},
+   txt:()=>'Осенью в Куфу везут финики нового урожая из пальмовых рощ Савада. Перекупщик у ворот отдаёт вьюк дешевле, чем на базаре: «Бери, пока свежие, через месяц цена поднимется».',
+   ch:[[WTX.w_kfdates.ch[0],()=>{const p=Math.ceil(buyP('dates')*0.7);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('dates',1,p);return 'Вьюк свежих фиников ваш за '+p+' серебра.'},WTX.w_kfdates.hint[0]],
+    [WTX.w_kfdates.ch[1],()=>'Вы проходите мимо. Перекупщик уже зазывает следующего.']]},
+  {id:'w_kfpilgrims',t:WTX.w_kfpilgrims.t,tag:'typ',city:['KF'],w:5,walk:1,wd:'mosque',
+   txt:()=>'У мечети собирается караван паломников в Мекку: от Куфы через пустыню идёт большая дорога хаджа. Паломникам не хватает провианта, и они спрашивают, не продаст ли купец часть своих запасов.',
+   ch:[[WTX.w_kfpilgrims.ch[0],()=>{if(S.food<8)return 'Вам самим едва хватает.';S.food-=5;S.silver+=14;return 'Паломники платят 14 серебра за пять дней провианта и благодарят.'},WTX.w_kfpilgrims.hint[0]],
+    [WTX.w_kfpilgrims.ch[1],()=>{if(S.food<8)return 'Вам самим едва хватает.';S.food-=5;S.rep=(S.rep||0)+1;spirit(0,6);return 'Старик-паломник обещает помолиться за вас у Каабы. В караван-сарае говорят о щедром купце.'},WTX.w_kfpilgrims.hint[1]],
+    [WTX.w_kfpilgrims.ch[2],()=>'Вы желаете паломникам доброго пути и уходите.']]},
+  {id:'w_kfscales',t:WTX.w_kfscales.t,tag:'typ',city:['KF'],w:5,walk:1,wd:'market',
+   txt:()=>'Покупатель утверждает, что ваши весы врут и вы недовесили ему товар. Собирается толпа. Кто-то советует позвать знатока права из учеников Абу Ханифы — они разбирают торговые споры.',
+   ch:[[WTX.w_kfscales.ch[0],()=>{if(S.silver<1)return 'Серебра не хватает даже правоведу.';S.silver-=1;S.rep=(S.rep||0)+1;return 'Правовед проверяет весы гирями смотрителя рынка: всё честно. Покупатель извиняется, а вы платите знатоку один дирхем.'},WTX.w_kfscales.hint[0]],
+    [WTX.w_kfscales.ch[1],()=>{if(rnd()<0.5)return 'Вы громко стоите на своём, и покупатель, махнув рукой, уходит.';const p=Math.min(4,Math.floor(S.silver));S.silver-=p;return 'Толпа на стороне покупателя: чужаку не верят. Вы отдаёте '+p+' серебра, чтобы не дошло до смотрителя рынка.'},WTX.w_kfscales.hint[1]],
+    [WTX.w_kfscales.ch[2],()=>{const p=Math.min(4,Math.floor(S.silver));S.silver-=p;return 'Вы возвращаете '+p+' серебра, лишь бы не терять времени.'},WTX.w_kfscales.hint[2]]]},
   {id:'w_ksboots',t:WTX.w_ksboots.t,tag:'typ',city:['KS'],w:6,walk:1,wd:'market',
    txt:()=>'Сапожник у западных ворот предлагает войлочные сапоги и подбитые шерстью рукавицы: «На перевалах и летом снег. Погонщики в соломенных сандалиях там ноги отморозят».',
    ch:[[WTX.w_ksboots.ch[0],()=>{if(S.silver<4)return 'Серебра не хватает.';S.silver-=4;spirit(0,10);return 'Погонщики примеряют сапоги и довольно топают по мостовой. Им теперь не страшны горы.'},WTX.w_ksboots.hint[0]],
