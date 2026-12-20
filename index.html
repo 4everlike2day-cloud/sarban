@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=12">
+<link rel="stylesheet" href="game.css?v=13">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn ico" aria-pressed="true" title="Музыка" aria-label="Музыка"><img class="hic" src="assets/icons/set/ui_music_on.webp" width="22" height="22" alt=""></button><button id="langBtn" class="helpbtn ico" title="Язык игры: русский" aria-label="Язык игры: русский"><img class="hic" src="assets/icons/set/ui_lang.webp" width="22" height="22" alt=""></button><button id="newBtn" class="helpbtn" hidden><img class="hic" src="assets/icons/set/ui_new.webp" width="22" height="22" alt="">Новая партия</button><button id="helpBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_help.webp" width="22" height="22" alt="">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes"><img class="hic" src="assets/icons/set/ui_notes.webp" width="22" height="22" alt="">Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc"><img class="hic" src="assets/icons/set/ui_enc.webp" width="22" height="22" alt="">Энциклопедия</button><button id="fbBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_fb.webp" width="22" height="22" alt="">Отзыв</button></span></header>
@@ -60,7 +60,7 @@
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
 <script src="data.js?v=70"></script>
 <script src="enc.js?v=3"></script>
-<script src="guide.js?v=3"></script>
+<script src="guide.js?v=4"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -2240,7 +2240,7 @@ $('helpBtn').onclick=()=>guideOpen();
 let gCur='start';
 function guideShow(id){const i=Math.max(0,GUIDE.findIndex(g=>g.id===id));const g=GUIDE[i];gCur=g.id;
  $('gNav').innerHTML=GUIDE.map((x,k)=>'<button data-gp="'+x.id+'"'+(x.id===g.id?' aria-current="page"':'')+'>'+(x.ic?'<img src="assets/ui/doodle_'+x.ic+'.webp" alt="">':'<i>'+(k+1)+'</i>')+x.n+'</button>').join('');
- $('gPage').innerHTML='<div class="gin"><h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'<div class="dfoot">'+(i>0?'<button class="lnk" data-gp="'+GUIDE[i-1].id+'">← '+GUIDE[i-1].n+'</button>':'<span></span>')+'<small>'+(i+1)+' / '+GUIDE.length+'</small>'+(i<GUIDE.length-1?'<button class="lnk" data-gp="'+GUIDE[i+1].id+'">'+GUIDE[i+1].n+' →</button>':'<span></span>')+'</div></div>';
+ $('gPage').innerHTML='<div class="gin"><h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'</div>';
  $('gPage').querySelector('.gin').scrollTop=0}
 function guideOpen(id){guideShow(id||gCur);const h=$('help');if(!h.open)h.showModal()}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-gp]');if(g){e.preventDefault();guideOpen(g.dataset.gp);return}
