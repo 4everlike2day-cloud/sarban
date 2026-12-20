@@ -60,7 +60,7 @@
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
 <script src="data.js?v=70"></script>
 <script src="enc.js?v=4"></script>
-<script src="guide.js?v=6"></script>
+<script src="guide.js?v=7"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1544,10 +1544,12 @@ function cardHTML(c){
  '<div class="know"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(k.know)+'</p></div>'+
  '<details><summary>Что будет потом</summary><p>'+rt(futOf(c))+'</p></details>';
 }
+function caravanHTML(){return '<div class="panel" style="background:rgba(0,0,0,.15);margin-top:12px"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+'</div>'}
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+walkPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
+ return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+walkPanel()+lg+(S.path.length>1?'<div class="row" style="margin-top:12px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div><div>'+cardHTML(S.city)+'</div></div>';
 }
+
 /* Прогулка по городу: день на квартал, до трёх прогулок за приезд. Находки — WALK (data.js); иногда вместо находки — уличное событие (CEV с walk:1). */
 function walkLeft(){return 3-(S.walkN||0)}
 const wNow=f=>(!f.till||S.day<HD(f.till[0],f.till[1],1))&&(!f.from||S.day>=HD(f.from[0],f.from[1],1));
@@ -1852,7 +1854,7 @@ function tabPeople(){
  if(pt==='lang')return sub+'<div class="grid"><div>'+langs+'</div><div>'+ip+'</div></div>';
  const r=repHere();
  const st='<div class="prof"><div class="lab">Слава и положение</div><h3>'+repStatus()+'</h3><div class="pgrid">'+pf(HARD()?'Репутация здесь':'Репутация',(r>0?'+':r<0?'−':'')+Math.abs(r))+pf('Услуги властям',S.favor||0)+pf('Капитал',IC('coin')+' '+worth())+pf('Достижения',Object.keys(S.ach||{}).length+' / '+ACH.length)+'</div><p class="now" style="margin:8px 0 0">Репутация растёт, когда вы честно и вовремя доставляете людей и грузы, и падает от опозданий, обмана и тёмных дел. По ней о вас судят посредники, канцелярии и чужие караваны.</p></div>';
- return sub+'<div class="grid"><div>'+prof+'</div><div>'+st+(HARD()?molvaHTML():'')+'</div></div>';
+ return sub+'<div class="grid"><div>'+prof+caravanHTML()+'</div><div>'+st+(HARD()?molvaHTML():'')+'</div></div>';
 }
 function tabDocs(){
  const dz=S.dzTab||'pass';
