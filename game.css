@@ -227,3 +227,14 @@ body[data-page="notes"] .mapband,body[data-page="notes"] .playz,body[data-page="
 .pageback{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-top:20px}
 .page .codex{border-top:0;padding-top:8px}
 .helpbtn[aria-current="page"]{border-color:var(--saf);color:var(--saf)}
+
+/* путевые записки: вкладки, достижения, группы по городам */
+.cxtabs{margin-top:14px}.cxtabs small{color:var(--mut);font-weight:400;margin-left:4px}
+.cxf.sub{margin:0 0 12px}.cxf.sub small{color:var(--mut);margin-left:4px}
+.ccard.off .th i{filter:grayscale(1) brightness(.6)!important;inset:0!important}.ccard.off .th b{color:#b9b3a6}
+.cx.achs{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.acard{display:flex;gap:12px;align-items:center}.acard .ic{flex:none;width:48px;height:48px;filter:grayscale(1) brightness(.55);opacity:.7}
+.acard.on .ic{filter:none;opacity:1}.acard b{display:block}.acard small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:2px}
+.acard:not(.on) b{color:#a7a196}.acard .tag{margin-top:4px;display:inline-block}
+.cxcity{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:8px 0;padding:0}.cxcity summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.cxcity summary small{color:var(--mut)}.cxcity[disabled] summary{cursor:default;color:var(--mut)}.cxcity .cxl{border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
