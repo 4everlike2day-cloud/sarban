@@ -59,8 +59,8 @@
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
 <script src="data.js?v=70"></script>
-<script src="enc.js?v=3"></script>
-<script src="guide.js?v=5"></script>
+<script src="enc.js?v=4"></script>
+<script src="guide.js?v=6"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -128,7 +128,7 @@ function addBuy(g,a,unitP){const h=S.cargo[g]||0;addQ(g,a);S.basis[g]=((S.basis[
 // Ослы и яки: грузоподъёмность и жара — по источникам в docs/fact-registry.md; цены и доли расхода — игровые.
 const AN={camel:{n:'бактриан',f:['бактриан','бактриана','бактрианов'],cap:2,wat:6,eat:0.04,note:'Двугорбый верблюд. Везёт 2 вьюка и 6 дней воды. Терпит пустыню, холод и горы; в летнем зное Ирака и Сирии страдает.'},
  drom:{n:'дромадер',f:['дромадер','дромадера','дромадеров'],cap:2,wat:7,eat:0.04,note:'Одногорбый верблюд. Везёт 2 вьюка и 7 дней воды, зной переносит лучше всех. Мёрзнет зимой и в горах.'},
- donkey:{n:'осёл',f:['осёл','осла','ослов'],cap:1,wat:0,eat:0.02,note:'Дёшев. Везёт один вьюк, и это для него предел: воду и еду для каравана на него не грузят. Неприхотлив, но в жару пьёт много: в летней пустыне тратит лишнюю воду.'},
+ donkey:{n:'осёл',f:['осёл','осла','ослов'],cap:1,wat:2,eat:0.02,note:'Дёшев. Везёт один вьюк и 2 дня воды и еды. Неприхотлив, но в жару пьёт много: в летней пустыне тратит лишнюю воду.'},
  phorse:{n:'вьючный конь',f:['вьючный конь','вьючных коня','вьючных коней'],cap:1,wat:2,eat:0.08,note:'Везёт один вьюк и 2 дня запаса. Самый быстрый: караван из одних коней идёт на 15% быстрее. Ест зерно, в пустыне страдает.'},
  yak:{n:'як',f:['як','яка','яков'],cap:1,wat:2,eat:0.03,note:'Везёт один вьюк и 2 дня запаса. На горных перевалах бережёт людей; жару пустыни не выносит.'}};
 const ANK=Object.keys(AN);
@@ -1632,7 +1632,7 @@ function tabInn(){
  const sub='<div class="bztabs" role="tablist">'+[['yard','Постоялый двор','yard'],['an','Рынок животных','animals']].map(([v,t,ic])=>'<button data-inn="'+v+'" class="'+(it===v?'on':'')+'" role="tab" aria-selected="'+(it===v)+'">'+tIco(ic)+t+'</button>').join('')+'</div>';
  if(it==='an')return sub+innAnimals();
  return sub+'<div class="svc">'+
- '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные (осёл — 0)</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
+ '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
  '<span>Расспросить о дорогах<small>Погонщики — сколько идти, какая погода, хватит ли запаса: 1 серебро. Бывалый караван-баши — ещё и животные, расход запасов, разбойники, беды в городах: 6 серебра</small></span><div class="row"><button data-s="roads" '+(S.silver>=1?'':'disabled')+'>Погонщиков · 1</button><button data-s="roads2" '+(S.silver>=6?'':'disabled')+'>Караван-баши · 6</button></div>'+
  REST.map((r,j)=>'<span>'+r.n+', 5 дней<small>'+restPrice(j)+' серебра. '+r.d+'</small><small class="effs">'+effHTML({hp:r.hp,fat:r.fat,mood:r.mood,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest" data-r="'+j+'" '+(S.silver>=restPrice(j)?'':'disabled')+'>Отдыхать</button></div>').join('')+
