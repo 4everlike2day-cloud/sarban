@@ -1191,7 +1191,7 @@ function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)|
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
  if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
- else if(S.food<days)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+'. Купите провиант в караван-сарае');
+ else if(S.food<days)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+'. Купите провиант в караван-сарае'+(S.silver<(days-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
  if(C[S.city].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает с караваном: на посту будут проблемы (вкладка «Канцелярия»)');
  if(S.guards&&S.silver<S.guards*0.15*days)ws.push('серебра не хватит на жалованье охране, она уйдёт');
