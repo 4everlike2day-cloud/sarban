@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=68"></script>
+<script src="data.js?v=69"></script>
 <script src="enc.js?v=3"></script>
 <script>
 {
@@ -2086,7 +2086,7 @@ function renderCodex(){
    return '<details class="cxcity"'+(v.length?'':' disabled')+'><summary><b>'+C[c].n+'</b><small>'+v.length+' из '+a.length+'</small></summary>'+(v.length?'<div class="cxl">'+v.map(f=>'<div class="cxr"><div class="cxh"><b>'+f.t+'</b>'+tagHTML(f.tag)+'</div><p>'+rt(f.fact)+'</p></div>').join('')+'</div>':'')+'</details>'}).join('');
   body=empty(H+' В крупных городах на вкладке «Город» есть кнопка прогулки по кварталам.')+grp}
  if(cxTab==='story'){
-  const row=(x,by)=>'<div class="cxr"><div class="cxh"><b>'+x.t+'</b><button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>';
+  const row=(x,by)=>'<div class="cxr"><div class="cxh"><b>'+x.t+'</b>'+(x.tag?tagHTML(x.tag):'')+'<button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>';
   const grp=(h,a)=>{const v=a.filter(x=>cx['s_'+x.id]);return '<details class="cxcity"'+(v.length?'':' disabled')+'><summary><b>'+h+'</b><small>'+v.length+' из '+a.length+'</small></summary>'+(v.length?'<div class="cxl">'+v.map(x=>row(x)).join('')+'</div>':'')+'</details>'};
   const po=wk('po'),pv=po.filter(f=>cx['w_'+f.id]);
   body=empty('Рассказы попутчиков у ночного костра, документы, прочитанные на подработке писарем, и стихи, найденные на прогулках.')+
