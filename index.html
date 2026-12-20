@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=9">
+<link rel="stylesheet" href="game.css?v=11">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes">📜 Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc">📚 Энциклопедия</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -29,17 +29,7 @@
 <div class="row" style="margin-top:12px"><button class="go" id="fbGo">Отправить</button></div>
 <p class="now" id="fbNote">Отзыв уйдёт разработчику прямо из игры, своя почта не нужна.</p>
 <div id="fbAlt" hidden><p class="now">Не получилось отправить. Можно письмом на <b>hello@silkpass.uz</b>:</p><div class="row"><button id="fbSend">Открыть почту</button><button id="fbCopy">Скопировать текст</button></div></div></div></dialog>
-<dialog id="help" aria-labelledby="helpT"><div class="hbox"><div class="hhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div>
-<dl class="rules">
-<dt>Два режима — две цели</dt><dd><b>Великий путь.</b> Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Константинополя.<br><b>Вольный купец.</b> Вы начинаете путь в любом городе. Цели «дойти до конца» нет: торгуйте на своём участке пути, богатейте, живите до старости — так торговало большинство купцов.<br>В обоих режимах партия кончается, когда вы осядете в городе или погибнете в пути.</dd>
-<dt>Сложность</dt><dd><b>Лёгкий — Путешествие</b>: история и спокойное исследование; видны запасы и здоровье, погибнуть нельзя — встречные путники помогут, но груз пропадёт. <b>Средний — Испытание</b>: добавляется усталость, караван может погибнуть. <b>Тяжёлый — Выживание</b>: ещё и дух каравана; недовольные спутники уходят, слухам верить труднее. Уровень выбирают перед началом пути.</dd><dt>Музыка</dt><dd>Включается после первого нажатия в игре (так требуют браузеры). Кнопка «Музыка» в шапке выключает и включает её; выбор запоминается.</dd><dt>Сохранение</dt><dd>Партия сохраняется сама. Закройте страницу — в следующий раз продолжите с того же места. «Новая партия» в шапке начинает заново.</dd><dt>Торговля</dt><dd>Товар дешевле там, где его делают, и дороже вдали. Покупайте дёшево, везите, продавайте дорого. Цены в других городах вы узнаёте сами, от встречных караванов и из слухов — сведения стареют.</dd>
-<dt>Караван</dt><dd>Вьюк — 80 кг. Бактриан несёт 2 вьюка и 6 дней запаса, дромадер — 2 вьюка и 7 дней, конь и як — 1 вьюк и 2 дня, осёл — 1 вьюк без запаса. Сами люди несут 12 дней запаса. Як бережёт людей на перевалах, но не выносит жары; осёл дёшев, но в зной пьёт много. Запасы воды и еды считаются в днях пути. Охрана бережёт от разбойников, но просит жалованья.</dd>
-<dt>В пути</dt><dd>Дни идут сами, скорость можно менять. Случаются события — выбирайте, как поступить. Если воды мало — ищите её или поворачивайте назад. Следите за здоровьем, усталостью и настроением людей.</dd>
-<dt>В городе</dt><dd>Отдых, слухи и покупка животных — в караван-сарае, деньги в долг — у ростовщика, подработка — в «Заработке», пропуск-гуосо — в канцелярии (в землях Тан без него нельзя). Там же, в больших городах, дают поручения: наладить торговлю, доставив около тонны товара в дальний город. За это платят и выдают торговую грамоту.</dd>
-<dt>Карты</dt><dd>Общей карты нет. На старте видна только карта родной земли, карты соседних земель продаются в канцелярии.</dd>
-<dt>Языки и люди</dt><dd>Зная язык рынка, вы торгуете выгоднее. Там, где живёт ваш народ и единоверцы, вам больше доверяют. Язык растёт от жизни в городе и от дел: «немного» — около 2 месяцев практики, «свободно» — около 2,5 лет.</dd>
-<dt>История</dt><dd>Города, товары и события — настоящие, факты проверены по источникам. Легенды помечены как легенды. Всё открытое собирается в «Путевых записках» и энциклопедии внизу страницы.</dd>
-</dl></div></dialog>
+<dialog id="help" aria-labelledby="helpT"><div class="guide"><div class="dhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div><div class="dbody"><nav class="dnav" id="gNav" aria-label="Страницы дневника"></nav><article class="dpage" id="gPage"></article></div></div></dialog>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><picture class="homemap"><source media="(max-width:700px)" srcset="assets/map/home_mobile.webp"><img src="assets/map/home_pc.webp" alt="Иллюстрированная карта Шёлкового пути"></picture><img class="pano" src="assets/scene/bg/home_pano.webp" alt="Шёлковый путь: от Константинополя до Чанъаня"><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Константинополя до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband"><img src="assets/icons/map.webp" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">Скрыть карту</button></div>
 <div class="playz"><div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas><div class="sban" id="sban" aria-live="polite"></div></div></div><div class="wrap stwrap"><div class="stats" id="stats"></div></div><div class="wrap"><div id="roads"></div></div>
@@ -50,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.3</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.4</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -68,8 +58,9 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=68"></script>
+<script src="data.js?v=69"></script>
 <script src="enc.js?v=3"></script>
+<script src="guide.js?v=2"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -1588,7 +1579,7 @@ function tabBazaar(){
  goods.map(g=>{const can=k.sells.includes(g.id);const have=S.cargo[g.id]||0;
   return '<tr'+(have?' class="have"':'')+'><td>'+gN(g.id)+tag(g.id)+(govRes(g.id)?' <span class="tag" title="Этот товар везёте по поручению: сдать его нужно в канцелярии '+cG(S.gov.to)+'. «Продать весь груз» его не трогает.">по поручению</span>':'')+'</td><td class="n">'+(can?buyP(g.id):'—')+'</td><td class="n">'+sellP(g.id)+(have?'<br>'+prof(g.id):'')+'</td><td class="n">'+(have?fmtQ(g.id,have)+(S.basis[g.id]?'<br><span class="now">куплено по '+fmt(S.basis[g.id])+'</span>':''):'—')+'</td><td><div class="row" style="flex-wrap:nowrap;justify-content:flex-end">'+
   '<button data-sell="'+g.id+'" '+(have?'':'disabled')+' aria-label="Продать '+g.n+'">−1</button><button data-buy="'+g.id+'" '+(can&&canBuy(g.id)?'':'disabled')+(can&&QFR[buyQ(g.id)]?' title="Места меньше вьюка: '+QFR[buyQ(g.id)]+' вьюка за '+Math.ceil(buyP(g.id)*buyQ(g.id))+' серебра"':'')+' aria-label="Купить '+g.n+'">'+(QFR[buyQ(g.id)]&&can?'+'+QFR[buyQ(g.id)]:'+1')+'</button></div></td></tr>'}).join('')+
- '</tbody></table></div><div class="row" style="margin-top:12px;align-items:center"><button data-sellall="1" '+(Object.keys(S.cargo).some(g=>S.cargo[g]>govRes(g)+1e-9)?'':'disabled')+'>Продать весь груз'+(total?' ≈ '+fmt(Math.round(total)):'')+'</button><span class="now" style="margin:0">Цены в серебре за вьюк (80 кг), кони — за голову. ▲ — продажа в прибыль, ▼ — в убыток. <button class="lnk" data-info="market">Как устроен рынок</button></span></div>';
+ '</tbody></table></div><div class="row" style="margin-top:12px;align-items:center"><button data-sellall="1" '+(Object.keys(S.cargo).some(g=>S.cargo[g]>govRes(g)+1e-9)?'':'disabled')+'>Продать весь груз'+(total?' ≈ '+fmt(Math.round(total)):'')+'</button><span class="now" style="margin:0">Цены в серебре за вьюк (80 кг), кони — за голову. ▲ — продажа в прибыль, ▼ — в убыток. <button class="lnk" data-gp="trade">Как устроен рынок</button></span></div>';
 }
 function knownTable(){
  const cs=Object.keys(S.known).filter(c=>c!==S.city);if(!cs.length)return '<p class="now">О ценах в других городах пока ничего не известно. Сведения приносят встречные караваны и слухи.</p>';
@@ -2086,7 +2077,7 @@ function renderCodex(){
    return '<details class="cxcity"'+(v.length?'':' disabled')+'><summary><b>'+C[c].n+'</b><small>'+v.length+' из '+a.length+'</small></summary>'+(v.length?'<div class="cxl">'+v.map(f=>'<div class="cxr"><div class="cxh"><b>'+f.t+'</b>'+tagHTML(f.tag)+'</div><p>'+rt(f.fact)+'</p></div>').join('')+'</div>':'')+'</details>'}).join('');
   body=empty(H+' В крупных городах на вкладке «Город» есть кнопка прогулки по кварталам.')+grp}
  if(cxTab==='story'){
-  const row=(x,by)=>'<div class="cxr"><div class="cxh"><b>'+x.t+'</b><button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>';
+  const row=(x,by)=>'<div class="cxr"><div class="cxh"><b>'+x.t+'</b>'+(x.tag?tagHTML(x.tag):'')+'<button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>';
   const grp=(h,a)=>{const v=a.filter(x=>cx['s_'+x.id]);return '<details class="cxcity"'+(v.length?'':' disabled')+'><summary><b>'+h+'</b><small>'+v.length+' из '+a.length+'</small></summary>'+(v.length?'<div class="cxl">'+v.map(x=>row(x)).join('')+'</div>':'')+'</details>'};
   const po=wk('po'),pv=po.filter(f=>cx['w_'+f.id]);
   body=empty('Рассказы попутчиков у ночного костра, документы, прочитанные на подработке писарем, и стихи, найденные на прогулках.')+
@@ -2194,9 +2185,7 @@ $('scrX').onclick=()=>$('scroll').close();$('scroll').addEventListener('click',e
 $('infoX').onclick=()=>$('info').close();$('info').addEventListener('click',e=>{if(e.target.id==='info')$('info').close()});
 function showInfo(t,h){showScroll(t,[h],'Справка',{nolog:1})}
 const INFO={
- market:()=>['Как устроен рынок','<p>Цены в серебре за вьюк (80 кг'+(S&&C[S.city]&&C[S.city].tang?', по танским мерам около 120–135 цзиней':'')+'), кони — за голову.</p><p><b>Свой</b> товар делают в этом городе — дешевле нигде не купить. <b>Издалека</b> — его завозят из земель за пределами пути, здесь он тоже дешевле всего. <b>Привоз</b> — его привезли купцы из других городов пути: цена с дорогой и наценкой за риск, а запас мал, '+IMPQ+' вьюка в месяц.</p><p>Каждая сделка сдвигает цену на 2%, за месяц-два она возвращается.</p><p>Если места в караване меньше вьюка, можно купить его часть: ¼, ½ или ¾ вьюка. Торговля учит языку города: +0,5 дня практики за вьюк, не больше 10 за день.</p><p>Цены в других городах — во вкладке «Известные цены»: их приносят встречные караваны и слухи, и они стареют.</p>'],
  diff:()=>['Уровни сложности',Object.keys(DIFF).map(k=>'<h3 style="margin:16px 0 4px">'+DIFF[k].n+' — '+DIFF[k].t+'</h3><p class="now" style="margin:0 0 6px">'+DIFF[k].w+'</p><p style="margin:0">'+DIFF[k].d+'</p>').join('')+'<p class="now">Уровень выбирается перед началом пути. Часть достижений можно получить только на определённом уровне.</p>'],
- mode:()=>['Режимы игры','<h3 style="margin:6px 0">Великий путь</h3><p>Вы начинаете у Врат Поднебесной — в Чанъане, Ляньчжоу или Дуньхуане. Цель — пройти весь путь на запад, до Константинополя. Последний участок, через Тавр в землю ромеев, открывается только с редкой картой Земли VIII.</p><h3 style="margin:14px 0 6px">Вольный купец</h3><p>Нет определённой цели. Родитесь в любом городе, торгуйте на любом участке, исследуйте земли и путешествуйте до старости.</p>'],
  fate:()=>['Случайная судьба и испытание дня','<h3 style="margin:6px 0">Случайная судьба</h3><p>Новый купец наугад: город, народ, вера, имя и дата выхода. Нажимайте, пока судьба не понравится.</p><h3 style="margin:14px 0 6px">'+chalT().n+'</h3><p>Одна и та же судьба для всех игроков '+chalT().now+', на среднем уровне. Сравните, кто доберётся дальше и разбогатеет больше. '+chalT().next+'</p>'+(FEAT.seed?'<h3 style="margin:14px 0 6px">Код судьбы</h3><p>Номер мира, в котором вы начинаете: от него зависят купец, дата выхода и выпадающие случаи. Скажите код другу — он начнёт с того же купца в том же мире. Чтобы сыграть чужую судьбу, нажмите на код и введите номер. Дальше всё решают ваши поступки, поэтому две партии с одним кодом всё равно разойдутся.</p>':'')]};
 // ---------- музыка ----------
 // Петля воспроизводится через Web Audio (AudioBufferSourceNode.loop) — без паузы на стыке.
@@ -2246,7 +2235,16 @@ $('burger').onclick=e=>{e.stopPropagation();const m=$('hmenu');const o=!m.classL
 $('hmenu').addEventListener('click',e=>{if(e.target.closest('button')){setTimeout(()=>{$('hmenu').classList.remove('open');$('burger').setAttribute('aria-expanded','false')},0)}});
 // Выбор языка — заглушка: игра пока только на русском.
 $('langBtn').onclick=()=>showInfo('Язык игры','<p>Сейчас игра только на русском.</p><p class="now">Готовим: English, Oʻzbekcha. Когда переводы будут готовы, язык можно будет выбрать здесь.</p>');
-$('helpBtn').onclick=()=>$('help').showModal();
+$('helpBtn').onclick=()=>guideOpen();
+/* ---------- дневник «Как играть» (guide.js) ---------- */
+let gCur='start';
+function guideShow(id){const i=Math.max(0,GUIDE.findIndex(g=>g.id===id));const g=GUIDE[i];gCur=g.id;
+ $('gNav').innerHTML=GUIDE.map((x,k)=>'<button data-gp="'+x.id+'"'+(x.id===g.id?' aria-current="page"':'')+'>'+(x.ic?'<img src="assets/ui/doodle_'+x.ic+'.webp" alt="">':'<i>'+(k+1)+'</i>')+x.n+'</button>').join('');
+ $('gPage').innerHTML='<div class="gin"><h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'<div class="dfoot">'+(i>0?'<button class="lnk" data-gp="'+GUIDE[i-1].id+'">← '+GUIDE[i-1].n+'</button>':'<span></span>')+'<small>'+(i+1)+' / '+GUIDE.length+'</small>'+(i<GUIDE.length-1?'<button class="lnk" data-gp="'+GUIDE[i+1].id+'">'+GUIDE[i+1].n+' →</button>':'<span></span>')+'</div></div>';
+ $('gPage').querySelector('.gin').scrollTop=0}
+function guideOpen(id){guideShow(id||gCur);const h=$('help');if(!h.open)h.showModal()}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-gp]');if(g){e.preventDefault();guideOpen(g.dataset.gp);return}
+ if(e.target.closest&&e.target.closest('#help [data-pg]'))$('help').close()},true);
 /* ---------- страницы: игра, путевые записки (#notes), энциклопедия (#enc) ---------- */
 let pageRun=false;
 function goPage(){const h=location.hash,p=h==='#notes'?'notes':h==='#enc'?'enc':'game';const was=document.body.dataset.page;if(p===was)return;
@@ -2536,7 +2534,7 @@ function render(){
 document.addEventListener('click',e=>{
  const b=e.target.closest('button,[data-lmap]');if(!b||!S)return;const d=b.dataset;
  if(d.tour){let i=0;try{i=+(localStorage.getItem('kb_tour')||0);localStorage.setItem('kb_tour',d.tour==='off'?99:i+1)}catch(e){}render();return}
- if(d.help){$('help').showModal();return}
+ if(d.help){guideOpen();return}
  if(d.info&&INFO[d.info]){const [t,h]=INFO[d.info]();showInfo(t,h);return}
  // Путевая записка земли — по нажатию на её название над картой
  if(d.note){const r=REG[d.note];showScroll(r.t,[r.d,r.n+': '+r.c.map(k=>C[k].n).join(', ')+'.'],'Путевая записка · земля '+r.r,{nolog:1,mat:'paper'});return}
