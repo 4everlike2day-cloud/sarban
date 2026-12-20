@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=8">
+<link rel="stylesheet" href="game.css?v=9">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes">📜 Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc">📚 Энциклопедия</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -50,7 +50,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.2</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.3</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -68,8 +68,8 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=67"></script>
-<script src="enc.js?v=1"></script>
+<script src="data.js?v=68"></script>
+<script src="enc.js?v=3"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -2053,47 +2053,51 @@ function makeCard(d){const W=1080,H=1350,cv=document.createElement('canvas');cv.
    $('cardOut').innerHTML='<img src="'+u+'" alt="Путевая запись купца" style="width:100%;max-width:420px;border-radius:12px;margin-top:12px;display:block"><div class="row" style="margin-top:8px"><a class="btn" href="'+u+'" download="karavan-bashi.png">Скачать картинку</a>'+(navigator.canShare&&navigator.canShare({files:[f]})?'<button id="cardSh">Отправить</button>':'')+'</div>';
    const cs=$('cardSh');if(cs)cs.onclick=()=>navigator.share({files:[f],title:'Караван-баши'}).catch(()=>{})},'image/png')};
  if(img.complete)draw();else{img.onload=draw;img.onerror=draw}}
-let cxTab='all',cxHid=false;
+let cxTab='city',cxEv='doc',cxEvAuto=true;
 function renderCodex(){
- const n=Object.keys(cx).length;const WF=Object.keys(WALK).flatMap(c=>WALK[c].f.map(f=>Object.assign({c},f)));const tot=CK.length+EV.length+CEV.length+ACH.length+STN+DOCS.length+Object.keys(COMP).length+WF.length;
- const sN=[...Object.values(STORY).flat(),...DOCS].filter(x=>cx['s_'+x.id]).length;
+ const WF=Object.keys(WALK).flatMap(c=>WALK[c].f.map(f=>Object.assign({c},f)));
  const all=[...EV,...CEV];const evN=all.filter(e=>cx['e_'+e.id]).length,cN2=CK.filter(k=>cx['c_'+k]).length,aN=ACH.filter(a=>cx['a_'+a[0]]).length;
+ const sN=[...Object.values(STORY).flat(),...DOCS].filter(x=>cx['s_'+x.id]).length;
+ const wN=WF.filter(f=>cx['w_'+f.id]).length;
+ const tot=CK.length+all.length+ACH.length+STN+DOCS.length+WF.length,got=cN2+evN+aN+sN+wN;
  const CART=Object.keys(C);
- const evRow=e=>cx['e_'+e.id]?'<div class="cxr"><div class="cxh"><b>'+e.t+'</b>'+tagHTML(e.tag)+'</div>'+(e.fact?'<p>'+rt(e.fact)+'</p>':'')+'</div>':'<div class="cxr off">Событие ещё не встречено</div>';
+ const evRow=e=>'<div class="cxr"><div class="cxh"><b>'+e.t+'</b>'+tagHTML(e.tag)+'</div>'+(e.fact?'<p>'+rt(e.fact)+'</p>':'')+'</div>';
  const cityCard=k=>{const open=cx['c_'+k];const r=regOf(k);
-  return '<div class="ccard'+(open?'':' off')+(CART.includes(k)?' art':'')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+(open?C[k].n:'Не открыт')+'</b></div><div class="bd">'+
+  return '<div class="ccard'+(open?'':' off')+(CART.includes(k)?' art':'')+'" style="--cc:'+C[k].col+'"><div class="th"><i style="background-image:url(assets/cities/thumb_'+k+'.webp)"></i><b>'+C[k].n+'</b></div><div class="bd">'+
   (open?'<div class="now">'+rt(C[k].alt)+'</div>'+
    '<details><summary>Подробнее</summary><dl><dt>Земля</dt><dd>'+REG[r].r+' · '+REG[r].t+'</dd><dt>Говорят</dt><dd>'+CLANG[k].map(l=>LANG[l]).join(', ')+'</dd><dt>Товары</dt><dd>'+(C[k].sells.map(g=>GI[g].n.toLowerCase()).join(', ')||'своего товара нет')+'</dd></dl><p><b>Сейчас.</b> '+rt(C[k].now)+'</p><p><b>Знание.</b> '+rt(C[k].know)+'</p><p><b>Потом.</b> '+rt(C[k].fut)+'</p></details>'
    :'<div class="meta">Земля '+REG[r].r+' · '+REG[r].t+'. Побывайте здесь, чтобы открыть.</div>')+'</div></div>'};
- const achRow=a=>'<div class="cxr'+(cx['a_'+a[0]]?'':' off')+'"><div class="cxh"><b class="achn">'+IC(ACHIC[a[0]]||'ach_'+a[0],32)+a[1]+'</b>'+(cx['a_'+a[0]]?'<span class="tag ok">получено</span>':'')+'</div></div>';
- const pick=(arr,f)=>cxHid?arr:arr.filter(f);
- let body='',shown=0,of=0;
- const evs=t=>{const a=all.filter(e=>!t||e.tag===t);of+=a.length;const v=pick(a,e=>cx['e_'+e.id]);shown+=v.filter(e=>cx['e_'+e.id]).length;return v};
- if(['all','doc','chr','typ','leg'].includes(cxTab)){const v=evs(cxTab==='all'?null:cxTab);body='<div class="cxl">'+(v.map(evRow).join('')||'<p class="now">Здесь пока ничего не открыто. События открываются в пути и в городах.</p>')+'</div>';
-  if(cxTab==='all'){const cs=pick(CK,k=>cx['c_'+k]);const as=pick(ACH,a=>cx['a_'+a[0]]);
-   if(cs.length)body+='<h3 class="cxsub">Города · '+cN2+' из '+CK.length+'</h3><div class="cx cities">'+cs.map(cityCard).join('')+'</div>';
-   if(as.length)body+='<h3 class="cxsub">Достижения · '+aN+' из '+ACH.length+'</h3><div class="cxl">'+as.map(achRow).join('')+'</div>';}}
- if(cxTab==='city'){const cs=pick(CK,k=>cx['c_'+k]);shown=cN2;of=CK.length;body='<div class="cx cities">'+cs.map(cityCard).join('')+'</div>'}
- if(cxTab==='story'){shown=sN;of=STN+DOCS.length;
-  const row=(x,by)=>cx['s_'+x.id]?'<div class="cxr"><div class="cxh"><b>'+x.t+'</b><button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>':'<div class="cxr off">'+by+'</div>';
-  const grp=(h,a,by)=>{const v=pick(a,x=>cx['s_'+x.id]);return v.length?'<h3 class="cxsub">'+h+'</h3>'+v.map(x=>row(x,by)).join(''):''};
-  body='<div class="cxl">'+Object.keys(STORY).map(r=>grp(up(COMP[r].n)+(cx['p_'+r]?' <span class="tag ok">доведён до цели</span>':''),STORY[r],'История ещё не рассказана')).join('')+grp('Документы, прочитанные писарем',DOCS,'Документ ещё не прочитан')+'</div>';
-  if(!sN&&!cxHid)body='<p class="now">Историй пока нет. Возьмите в караван попутчика и расспросите его ночью у костра, поработайте писарем или проводником паломников.</p>'}
- if(cxTab==='walk'){of=WF.length;shown=WF.filter(f=>cx['w_'+f.id]).length;
-  body='<div class="cxl">'+Object.keys(WALK).map(c=>{const v=pick(WALK[c].f,f=>cx['w_'+f.id]);return v.length?'<h3 class="cxsub">'+C[c].n+'</h3>'+v.map(f=>cx['w_'+f.id]?'<div class="cxr"><div class="cxh"><b>'+f.t+'</b>'+tagHTML(f.tag)+'</div><p>'+rt(f.fact)+'</p></div>':'<div class="cxr off">Ещё не найдено на прогулке</div>').join(''):''}).join('')+'</div>';
-  if(!shown&&!cxHid)body='<p class="now">Находок пока нет. В больших городах на вкладке «Город» можно пойти на прогулку по кварталам.</p>'}
- if(cxTab==='ach'){const as=pick(ACH,a=>cx['a_'+a[0]]);shown=aN;of=ACH.length;body='<div class="cxl">'+(as.map(achRow).join('')||'<p class="now">Достижений пока нет.</p>')+'</div>'}
- const st=(v,t,cl)=>'<div class="cxs"><b class="'+cl+'">'+v+'</b><small>'+t+'</small></div>';
- const F=[['all','Все открытые'],['doc','Задокументировано'],['chr','По рассказу хрониста'],['typ','Типично для эпохи'],['leg','Легенды'],['city','Города'],['story','Истории'],['walk','Прогулки'],['ach','Достижения']];
- $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Коллекция открытий вашего путешествия. Сохраняется между партиями в этом браузере.</p>'+
- '<div class="cxstat">'+st(evN,'событий из '+all.length,'g1')+st(cN2,'городов из '+CK.length,'g2')+st(aN,'достижений из '+ACH.length,'g3')+st(sN,'историй из '+(STN+DOCS.length),'g1')+'</div>'+
- '<div class="cxprog"><span>Общий прогресс</span><small>'+n+' из '+tot+'</small></div><div class="hb cxbar"><i style="width:'+Math.round(100*n/tot)+'%"></i></div>'+
- '<div class="cxf" role="group" aria-label="Фильтр">'+F.map(([id,l])=>'<button class="chip'+(cxTab===id?' on':'')+'" aria-pressed="'+(cxTab===id)+'" data-cx="'+id+'">'+l+'</button>').join('')+
- '<label class="cxhid"><input type="checkbox" id="cxHid"'+(cxHid?' checked':'')+'> Показать неоткрытые</label></div>'+
- body+'<p class="now cxfoot">Открыто '+shown+' из '+of+'.</p>';
- $('cxHid').onchange=e=>{cxHid=e.target.checked;renderCodex()};
+ const achCard=a=>{const on=cx['a_'+a[0]];const k=a[1].indexOf(':');const n=k>0?a[1].slice(0,k):a[1],d=k>0?a[1].slice(k+1).trim():'';
+  return '<div class="acard'+(on?' on':'')+'">'+IC(ACHIC[a[0]]||'ach_'+a[0],48)+'<div><b>'+n+'</b>'+(d?'<small>'+up(d)+'</small>':'')+(on?'<span class="tag ok">получено</span>':'')+'</div></div>'};
+ const T=[['city','Города',cN2,CK.length],['ach','Достижения',aN,ACH.length],['ev','События',evN,all.length],['pl','Достопримечательности'],['pe','Личности'],['li','Жизнь городов'],['story','Рассказы']];
+ const wk=k=>WF.filter(f=>f.k===k);T.forEach(t=>{if(['pl','pe','li'].includes(t[0])){const a=wk(t[0]);t[2]=a.filter(f=>cx['w_'+f.id]).length;t[3]=a.length}});
+ {const st=T.find(t=>t[0]==='story');const po=wk('po');st[2]=sN+po.filter(f=>cx['w_'+f.id]).length;st[3]=STN+DOCS.length+po.length}
+ if(!T.some(t=>t[0]===cxTab))cxTab='city';
+ const empty=t=>'<p class="now">'+t+'</p>';
+ let body='',foot='';
+ if(cxTab==='city')body='<div class="cx cities">'+CK.map(cityCard).join('')+'</div>';
+ if(cxTab==='ach')body='<div class="cx achs">'+ACH.map(achCard).join('')+'</div>';
+ if(cxTab==='ev'){const TG=[['doc','Задокументировано'],['chr','По рассказу хрониста'],['typ','Типично для эпохи'],['leg','Легенды']];if(!TG.some(t=>t[0]===cxEv)||cxEvAuto){cxEvAuto=false;const f=TG.find(t=>all.some(e=>e.tag===t[0]&&cx['e_'+e.id]));if(f)cxEv=f[0]}
+  body='<div class="cxf sub">'+TG.map(([id,l])=>{const a=all.filter(e=>e.tag===id);return '<button class="chip'+(cxEv===id?' on':'')+'" aria-pressed="'+(cxEv===id)+'" data-cxe="'+id+'">'+l+' <small>'+a.filter(e=>cx['e_'+e.id]).length+'/'+a.length+'</small></button>'}).join('')+'</div>';
+  const v=all.filter(e=>e.tag===cxEv&&cx['e_'+e.id]);body+=v.length?'<div class="cxl">'+v.map(evRow).join('')+'</div>':empty('Здесь пока ничего не открыто. События случаются в пути и в городах.');
+  foot='Метки показывают, насколько надёжно событие: есть ли источник, рассказ хрониста, реконструкция или легенда.'}
+ if(['pl','pe','li'].includes(cxTab)){const H={pl:'Достопримечательности открываются на прогулках по городу: храмы, мечети, крепости, каналы.',pe:'Люди своего времени, о которых вы узнали на прогулках: правители, учёные, поэты, купцы.',li:'Как жили, торговали, молились и воевали в городах пути — находки с прогулок.'}[cxTab];
+  const grp=CK.filter(c=>WALK[c]).map(c=>{const a=WALK[c].f.filter(f=>f.k===cxTab);if(!a.length)return '';const v=a.filter(f=>cx['w_'+f.id]);
+   return '<details class="cxcity"'+(v.length?'':' disabled')+'><summary><b>'+C[c].n+'</b><small>'+v.length+' из '+a.length+'</small></summary>'+(v.length?'<div class="cxl">'+v.map(f=>'<div class="cxr"><div class="cxh"><b>'+f.t+'</b>'+tagHTML(f.tag)+'</div><p>'+rt(f.fact)+'</p></div>').join('')+'</div>':'')+'</details>'}).join('');
+  body=empty(H+' В крупных городах на вкладке «Город» есть кнопка прогулки по кварталам.')+grp}
+ if(cxTab==='story'){
+  const row=(x,by)=>'<div class="cxr"><div class="cxh"><b>'+x.t+'</b><button class="chip" data-story="'+x.id+'">Развернуть свиток</button></div></div>';
+  const grp=(h,a)=>{const v=a.filter(x=>cx['s_'+x.id]);return '<details class="cxcity"'+(v.length?'':' disabled')+'><summary><b>'+h+'</b><small>'+v.length+' из '+a.length+'</small></summary>'+(v.length?'<div class="cxl">'+v.map(x=>row(x)).join('')+'</div>':'')+'</details>'};
+  const po=wk('po'),pv=po.filter(f=>cx['w_'+f.id]);
+  body=empty('Рассказы попутчиков у ночного костра, документы, прочитанные на подработке писарем, и стихи, найденные на прогулках.')+
+   Object.keys(STORY).map(r=>grp('Рассказывал '+COMP[r].n+(cx['p_'+r]?' <span class="tag ok">доведён до цели</span>':''),STORY[r])).join('')+grp('Документы, прочитанные писарем',DOCS)+
+   '<details class="cxcity"'+(pv.length?'':' disabled')+'><summary><b>Стихи</b><small>'+pv.length+' из '+po.length+'</small></summary>'+(pv.length?'<div class="cxl">'+pv.map(f=>'<div class="cxr"><div class="cxh"><b>'+f.t+'</b></div><p>'+rt(f.fact)+'</p></div>').join('')+'</div>':'')+'</details>'}
+ $('codex').innerHTML='<h2>Путевые записки</h2><p class="now">Коллекция открытий ваших путешествий. Сохраняется между партиями в этом браузере.</p>'+
+ '<div class="cxprog"><span>Открыто всего</span><small>'+got+' из '+tot+'</small></div><div class="hb cxbar"><i style="width:'+Math.round(100*got/tot)+'%"></i></div>'+
+ '<div class="tabs cxtabs" role="tablist">'+T.map(([id,l,a,b])=>'<button role="tab" class="tb-docs" aria-selected="'+(cxTab===id)+'" data-cx="'+id+'">'+l+' <small>'+a+'/'+b+'</small></button>').join('')+'</div>'+
+ '<div class="tabbody tb-docs">'+body+(foot?'<p class="now cxfoot">'+foot+'</p>':'')+'</div>';
 }
-$('codex').addEventListener('click',e=>{const sb=e.target.closest('button[data-story]');if(sb){const [st,r]=storyById(sb.dataset.story);if(st)showScroll(st.t,st.p,r==='docs'?'Документ, прочитанный писарем':'Рассказывал '+COMP[r].n,{nolog:1,nocap:r!=='docs'});return}const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
+$('codex').addEventListener('click',e=>{const sb=e.target.closest('button[data-story]');if(sb){const [st,r]=storyById(sb.dataset.story);if(st)showScroll(st.t,st.p,r==='docs'?'Документ, прочитанный писарем':'Рассказывал '+COMP[r].n,{nolog:1,nocap:r!=='docs'});return}const be=e.target.closest('button[data-cxe]');if(be){cxEv=be.dataset.cxe;renderCodex();return}const b=e.target.closest('button[data-cx]');if(!b)return;cxTab=b.dataset.cx;renderCodex()});
 
 
 /* ---------- encyclopedia ---------- */
@@ -2107,8 +2111,9 @@ function renderEnc(){
  if(encTab==='cities')body=CK.map(k=>'<div>'+lnk('<b style="color:'+C[k].col+'">'+C[k].n+'</b>',C[k].w)+'<br><span class="now">'+rt(C[k].alt)+'</span></div>').join('');
  if(encTab==='goods')body=G.map(g=>'<div>'+gN(g.id)+'<p class="now" style="font-size:14px">Где дешевле: '+g.src.map(x=>C[x[0]].n).join(', ')+'. '+(g.unit==='head'?'Считаются по головам.':'')+'</p></div>').join('');
  if(encTab==='pers')body=Object.keys(pers).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>'<div><i class="pers">'+lnk(n,pers[n])+'</i></div>').join('');
+ if(encTab==='books')body=ENCB.map(([n,w,ls,d])=>'<div>'+(w===false?'<b>'+n+'</b>':lnk('<b>'+n+'</b>',w===null?n:w))+'<p class="now" style="font-size:14px">'+d+'</p>'+(ls.length?'<p style="font-size:14px;margin:4px 0 0">'+ls.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+l+'</a>').join(' · ')+'</p>':'')+'</div>').join('');
  if(encTab==='places')body=Object.keys(pl2).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>'<div>'+lnk(n,pl2[n])+'</div>').join('');
- const T=[['terms','Термины'],['mech','Механики'],['cities','Города'],['goods','Товары'],['pers','Личности'],['places','Места, памятники, книги']];
+ const T=[['terms','Термины'],['mech','Механики'],['cities','Города'],['goods','Товары'],['pers','Личности'],['places','Места и памятники'],['books','Книги и источники']];
  $('enc').innerHTML='<h2>Энциклопедия</h2><p class="now">Термины, правила и всё, что встречается в игре. Подчёркнутые имена и места ведут в Википедию.</p><div class="tabs" role="tablist" style="margin-top:14px">'+T.map(([id,l])=>'<button role="tab" class="tb-docs" aria-selected="'+(encTab===id)+'" data-enc="'+id+'">'+l+'</button>').join('')+'</div><div class="tabbody tb-docs"><div class="cx" style="margin-top:0">'+body+'</div></div>';
 }
 $('enc').addEventListener('click',e=>{const b=e.target.closest('button[data-enc]');if(!b)return;encTab=b.dataset.enc;renderEnc()});
