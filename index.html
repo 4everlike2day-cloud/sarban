@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=63"></script>
+<script src="data.js?v=64"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -897,6 +897,18 @@ const CEV=[
    ch:()=>{const kn=lvl('fa')>=2||lvl('sog')>=2;return [[WTX.w_rqsoldier.ch[0],()=>{const p=Math.ceil(buyP('bsilk')*0.7);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('bsilk',1,p);return 'Тюк ромейского шёлка ваш за '+p+' серебра.'},WTX.w_rqsoldier.hint[0]],
     [WTX.w_rqsoldier.ch[1],()=>{if(!kn){spirit(0,1);return 'Вы говорите на ломаной смеси языков. Воин кивает из вежливости, но разговор не клеится.'}xp('fa',8);spirit(0,6);S.rep=(S.rep||0)+1;return 'Вы долго говорите о Мерве, Бухаре и дорогах. Воин растроган: «Если будешь в гарнизоне — спроси меня, в обиду не дадим».'},WTX.w_rqsoldier.hint[1]],
     [WTX.w_rqsoldier.ch[2],()=>'Вы киваете и проходите мимо.']]}},
+  {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
+   txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
+   ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
+    [WTX.w_alsoap.ch[1],()=>'Вы проходите мимо. Погонщик уже предлагает мыло другому.']]},
+  {id:'w_alcaptive',t:WTX.w_alcaptive.t,tag:'typ',city:['AL'],w:5,walk:1,wd:'market',
+   txt:()=>'У мечети собирают деньги: ромеи увели в плен людей из пограничного городка, и родные надеются выкупить их при следующем обмене. Сборщик протягивает вам чашу.',
+   ch:[[WTX.w_alcaptive.ch[0],()=>{if(S.silver<5)return 'Серебра не хватает.';S.silver-=5;S.rep=(S.rep||0)+1;spirit(0,4);return 'Вы кладёте в чашу 5 серебра. Сборщик громко называет ваше имя — пусть город знает.'},WTX.w_alcaptive.hint[0]],
+    [WTX.w_alcaptive.ch[1],()=>'Вы отводите глаза и проходите мимо.']]},
+  {id:'w_albooks',t:WTX.w_albooks.t,tag:'typ',city:['AL'],w:7,walk:1,wd:'center',cond:()=>S.day>=HD(780,3,1)&&S.day<HD(781,1,1),
+   txt:()=>'В переулке вас догоняет бледный писец-перс с узлом под мышкой: «Люди мухтасиба ищут книги. У меня только стихи и счета, но им всё равно. Спрячь их в своих тюках — ты чужеземец, тебя не обыщут».',
+   ch:[[WTX.w_albooks.ch[0],()=>{if(rnd()<0.3){const f=Math.min(S.silver,10);S.silver-=f;return 'На выезде стража всё-таки роется в тюках. Книги находят, и вы откупаетесь '+f+' серебра. Писца вы больше не видите.'}xp('fa',6);spirit(0,5);S.rep=(S.rep||0)+1;return 'Через три дня писец забирает узел и благодарит со слезами. На прощание он читает вам пару персидских стихов.'},WTX.w_albooks.hint[0]],
+    [WTX.w_albooks.ch[1],()=>'Вы качаете головой. Писец исчезает в толпе.']]},
   {id:'w_ksboots',t:WTX.w_ksboots.t,tag:'typ',city:['KS'],w:6,walk:1,wd:'market',
    txt:()=>'Сапожник у западных ворот предлагает войлочные сапоги и подбитые шерстью рукавицы: «На перевалах и летом снег. Погонщики в соломенных сандалиях там ноги отморозят».',
    ch:[[WTX.w_ksboots.ch[0],()=>{if(S.silver<4)return 'Серебра не хватает.';S.silver-=4;spirit(0,10);return 'Погонщики примеряют сапоги и довольно топают по мостовой. Им теперь не страшны горы.'},WTX.w_ksboots.hint[0]],
