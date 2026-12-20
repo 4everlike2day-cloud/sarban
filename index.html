@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=12">
+<link rel="stylesheet" href="game.css?v=14">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn ico" aria-pressed="true" title="Музыка" aria-label="Музыка"><img class="hic" src="assets/icons/set/ui_music_on.webp" width="22" height="22" alt=""></button><button id="langBtn" class="helpbtn ico" title="Язык игры: русский" aria-label="Язык игры: русский"><img class="hic" src="assets/icons/set/ui_lang.webp" width="22" height="22" alt=""></button><button id="newBtn" class="helpbtn" hidden><img class="hic" src="assets/icons/set/ui_new.webp" width="22" height="22" alt="">Новая партия</button><button id="helpBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_help.webp" width="22" height="22" alt="">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes"><img class="hic" src="assets/icons/set/ui_notes.webp" width="22" height="22" alt="">Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc"><img class="hic" src="assets/icons/set/ui_enc.webp" width="22" height="22" alt="">Энциклопедия</button><button id="fbBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_fb.webp" width="22" height="22" alt="">Отзыв</button></span></header>
@@ -40,27 +40,26 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.5</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.6</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
-      <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
-    </div>
+          </div>
     <div>
       <p class="fh">Связаться</p>
       <ul class="flinks" id="flinks">
         <li><a href="https://silkpass.uz" target="_blank" rel="noopener">silkpass.uz</a></li>
       </ul>
-      <p class="fh" style="margin-top:14px">Основные источники</p>
-      <p>Энциклопедия Iranica; Британская библиотека, IDP; Британский музей; V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
+      <p class="fh" style="margin-top:14px">Источники</p>
+      <p>Книги и источники, на которые опирается игра, перечислены в <a href="#enc" id="srcA">энциклопедии</a>.</p>
     </div>
   </div>
   <p class="disc"><b>Важно.</b> Игра создана для развлечения и знакомства с историей, это не учебник. Факты мы сверяем с источниками, но цены, расстояния, дни пути, персонажи и многие события упрощены или придуманы. Для учёбы опирайтесь на научную литературу.</p>
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=70"></script>
-<script src="enc.js?v=3"></script>
-<script src="guide.js?v=2"></script>
+<script src="data.js?v=73"></script>
+<script src="enc.js?v=6"></script>
+<script src="guide.js?v=8"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -128,7 +127,7 @@ function addBuy(g,a,unitP){const h=S.cargo[g]||0;addQ(g,a);S.basis[g]=((S.basis[
 // Ослы и яки: грузоподъёмность и жара — по источникам в docs/fact-registry.md; цены и доли расхода — игровые.
 const AN={camel:{n:'бактриан',f:['бактриан','бактриана','бактрианов'],cap:2,wat:6,eat:0.04,note:'Двугорбый верблюд. Везёт 2 вьюка и 6 дней воды. Терпит пустыню, холод и горы; в летнем зное Ирака и Сирии страдает.'},
  drom:{n:'дромадер',f:['дромадер','дромадера','дромадеров'],cap:2,wat:7,eat:0.04,note:'Одногорбый верблюд. Везёт 2 вьюка и 7 дней воды, зной переносит лучше всех. Мёрзнет зимой и в горах.'},
- donkey:{n:'осёл',f:['осёл','осла','ослов'],cap:1,wat:0,eat:0.02,note:'Дёшев. Везёт один вьюк, и это для него предел: воду и еду для каравана на него не грузят. Неприхотлив, но в жару пьёт много: в летней пустыне тратит лишнюю воду.'},
+ donkey:{n:'осёл',f:['осёл','осла','ослов'],cap:1,wat:2,eat:0.02,note:'Дёшев. Везёт один вьюк и 2 дня воды и еды. Неприхотлив, но в жару пьёт много: в летней пустыне тратит лишнюю воду.'},
  phorse:{n:'вьючный конь',f:['вьючный конь','вьючных коня','вьючных коней'],cap:1,wat:2,eat:0.08,note:'Везёт один вьюк и 2 дня запаса. Самый быстрый: караван из одних коней идёт на 15% быстрее. Ест зерно, в пустыне страдает.'},
  yak:{n:'як',f:['як','яка','яков'],cap:1,wat:2,eat:0.03,note:'Везёт один вьюк и 2 дня запаса. На горных перевалах бережёт людей; жару пустыни не выносит.'}};
 const ANK=Object.keys(AN);
@@ -242,11 +241,15 @@ function landView(r){const own=S.maps.includes(r);const ix=Object.keys(REG).inde
  cs.forEach(k=>{const a=P(k),seen=S.visited.includes(k);g+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="12" fill="'+(k===S.city?'#d9a441':'#b5553c')+'" stroke="#2a1a10" stroke-width="4"/><text x="'+a[0]+'" y="'+(a[1]-20)+'" class="lmc">'+C[k].n+(seen?'':'')+'</text>'});
  let d=$('lmapD');if(!d){d=document.createElement('dialog');d.id='lmapD';d.className='lmapd';document.body.appendChild(d);d.addEventListener('click',ev=>{if(ev.target===d||ev.target.dataset.x)d.close()})}
  d.innerHTML='<div class="lmw"><div class="lmh"><b>'+REG[r].r+' · '+mapName(r)+'</b><small>'+REG[r].n+'</small><button data-x="1" aria-label="Закрыть">✕</button></div><div class="lmb"><img src="assets/map/lands/big_'+ix+'.webp" alt="'+mapName(r)+'"><svg viewBox="0 0 1200 775" preserveAspectRatio="none">'+g+'</svg></div><p class="now">'+(own?'Карта ваша: на ней дороги и дни пути между городами.':'Карты этой земли у вас нет: видны только города. Дороги нанесут на купленную карту.')+'</p></div>';d.showModal()}
-function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own)].filter(r=>!S.maps.includes(r)&&(r!=='rum'||S.city==='DM'));
+/* карты соседних земель продают только в приграничных городах (есть дорога в ту землю); карту «Золотой Рог» — только в Дамаске */
+const borderOf=(c,q)=>E.some(e=>(e[0]===c&&regOf(e[1])===q)||(e[1]===c&&regOf(e[0])===q));
+function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own).filter(q=>q==='rum'?S.city==='DM':borderOf(S.city,q))].filter(r=>!S.maps.includes(r));
+ const need=regNear(own).filter(q=>q!=='rum'&&!S.maps.includes(q)&&!borderOf(S.city,q));
+ const where=need.map(q=>REG[own].c.filter(k=>borderOf(k,q)).map(k=>C[k].n).join(' или ')+' — '+REG[q].r+' '+mapName(q)).join('; ');
  const left=Object.keys(REG).filter(r=>!S.maps.includes(r));
  const mine='<p class="now">У вас: '+S.maps.map(r=>'<b>'+REG[r].r+' '+mapName(r)+'</b>').join(', ')+'.</p>';
- return '<p class="now">Общей карты нет: видны только земли, чьи карты у вас есть, и города, где вы бывали. Здесь продают карты этой и соседних земель.</p>'+mine+
- (offer.length?'<div class="mcards">'+offer.map(r=>{const p=mapPrice(r);return '<div class="mcard"><div class="mscroll"><img src="assets/map/lands/land_'+(Object.keys(REG).indexOf(r)+1)+'.webp" alt="" loading="lazy"><b>'+REG[r].r+'</b></div><div class="mtx"><b>'+mapName(r)+'</b><small>'+REG[r].n+'</small><small>'+REG[r].c.map(k=>C[k].n).join(' · ')+'</small></div><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>':'<p>'+(left.length?(left.includes('rum')&&S.city!=='DM'?'Карту земли «Золотой Рог» продают только в Дамаске. ':'')+'Карты остальных земель продают ближе к ним.':'У вас карты всех известных земель.')+'</p>')}
+ return '<p class="now">Общей карты нет: видны только земли, чьи карты у вас есть, и города, где вы бывали. Здесь продают карту этой земли, а в приграничных городах — и соседних.</p>'+mine+
+ (offer.length?'<div class="mcards">'+offer.map(r=>{const p=mapPrice(r);return '<div class="mcard"><div class="mscroll"><img src="assets/map/lands/land_'+(Object.keys(REG).indexOf(r)+1)+'.webp" alt="" loading="lazy"><b>'+REG[r].r+'</b></div><div class="mtx"><b>'+mapName(r)+'</b><small>'+REG[r].n+'</small><small>'+REG[r].c.map(k=>C[k].n).join(' · ')+'</small></div><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>'+(where?'<p class="now">Карты других соседних земель продают в приграничных городах: '+where+'.</p>':''):'<p>'+(where?'Карты соседних земель продают в приграничных городах: '+where+'. ':'')+(left.length?(left.includes('rum')&&S.city!=='DM'?'Карту земли «Золотой Рог» продают только в Дамаске. ':'')+'Карты остальных земель продают ближе к ним.':'У вас карты всех известных земель.')+'</p>')}
 function beginGame(){
  const d=S.draft;S.mode=d.mode||'free';S.diff=S.daily?'normal':prefDiff;S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
  S.lx={};S.lx[NAT[d.nat].lang]=900;
@@ -889,6 +892,31 @@ const CEV=[
    ch:()=>{const kn=lvl('fa')>=2||lvl('sog')>=2;return [[WTX.w_rqsoldier.ch[0],()=>{const p=Math.ceil(buyP('bsilk')*0.7);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('bsilk',1,p);return 'Тюк ромейского шёлка ваш за '+p+' серебра.'},WTX.w_rqsoldier.hint[0]],
     [WTX.w_rqsoldier.ch[1],()=>{if(!kn){spirit(0,1);return 'Вы говорите на ломаной смеси языков. Воин кивает из вежливости, но разговор не клеится.'}xp('fa',8);spirit(0,6);S.rep=(S.rep||0)+1;return 'Вы долго говорите о Мерве, Бухаре и дорогах. Воин растроган: «Если будешь в гарнизоне — спроси меня, в обиду не дадим».'},WTX.w_rqsoldier.hint[1]],
     [WTX.w_rqsoldier.ch[2],()=>'Вы киваете и проходите мимо.']]}},
+  {id:'w_atletter',t:WTX.w_atletter.t,tag:'typ',city:['AT'],w:6,walk:1,wd:'church',cond:()=>S.day>=HD(756,3,1),
+   txt:()=>'Пожилой священник отводит вас в сторону: «Ты ведь идёшь к ромеям? Отнеси письмо нашим братьям за горами. Ничего тайного — только о делах церкви. Но стража сейчас читает всё, что пишется по-гречески».',
+   ch:[[WTX.w_atletter.ch[0],()=>{if(rnd()<0.3){const f=Math.min(S.silver,10);S.silver-=f;return 'У ворот стражник находит письмо и долго вертит его в руках. Читать по-гречески он не умеет, но отпускает вас лишь за '+f+' серебра.'}S.rep=(S.rep||0)+1;spirit(0,4);xp('gr',4);return 'Письмо спрятано на дне тюка. Священник благословляет вас и учит паре греческих приветствий для братьев за горами.'},WTX.w_atletter.hint[0]],
+    [WTX.w_atletter.ch[1],()=>{S.silver+=6;S.rep=(S.rep||0)-1;spirit(0,-4);return 'Писец наместника забирает письмо и отсчитывает 6 серебра. На следующий день у церкви вас провожают недобрыми взглядами.'},WTX.w_atletter.hint[1]],
+    [WTX.w_atletter.ch[2],()=>'«Понимаю», — вздыхает священник и уходит.']]},
+  {id:'w_atinterp',t:WTX.w_atinterp.t,tag:'typ',city:['AT'],w:6,walk:1,wd:'street',
+   txt:()=>'У лавки под колоннадой спорят двое: лодочник с побережья говорит только по-гречески, а покупатель из гарнизона — только по-арабски. Дело идёт к драке из-за пустяка: никто не понимает, о какой цене речь.',
+   ch:[[WTX.w_atinterp.ch[0],()=>{if(lvl('gr')>=2&&lvl('ar')>=2){S.silver+=2;xp('gr',8);xp('ar',6);S.rep=(S.rep||0)+1;return 'Вы переводите туда и обратно. Оказывается, один считал в серебре, а другой — в медяках. Спорщики смеются, бьют по рукам и дают вам 2 серебра.'}xp('gr',3);xp('ar',3);return 'Ваших слов хватает только на жесты и улыбки. Спорщики всё-таки остывают, а вы запоминаете пару новых слов.'},WTX.w_atinterp.hint[0]],
+    [WTX.w_atinterp.ch[1],()=>'Вы идёте дальше. За спиной кто-то уже зовёт стражу.']]},
+  {id:'w_atdaphne',t:WTX.w_atdaphne.t,tag:'typ',city:['AT'],w:5,walk:1,wd:'orontes',
+   txt:()=>'Дорога выводит к рощам Дафны. Вода шумит по камням, в тени лавров прохладно, горожане раскладывают на траве хлеб и маслины. Погонщики с надеждой смотрят на вас.',
+   ch:[[WTX.w_atdaphne.ch[0],()=>{S.day+=1;spirit(-15,6);return 'Целый день вы сидите у воды. Погонщики дремлют, животные пасутся. К вечеру дорожная усталость отступает.'},WTX.w_atdaphne.hint[0]],
+    [WTX.w_atdaphne.ch[1],()=>'Вы умываетесь у ключа и возвращаетесь к делам.']]},
+  {id:'w_amrwine',t:WTX.w_amrwine.t,tag:'typ',city:['AMR'],w:6,walk:1,wd:'lower',
+   txt:()=>'Винодел у бани выкатывает из погреба кувшины: «Урожай хороший, а солдатам жалованье опять задержали. Отдам вьюк дешевле, чем на рынке, только плати серебром».',
+   ch:[[WTX.w_amrwine.ch[0],()=>{const p=Math.ceil(buyP('wine')*0.7);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('wine',1,p);return 'Вьюк аморийского вина ваш за '+p+' серебра.'},WTX.w_amrwine.hint[0]],
+    [WTX.w_amrwine.ch[1],()=>'Вы пробуете глоток, хвалите и идёте дальше.']]},
+  {id:'w_amrsupply',t:WTX.w_amrsupply.t,tag:'typ',city:['AMR'],w:6,walk:1,wd:'upper',
+   txt:()=>'Интендант фемы ходит по постоялым дворам: войско готовится к выступлению, а обозы из сёл запаздывают. «Продай часть своих запасов. Казна платит, и платит хорошо».',
+   ch:[[WTX.w_amrsupply.ch[0],()=>{if(S.food<12)return 'Ваших запасов едва хватит самим.';const p=Math.ceil(foodPrice()*10*2);S.food-=10;S.silver+=p;return 'Интендант пересчитывает мешки и отсыпает '+p+' серебра. Не забудьте пополнить запасы до выхода.'},WTX.w_amrsupply.hint[0]],
+    [WTX.w_amrsupply.ch[1],()=>'Интендант хмурится и идёт к следующему двору.']]},
+  {id:'w_amrsignal',t:WTX.w_amrsignal.t,tag:'typ',city:['AMR'],w:5,walk:1,wd:'fields',cond:()=>S.day>=HD(776,1,1),
+   txt:()=>'Вы за городом, у пастбищ, когда на дальней горе поднимается столб дыма, за ним второй. Пастухи кричат и гонят овец к воротам: «Арабы! Скорее за стены!»',
+   ch:[[WTX.w_amrsignal.ch[0],()=>{S.day+=1;spirit(8,0);return 'Вы загоняете животных за стены и целый день ждёте вестей. К вечеру приходит отбой: набег прошёл стороной.'},WTX.w_amrsignal.hint[0]],
+    [WTX.w_amrsignal.ch[1],()=>{if(rnd()<0.35){S.health=Math.max(10,S.health-12);const f=Math.min(S.silver,8);S.silver-=f;return 'Конный разъезд налетает из-за холма. Вы отбиваетесь у самых ворот, но двое погонщиков ранены'+(f?', а кошель с '+f+' серебра пропал в суматохе':'')+'.'}return 'Дым оказывается учебной тревогой. Пастухи смущённо возвращаются на пастбища.'}]]},
   {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
    txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
    ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
@@ -1544,10 +1572,12 @@ function cardHTML(c){
  '<div class="know"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(k.know)+'</p></div>'+
  '<details><summary>Что будет потом</summary><p>'+rt(futOf(c))+'</p></details>';
 }
+function caravanHTML(){return '<div class="panel" style="background:rgba(0,0,0,.15);margin-top:12px"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+'</div>'}
 function tabCity(){
  const lg=S.log.length?'<div class="panel" style="background:rgba(0,0,0,.15)"><h3>Журнал</h3>'+logHTML()+'</div>':'';
- return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+walkPanel()+lg+'<div class="panel" style="background:rgba(0,0,0,.15)'+(lg?'':';margin-top:0')+'"><h3>Ваш караван</h3><p>'+cargoList()+'</p>'+(S.freight.length?'<p class="now">Чужой фрахт: '+S.freight.map(f=>unitW(f.g,f.u)+' ('+GI[f.g].n.toLowerCase()+') в '+cA(f.to)+' до '+dstr(f.due)).join('; ')+'</p>':'')+((S.lets||[]).length?'<p class="now">Письма: '+S.lets.map(x=>(x.reply?'ответ ':'')+'в '+cA(x.to)+' до '+dstr(x.due)).join('; ')+'</p>':'')+''+(S.path.length>1?'<div class="row" style="margin-top:10px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div>'+'</div><div>'+cardHTML(S.city)+'</div></div>';
+ return '<div class="grid cgrid"><div>'+plqHTML(S.city)+lostPanel()+walkPanel()+lg+(S.path.length>1?'<div class="row" style="margin-top:12px"><button class="danger" data-end="1">Осесть здесь и закончить путь</button></div>':'')+'</div><div>'+cardHTML(S.city)+'</div></div>';
 }
+
 /* Прогулка по городу: день на квартал, до трёх прогулок за приезд. Находки — WALK (data.js); иногда вместо находки — уличное событие (CEV с walk:1). */
 function walkLeft(){return 3-(S.walkN||0)}
 const wNow=f=>(!f.till||S.day<HD(f.till[0],f.till[1],1))&&(!f.from||S.day>=HD(f.from[0],f.from[1],1));
@@ -1632,7 +1662,7 @@ function tabInn(){
  const sub='<div class="bztabs" role="tablist">'+[['yard','Постоялый двор','yard'],['an','Рынок животных','animals']].map(([v,t,ic])=>'<button data-inn="'+v+'" class="'+(it===v?'on':'')+'" role="tab" aria-selected="'+(it===v)+'">'+tIco(ic)+t+'</button>').join('')+'</div>';
  if(it==='an')return sub+innAnimals();
  return sub+'<div class="svc">'+
- '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные (осёл — 0)</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
+ '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
  '<span>Расспросить о дорогах<small>Погонщики — сколько идти, какая погода, хватит ли запаса: 1 серебро. Бывалый караван-баши — ещё и животные, расход запасов, разбойники, беды в городах: 6 серебра</small></span><div class="row"><button data-s="roads" '+(S.silver>=1?'':'disabled')+'>Погонщиков · 1</button><button data-s="roads2" '+(S.silver>=6?'':'disabled')+'>Караван-баши · 6</button></div>'+
  REST.map((r,j)=>'<span>'+r.n+', 5 дней<small>'+restPrice(j)+' серебра. '+r.d+'</small><small class="effs">'+effHTML({hp:r.hp,fat:r.fat,mood:r.mood,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest" data-r="'+j+'" '+(S.silver>=restPrice(j)?'':'disabled')+'>Отдыхать</button></div>').join('')+
@@ -1852,7 +1882,7 @@ function tabPeople(){
  if(pt==='lang')return sub+'<div class="grid"><div>'+langs+'</div><div>'+ip+'</div></div>';
  const r=repHere();
  const st='<div class="prof"><div class="lab">Слава и положение</div><h3>'+repStatus()+'</h3><div class="pgrid">'+pf(HARD()?'Репутация здесь':'Репутация',(r>0?'+':r<0?'−':'')+Math.abs(r))+pf('Услуги властям',S.favor||0)+pf('Капитал',IC('coin')+' '+worth())+pf('Достижения',Object.keys(S.ach||{}).length+' / '+ACH.length)+'</div><p class="now" style="margin:8px 0 0">Репутация растёт, когда вы честно и вовремя доставляете людей и грузы, и падает от опозданий, обмана и тёмных дел. По ней о вас судят посредники, канцелярии и чужие караваны.</p></div>';
- return sub+'<div class="grid"><div>'+prof+'</div><div>'+st+(HARD()?molvaHTML():'')+'</div></div>';
+ return sub+'<div class="grid"><div>'+prof+caravanHTML()+'</div><div>'+st+(HARD()?molvaHTML():'')+'</div></div>';
 }
 function tabDocs(){
  const dz=S.dzTab||'pass';
@@ -2105,7 +2135,8 @@ function renderEnc(){
  if(encTab==='books')body=ENCB.map(([n,w,ls,d])=>'<div>'+(w===false?'<b>'+n+'</b>':lnk('<b>'+n+'</b>',w===null?n:w))+'<p class="now" style="font-size:14px">'+d+'</p>'+(ls.length?'<p style="font-size:14px;margin:4px 0 0">'+ls.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+l+'</a>').join(' · ')+'</p>':'')+'</div>').join('');
  if(encTab==='places')body=Object.keys(pl2).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>'<div>'+lnk(n,pl2[n])+'</div>').join('');
  const T=[['terms','Термины'],['mech','Механики'],['cities','Города'],['goods','Товары'],['pers','Личности'],['places','Места и памятники'],['books','Книги и источники']];
- $('enc').innerHTML='<h2>Энциклопедия</h2><p class="now">Термины, правила и всё, что встречается в игре. Подчёркнутые имена и места ведут в Википедию.</p><div class="tabs" role="tablist" style="margin-top:14px">'+T.map(([id,l])=>'<button role="tab" class="tb-docs" aria-selected="'+(encTab===id)+'" data-enc="'+id+'">'+l+'</button>').join('')+'</div><div class="tabbody tb-docs"><div class="cx" style="margin-top:0">'+body+'</div></div>';
+ const flow=['terms','mech'].includes(encTab);
+ $('enc').innerHTML='<h2>Энциклопедия</h2><p class="now">Термины, правила и всё, что встречается в игре. Подчёркнутые имена и места ведут в Википедию.</p><div class="tabs" role="tablist" style="margin-top:14px">'+T.map(([id,l])=>'<button role="tab" class="tb-docs" aria-selected="'+(encTab===id)+'" data-enc="'+id+'">'+l+'</button>').join('')+'</div><div class="tabbody tb-docs"><div class="cx'+(flow?' flow':'')+'" style="margin-top:0">'+body+'</div></div>';
 }
 $('enc').addEventListener('click',e=>{const b=e.target.closest('button[data-enc]');if(!b)return;encTab=b.dataset.enc;renderEnc()});
 renderEnc();
@@ -2240,11 +2271,19 @@ $('helpBtn').onclick=()=>guideOpen();
 let gCur='start';
 function guideShow(id){const i=Math.max(0,GUIDE.findIndex(g=>g.id===id));const g=GUIDE[i];gCur=g.id;
  $('gNav').innerHTML=GUIDE.map((x,k)=>'<button data-gp="'+x.id+'"'+(x.id===g.id?' aria-current="page"':'')+'>'+(x.ic?'<img src="assets/ui/doodle_'+x.ic+'.webp" alt="">':'<i>'+(k+1)+'</i>')+x.n+'</button>').join('');
- $('gPage').innerHTML='<div class="gin"><h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'<div class="dfoot">'+(i>0?'<button class="lnk" data-gp="'+GUIDE[i-1].id+'">← '+GUIDE[i-1].n+'</button>':'<span></span>')+'<small>'+(i+1)+' / '+GUIDE.length+'</small>'+(i<GUIDE.length-1?'<button class="lnk" data-gp="'+GUIDE[i+1].id+'">'+GUIDE[i+1].n+' →</button>':'<span></span>')+'</div></div>';
+ $('gPage').innerHTML='<div class="gin"><h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'</div>';
  $('gPage').querySelector('.gin').scrollTop=0}
 function guideOpen(id){guideShow(id||gCur);const h=$('help');if(!h.open)h.showModal()}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-gp]');if(g){e.preventDefault();guideOpen(g.dataset.gp);return}
  if(e.target.closest&&e.target.closest('#help [data-pg]'))$('help').close()},true);
+/* ---------- «N серебра» → N и значок монеты (одна валюта в игре) ---------- */
+const COINRX=/([+−\-]?\d[\d\u00a0 .,]*?\d|[+−\-]?\d)(\u00a0|\s)?серебр(?:а|о|ом|у|е)(?![а-яё])/g;
+function coinify(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName)||p.closest('.nocoin'))return NodeFilter.FILTER_REJECT;const v=n.nodeValue;if(/\d\s?серебр/.test(v))return NodeFilter.FILTER_ACCEPT;if(/^\s?серебр(?:а|о|ом|у|е)(?![а-яё])/.test(v)&&n.previousSibling&&/\d$/.test(n.previousSibling.textContent||''))return NodeFilter.FILTER_ACCEPT;return NodeFilter.FILTER_SKIP}});
+ const list=[];while(tw.nextNode())list.push(tw.currentNode);
+ for(const n of list){const t=n.nodeValue;const lead=/^(\s?)серебр(?:а|о|ом|у|е)(?![а-яё])/.exec(t);if(lead&&n.previousSibling&&/\d$/.test(n.previousSibling.textContent||'')){const im=document.createElement('img');im.src='assets/icons/set/coin.webp';im.alt='серебра';im.className='ic coin1';const f=document.createDocumentFragment();f.appendChild(im);f.appendChild(document.createTextNode(t.slice(lead[0].length)));n.parentNode.replaceChild(f,n);continue}COINRX.lastIndex=0;if(!COINRX.test(t))continue;COINRX.lastIndex=0;const f=document.createDocumentFragment();let k=0,m;
+  while((m=COINRX.exec(t))){if(m.index>k)f.appendChild(document.createTextNode(t.slice(k,m.index)));const sp=document.createElement('span');sp.className='coin';sp.textContent=m[1];const im=document.createElement('img');im.src='assets/icons/set/coin.webp';im.alt='серебра';im.className='ic';sp.appendChild(im);f.appendChild(sp);k=m.index+m[0].length}
+  if(k<t.length)f.appendChild(document.createTextNode(t.slice(k)));n.parentNode.replaceChild(f,n)}}
+let coinT=0;new MutationObserver(()=>{if(coinT)return;coinT=requestAnimationFrame(()=>{coinT=0;try{coinify(document.body)}catch(e){}})}).observe(document.body,{childList:true,subtree:true,characterData:true});try{coinify(document.body)}catch(e){}
 /* ---------- страницы: игра, путевые записки (#notes), энциклопедия (#enc) ---------- */
 let pageRun=false;
 function goPage(){const h=location.hash,p=h==='#notes'?'notes':h==='#enc'?'enc':'game';const was=document.body.dataset.page;if(p===was)return;
