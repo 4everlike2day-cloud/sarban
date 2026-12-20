@@ -239,17 +239,19 @@ body[data-page="notes"] .mapband,body[data-page="notes"] .playz,body[data-page="
 .cxcity{border:1px solid var(--line);border-radius:10px;background:var(--panel);margin:8px 0;padding:0}.cxcity summary{cursor:pointer;padding:10px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center}
 .cxcity summary small{color:var(--mut)}.cxcity[disabled] summary{cursor:default;color:var(--mut)}.cxcity .cxl{border:0;border-top:1px solid var(--line);border-radius:0 0 10px 10px}
 
-/* дневник «Как играть» */
-#help{max-width:920px}#help .diary{background:#211e26;border-radius:16px;display:flex;flex-direction:column;max-height:88vh}
-.dhead{display:flex;justify-content:space-between;align-items:center;padding:16px 20px 10px}.dhead h2{margin:0;font:400 26px Forum,Georgia,serif}.dhead button{min-height:36px;padding:2px 12px}
-.dbody{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0;min-height:0;flex:1;padding:0 16px 16px}
-.dnav{display:flex;flex-direction:column;gap:6px;padding:8px 10px 8px 0}
-.dnav button{text-align:left;display:flex;gap:10px;align-items:center;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--mut);font-weight:600}
-.dnav button i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
-.dnav button[aria-current="page"]{background:#e9dcc0;color:#3a2a18;border-color:#c8a46a}
-.dpage{background:linear-gradient(180deg,#efe3c8,#e5d4b0);color:#2f2416;border-radius:6px 14px 14px 6px;box-shadow:inset 14px 0 18px -14px rgba(60,40,15,.55),0 6px 18px rgba(0,0,0,.35);padding:22px 28px 16px;overflow:auto;font-size:15.5px;line-height:1.6;max-height:calc(88vh - 90px)}
-.dpage .dtitle{font:400 28px Forum,Georgia,serif;margin:0 0 10px;color:#4a2f12;border-bottom:1px solid rgba(90,60,25,.3);padding-bottom:6px}
-.dpage h3{font:700 16px inherit;color:#6b3f10;margin:16px 0 4px}.dpage p{margin:6px 0}
+/* справка «Как играть»: тетрадь со страницами */
+#help{max-width:860px;background:transparent;border:0}#help .guide{background:#211e26;border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;max-height:94vh}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 6px}.dhead h2{margin:0;font:400 26px Forum,Georgia,serif}.dhead button{min-height:36px;padding:2px 12px}
+.dbody{display:grid;grid-template-columns:210px minmax(0,1fr);gap:8px;min-height:0;flex:1;padding:0 16px 14px;align-items:start}
+.dnav{display:flex;flex-direction:column;gap:6px;padding:10px 0}
+.dnav button{text-align:left;display:flex;gap:10px;align-items:center;background:transparent;border:1px solid var(--line);border-radius:10px;padding:6px 10px;color:var(--mut);font-weight:600}
+.dnav button img{width:30px;height:30px;object-fit:contain;flex:none;opacity:.7}.dnav button i{font-style:normal;flex:none;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.dnav button[aria-current="page"]{background:#e9dcc0;color:#3a2a18;border-color:#c8a46a}.dnav button[aria-current="page"] img{opacity:1}
+.dpage{margin:0 auto;width:min(560px,calc((94vh - 90px) * .79),100%);aspect-ratio:900/1137;background:url(assets/ui/diary_page.webp) center/100% 100% no-repeat;padding:9% 8% 7% 16%;box-sizing:border-box;display:flex;flex-direction:column;color:#2f2416}
+.dpage .gin{flex:1;min-height:0;overflow:auto;padding-right:6px;font-size:15px;line-height:1.55;-webkit-mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent);mask-image:linear-gradient(transparent,#000 10px,#000 calc(100% - 14px),transparent)}
+.dpage .dtitle{font:400 30px 'Stylish Journal Serif',Forum,Georgia,serif;margin:4px 0 8px;color:#4a2f12;border-bottom:1px solid rgba(90,60,25,.3);padding-bottom:4px}
+.dpage h3{font-size:16px;font-weight:700;color:#6b3f10;margin:14px 0 4px}.dpage p{margin:6px 0}
 .dpage .lnk{color:#8a4b0f;font-weight:700}.dpage .tag{background:rgba(255,255,255,.35)}
-.dfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:10px;border-top:1px solid rgba(90,60,25,.3)}.dfoot small{color:#7a6142}
-@media(max-width:700px){.dbody{grid-template-columns:minmax(0,1fr);padding:0 10px 10px}.dnav{flex-direction:row;overflow-x:auto;padding:0 0 8px}.dnav button{white-space:nowrap;padding:6px 9px;flex:none}.dpage{padding:16px 16px 12px;max-height:calc(88vh - 140px)}}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:8px;border-top:1px solid rgba(90,60,25,.3)}.dfoot small{color:#7a6142}
+@media(max-width:700px){.dbody{grid-template-columns:minmax(0,1fr);padding:0 8px 10px}.dnav{flex-direction:row;overflow-x:auto;padding:0 0 6px}.dnav button{white-space:nowrap;padding:5px 9px;flex:none}.dnav button img{width:24px;height:24px}
+ .dpage{width:100%;aspect-ratio:auto;height:calc(94vh - 130px);padding:12% 7% 8% 15%}}

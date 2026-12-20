@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=10">
+<link rel="stylesheet" href="game.css?v=11">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes">📜 Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc">📚 Энциклопедия</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
@@ -29,7 +29,7 @@
 <div class="row" style="margin-top:12px"><button class="go" id="fbGo">Отправить</button></div>
 <p class="now" id="fbNote">Отзыв уйдёт разработчику прямо из игры, своя почта не нужна.</p>
 <div id="fbAlt" hidden><p class="now">Не получилось отправить. Можно письмом на <b>hello@silkpass.uz</b>:</p><div class="row"><button id="fbSend">Открыть почту</button><button id="fbCopy">Скопировать текст</button></div></div></div></dialog>
-<dialog id="help" aria-labelledby="helpT"><div class="diary"><div class="dhead"><h2 id="helpT">Дневник караван-баши</h2><button id="helpX" aria-label="Закрыть">✕</button></div><div class="dbody"><nav class="dnav" id="gNav" aria-label="Страницы дневника"></nav><article class="dpage" id="gPage"></article></div></div></dialog>
+<dialog id="help" aria-labelledby="helpT"><div class="guide"><div class="dhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div><div class="dbody"><nav class="dnav" id="gNav" aria-label="Страницы дневника"></nav><article class="dpage" id="gPage"></article></div></div></dialog>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><picture class="homemap"><source media="(max-width:700px)" srcset="assets/map/home_mobile.webp"><img src="assets/map/home_pc.webp" alt="Иллюстрированная карта Шёлкового пути"></picture><img class="pano" src="assets/scene/bg/home_pano.webp" alt="Шёлковый путь: от Константинополя до Чанъаня"><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Константинополя до Чанъаня"></svg></div></div></section>
 <div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband"><img src="assets/icons/map.webp" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">Скрыть карту</button></div>
 <div class="playz"><div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas><div class="sban" id="sban" aria-live="polite"></div></div></div><div class="wrap stwrap"><div class="stats" id="stats"></div></div><div class="wrap"><div id="roads"></div></div>
@@ -60,7 +60,7 @@
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
 <script src="data.js?v=69"></script>
 <script src="enc.js?v=3"></script>
-<script src="guide.js?v=1"></script>
+<script src="guide.js?v=2"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -2239,9 +2239,9 @@ $('helpBtn').onclick=()=>guideOpen();
 /* ---------- дневник «Как играть» (guide.js) ---------- */
 let gCur='start';
 function guideShow(id){const i=Math.max(0,GUIDE.findIndex(g=>g.id===id));const g=GUIDE[i];gCur=g.id;
- $('gNav').innerHTML=GUIDE.map((x,k)=>'<button data-gp="'+x.id+'"'+(x.id===g.id?' aria-current="page"':'')+'><i>'+(k+1)+'</i>'+x.n+'</button>').join('');
- $('gPage').innerHTML='<h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'<div class="dfoot">'+(i>0?'<button class="lnk" data-gp="'+GUIDE[i-1].id+'">← '+GUIDE[i-1].n+'</button>':'<span></span>')+'<small>'+(i+1)+' / '+GUIDE.length+'</small>'+(i<GUIDE.length-1?'<button class="lnk" data-gp="'+GUIDE[i+1].id+'">'+GUIDE[i+1].n+' →</button>':'<span></span>')+'</div>';
- $('gPage').scrollTop=0}
+ $('gNav').innerHTML=GUIDE.map((x,k)=>'<button data-gp="'+x.id+'"'+(x.id===g.id?' aria-current="page"':'')+'>'+(x.ic?'<img src="assets/ui/doodle_'+x.ic+'.webp" alt="">':'<i>'+(k+1)+'</i>')+x.n+'</button>').join('');
+ $('gPage').innerHTML='<div class="gin"><h3 class="dtitle">'+g.n+'</h3>'+g.h({tang:!!(S&&S.city&&C[S.city]&&C[S.city].tang),impq:IMPQ})+'<div class="dfoot">'+(i>0?'<button class="lnk" data-gp="'+GUIDE[i-1].id+'">← '+GUIDE[i-1].n+'</button>':'<span></span>')+'<small>'+(i+1)+' / '+GUIDE.length+'</small>'+(i<GUIDE.length-1?'<button class="lnk" data-gp="'+GUIDE[i+1].id+'">'+GUIDE[i+1].n+' →</button>':'<span></span>')+'</div></div>';
+ $('gPage').querySelector('.gin').scrollTop=0}
 function guideOpen(id){guideShow(id||gCur);const h=$('help');if(!h.open)h.showModal()}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-gp]');if(g){e.preventDefault();guideOpen(g.dataset.gp);return}
  if(e.target.closest&&e.target.closest('#help [data-pg]'))$('help').close()},true);
