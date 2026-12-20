@@ -255,3 +255,8 @@ body[data-page="notes"] .mapband,body[data-page="notes"] .playz,body[data-page="
 .dfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:8px;border-top:1px solid rgba(90,60,25,.3)}.dfoot small{color:#7a6142}
 @media(max-width:700px){.dbody{grid-template-columns:minmax(0,1fr);padding:0 8px 10px}.dnav{flex-direction:row;overflow-x:auto;padding:0 0 6px}.dnav button{white-space:nowrap;padding:5px 9px;flex:none}.dnav button img{width:24px;height:24px}
  .dpage{width:100%;aspect-ratio:auto;height:calc(94vh - 130px);padding:12% 7% 8% 15%}}
+
+/* значки верхнего меню */
+.helpbtn .hic{width:22px;height:22px;vertical-align:-6px;margin-right:6px}.helpbtn.ico{padding:2px 8px}.helpbtn.ico .hic{margin:0;width:24px;height:24px}
+.mustop .hic{width:24px;height:24px;vertical-align:middle}
+@media(max-width:700px){.hbtns .helpbtn.ico{text-align:left}.hbtns #musBtn::after{content:'Музыка';margin-left:8px}.hbtns #langBtn::after{content:'Русский';margin-left:8px}}

@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=11">
+<link rel="stylesheet" href="game.css?v=12">
 </head>
 <body>
-<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn" aria-pressed="true" title="Музыка">🔊 Музыка</button><button id="langBtn" class="helpbtn" title="Язык игры">🌐 Русский</button><button id="newBtn" class="helpbtn" hidden>Новая партия</button><button id="helpBtn" class="helpbtn">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes">📜 Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc">📚 Энциклопедия</button><button id="fbBtn" class="helpbtn">✉ Отзыв</button></span></header>
+<header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn ico" aria-pressed="true" title="Музыка" aria-label="Музыка"><img class="hic" src="assets/icons/set/ui_music_on.webp" width="22" height="22" alt=""></button><button id="langBtn" class="helpbtn ico" title="Язык игры: русский" aria-label="Язык игры: русский"><img class="hic" src="assets/icons/set/ui_lang.webp" width="22" height="22" alt=""></button><button id="newBtn" class="helpbtn" hidden><img class="hic" src="assets/icons/set/ui_new.webp" width="22" height="22" alt="">Новая партия</button><button id="helpBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_help.webp" width="22" height="22" alt="">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes"><img class="hic" src="assets/icons/set/ui_notes.webp" width="22" height="22" alt="">Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc"><img class="hic" src="assets/icons/set/ui_enc.webp" width="22" height="22" alt="">Энциклопедия</button><button id="fbBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_fb.webp" width="22" height="22" alt="">Отзыв</button></span></header>
 <dialog id="scroll" aria-labelledby="scrT"><div class="scr"><div class="scr-top"></div><div class="scr-mid"><div class="scr-in"><div class="scr-w" id="scrW"></div><h2 id="scrT"></h2><div id="scrB"></div></div><div class="scr-f"><button id="scrX">Свернуть</button></div></div><div class="scr-bot"></div></div></dialog>
 <dialog id="info" aria-labelledby="infoT"><div class="hbox"><div class="hhead"><h2 id="infoT"></h2><button id="infoX" aria-label="Закрыть">✕</button></div><div id="infoB"></div></div></dialog>
 <dialog id="fb" aria-labelledby="fbT"><div class="hbox"><div class="hhead"><h2 id="fbT">Отзыв о версии</h2><button id="fbX" aria-label="Закрыть">✕</button></div>
@@ -31,7 +31,7 @@
 <div id="fbAlt" hidden><p class="now">Не получилось отправить. Можно письмом на <b>hello@silkpass.uz</b>:</p><div class="row"><button id="fbSend">Открыть почту</button><button id="fbCopy">Скопировать текст</button></div></div></div></dialog>
 <dialog id="help" aria-labelledby="helpT"><div class="guide"><div class="dhead"><h2 id="helpT">Как играть</h2><button id="helpX" aria-label="Закрыть">✕</button></div><div class="dbody"><nav class="dnav" id="gNav" aria-label="Страницы дневника"></nav><article class="dpage" id="gPage"></article></div></div></dialog>
 <section class="mapband" id="mapband"><div class="wrap"><div class="fig" id="map"><picture class="homemap"><source media="(max-width:700px)" srcset="assets/map/home_mobile.webp"><img src="assets/map/home_pc.webp" alt="Иллюстрированная карта Шёлкового пути"></picture><img class="pano" src="assets/scene/bg/home_pano.webp" alt="Шёлковый путь: от Константинополя до Чанъаня"><div class="mapnav" id="mapnav"></div><svg id="msvg" role="img" aria-label="Карта пути от Константинополя до Чанъаня"></svg></div></div></section>
-<div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband"><img src="assets/icons/map.webp" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">Скрыть карту</button></div>
+<div class="mapbar"><button id="maptog" aria-expanded="true" aria-controls="mapband"><img src="assets/icons/set/ui_map.webp" width="22" height="22" alt="" style="vertical-align:-6px;margin-right:6px">Скрыть карту</button></div>
 <div class="playz"><div class="wrap"><div class="scene"><canvas id="scene" aria-label="Караван в пути"></canvas><div class="sban" id="sban" aria-live="polite"></div></div></div><div class="wrap stwrap"><div class="stats" id="stats"></div></div><div class="wrap"><div id="roads"></div></div>
 <main class="wrap" id="main"><p>Загрузка…</p></main></div>
 <div class="page" id="pgNotes"><div class="wrap pageback"><button class="go" data-back>← Вернуться к игре</button><button class="lnk" data-pg="enc">Энциклопедия →</button></div><section class="wrap codex" id="codex"></section></div>
@@ -58,7 +58,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=69"></script>
+<script src="data.js?v=70"></script>
 <script src="enc.js?v=3"></script>
 <script src="guide.js?v=2"></script>
 <script>
@@ -2176,7 +2176,7 @@ const VIEW={rum:[26.9,38.6,39.2],syria:[32.8,43.6,35.25],iraq:[40.5,49.5,34],jib
  svg.innerHTML=s;
 }
 const mapRO=new ResizeObserver(drawMap);mapRO.observe(svg);
-function setMap(open){$('mapband').classList.toggle('hide',!open);$('maptog').innerHTML='<img src="assets/icons/map.webp" width="18" height="18" alt="" style="vertical-align:-4px;margin-right:6px">'+(open?'Скрыть карту':'Показать карту');$('maptog').setAttribute('aria-expanded',open);try{localStorage.setItem('sarban_map',open?'1':'0')}catch(e){}if(open)drawMap()}
+function setMap(open){$('mapband').classList.toggle('hide',!open);$('maptog').innerHTML='<img src="assets/icons/set/ui_map.webp" width="22" height="22" alt="" style="vertical-align:-6px;margin-right:6px">'+(open?'Скрыть карту':'Показать карту');$('maptog').setAttribute('aria-expanded',open);try{localStorage.setItem('sarban_map',open?'1':'0')}catch(e){}if(open)drawMap()}
 $('newBtn').onclick=()=>ask('Начать новую партию? Текущее путешествие будет потеряно (путевые записки и достижения останутся).',()=>{stop();try{localStorage.removeItem(SAVEK)}catch(e){}newGame((Math.random()*4294967296)>>>0);render()});
 // Контакты и соцсети в подвале. Пустые ссылки не показываются — впишите адреса, когда они будут.
 const SOCIAL=[['Telegram',''],['Instagram',''],['YouTube',''],['Почта','']];
@@ -2192,7 +2192,7 @@ const INFO={
 // Браузер разрешает звук только после действия игрока, поэтому старт — по первому нажатию.
 const MUS={url:'assets/music/theme.ogg',vol:0.4,ctx:null,gain:null,src:null,buf:null,on:true,busy:false};
 try{MUS.on=localStorage.getItem('sarban_mus')!=='0'}catch(e){}
-function musUI(){const b=$('musBtn'),t=$('musTop');b.textContent=MUS.on?'🔊 Музыка':'🔇 Музыка';t.textContent=MUS.on?'🔊':'🔇';for(const x of [b,t]){x.setAttribute('aria-pressed',MUS.on?'true':'false');x.title=MUS.on?'Выключить музыку':'Включить музыку'}}
+function musUI(){const b=$('musBtn'),t=$('musTop');const ic='<img class="hic" src="assets/icons/set/'+(MUS.on?'ui_music_on':'ui_music_off')+'.webp" width="22" height="22" alt="">';b.innerHTML=ic;t.innerHTML=ic;for(const x of [b,t]){x.setAttribute('aria-pressed',MUS.on?'true':'false');x.title=MUS.on?'Выключить музыку':'Включить музыку'}}
 // Должна вызываться прямо из обработчика нажатия: мобильные Chrome и Firefox разрешают звук только так.
 function musUnlock(){
  if(!MUS.ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;MUS.ctx=new AC();MUS.gain=MUS.ctx.createGain();MUS.gain.gain.value=0;MUS.gain.connect(MUS.ctx.destination)}
