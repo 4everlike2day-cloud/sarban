@@ -261,3 +261,11 @@ body[data-page="notes"] .mapband,body[data-page="notes"] .playz,body[data-page="
 .mustop .hic{width:24px;height:24px;vertical-align:middle}
 @media(max-width:700px){.hbtns .helpbtn.ico{text-align:left}.hbtns #musBtn::after{content:'Музыка';margin-left:8px}.hbtns #langBtn::after{content:'Русский';margin-left:8px}}
 .dpage ul{margin:6px 0;padding-left:20px}.dpage li{margin:3px 0}
+
+/* метки достоверности на листе справки — тёмные, с подложкой */
+.dpage .tag{font-size:12px;font-weight:700;background:#fffaf0;border-width:1.5px}.dpage .tag.doc{color:#1d5e52;border-color:#1d5e52}.dpage .tag.typ{color:#6e4f0e;border-color:#6e4f0e}.dpage .tag.leg{color:#6f2a7a;border-color:#6f2a7a}.dpage .tag.chr{color:#7a3d12;border-color:#7a3d12}
+/* энциклопедия: термины и механики — карточки по размеру текста */
+.cx.flow{display:block;columns:4 240px;column-gap:10px}.cx.flow>div{break-inside:avoid;margin:0 0 10px;display:block}
+/* монета вместо слова «серебра» */
+.coin{white-space:nowrap}.coin .ic{width:15px;height:15px;vertical-align:-2px;margin-left:3px}
+.ic.coin1{width:15px;height:15px;vertical-align:-2px;margin-left:3px}

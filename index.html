@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Forum&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="game.css?v=13">
+<link rel="stylesheet" href="game.css?v=14">
 </head>
 <body>
 <header class="wrap top"><h1 title="Караван-баши: Хозяин Шёлкового пути"><img class="logo" src="assets/icons/logo.webp" alt="Караван-баши"></h1><button id="musTop" class="burger mustop" aria-pressed="true" title="Музыка" aria-label="Музыка">🔊</button><button id="burger" class="burger" aria-expanded="false" aria-controls="hmenu" aria-label="Меню">☰</button><span class="hbtns" id="hmenu"><button id="musBtn" class="helpbtn ico" aria-pressed="true" title="Музыка" aria-label="Музыка"><img class="hic" src="assets/icons/set/ui_music_on.webp" width="22" height="22" alt=""></button><button id="langBtn" class="helpbtn ico" title="Язык игры: русский" aria-label="Язык игры: русский"><img class="hic" src="assets/icons/set/ui_lang.webp" width="22" height="22" alt=""></button><button id="newBtn" class="helpbtn" hidden><img class="hic" src="assets/icons/set/ui_new.webp" width="22" height="22" alt="">Новая партия</button><button id="helpBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_help.webp" width="22" height="22" alt="">Как играть</button><button id="bookBtn" class="helpbtn" data-pg="notes"><img class="hic" src="assets/icons/set/ui_notes.webp" width="22" height="22" alt="">Путевые записки</button><button id="encBtn" class="helpbtn" data-pg="enc"><img class="hic" src="assets/icons/set/ui_enc.webp" width="22" height="22" alt="">Энциклопедия</button><button id="fbBtn" class="helpbtn"><img class="hic" src="assets/icons/set/ui_fb.webp" width="22" height="22" alt="">Отзыв</button></span></header>
@@ -43,15 +43,14 @@
       <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.5</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
-      <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
-    </div>
+          </div>
     <div>
       <p class="fh">Связаться</p>
       <ul class="flinks" id="flinks">
         <li><a href="https://silkpass.uz" target="_blank" rel="noopener">silkpass.uz</a></li>
       </ul>
-      <p class="fh" style="margin-top:14px">Основные источники</p>
-      <p>Энциклопедия Iranica; Британская библиотека, IDP; Британский музей; V. Hansen, работы о Турфане; Smithsonian, «Sogdians»; ЮНЕСКО, Silk Roads Programme.</p>
+      <p class="fh" style="margin-top:14px">Источники</p>
+      <p>Книги и источники, на которые опирается игра, перечислены в <a href="#enc" id="srcA">энциклопедии</a>.</p>
     </div>
   </div>
   <p class="disc"><b>Важно.</b> Игра создана для развлечения и знакомства с историей, это не учебник. Факты мы сверяем с источниками, но цены, расстояния, дни пути, персонажи и многие события упрощены или придуманы. Для учёбы опирайтесь на научную литературу.</p>
@@ -242,11 +241,15 @@ function landView(r){const own=S.maps.includes(r);const ix=Object.keys(REG).inde
  cs.forEach(k=>{const a=P(k),seen=S.visited.includes(k);g+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="12" fill="'+(k===S.city?'#d9a441':'#b5553c')+'" stroke="#2a1a10" stroke-width="4"/><text x="'+a[0]+'" y="'+(a[1]-20)+'" class="lmc">'+C[k].n+(seen?'':'')+'</text>'});
  let d=$('lmapD');if(!d){d=document.createElement('dialog');d.id='lmapD';d.className='lmapd';document.body.appendChild(d);d.addEventListener('click',ev=>{if(ev.target===d||ev.target.dataset.x)d.close()})}
  d.innerHTML='<div class="lmw"><div class="lmh"><b>'+REG[r].r+' · '+mapName(r)+'</b><small>'+REG[r].n+'</small><button data-x="1" aria-label="Закрыть">✕</button></div><div class="lmb"><img src="assets/map/lands/big_'+ix+'.webp" alt="'+mapName(r)+'"><svg viewBox="0 0 1200 775" preserveAspectRatio="none">'+g+'</svg></div><p class="now">'+(own?'Карта ваша: на ней дороги и дни пути между городами.':'Карты этой земли у вас нет: видны только города. Дороги нанесут на купленную карту.')+'</p></div>';d.showModal()}
-function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own)].filter(r=>!S.maps.includes(r)&&(r!=='rum'||S.city==='DM'));
+/* карты соседних земель продают только в приграничных городах (есть дорога в ту землю); карту «Золотой Рог» — только в Дамаске */
+const borderOf=(c,q)=>E.some(e=>(e[0]===c&&regOf(e[1])===q)||(e[1]===c&&regOf(e[0])===q));
+function mapsHTML(){const own=regOf(S.city);const offer=[own,...regNear(own).filter(q=>q==='rum'?S.city==='DM':borderOf(S.city,q))].filter(r=>!S.maps.includes(r));
+ const need=regNear(own).filter(q=>q!=='rum'&&!S.maps.includes(q)&&!borderOf(S.city,q));
+ const where=need.map(q=>REG[own].c.filter(k=>borderOf(k,q)).map(k=>C[k].n).join(' или ')+' — '+REG[q].r+' '+mapName(q)).join('; ');
  const left=Object.keys(REG).filter(r=>!S.maps.includes(r));
  const mine='<p class="now">У вас: '+S.maps.map(r=>'<b>'+REG[r].r+' '+mapName(r)+'</b>').join(', ')+'.</p>';
- return '<p class="now">Общей карты нет: видны только земли, чьи карты у вас есть, и города, где вы бывали. Здесь продают карты этой и соседних земель.</p>'+mine+
- (offer.length?'<div class="mcards">'+offer.map(r=>{const p=mapPrice(r);return '<div class="mcard"><div class="mscroll"><img src="assets/map/lands/land_'+(Object.keys(REG).indexOf(r)+1)+'.webp" alt="" loading="lazy"><b>'+REG[r].r+'</b></div><div class="mtx"><b>'+mapName(r)+'</b><small>'+REG[r].n+'</small><small>'+REG[r].c.map(k=>C[k].n).join(' · ')+'</small></div><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>':'<p>'+(left.length?(left.includes('rum')&&S.city!=='DM'?'Карту земли «Золотой Рог» продают только в Дамаске. ':'')+'Карты остальных земель продают ближе к ним.':'У вас карты всех известных земель.')+'</p>')}
+ return '<p class="now">Общей карты нет: видны только земли, чьи карты у вас есть, и города, где вы бывали. Здесь продают карту этой земли, а в приграничных городах — и соседних.</p>'+mine+
+ (offer.length?'<div class="mcards">'+offer.map(r=>{const p=mapPrice(r);return '<div class="mcard"><div class="mscroll"><img src="assets/map/lands/land_'+(Object.keys(REG).indexOf(r)+1)+'.webp" alt="" loading="lazy"><b>'+REG[r].r+'</b></div><div class="mtx"><b>'+mapName(r)+'</b><small>'+REG[r].n+'</small><small>'+REG[r].c.map(k=>C[k].n).join(' · ')+'</small></div><button data-map="'+r+'" '+(S.silver<p?'disabled':'')+'>Купить за '+p+'</button></div>'}).join('')+'</div>'+(where?'<p class="now">Карты других соседних земель продают в приграничных городах: '+where+'.</p>':''):'<p>'+(where?'Карты соседних земель продают в приграничных городах: '+where+'. ':'')+(left.length?(left.includes('rum')&&S.city!=='DM'?'Карту земли «Золотой Рог» продают только в Дамаске. ':'')+'Карты остальных земель продают ближе к ним.':'У вас карты всех известных земель.')+'</p>')}
 function beginGame(){
  const d=S.draft;S.mode=d.mode||'free';S.diff=S.daily?'normal':prefDiff;S.nat=d.nat;S.rel=d.rel;S.name=d.name;S.age0=d.age;S.home=d.city;S.city=d.city;
  S.lx={};S.lx[NAT[d.nat].lang]=900;
@@ -2107,7 +2110,8 @@ function renderEnc(){
  if(encTab==='books')body=ENCB.map(([n,w,ls,d])=>'<div>'+(w===false?'<b>'+n+'</b>':lnk('<b>'+n+'</b>',w===null?n:w))+'<p class="now" style="font-size:14px">'+d+'</p>'+(ls.length?'<p style="font-size:14px;margin:4px 0 0">'+ls.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+l+'</a>').join(' · ')+'</p>':'')+'</div>').join('');
  if(encTab==='places')body=Object.keys(pl2).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>'<div>'+lnk(n,pl2[n])+'</div>').join('');
  const T=[['terms','Термины'],['mech','Механики'],['cities','Города'],['goods','Товары'],['pers','Личности'],['places','Места и памятники'],['books','Книги и источники']];
- $('enc').innerHTML='<h2>Энциклопедия</h2><p class="now">Термины, правила и всё, что встречается в игре. Подчёркнутые имена и места ведут в Википедию.</p><div class="tabs" role="tablist" style="margin-top:14px">'+T.map(([id,l])=>'<button role="tab" class="tb-docs" aria-selected="'+(encTab===id)+'" data-enc="'+id+'">'+l+'</button>').join('')+'</div><div class="tabbody tb-docs"><div class="cx" style="margin-top:0">'+body+'</div></div>';
+ const flow=['terms','mech'].includes(encTab);
+ $('enc').innerHTML='<h2>Энциклопедия</h2><p class="now">Термины, правила и всё, что встречается в игре. Подчёркнутые имена и места ведут в Википедию.</p><div class="tabs" role="tablist" style="margin-top:14px">'+T.map(([id,l])=>'<button role="tab" class="tb-docs" aria-selected="'+(encTab===id)+'" data-enc="'+id+'">'+l+'</button>').join('')+'</div><div class="tabbody tb-docs"><div class="cx'+(flow?' flow':'')+'" style="margin-top:0">'+body+'</div></div>';
 }
 $('enc').addEventListener('click',e=>{const b=e.target.closest('button[data-enc]');if(!b)return;encTab=b.dataset.enc;renderEnc()});
 renderEnc();
@@ -2247,6 +2251,14 @@ function guideShow(id){const i=Math.max(0,GUIDE.findIndex(g=>g.id===id));const g
 function guideOpen(id){guideShow(id||gCur);const h=$('help');if(!h.open)h.showModal()}
 document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-gp]');if(g){e.preventDefault();guideOpen(g.dataset.gp);return}
  if(e.target.closest&&e.target.closest('#help [data-pg]'))$('help').close()},true);
+/* ---------- «N серебра» → N и значок монеты (одна валюта в игре) ---------- */
+const COINRX=/([+−\-]?\d[\d\u00a0 .,]*?\d|[+−\-]?\d)(\u00a0|\s)?серебр(?:а|о|ом|у|е)(?![а-яё])/g;
+function coinify(root){const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION|TITLE)$/.test(p.nodeName)||p.closest('.nocoin'))return NodeFilter.FILTER_REJECT;const v=n.nodeValue;if(/\d\s?серебр/.test(v))return NodeFilter.FILTER_ACCEPT;if(/^\s?серебр(?:а|о|ом|у|е)(?![а-яё])/.test(v)&&n.previousSibling&&/\d$/.test(n.previousSibling.textContent||''))return NodeFilter.FILTER_ACCEPT;return NodeFilter.FILTER_SKIP}});
+ const list=[];while(tw.nextNode())list.push(tw.currentNode);
+ for(const n of list){const t=n.nodeValue;const lead=/^(\s?)серебр(?:а|о|ом|у|е)(?![а-яё])/.exec(t);if(lead&&n.previousSibling&&/\d$/.test(n.previousSibling.textContent||'')){const im=document.createElement('img');im.src='assets/icons/set/coin.webp';im.alt='серебра';im.className='ic coin1';const f=document.createDocumentFragment();f.appendChild(im);f.appendChild(document.createTextNode(t.slice(lead[0].length)));n.parentNode.replaceChild(f,n);continue}COINRX.lastIndex=0;if(!COINRX.test(t))continue;COINRX.lastIndex=0;const f=document.createDocumentFragment();let k=0,m;
+  while((m=COINRX.exec(t))){if(m.index>k)f.appendChild(document.createTextNode(t.slice(k,m.index)));const sp=document.createElement('span');sp.className='coin';sp.textContent=m[1];const im=document.createElement('img');im.src='assets/icons/set/coin.webp';im.alt='серебра';im.className='ic';sp.appendChild(im);f.appendChild(sp);k=m.index+m[0].length}
+  if(k<t.length)f.appendChild(document.createTextNode(t.slice(k)));n.parentNode.replaceChild(f,n)}}
+let coinT=0;new MutationObserver(()=>{if(coinT)return;coinT=requestAnimationFrame(()=>{coinT=0;try{coinify(document.body)}catch(e){}})}).observe(document.body,{childList:true,subtree:true,characterData:true});try{coinify(document.body)}catch(e){}
 /* ---------- страницы: игра, путевые записки (#notes), энциклопедия (#enc) ---------- */
 let pageRun=false;
 function goPage(){const h=location.hash,p=h==='#notes'?'notes':h==='#enc'?'enc':'game';const was=document.body.dataset.page;if(p===was)return;
