@@ -50,7 +50,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.0</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.1</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
       <p>Метки достоверности: <span class="tag doc">задокументировано</span> есть источник; <span class="tag typ">типично для эпохи</span> реконструкция по источникам; <span class="tag leg">легенда</span> предание или спорная версия.</p>
@@ -68,7 +68,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=51"></script>
+<script src="data.js?v=64"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -856,6 +856,118 @@ const CEV=[
    ch:[[WTX.k_white.ch[0],()=>{if(S.guards>=2){S.rep=(S.rep||0)+1;return 'Охранники встают плечом к плечу, и всадники, покружив, уходят искать добычу полегче.'}return 'Охраны слишком мало. Всадники срезают вьюки и уносятся в степь. '+loseCargo(1,true)},WTX.k_white.hint[0]],
     [WTX.k_white.ch[1],()=>{const p=Math.min(30,Math.floor(S.silver));S.silver-=p;return 'Вы отдаёте '+p+' серебра. Всадники расступаются.'},WTX.k_white.hint[1]],
     [WTX.k_white.ch[2],()=>{passDays(4);return 'Вы уходите окольной дорогой через сады и арыки и теряете четыре дня.'},WTX.k_white.hint[2]]]},
+  {id:'w_kfdates',t:WTX.w_kfdates.t,tag:'typ',city:['KF'],w:6,walk:1,wd:'market',cond:()=>{const m=mon(S.day);return m>=7&&m<=9},
+   txt:()=>'Осенью в Куфу везут финики нового урожая из пальмовых рощ Савада. Перекупщик у ворот отдаёт вьюк дешевле, чем на базаре: «Бери, пока свежие, через месяц цена поднимется».',
+   ch:[[WTX.w_kfdates.ch[0],()=>{const p=Math.ceil(buyP('dates')*0.7);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('dates',1,p);return 'Вьюк свежих фиников ваш за '+p+' серебра.'},WTX.w_kfdates.hint[0]],
+    [WTX.w_kfdates.ch[1],()=>'Вы проходите мимо. Перекупщик уже зазывает следующего.']]},
+  {id:'w_kfpilgrims',t:WTX.w_kfpilgrims.t,tag:'typ',city:['KF'],w:5,walk:1,wd:'mosque',
+   txt:()=>'У мечети собирается караван паломников в Мекку: от Куфы через пустыню идёт большая дорога хаджа. Паломникам не хватает провианта, и они спрашивают, не продаст ли купец часть своих запасов.',
+   ch:[[WTX.w_kfpilgrims.ch[0],()=>{if(S.food<8)return 'Вам самим едва хватает.';S.food-=5;S.silver+=14;return 'Паломники платят 14 серебра за пять дней провианта и благодарят.'},WTX.w_kfpilgrims.hint[0]],
+    [WTX.w_kfpilgrims.ch[1],()=>{if(S.food<8)return 'Вам самим едва хватает.';S.food-=5;S.rep=(S.rep||0)+1;spirit(0,6);return 'Старик-паломник обещает помолиться за вас у Каабы. В караван-сарае говорят о щедром купце.'},WTX.w_kfpilgrims.hint[1]],
+    [WTX.w_kfpilgrims.ch[2],()=>'Вы желаете паломникам доброго пути и уходите.']]},
+  {id:'w_kfscales',t:WTX.w_kfscales.t,tag:'typ',city:['KF'],w:5,walk:1,wd:'market',
+   txt:()=>'Покупатель утверждает, что ваши весы врут и вы недовесили ему товар. Собирается толпа. Кто-то советует позвать знатока права из учеников Абу Ханифы — они разбирают торговые споры.',
+   ch:[[WTX.w_kfscales.ch[0],()=>{if(S.silver<1)return 'Серебра не хватает даже правоведу.';S.silver-=1;S.rep=(S.rep||0)+1;return 'Правовед проверяет весы гирями смотрителя рынка: всё честно. Покупатель извиняется, а вы платите знатоку один дирхем.'},WTX.w_kfscales.hint[0]],
+    [WTX.w_kfscales.ch[1],()=>{if(rnd()<0.5)return 'Вы громко стоите на своём, и покупатель, махнув рукой, уходит.';const p=Math.min(4,Math.floor(S.silver));S.silver-=p;return 'Толпа на стороне покупателя: чужаку не верят. Вы отдаёте '+p+' серебра, чтобы не дошло до смотрителя рынка.'},WTX.w_kfscales.hint[1]],
+    [WTX.w_kfscales.ch[2],()=>{const p=Math.min(4,Math.floor(S.silver));S.silver-=p;return 'Вы возвращаете '+p+' серебра, лишь бы не терять времени.'},WTX.w_kfscales.hint[2]]]},
+  {id:'w_anraft',t:WTX.w_anraft.t,tag:'typ',city:['AN'],w:6,walk:1,wd:'river',
+   txt:()=>'Плотогоны из Ракки разбирают у пристани плоты на бурдюках. Хозяин груза торопится: «Вниз по реке мы своё отвезли, а назад тащить тяжело. Бери вьюк раккской посуды дешевле базара. Или дай людей — разгружать некому».',
+   ch:[[WTX.w_anraft.ch[0],()=>{const p=Math.ceil(buyP('ceramics')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('ceramics',1,p);return 'Вьюк раккской глазурованной посуды ваш за '+p+' серебра.'},WTX.w_anraft.hint[0]],
+    [WTX.w_anraft.ch[1],()=>{S.silver+=4;spirit(0,-4);return 'Погонщики до вечера таскают кувшины с маслом и сдувают бурдюки. Плотогон платит 4 серебра, а люди валятся с ног.'},WTX.w_anraft.hint[1]],
+    [WTX.w_anraft.ch[2],()=>'Вы проходите мимо. Плотогон уже кричит следующему прохожему.']]},
+  {id:'w_angrain',t:WTX.w_angrain.t,tag:'typ',city:['AN'],w:5,walk:1,wd:'city',
+   txt:()=>'Смотритель амбаров в старой крепости продаёт излишки ячменя и сена: «Новый урожай подходит, старое зерно надо освободить. Отдам дешевле, чем в караван-сарае».',
+   ch:[[WTX.w_angrain.ch[0],()=>{const room=Math.max(0,Math.min(10,maxFood()-Math.floor(S.food)));if(room<1)return 'Запасов и так доверху: животным больше не унести.';const p=Math.max(1,Math.ceil(foodPrice()*room*0.7));if(S.silver<p)return 'Серебра не хватает.';S.silver-=p;S.food+=room;return 'Вы берёте '+pl(room,'день','дня','дней')+' запаса за '+p+' серебра.'},WTX.w_angrain.hint[0]],
+    [WTX.w_angrain.ch[1],()=>'Вы благодарите смотрителя и идёте дальше.']]},
+  {id:'w_anletter',t:WTX.w_anletter.t,tag:'typ',city:['AN'],w:5,walk:1,wd:'pumbedita',
+   txt:()=>'Купец из Пумбедиты договорился с арабом о покупке зерна, но договор один записал по-арабски, а другой — по-арамейски, еврейскими буквами. Оба подозревают подвох и просят свидетеля, который разберёт оба текста.',
+   ch:[[WTX.w_anletter.ch[0],()=>{const kn=lvl('ar')>=2||lvl('syr')>=2;if(kn){S.silver+=2;xp('ar',8);xp('syr',8);S.rep=(S.rep||0)+1;return 'Вы сверяете строку за строкой: тексты совпадают, только в арамейском срок уплаты на неделю позже. Купцы исправляют, жмут руки и дают вам 2 серебра за труд.'}xp('syr',4);return 'Вы стараетесь, но понимаете лишь отдельные слова. Купцы благодарят и идут искать писца — а несколько арамейских слов вы запоминаете.'},WTX.w_anletter.hint[0]],
+    [WTX.w_anletter.ch[1],()=>'Вы отговариваетесь делами. Спорщики уже зовут кого-то другого.']]},
+  {id:'w_rqhaul',t:WTX.w_rqhaul.t,tag:'typ',city:['RQ'],w:6,walk:1,wd:'rafiqa',cond:()=>S.day>=HD(771,6,1)&&S.day<HD(776,1,1),
+   txt:()=>'На стройке ар-Рафики не хватает тягла: кирпич возят от печей к стенам весь день. Подрядчик замечает ваших животных: «Дай их на два дня — заплачу серебром. Наследник торопит, стены должны стоять к его приезду».',
+   ch:[[WTX.w_rqhaul.ch[0],()=>{passDays(2,false);if(S.end)return '';S.silver+=10;spirit(6,-3);return 'Два дня ваши животные таскают кирпич вдоль рва. Подрядчик честно отсчитывает 10 серебра, но погонщики и скотина вымотаны.'},WTX.w_rqhaul.hint[0]],
+    [WTX.w_rqhaul.ch[1],()=>'Вы отказываетесь. Подрядчик уже машет следующему каравану.']]},
+  {id:'w_rqmonk',t:WTX.w_rqmonk.t,tag:'typ',city:['RQ'],w:5,walk:1,wd:'outskirts',
+   txt:()=>'У ворот монастыря Мар Заккая к вам подходит монах с испачканными чернилами пальцами: «Мы переписываем книги, а пергамент дорог. Говорят, на востоке делают бумагу. Нет ли у тебя?»',
+   ch:()=>{const r=[];if((S.cargo.paper||0)>=1)r.push([WTX.w_rqmonk.ch[0],()=>{const p=Math.ceil(sellP('paper')*1.5);takeQ('paper',1);S.silver+=p;return 'Монах бережно принимает тюк и отсчитывает '+p+' серебра: «Хватит на целое Евангелие и ещё на хронику».'},WTX.w_rqmonk.hint[0]]);
+    r.push([WTX.w_rqmonk.ch[1],()=>{if(S.silver<2)return 'Подать нечего.';S.silver-=2;spirit(0,5);return 'Монах благословляет вас по-сирийски. Почему-то становится спокойнее.'},WTX.w_rqmonk.hint[1]]);
+    r.push([WTX.w_rqmonk.ch[2],()=>'Вы разводите руками и идёте дальше.']);return r}},
+  {id:'w_rqsoldier',t:WTX.w_rqsoldier.t,tag:'typ',city:['RQ'],w:5,walk:1,wd:'rafiqa',cond:()=>S.day>=HD(772,1,1),
+   txt:()=>'Хорасанский воин из гарнизона, вернувшийся из набега на ромейскую границу, продаёт добычу: тюк шёлка с греческими узорами. «Мне он ни к чему, а тебе пригодится. И расскажи, как там дома, — давно не слышал родной речи».',
+   ch:()=>{const kn=lvl('fa')>=2||lvl('sog')>=2;return [[WTX.w_rqsoldier.ch[0],()=>{const p=Math.ceil(buyP('bsilk')*0.7);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('bsilk',1,p);return 'Тюк ромейского шёлка ваш за '+p+' серебра.'},WTX.w_rqsoldier.hint[0]],
+    [WTX.w_rqsoldier.ch[1],()=>{if(!kn){spirit(0,1);return 'Вы говорите на ломаной смеси языков. Воин кивает из вежливости, но разговор не клеится.'}xp('fa',8);spirit(0,6);S.rep=(S.rep||0)+1;return 'Вы долго говорите о Мерве, Бухаре и дорогах. Воин растроган: «Если будешь в гарнизоне — спроси меня, в обиду не дадим».'},WTX.w_rqsoldier.hint[1]],
+    [WTX.w_rqsoldier.ch[2],()=>'Вы киваете и проходите мимо.']]}},
+  {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
+   txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
+   ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
+    [WTX.w_alsoap.ch[1],()=>'Вы проходите мимо. Погонщик уже предлагает мыло другому.']]},
+  {id:'w_alcaptive',t:WTX.w_alcaptive.t,tag:'typ',city:['AL'],w:5,walk:1,wd:'market',
+   txt:()=>'У мечети собирают деньги: ромеи увели в плен людей из пограничного городка, и родные надеются выкупить их при следующем обмене. Сборщик протягивает вам чашу.',
+   ch:[[WTX.w_alcaptive.ch[0],()=>{if(S.silver<5)return 'Серебра не хватает.';S.silver-=5;S.rep=(S.rep||0)+1;spirit(0,4);return 'Вы кладёте в чашу 5 серебра. Сборщик громко называет ваше имя — пусть город знает.'},WTX.w_alcaptive.hint[0]],
+    [WTX.w_alcaptive.ch[1],()=>'Вы отводите глаза и проходите мимо.']]},
+  {id:'w_albooks',t:WTX.w_albooks.t,tag:'typ',city:['AL'],w:7,walk:1,wd:'center',cond:()=>S.day>=HD(780,3,1)&&S.day<HD(781,1,1),
+   txt:()=>'В переулке вас догоняет бледный писец-перс с узлом под мышкой: «Люди мухтасиба ищут книги. У меня только стихи и счета, но им всё равно. Спрячь их в своих тюках — ты чужеземец, тебя не обыщут».',
+   ch:[[WTX.w_albooks.ch[0],()=>{if(rnd()<0.3){const f=Math.min(S.silver,10);S.silver-=f;return 'На выезде стража всё-таки роется в тюках. Книги находят, и вы откупаетесь '+f+' серебра. Писца вы больше не видите.'}xp('fa',6);spirit(0,5);S.rep=(S.rep||0)+1;return 'Через три дня писец забирает узел и благодарит со слезами. На прощание он читает вам пару персидских стихов.'},WTX.w_albooks.hint[0]],
+    [WTX.w_albooks.ch[1],()=>'Вы качаете головой. Писец исчезает в толпе.']]},
+  {id:'w_ksboots',t:WTX.w_ksboots.t,tag:'typ',city:['KS'],w:6,walk:1,wd:'market',
+   txt:()=>'Сапожник у западных ворот предлагает войлочные сапоги и подбитые шерстью рукавицы: «На перевалах и летом снег. Погонщики в соломенных сандалиях там ноги отморозят».',
+   ch:[[WTX.w_ksboots.ch[0],()=>{if(S.silver<4)return 'Серебра не хватает.';S.silver-=4;spirit(0,10);return 'Погонщики примеряют сапоги и довольно топают по мостовой. Им теперь не страшны горы.'},WTX.w_ksboots.hint[0]],
+    [WTX.w_ksboots.ch[1],()=>'Вы решаете, что обойдётесь. Погонщики переглядываются.']]},
+  {id:'w_ksdayun',t:WTX.w_ksdayun.t,tag:'typ',city:['KS'],w:5,walk:1,wd:'monast',
+   txt:()=>'Настоятель китайского храма Даюнь рад гостю с караванных дорог. Он расспрашивает, что слышно из Поднебесной, и жалуется, что письма из дома не приходят годами.',
+   ch:[[WTX.w_ksdayun.ch[0],()=>{xp('zh',15);spirit(0,5);return 'Вы долго беседуете по-китайски. Настоятель поправляет ваше произношение и учит словам, которые пригодятся в пути.'},WTX.w_ksdayun.hint[0]],
+    [WTX.w_ksdayun.ch[1],()=>{if(S.silver<3)return 'Серебра не хватает.';S.silver-=3;S.rep=(S.rep||0)+1;return 'Настоятель благодарит и обещает молиться о вашем пути.'},WTX.w_ksdayun.hint[1]],
+    [WTX.w_ksdayun.ch[2],()=>'Вы кланяетесь и уходите.']]},
+  {id:'w_kskarluk',t:WTX.w_kskarluk.t,tag:'typ',city:['KS'],w:5,walk:1,wd:'fort',cond:()=>S.day>=HD(766,1,1)&&!!GI.carpet,
+   txt:()=>'У северных ворот степняк-карлук предлагает вьюк ковров за полцены. Ковры хорошие, но на двух — пятна, а узор на одном точь-в-точь как у кашгарских мастеров, у которых недавно угнали караван.',
+   ch:[[WTX.w_kskarluk.ch[0],()=>{const p=Math.ceil(buyP('carpet')*0.5);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('carpet',1,p);if(rnd()<(S.diff==='easy'?0.15:0.3)){takeQ('carpet',1);S.rep=(S.rep||0)-1;return 'Через день к вам приходят ковроделы с людьми коменданта: ковры их. Вьюк забирают, серебро пропало, а о вас говорят как о скупщике краденого.'}return 'Ковры ваши за '+p+' серебра. Пятна отстирываются.'},WTX.w_kskarluk.hint[0]],
+    [WTX.w_kskarluk.ch[1],()=>'Вы отказываетесь. Степняк сплёвывает и уезжает.']]},
+  {id:'w_htstone',t:WTX.w_htstone.t,tag:'typ',city:['HT'],w:6,walk:1,wd:'rivers',
+   txt:()=>'На отмели сборщик показывает вам камень в бурой корке — «в рубашке». Что внутри, не видно: может, белый нефрит, а может, простой камень. Он просит недорого. Резчик рядом предлагает за плату пропилить «окно» и посмотреть.',
+   ch:[[WTX.w_htstone.ch[0],()=>{const p=Math.ceil(buyP('jade')*0.35);if(S.silver<p)return 'Серебра не хватает.';if(used()+0.125>cap()+1e-9)return 'Животным некуда взять ещё груз.';S.silver-=p;if(rnd()<(S.diff==='easy'?0.4:0.55))return 'Дома вы колете камень: внутри серый кварц. '+p+' серебра — в реку.';addBuy('jade',0.125,p);return 'Повезло: под коркой белый нефрит. Камень ваш за '+p+' серебра.'},WTX.w_htstone.hint[0]],
+    [WTX.w_htstone.ch[1],()=>{const p=Math.ceil(buyP('jade')*0.6);if(S.silver<p+4)return 'Серебра не хватает.';if(used()+0.125>cap()+1e-9)return 'Животным некуда взять ещё груз.';S.silver-=p+4;addBuy('jade',0.125,p);return 'Резчик пропиливает окошко: внутри зеленоватый нефрит. Сборщик сразу поднимает цену, но вы берёте камень за '+p+' серебра.'},WTX.w_htstone.hint[1]],
+    [WTX.w_htstone.ch[2],()=>'Вы оставляете камень на отмели. Сборщик ищет другого покупателя.']]},
+  {id:'w_htspata',t:WTX.w_htspata.t,tag:'typ',city:['HT'],w:6,walk:1,wd:'palace',cond:()=>S.day>=HD(770,1,1),
+   txt:()=>'Сельский староста-спата останавливает вас у ворот: гарнизону не хватает зерна, и каждый, кто пользуется дорогой, должен помочь. Он просит провиант или серебро.',
+   ch:[[WTX.w_htspata.ch[0],()=>{if(S.food<4)return 'Вам самим едва хватает.';S.food-=4;S.rep=(S.rep||0)+1;return 'Писец записывает ваше имя по-хотански и по-китайски. Староста благодарит.'},WTX.w_htspata.hint[0]],
+    [WTX.w_htspata.ch[1],()=>{if(S.silver<6)return 'Серебра не хватает.';S.silver-=6;return 'Староста берёт серебро и отпускает вас.'},WTX.w_htspata.hint[1]],
+    [WTX.w_htspata.ch[2],()=>{S.rep=(S.rep||0)-1;return 'Староста хмурится и что-то говорит писцу. В караван-сарае на вас косятся.'},WTX.w_htspata.hint[2]]]},
+  {id:'w_htmerchant',t:WTX.w_htmerchant.t,tag:'typ',city:['HT'],w:5,walk:1,wd:'market',
+   txt:()=>'Персидский купец с востока Ирана подсаживается к вам в караван-сарае: давно не слышал новостей с запада. Он готов рассказать о дорогах и ценах — и, может быть, поменяться товаром.',
+   ch:()=>{const r=[[WTX.w_htmerchant.ch[0],()=>{xp('fa',15);spirit(0,5);return 'Вы проводите вечер в беседе на персидском. Купец рассказывает, какие дороги неспокойны и где нынче дорог шёлк.'},WTX.w_htmerchant.hint[0]]];
+    const g=Object.keys(S.cargo).find(g=>S.cargo[g]>=1&&GI[g]&&g!=='carpet');
+    if(g&&GI.carpet)r.push([WTX.w_htmerchant.ch[1],()=>{if(!(S.cargo[g]>=1))return 'Товара уже нет.';takeQ(g,1);addBuy('carpet',1,Math.round(buyP(g)));return 'Вы меняете вьюк ('+GI[g].n.toLowerCase()+') на хорасанский ковёр.'},WTX.w_htmerchant.hint[1]]);
+    r.push([WTX.w_htmerchant.ch[2],()=>'Вы вежливо кланяетесь и уходите спать.']);return r}},
+  {id:'w_kunaosha',t:WTX.w_kunaosha.t,tag:'typ',city:['KU'],w:6,walk:1,wd:'market',
+   txt:()=>'Горец из северных ущелий отводит вас в сторону: у него вьюк нашатыря прямо с гор, вдвое дешевле, чем на базаре. Кристаллы мутные — то ли сырьё, то ли наполовину соль.',
+   ch:[[WTX.w_kunaosha.ch[0],()=>{const p=Math.ceil(buyP('naosha')*0.5);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;if(rnd()<(S.diff==='easy'?0.2:0.4)){return 'Дома вы растворяете кристалл в воде: почти одна соль. Вьюк годится только на выброс. Вы потеряли '+p+' серебра.'}addBuy('naosha',1,p);return 'Повезло: нашатырь чистый. Вьюк ваш за '+p+' серебра.'},WTX.w_kunaosha.hint[0]],
+    [WTX.w_kunaosha.ch[1],()=>{const p=Math.ceil(buyP('naosha')*0.75);if(S.silver<p+2)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p+2;addBuy('naosha',1,p);return 'Знаток с базара пробует кристаллы на язык и в огне, отбирает лучшие. Горец ворчит, но отдаёт чистый вьюк за '+p+' серебра.'},WTX.w_kunaosha.hint[1]],
+    [WTX.w_kunaosha.ch[2],()=>'Вы отказываетесь. Горец пожимает плечами и уходит искать другого покупателя.']]},
+  {id:'w_kulapis',t:WTX.w_kulapis.t,tag:'typ',city:['KU'],w:8,walk:1,wd:'kizil',cond:()=>(S.cargo.lapis||0)>=1,
+   txt:()=>'Художники, расписывающие новую пещеру, узнают, что у вас в грузе лазурит. Синей краски им не хватает: старший мастер просит продать камень — или пожертвовать его ради заслуги.',
+   ch:[[WTX.w_kulapis.ch[0],()=>{if(!((S.cargo.lapis||0)>=1))return 'Лазурита уже нет.';takeQ('lapis',1);S.rep=(S.rep||0)+1;spirit(0,10);return 'Мастер кланяется: вашим камнем распишут небо над Буддой. Монахи обещают помнить щедрого купца.'},WTX.w_kulapis.hint[0]],
+    [WTX.w_kulapis.ch[1],()=>{if(!((S.cargo.lapis||0)>=1))return 'Лазурита уже нет.';const v=Math.round(sellP('lapis')*1.15);takeQ('lapis',1);S.silver+=v;return 'Монастырь платит '+v+' серебра — синяя краска им дороже золота.'},WTX.w_kulapis.hint[1]],
+    [WTX.w_kulapis.ch[2],()=>'Вы отказываете. Художники возвращаются к работе бледной охрой.']]},
+  {id:'w_kuvet',t:WTX.w_kuvet.t,tag:'typ',city:['KU'],w:6,walk:1,wd:'citadel',cond:()=>S.day>=HD(766,1,1),
+   txt:()=>'Старый солдат гарнизона окликает вас у казарм: давно не видел человека с востока. Расспрашивает, стоит ли ещё Чанъань, кто теперь император, какие цены на рис. Говорит он то по-ханьски, то по-кучански.',
+   ch:[[WTX.w_kuvet.ch[0],()=>{if(S.silver<2)return 'Серебра не хватает даже на кувшин.';S.silver-=2;xp(CLANG.KU[0],20);spirit(0,6);return 'За кувшином вина солдат рассказывает о походах Гао Сяньчжи и учит вас кучанским словам — где брань, а где благословение.'},WTX.w_kuvet.hint[0]],
+    [WTX.w_kuvet.ch[1],()=>{if(S.silver<5)return 'Серебра не хватает.';S.silver-=5;S.rep=(S.rep||0)+1;return 'Солдат долго молчит, потом кланяется: жалованье не платили полгода. В гарнизоне говорят о добром купце.'},WTX.w_kuvet.hint[1]],
+    [WTX.w_kuvet.ch[2],()=>'Вы киваете и идёте дальше. Солдат возвращается к своему доспеху.']]},
+  {id:'w_tfheat',t:WTX.w_tfheat.t,tag:'typ',city:['TF'],w:6,walk:1,wd:'hills',cond:()=>summer(S.day),
+   txt:()=>'Проводник предлагает отвести вас к пещерным храмам в ущелье прямо сейчас, в полдень. От красных скал пышет жаром, воздух дрожит. «Вечером пойдём — прохладнее, но потеряете день», — говорит он.',
+   ch:[[WTX.w_tfheat.ch[0],()=>{hurt(6);const n=!cx.w_tf_toyok;unlock('w_tf_toyok',n?'прогулка «Пещеры в ущелье»':null);return 'Вы идёте по раскалённой тропе, голова гудит от жары. Зато в ущелье прохладно: ручей, виноградники, кельи в обрывах.'+(n?' Новая запись в «Прогулках».':'')},WTX.w_tfheat.hint[0]],
+    [WTX.w_tfheat.ch[1],()=>{passDays(1,false);const n=!cx.w_tf_toyok;unlock('w_tf_toyok',n?'прогулка «Пещеры в ущелье»':null);return 'Вы ждёте, пока спадёт жара, и к закату добираетесь до ущелья. Монахи зажигают светильники в пещерах.'+(n?' Новая запись в «Прогулках».':'')},WTX.w_tfheat.hint[1]],
+    [WTX.w_tfheat.ch[2],()=>'Вы благодарите проводника и возвращаетесь в тень городских стен.']]},
+  {id:'w_tfscribe',t:WTX.w_tfscribe.t,tag:'typ',city:['TF'],w:6,walk:1,wd:'market',cond:()=>Object.keys(S.cargo).some(g=>S.cargo[g]>=1&&GI[g]),
+   txt:()=>{const g=Object.keys(S.cargo).find(g=>S.cargo[g]>=1&&GI[g]);S.wGood=g;return 'Местный торговец хочет купить у вас вьюк ('+GI[g].n.toLowerCase()+') чуть дороже рыночной цены, но платить обещает через неделю. Писарь у ворот базара предлагает составить договор: с поручителями и отпечатками пальцев.'},
+   ch:[[WTX.w_tfscribe.ch[0],()=>{const g=S.wGood;if(!g||!(S.cargo[g]>=1))return 'Товара уже нет.';if(S.silver<3)return 'Серебра не хватает даже на писаря.';const v=Math.round(sellP(g)*1.15);S.silver-=3;takeQ(g,1);S.silver+=v;return 'Писарь записывает цену, имена поручителей и обводит пальцы сторон. Через неделю торговец платит '+v+' серебра — договор есть договор.'},WTX.w_tfscribe.hint[0]],
+    [WTX.w_tfscribe.ch[1],()=>{const g=S.wGood;if(!g||!(S.cargo[g]>=1))return 'Товара уже нет.';const v=Math.round(sellP(g)*1.15);takeQ(g,1);if(rnd()<(S.diff==='easy'?0.15:0.3)){const h=Math.floor(v/2);S.silver+=h;return 'Через неделю торговец разводит руками: денег нет, отдаёт только '+h+' серебра. Свидетелей у вас нет.'}S.silver+=v;return 'Торговец держит слово и платит '+v+' серебра.'},WTX.w_tfscribe.hint[1]],
+    [WTX.w_tfscribe.ch[2],()=>'Вы отказываетесь. Писарь пожимает плечами и ждёт следующего купца.']]},
+  {id:'w_tfpaper',t:WTX.w_tfpaper.t,tag:'typ',city:['TF'],w:8,walk:1,wd:'jiaohe',cond:()=>(S.cargo.paper||0)>=1,
+   txt:()=>'Монахи из святилища в Цзяохэ узнают, что у вас в грузе бумага. Им нечем переписывать сутры: пишут на обороте старых счетов. Настоятель просит продать бумагу — или пожертвовать её ради заслуги.',
+   ch:[[WTX.w_tfpaper.ch[0],()=>{if(!((S.cargo.paper||0)>=1))return 'Бумаги уже нет.';takeQ('paper',1);S.rep=(S.rep||0)+1;spirit(0,8);return 'Монахи кланяются и обещают поминать вас в молитвах. В караван-сарае говорят о щедром купце.'},WTX.w_tfpaper.hint[0]],
+    [WTX.w_tfpaper.ch[1],()=>{if(!((S.cargo.paper||0)>=1))return 'Бумаги уже нет.';const v=Math.round(sellP('paper')*1.1);takeQ('paper',1);S.silver+=v;return 'Настоятель отсчитывает '+v+' серебра из монастырской казны.'},WTX.w_tfpaper.hint[1]],
+    [WTX.w_tfpaper.ch[2],()=>'Вы отказываете. Монахи молча возвращаются к своим старым счетам.']]},
   {id:'w_words',t:WTX.w_words.t,tag:'typ',city:CK,w:5,rep:1,walk:1,
    txt:()=>{const l=CLANG[S.city][0];return lvl(l)>=2?'Вы торгуетесь за провиант. Двое торговцев переговариваются '+LADV[l]+', думая, что чужак не поймёт: «Накинем ему треть, всё равно не разберёт». Вы понимаете каждое слово.':'Вы торгуетесь за провиант. Двое торговцев переговариваются '+LADV[l]+' и посмеиваются. Вы не понимаете ни слова, но цена явно выросла.'},
    ch:()=>{const l=CLANG[S.city][0],kn=lvl(l)>=2,room=Math.max(0,Math.min(5,maxFood()-Math.floor(S.food)));const r=[];
@@ -1129,7 +1241,7 @@ function tick(){
  if(t.ter==='desert'&&S.nat!=='saka'&&summer(S.day))hurt(0.3);
  if(S.cargo.horse||frH())S.food-=0.1*((S.cargo.horse||0)+frH());
  compTick();animalTick(t);
- {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
+ {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70&&S.food>0&&S.health>0)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
   if(S.fat>=70)hurt(0.3);
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
   if(DF().mood&&S.mood<30&&S.guards>0&&rnd()<0.03*S.guards){S.guards--;if(S.pass&&S.pass.guards>0)S.pass.guards--;const tx='Недовольный охранник ушёл ночью: поутру его место у костра пустое. Говорят, он подался назад, в '+cA(t.a)+', наниматься к другим.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}}
