@@ -69,7 +69,7 @@
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
 <script src="data.js?v=67"></script>
-<script src="enc.js?v=2"></script>
+<script src="enc.js?v=3"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -2107,8 +2107,9 @@ function renderEnc(){
  if(encTab==='cities')body=CK.map(k=>'<div>'+lnk('<b style="color:'+C[k].col+'">'+C[k].n+'</b>',C[k].w)+'<br><span class="now">'+rt(C[k].alt)+'</span></div>').join('');
  if(encTab==='goods')body=G.map(g=>'<div>'+gN(g.id)+'<p class="now" style="font-size:14px">Где дешевле: '+g.src.map(x=>C[x[0]].n).join(', ')+'. '+(g.unit==='head'?'Считаются по головам.':'')+'</p></div>').join('');
  if(encTab==='pers')body=Object.keys(pers).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>'<div><i class="pers">'+lnk(n,pers[n])+'</i></div>').join('');
+ if(encTab==='books')body=ENCB.map(([n,w,ls,d])=>'<div>'+(w===false?'<b>'+n+'</b>':lnk('<b>'+n+'</b>',w===null?n:w))+'<p class="now" style="font-size:14px">'+d+'</p>'+(ls.length?'<p style="font-size:14px;margin:4px 0 0">'+ls.map(([l,u])=>'<a href="'+u+'" target="_blank" rel="noopener">'+l+'</a>').join(' · ')+'</p>':'')+'</div>').join('');
  if(encTab==='places')body=Object.keys(pl2).sort((a,b)=>a.localeCompare(b,'ru')).map(n=>'<div>'+lnk(n,pl2[n])+'</div>').join('');
- const T=[['terms','Термины'],['mech','Механики'],['cities','Города'],['goods','Товары'],['pers','Личности'],['places','Места, памятники, книги']];
+ const T=[['terms','Термины'],['mech','Механики'],['cities','Города'],['goods','Товары'],['pers','Личности'],['places','Места и памятники'],['books','Книги и источники']];
  $('enc').innerHTML='<h2>Энциклопедия</h2><p class="now">Термины, правила и всё, что встречается в игре. Подчёркнутые имена и места ведут в Википедию.</p><div class="tabs" role="tablist" style="margin-top:14px">'+T.map(([id,l])=>'<button role="tab" class="tb-docs" aria-selected="'+(encTab===id)+'" data-enc="'+id+'">'+l+'</button>').join('')+'</div><div class="tabbody tb-docs"><div class="cx" style="margin-top:0">'+body+'</div></div>';
 }
 $('enc').addEventListener('click',e=>{const b=e.target.closest('button[data-enc]');if(!b)return;encTab=b.dataset.enc;renderEnc()});
