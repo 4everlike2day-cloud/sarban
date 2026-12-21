@@ -688,7 +688,7 @@ const EV=[
   fact:EVTX.post_station.fact},
  {id:'sick',t:EVTX.sick.t,tag:'typ',ter:['any'],w:2,rep:1,
   txt:()=>EVTX.sick.txt,
-  ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},EVTX.sick.hint[2]]]},
+  ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},()=>(S.cargo.naosha||0)<JIN/BALE?'нашатыря в грузе нет: −15 здоровья':EVTX.sick.hint[2]]]},
  {id:'lame',t:EVTX.lame.t,tag:'typ',ter:['any'],w:2,rep:1,cond:()=>camN()>0,
   txt:()=>EVTX.lame.txt,
   ch:[[EVTX.lame.ch[0],()=>loseCamel(),EVTX.lame.hint[0]],[EVTX.lame.ch[1],()=>{S.trip.len+=2;return 'Два лишних дня, но верблюд поправился.'},EVTX.lame.hint[1]]]},
