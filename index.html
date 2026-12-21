@@ -1093,6 +1093,8 @@ const CEV=[
 // Событие только для дорог, оба конца которых лежат в указанных землях
 function tripIn(...rs){return !!S.trip&&rs.includes(regOf(S.trip.a))&&rs.includes(regOf(S.trip.b))}
 const chs=ev=>typeof ev.ch==='function'?ev.ch():ev.ch;
+// подсказки вида «…; на сложном …»: на лёгком и среднем уровне часть про сложный не показываем
+const hdHint=h=>{if(!h||typeof h!=='string'||HARD()||!/на сложном/.test(h))return h;return h.split(/[;,]\s*/).filter(x=>!/на сложном/.test(x)).join('; ')};
 const costOf=c=>typeof c[3]==='function'?c[3]():(c[3]||0);
 const evById=id=>EV.find(e=>e.id===id)||CEV.find(e=>e.id===id)||(typeof SVEV!=='undefined'&&SVEV.find(e=>e.id===id));
 function pickW(list){const tot=list.reduce((a,e)=>a+e.w,0);let r=rnd()*tot;for(const e of list){r-=e.w;if(r<=0)return e}return list[list.length-1]}
@@ -1972,7 +1974,7 @@ function renderEvent(){
   '<div class="panel jpan">'+(o.fact?'<div class="know" style="margin:0 0 12px"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(o.fact)+'</p></div>':'')+'<h3>Журнал</h3>'+logHTML()+'</div></div>';
   $('nx').onclick=afterEvent;return}
  const ev=evById(S.ev);
- $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+ev.t+'</h2>'+tagHTML(ev.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+(S.evTxt||(S.evTxt=ev.txt()))+'</p><div class="choices">'+chs(ev).map((c,i)=>{const cost=costOf(c);const no=cost>S.silver;return '<button data-ch="'+i+'" '+(no?'disabled':'')+'>'+c[0]+(c[2]||no?'<small>'+(no?'не хватает серебра':c[2])+'</small>':'')+'</button>'}).join('')+'</div></div><div class="panel jpan"><h3>Ваш караван</h3><p>'+cargoList()+'</p><h3>Журнал</h3>'+logHTML()+'</div></div>';
+ $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+ev.t+'</h2>'+tagHTML(ev.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+(S.evTxt||(S.evTxt=ev.txt()))+'</p><div class="choices">'+chs(ev).map((c,i)=>{const cost=costOf(c);const no=cost>S.silver;const h2=hdHint(c[2]);return '<button data-ch="'+i+'" '+(no?'disabled':'')+'>'+c[0]+(h2||no?'<small>'+(no?'не хватает серебра':h2)+'</small>':'')+'</button>'}).join('')+'</div></div><div class="panel jpan"><h3>Ваш караван</h3><p>'+cargoList()+'</p><h3>Журнал</h3>'+logHTML()+'</div></div>';
 }
 function renderCreate(){
  const d=S.draft;
