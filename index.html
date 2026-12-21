@@ -57,8 +57,8 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=73"></script>
-<script src="enc.js?v=6"></script>
+<script src="data.js?v=74"></script>
+<script src="enc.js?v=7"></script>
 <script src="guide.js?v=8"></script>
 <script>
 {
@@ -924,6 +924,18 @@ const CEV=[
    txt:()=>'Вы за городом, у пастбищ, когда на дальней горе поднимается столб дыма, за ним второй. Пастухи кричат и гонят овец к воротам: «Арабы! Скорее за стены!»',
    ch:[[WTX.w_amrsignal.ch[0],()=>{S.day+=1;spirit(8,0);return 'Вы загоняете животных за стены и целый день ждёте вестей. К вечеру приходит отбой: набег прошёл стороной.'},WTX.w_amrsignal.hint[0]],
     [WTX.w_amrsignal.ch[1],()=>{if(rnd()<0.35){S.health=Math.max(10,S.health-12);const f=Math.min(S.silver,8);S.silver-=f;return 'Конный разъезд налетает из-за холма. Вы отбиваетесь у самых ворот, но двое погонщиков ранены'+(f?', а кошель с '+f+' серебра пропал в суматохе':'')+'.'}return 'Дым оказывается учебной тревогой. Пастухи смущённо возвращаются на пастбища.'}]]},
+  {id:'w_nicfish',t:WTX.w_nicfish.t,tag:'typ',city:['NIC'],w:6,walk:1,wd:'lake',
+   txt:()=>'Рыбаки у западной стены развешивают на жердях вяленую рыбу: «Возьми в дорогу. Лёгкая, не портится, и дешевле, чем в караван-сарае».',
+   ch:[[WTX.w_nicfish.ch[0],()=>{const p=Math.ceil(foodPrice()*5*0.6);if(S.silver<p)return 'Серебра не хватает.';if(S.food+5>maxFood()+1e-9)return 'Мешки и так полны.';S.silver-=p;S.food+=5;return 'Связки рыбы ложатся в мешки: запас на пять дней за '+p+' серебра.'},WTX.w_nicfish.hint[0]],
+    [WTX.w_nicfish.ch[1],()=>'Вы благодарите рыбаков и идёте дальше вдоль воды.']]},
+  {id:'w_nicscribe',t:WTX.w_nicscribe.t,tag:'typ',city:['NIC'],w:7,walk:1,wd:'center',cond:()=>(S.cargo.papyrus||0)>=1,
+   txt:()=>'Писец при Святой Софии замечает у вас в грузе папирус: «Египетский? У нас переписывают книги для монастырей, и папируса вечно не хватает. Дам больше, чем на базаре».',
+   ch:[[WTX.w_nicscribe.ch[0],()=>{if((S.cargo.papyrus||0)<1)return 'Папируса в грузе уже нет.';const p=Math.ceil(sellP('papyrus')*1.4);takeQ('papyrus',1);S.silver+=p;return 'Писец пересчитывает листы и отсыпает '+p+' серебра.'},WTX.w_nicscribe.hint[0]],
+    [WTX.w_nicscribe.ch[1],()=>'Писец вздыхает и уходит к своим чернилам.']]},
+  {id:'w_nicangaria',t:WTX.w_nicangaria.t,tag:'typ',city:['NIC'],w:5,walk:1,wd:'walls',cond:()=>herd()>=2,
+   txt:()=>'У ворот вас останавливает чиновник фемы: войску нужно перевезти припасы, и каждый, у кого есть вьючные животные, обязан помочь. «Два дня, потом вернём. Казна заплатит».',
+   ch:[[WTX.w_nicangaria.ch[0],()=>{S.day+=2;S.silver+=3;return 'Через два дня ваше животное возвращается, усталое, но целое, а чиновник отсчитывает 3 серебра.'},WTX.w_nicangaria.hint[0]],
+    [WTX.w_nicangaria.ch[1],()=>{if(S.silver<6){S.day+=2;return 'Откупиться нечем. Животное уходит с обозом и возвращается через два дня.'}S.silver-=6;return 'Чиновник прячет 6 серебра в рукав и делает вид, что вас не видел.'},WTX.w_nicangaria.hint[1]]]},
   {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
    txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
    ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
