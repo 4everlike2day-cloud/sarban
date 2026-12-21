@@ -191,7 +191,7 @@ const LUXG=['musk','pearls','jade','silk','dibaj','amber','sogsilk','bsilk','inc
 const tasteH=(g,c)=>{let x=0;const t=g+c;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))%1000;return x/1000};
 const TASTE={};
 function demand(city,g){const k=g+city;if(TASTE[k]===undefined)TASTE[k]=(LUXG.includes(g)&&C[city].big?1.15:1)*(1+0.2*(tasteH(g,city)-0.5));return TASTE[k]}
-const PA=1.0,PB=1.5,PS=8000;
+const PA=1.0,PB=1.5,PS=3000; // PS: чем меньше, тем быстрее цена растёт с расстоянием (было 8000 до v0.64.8)
 /* Дешёвые громоздкие товары (база до 7) дорожают с расстоянием быстрее: перевозка для них — большая часть цены. */
 const PBB=1.8,PSB=3500;
 function core(city,g){const bk=GI[g].base<=7,pb=bk?PBB:PB,ps=bk?PSB:PS;return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(PA+pb*(1-Math.exp(-(D[s0][city]+(ex||0)*0.25)/ps)))))*impMark(city,g)*demand(city,g)*((VIA[city]||[]).includes(g)?0.82:1)}
