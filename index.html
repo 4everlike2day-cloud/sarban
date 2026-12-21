@@ -1191,8 +1191,9 @@ function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)|
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
  const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),need=hotD?Math.ceil(days*1.5):days;
- if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
- else if(S.food<need)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+(hotD?' — летом в пустыне воды уходит в полтора раза больше, нужно около '+need:'')+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ const wg=waterGap(S.city,to,days,ter),gapNeed=hotD?Math.ceil(wg.gap*1.5):wg.gap;
+ if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days));
+ else if(S.food<Math.min(need,maxFood()-0.5))ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+(hotD?' — летом в пустыне воды уходит в полтора раза больше, нужно около '+need:'')+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
  if(!roadKnown(S.city,to)&&regOf(to)!=='rum')ws.push('нет карты земли «'+REG[regOf(to)].t+'»: без неё караван заблудится и через пару дней вернётся (карты — в канцелярии)');
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
  if(C[S.city].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает с караваном: на посту будут проблемы (вкладка «Канцелярия»)');
@@ -1200,6 +1201,7 @@ function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]
  if(ws.length)ask('Перед дорогой в '+cA(to)+': '+ws.join('; ')+'. Всё равно выходить?',()=>startTrip(i));else startTrip(i);
 }
 /* Стоянки с водой на длинных переходах: чем легче уровень, тем чаще и щедрее */
+function waterGap(a,b,days,ter){const st=stations(a,b,days,ter),pts=[0,...st.map(x=>x.d),days];let g=0;for(let k=1;k<pts.length;k++)g=Math.max(g,pts[k]-pts[k-1]);return {gap:g,n:st.length}}
 function stations(a,b,len,ter){const P=STNP[S.diff||'normal'];if(len<P.min)return [];const n=Math.floor((len-1)/P.gap),nm=STNN[a+'-'+b]||STNN[b+'-'+a];const gen=(['west','khor'].includes(regOf(a))||['west','khor'].includes(regOf(b)))&&['desert','steppe'].includes(ter)?'караван-сарай':STNT[ter];const out=[];for(let k=1;k<=n;k++)out.push({d:Math.round(len*k/(n+1)),n:nm?(a==='DH'?nm[k-1]:nm[n-k])||gen:gen});return out}
 function convoyHTML(){if(S.diff==='easy')return '';const c=S.city;const L=E.map((e,i)=>[e,i]).filter(([e])=>(e[0]===c||e[1]===c)&&e[2]>=20);
  return L.map(([e,i])=>{const to=e[0]===c?e[1]:e[0];const fee=Math.round(e[2]*0.6)+5;return '<span>Ждать попутный караван в '+cA(to)+'<small>5–15 дней в караван-сарае; проводник большого каравана знает колодцы, разбойники нападают реже; взнос около '+fee+' серебра</small></span><div class="row"><button data-conv="'+i+'">Ждать</button></div>'}).join('')}
@@ -1639,7 +1641,7 @@ function roadBrief(full){const c=S.city,out=[];
   const r2=[regOf(c),regOf(to)],west=r2.some(x=>x==='iraq'||x==='syria'),hotS=summer(S.day)||summer(S.day+days),winS=winter(S.day)||winter(S.day+days);
   const hot=ter==='desert'&&hotS,cold=ter==='mountain'&&winS;
   const w=[];if(hot)w.push('летний зной, идут ночами');if(cold)w.push('на перевалах зима');
-  let tx='<b>'+cN(to)+'</b> — '+pl(days,'день','дня','дней')+', '+(TERN[ter]||ter)+(w.length?', '+w.join(', '):'')+'. '+(maxFood()<days?'Запаса на такой путь вашему каравану не увезти.':'Запаса вашему каравану хватит.');
+  let tx='<b>'+cN(to)+'</b> — '+pl(days,'день','дня','дней')+', '+(TERN[ter]||ter)+(w.length?', '+w.join(', '):'')+'. '+(()=>{const wg=waterGap(c,to,days,ter);return maxFood()<wg.gap?'Запаса на такой путь вашему каравану не увезти.':wg.n&&maxFood()<days?'Весь путь запасом не покрыть, но в пути '+pl(wg.n,'стоянка','стоянки','стоянок')+' с водой.':'Запаса вашему каравану хватит.'})();
   if(full){
    const isBad=k=>k==='camel'?hotS&&west:k==='drom'?ter==='mountain'||(winS&&!west):k==='donkey'?ter==='desert'&&hotS:k==='phorse'?ter==='desert':k==='yak'?(ter==='desert'||ter==='oasis')&&hotS:false;
    const NPL={camel:'бактрианы',drom:'дромадеры',donkey:'ослы',phorse:'вьючные кони',yak:'яки'};
