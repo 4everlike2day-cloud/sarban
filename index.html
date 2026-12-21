@@ -499,11 +499,11 @@ const passDesc=()=>!S.pass?'гуосо у вас нет':'выдан в '+cP(S.p
 function postCh(){
  if(passOK())return [['Получить печать и идти дальше',()=>'Печать поставлена. С новой отметкой бумаги примут на следующем посту.']];
  if(!S.pass)return [['Купить временную бумагу (8 серебра)',()=>{S.silver-=8;S.pass=passNew(S.trip.b);return 'Офицер переписывает ваш караван и выдаёт бумагу до ближайшей префектуры.'},'',8],
-  ['Ждать, пока запросят префектуру',()=>{S.trip.len+=5;S.food-=5;S.pass=passNew(S.trip.b);return 'Пять дней ожидания. Наконец из префектуры приходит разрешение, и вам выписывают гуосо.'},'−5 дней запасов']];
+  ['Ждать, пока запросят префектуру',()=>{S.trip.len+=5;S.pass=passNew(S.trip.b);return 'Пять дней ожидания. Наконец из префектуры приходит разрешение, и вам выписывают гуосо.'},'−5 дней запасов']];
  const fine=S.nat==='han'?5:10;
  return [['Заплатить штраф '+fine,()=>'Офицер записывает штраф в книгу.'+pay(fine),'бумаги так и не совпадут, на следующей заставе снова спросят',fine],
   ['Поднести «подарок» (5)',()=>{S.silver-=5;if(rnd()<0.6)return 'Офицер не стал пересчитывать верблюдов.';return 'Подарок взяли, но штраф всё равно выписали.'+pay(fine)},'риск: подарок и штраф',5],
-  ['Ждать разбирательства',()=>{S.trip.len+=4;S.food-=4;return 'Четыре дня вас держат у поста, пока пишут в префектуру. Наконец отпускают.'},'−4 дня запасов']];
+  ['Ждать разбирательства',()=>{S.trip.len+=4;return 'Четыре дня вас держат у поста, пока пишут в префектуру. Наконец отпускают.'},'−4 дня запасов']];
 }
 function hurt(n){S.health=Math.max(0,S.health-n)}
 function starveCause(){if(DF().soft||S.cause||S.oldAge||S.food>0||!S.trip)return;const d=S.trip.ter==='desert';S.cause={title:d?'Умер от жажды':'Умер от голода',sub:d?'в пустыне кончилась вода':'кончились запасы',bio:d?'Умер от жажды в пустыне':'Умер от голода в дороге'}}
@@ -571,18 +571,18 @@ const EV=[
   ch:[[EVTX.prayer.ch[0],()=>{spirit(-10,5);return 'Даже те, кто чтит других богов, стоят рядом. Тишина и общие слова успокаивают людей.'}],[EVTX.prayer.ch[1],()=>{spirit(-3,0);return 'Он молится один. Караван собирается в путь.'}]]},
  {id:'ruins',t:EVTX.ruins.t,tag:'typ',ter:['desert'],w:3,cond:()=>onEdge('HT')&&onEdge('DH'),
   txt:()=>EVTX.ruins.txt,
-  ch:[[EVTX.ruins.ch[0],()=>{S.trip.len+=1;S.food-=1;if(rnd()<0.6){const s=ri(8,20);S.silver+=s;return 'В песке старые монеты: +'+s+' серебра.'}return 'Только черепки и деревянные таблички с непонятными буквами.'}],[EVTX.ruins.ch[1],()=>'Вы проходите мимо.']],
+  ch:[[EVTX.ruins.ch[0],()=>{S.trip.len+=1;if(rnd()<0.6){const s=ri(8,20);S.silver+=s;return 'В песке старые монеты: +'+s+' серебра.'}return 'Только черепки и деревянные таблички с непонятными буквами.'}],[EVTX.ruins.ch[1],()=>'Вы проходите мимо.']],
   fact:EVTX.ruins.fact},
  {id:'endere',t:EVTX.endere.t,tag:'doc',ter:['desert'],w:4,cond:()=>onEdge('HT')&&onEdge('DH')&&(!endereSt()||endereNow()),
   txt:()=>{const y=yr(S.day);return 'Над барханами встаёт глиняный вал танского форта. Он стережёт дорогу из Китая в Хотан на полпути между Нией и Черченом. Рядом из песка торчит старая ступа и стены брошенного поселения. '+(y>=764?'Связь с Китаем почти прервана, и гарнизон держится сам по себе. Солдаты смотрят на караван настороженно: в округе ходят тибетские разъезды.':y>=757?'Гарнизон поредел: лучшие войска Аньси ушли на восток воевать с Ань Лушанем. Оставшимся солдатам нужны деньги и новости.':'У ворот стоят солдаты, а у колодца поят верблюдов проезжие купцы.')},
   ch:()=>{const y=yr(S.day),fee=y>=764?4:2;return [
    ['Переночевать под стенами форта ('+fee+' серебра за воду)',()=>{S.silver-=Math.min(S.silver,fee);const n=Math.min(4,Math.max(0,maxFood()-Math.floor(S.food)));S.food+=n;S.health=Math.min(100,S.health+6);return 'Ночь под защитой стен. Солдаты дали набрать воды: +'+n+' дн. запаса, люди отдохнули.'},'−'+fee+' серебра, вода и отдых'],
-   ['Осмотреть развалины старого поселения (день пути)',()=>{S.trip.len+=1;S.food-=1;if(rnd()<0.5){const g=ri(6,14);S.silver+=g;return 'Под валом форта, в слежавшемся мусоре, вы находите обрывок кожи с непонятными буквами и пару старых монет: +'+g+' серебра.'}return 'Ветер заносит песком обломки балок и черепки. Солдат смеётся: здесь давно всё перекопали до вас.'},'−1 день, шанс найти монеты'],
+   ['Осмотреть развалины старого поселения (день пути)',()=>{S.trip.len+=1;if(rnd()<0.5){const g=ri(6,14);S.silver+=g;return 'Под валом форта, в слежавшемся мусоре, вы находите обрывок кожи с непонятными буквами и пару старых монет: +'+g+' серебра.'}return 'Ветер заносит песком обломки балок и черепки. Солдат смеётся: здесь давно всё перекопали до вас.'},'−1 день, шанс найти монеты'],
    ['Не задерживаться',()=>'Вы проходите мимо форта, и вал скоро скрывается за барханами.']]},
   fact:EVTX.endere.fact},
  {id:'bandits',t:EVTX.bandits.t,tag:'typ',ter:['steppe','oasis','corridor','mountain'],w:3,rep:1,
   txt:()=>EVTX.bandits.txt,
-  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;S.food-=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
+  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
       [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},EVTX.bandits.hint[3]]]},
  {id:'wolves',t:EVTX.wolves.t,tag:'typ',ter:['steppe','mountain'],w:2,
   txt:()=>EVTX.wolves.txt,
@@ -601,14 +601,14 @@ const EV=[
        [EVTX.uyghur_camp.ch[1],()=>{S.trip.len+=5;if(rnd()<(S.diff==='easy'?0.7:0.5))return 'Обошли ставку дальними балками: пять лишних дней, но вас никто не остановил.';return 'Дозорные кагана нагнали караван. '+loseCargo(2)},EVTX.uyghur_camp.hint[1]]]},
   {id:'snow',t:EVTX.snow.t,tag:'typ',ter:['mountain'],w:5,rep:1,cond:()=>winter(S.day),
   txt:()=>EVTX.snow.txt,
-  ch:[[EVTX.snow.ch[0],()=>{hurt(25);return rnd()<0.5?loseCamel()+' Люди обморожены.':'Прошли, но люди обморожены.'},EVTX.snow.hint[0]],[EVTX.snow.ch[1],()=>{S.trip.len+=6;S.food-=6;hurt(8);return 'Шесть дней в каменной хижине. Снег осел.'},EVTX.snow.hint[1]]]},
+  ch:[[EVTX.snow.ch[0],()=>{hurt(25);return rnd()<0.5?loseCamel()+' Люди обморожены.':'Прошли, но люди обморожены.'},EVTX.snow.hint[0]],[EVTX.snow.ch[1],()=>{S.trip.len+=6;hurt(8);return 'Шесть дней в каменной хижине. Снег осел.'},EVTX.snow.hint[1]]]},
  {id:'headache',t:EVTX.headache.t,tag:'doc',ter:['mountain'],w:2,cond:()=>tripIn('tarim','west'),
   txt:()=>EVTX.headache.txt,
-  ch:[[EVTX.headache.ch[0],()=>{S.trip.len+=2;S.food-=2;return 'Медленно, но все держатся на ногах.'},EVTX.headache.hint[0]],[EVTX.headache.ch[1],()=>{hurt(18);return 'Быстрее, но двое погонщиков едва живы.'},EVTX.headache.hint[1]]],
+  ch:[[EVTX.headache.ch[0],()=>{S.trip.len+=2;return 'Медленно, но все держатся на ногах.'},EVTX.headache.hint[0]],[EVTX.headache.ch[1],()=>{hurt(18);return 'Быстрее, но двое погонщиков едва живы.'},EVTX.headache.hint[1]]],
   fact:EVTX.headache.fact},
  {id:'ford',t:EVTX.ford.t,tag:'typ',ter:['mountain','oasis'],w:2,cond:()=>[4,5,6].includes(mon(S.day)),
   txt:()=>EVTX.ford.txt,
-  ch:[[EVTX.ford.ch[0],()=>rnd()<0.4?loseCamel():'Переправились, промокнув до нитки.',EVTX.ford.hint[0]],[EVTX.ford.ch[1],()=>{S.trip.len+=1;S.food-=1;return 'К утру вода спала, переправа спокойная.'}]]},
+  ch:[[EVTX.ford.ch[0],()=>rnd()<0.4?loseCamel():'Переправились, промокнув до нитки.',EVTX.ford.hint[0]],[EVTX.ford.ch[1],()=>{S.trip.len+=1;return 'К утру вода спала, переправа спокойная.'}]]},
  {id:'monk',t:EVTX.monk.t,tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['buddh']&&tripIn(...COMP['buddh'].rg)&&!!compGoal('buddh'),gen:()=>{S._cg=compGoal('buddh')},
   txt:()=>COMP['buddh'].meet+' Идёт он в '+cA(S._cg)+'.',
   fact:FACTC['buddh'],
@@ -688,10 +688,10 @@ const EV=[
   fact:EVTX.post_station.fact},
  {id:'sick',t:EVTX.sick.t,tag:'typ',ter:['any'],w:2,rep:1,
   txt:()=>EVTX.sick.txt,
-  ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;S.food-=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},EVTX.sick.hint[2]]]},
+  ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},EVTX.sick.hint[2]]]},
  {id:'lame',t:EVTX.lame.t,tag:'typ',ter:['any'],w:2,rep:1,cond:()=>camN()>0,
   txt:()=>EVTX.lame.txt,
-  ch:[[EVTX.lame.ch[0],()=>loseCamel(),EVTX.lame.hint[0]],[EVTX.lame.ch[1],()=>{S.trip.len+=2;S.food-=2;return 'Два лишних дня, но верблюд поправился.'},EVTX.lame.hint[1]]]},
+  ch:[[EVTX.lame.ch[0],()=>loseCamel(),EVTX.lame.hint[0]],[EVTX.lame.ch[1],()=>{S.trip.len+=2;return 'Два лишних дня, но верблюд поправился.'},EVTX.lame.hint[1]]]},
  {id:'guosuo',t:EVTX.guosuo.t,tag:'doc',ter:['desert'],w:20,cond:()=>onEdge('DH')&&S.trip.a==='DH',
   txt:()=>EVTX.guosuo.txt,
   ch:()=>postCh().concat([['Обойти заставу ночью',()=>{if(rnd()<0.35)return 'Поймали.'+pay(20)+' За обход заставы по танским законам грозит каторга, но вас отпустили за штраф.';hurt(5);return 'Прошли тайком.'},'риск: штраф 20']]),
@@ -732,7 +732,7 @@ const EV=[
   fact:EVTX.warpath.fact},
  {id:'bisotun',t:EVTX.bisotun.t,tag:'doc',ter:['mountain'],w:25,cond:()=>onEdge('HM')&&onEdge('KR'),
   txt:()=>EVTX.bisotun.txt,
-  ch:[[EVTX.bisotun.ch[0],()=>{S.trip.len+=1;S.food-=1;ach('bisotun');return 'Вы стоите под скалой до вечера. Царь попирает ногой поверженного, перед ним вереница пленников со связанными руками. Прочесть знаки никто в караване не может.'},EVTX.bisotun.hint[0]],[EVTX.bisotun.ch[1],()=>'Вы проходите мимо. Скала ещё долго видна за спиной.']],
+  ch:[[EVTX.bisotun.ch[0],()=>{S.trip.len+=1;ach('bisotun');return 'Вы стоите под скалой до вечера. Царь попирает ногой поверженного, перед ним вереница пленников со связанными руками. Прочесть знаки никто в караване не может.'},EVTX.bisotun.hint[0]],[EVTX.bisotun.ch[1],()=>'Вы проходите мимо. Скала ещё долго видна за спиной.']],
   fact:EVTX.bisotun.fact},
  // ---- Земля VI (Ирак)
  {id:'zab',t:EVTX.zab.t,tag:'doc',ter:['mountain','oasis','steppe'],w:20,cond:()=>tripIn('jibal','iraq')&&(regOf(S.trip.a)==='iraq'||regOf(S.trip.b)==='iraq'),
