@@ -223,7 +223,11 @@ function newGame(seed){
  S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
 }
 // Редкие карты: карта ромейской земли продаётся только рядом с границей и стоит втрое дороже
-const MAPF={east:1,tarim:1.3,west:1.7,khor:2.2,jibal:2.8,iraq:3.5,syria:4.3,rum:7};const mapFac=r=>MAPF[r]||1;
+/* v0.64.8: цена карты растёт с удалённостью земли от родной (стартовой), а не с номером земли:
+   чем дальше от дома, тем дороже сведения. Шаг считается по соседству земель на дорогах. «Золотой Рог» всегда ×7. */
+const MAPSTEP=[1,1.3,1.7,2.2,2.8,3.5,4.3];
+function regHops(a,b){if(a===b)return 0;const seen={[a]:0},q=[a];while(q.length){const r=q.shift();for(const [x,y] of E){const ra=regOf(x),rb=regOf(y);if(ra===rb)continue;const n=ra===r?rb:rb===r?ra:null;if(n&&seen[n]==null){seen[n]=seen[r]+1;if(n===b)return seen[n];q.push(n)}}}return 3}
+const mapFac=r=>r==='rum'?7:MAPSTEP[Math.min(MAPSTEP.length-1,regHops(regOf(S.home||'CA')||'east',r))];
 const mapPrice=r=>Math.round(DF().mapP[r===regOf(S.city)?0:1]*mapFac(r));
 const mapName=r=>'«'+REG[r].t+'»';
 const regOf=k=>Object.keys(REG).find(r=>REG[r].c.includes(k));
