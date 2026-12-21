@@ -583,7 +583,7 @@ const EV=[
  {id:'bandits',t:EVTX.bandits.t,tag:'typ',ter:['steppe','oasis','corridor','mountain'],w:3,rep:1,
   txt:()=>EVTX.bandits.txt,
   ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
-      [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},EVTX.bandits.hint[3]]]},
+      [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},()=>EVTX.bandits.hint[3]+(HARD()?' (около '+Math.round((1-Math.min(1,0.3+S.guards*0.08))*40)+'%)':'')]]},
  {id:'wolves',t:EVTX.wolves.t,tag:'typ',ter:['steppe','mountain'],w:2,
   txt:()=>EVTX.wolves.txt,
   ch:[[EVTX.wolves.ch[0],()=>{S.food-=1;return 'Волки не подошли.'},EVTX.wolves.hint[0]],[EVTX.wolves.ch[1],()=>{if(S.guards>=2||(S.trip&&S.trip.conv))return S.guards>=2?'Охрана отогнала стаю.':'Охрана попутного каравана отогнала стаю.';return loseCamel()},EVTX.wolves.hint[1]]]},
@@ -1098,7 +1098,7 @@ const CEV=[
 function tripIn(...rs){return !!S.trip&&rs.includes(regOf(S.trip.a))&&rs.includes(regOf(S.trip.b))}
 const chs=ev=>typeof ev.ch==='function'?ev.ch():ev.ch;
 // подсказки вида «…; на сложном …»: на лёгком и среднем уровне часть про сложный не показываем
-const hdHint=h=>{if(!h||typeof h!=='string'||HARD()||!/на сложном/.test(h))return h;return h.split(/[;,]\s*/).filter(x=>!/на сложном/.test(x)).join('; ')};
+const hdHint=h=>{if(typeof h==='function')h=h();if(!h||typeof h!=='string'||HARD()||!/на сложном/.test(h))return h;return h.split(/[;,]\s*/).filter(x=>!/на сложном/.test(x)).join('; ')};
 const costOf=c=>typeof c[3]==='function'?c[3]():(c[3]||0);
 const evById=id=>EV.find(e=>e.id===id)||CEV.find(e=>e.id===id)||(typeof SVEV!=='undefined'&&SVEV.find(e=>e.id===id));
 function pickW(list){const tot=list.reduce((a,e)=>a+e.w,0);let r=rnd()*tot;for(const e of list){r-=e.w;if(r<=0)return e}return list[list.length-1]}
