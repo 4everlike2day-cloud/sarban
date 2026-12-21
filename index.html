@@ -760,7 +760,7 @@ const CEV=[
       [CVTX.k_uyghur.ch[1],()=>{if(rnd()<0.5&&S.silver>=18){S.silver-=18;S.phorses=(S.phorses||0)+1;return 'К закату торговец сбавил цену почти вдвое. Конь ваш за 18 серебра.'}return 'Торговец оказывается упрямее вас, и вы уходите ни с чем.'},CVTX.k_uyghur.hint[1]],
       [CVTX.k_uyghur.ch[2],()=>'Вы смотрите, как чиновники отдают шёлк. Табун уходит на север.',CVTX.k_uyghur.hint[2]]],
   fact:CVTX.k_uyghur.fact},
- {id:'k_ushr',t:CVTX.k_ushr.t,tag:'doc',city:['SM','BK','MV','NS'],w:30,rep:0,cond:()=>S.diff!=='easy'&&S.rel!=='islam'&&S.day>=HD(751,1,1),
+ {id:'k_ushr',t:CVTX.k_ushr.t,tag:'doc',city:['SM','BK','MV','NS'],w:30,rep:0,cond:()=>S.diff!=='easy'&&S.rel!=='islam'&&S.day>=HD(751,1,1)&&Object.keys(S.cargo||{}).some(g=>!isHead(g)&&S.cargo[g]>0),
   txt:()=>CVTX.k_ushr.txt,
   ch:[[CVTX.k_ushr.ch[0],()=>{const p=Math.max(4,fmt(S.silver*0.05));S.silver-=Math.min(S.silver,p);return 'Вы платите '+p+' серебра, и сборщик ставит на пропуск печать.'},CVTX.k_ushr.hint[0]],
       [CVTX.k_ushr.ch[1],()=>{if(rnd()<0.55)return 'Сборщик ничего не заметил, и вы прошли без платы.';const p=Math.max(8,fmt(S.silver*0.12));S.silver-=Math.min(S.silver,p);S.rep=(S.rep||0)-1;return 'Хитрость раскрыта: штраф '+p+' серебра, а сборщик запомнил ваше лицо.'},CVTX.k_ushr.hint[1]]],
