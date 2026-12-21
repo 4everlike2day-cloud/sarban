@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.7</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.8</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -191,7 +191,7 @@ const LUXG=['musk','pearls','jade','silk','dibaj','amber','sogsilk','bsilk','inc
 const tasteH=(g,c)=>{let x=0;const t=g+c;for(let i=0;i<t.length;i++)x=(x*31+t.charCodeAt(i))%1000;return x/1000};
 const TASTE={};
 function demand(city,g){const k=g+city;if(TASTE[k]===undefined)TASTE[k]=(LUXG.includes(g)&&C[city].big?1.15:1)*(1+0.2*(tasteH(g,city)-0.5));return TASTE[k]}
-const PA=1.0,PB=1.5,PS=8000;
+const PA=1.0,PB=1.5,PS=3000; // PS: чем меньше, тем быстрее цена растёт с расстоянием (было 8000 до v0.64.8)
 /* Дешёвые громоздкие товары (база до 7) дорожают с расстоянием быстрее: перевозка для них — большая часть цены. */
 const PBB=1.8,PSB=3500;
 function core(city,g){const bk=GI[g].base<=7,pb=bk?PBB:PB,ps=bk?PSB:PS;return Math.min(...GI[g].src.map(([s0,m,ex])=>GI[g].base*m*(PA+pb*(1-Math.exp(-(D[s0][city]+(ex||0)*0.25)/ps)))))*impMark(city,g)*demand(city,g)*((VIA[city]||[]).includes(g)?0.82:1)}
@@ -223,7 +223,11 @@ function newGame(seed){
  S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
 }
 // Редкие карты: карта ромейской земли продаётся только рядом с границей и стоит втрое дороже
-const MAPF={east:1,tarim:1.3,west:1.7,khor:2.2,jibal:2.8,iraq:3.5,syria:4.3,rum:7};const mapFac=r=>MAPF[r]||1;
+/* v0.64.8: цена карты растёт с удалённостью земли от родной (стартовой), а не с номером земли:
+   чем дальше от дома, тем дороже сведения. Шаг считается по соседству земель на дорогах. «Золотой Рог» всегда ×7. */
+const MAPSTEP=[1,1.3,1.7,2.2,2.8,3.5,4.3];
+function regHops(a,b){if(a===b)return 0;const seen={[a]:0},q=[a];while(q.length){const r=q.shift();for(const [x,y] of E){const ra=regOf(x),rb=regOf(y);if(ra===rb)continue;const n=ra===r?rb:rb===r?ra:null;if(n&&seen[n]==null){seen[n]=seen[r]+1;if(n===b)return seen[n];q.push(n)}}}return 3}
+const mapFac=r=>r==='rum'?7:MAPSTEP[Math.min(MAPSTEP.length-1,regHops(regOf(S.home||'CA')||'east',r))];
 const mapPrice=r=>Math.round(DF().mapP[r===regOf(S.city)?0:1]*mapFac(r));
 const mapName=r=>'«'+REG[r].t+'»';
 const regOf=k=>Object.keys(REG).find(r=>REG[r].c.includes(k));
@@ -1093,6 +1097,8 @@ const CEV=[
 // Событие только для дорог, оба конца которых лежат в указанных землях
 function tripIn(...rs){return !!S.trip&&rs.includes(regOf(S.trip.a))&&rs.includes(regOf(S.trip.b))}
 const chs=ev=>typeof ev.ch==='function'?ev.ch():ev.ch;
+// подсказки вида «…; на сложном …»: на лёгком и среднем уровне часть про сложный не показываем
+const hdHint=h=>{if(!h||typeof h!=='string'||HARD()||!/на сложном/.test(h))return h;return h.split(/[;,]\s*/).filter(x=>!/на сложном/.test(x)).join('; ')};
 const costOf=c=>typeof c[3]==='function'?c[3]():(c[3]||0);
 const evById=id=>EV.find(e=>e.id===id)||CEV.find(e=>e.id===id)||(typeof SVEV!=='undefined'&&SVEV.find(e=>e.id===id));
 function pickW(list){const tot=list.reduce((a,e)=>a+e.w,0);let r=rnd()*tot;for(const e of list){r-=e.w;if(r<=0)return e}return list[list.length-1]}
@@ -1972,7 +1978,7 @@ function renderEvent(){
   '<div class="panel jpan">'+(o.fact?'<div class="know" style="margin:0 0 12px"><div class="lab" style="color:var(--tq)">Знание</div><p>'+rt(o.fact)+'</p></div>':'')+'<h3>Журнал</h3>'+logHTML()+'</div></div>';
   $('nx').onclick=afterEvent;return}
  const ev=evById(S.ev);
- $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+ev.t+'</h2>'+tagHTML(ev.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+(S.evTxt||(S.evTxt=ev.txt()))+'</p><div class="choices">'+chs(ev).map((c,i)=>{const cost=costOf(c);const no=cost>S.silver;return '<button data-ch="'+i+'" '+(no?'disabled':'')+'>'+c[0]+(c[2]||no?'<small>'+(no?'не хватает серебра':c[2])+'</small>':'')+'</button>'}).join('')+'</div></div><div class="panel jpan"><h3>Ваш караван</h3><p>'+cargoList()+'</p><h3>Журнал</h3>'+logHTML()+'</div></div>';
+ $('main').innerHTML='<div class="grid"><div class="panel ev"><div class="row" style="justify-content:space-between"><h2>'+ev.t+'</h2>'+tagHTML(ev.tag)+'</div><p class="now">'+where+', '+dstr(S.day)+'</p><p style="font-size:18px">'+(S.evTxt||(S.evTxt=ev.txt()))+'</p><div class="choices">'+chs(ev).map((c,i)=>{const cost=costOf(c);const no=cost>S.silver;const h2=hdHint(c[2]);return '<button data-ch="'+i+'" '+(no?'disabled':'')+'>'+c[0]+(h2||no?'<small>'+(no?'не хватает серебра':h2)+'</small>':'')+'</button>'}).join('')+'</div></div><div class="panel jpan"><h3>Ваш караван</h3><p>'+cargoList()+'</p><h3>Журнал</h3>'+logHTML()+'</div></div>';
 }
 function renderCreate(){
  const d=S.draft;
