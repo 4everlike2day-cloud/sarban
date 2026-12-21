@@ -1190,8 +1190,9 @@ let timer=null,speed=1;
 function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
+ const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),need=hotD?Math.ceil(days*1.5):days;
  if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
- else if(S.food<days)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+'. Купите провиант в караван-сарае'+(S.silver<(days-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ else if(S.food<need)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+(hotD?' — летом в пустыне воды уходит в полтора раза больше, нужно около '+need:'')+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
  if(!roadKnown(S.city,to)&&regOf(to)!=='rum')ws.push('нет карты земли «'+REG[regOf(to)].t+'»: без неё караван заблудится и через пару дней вернётся (карты — в канцелярии)');
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
  if(C[S.city].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает с караваном: на посту будут проблемы (вкладка «Канцелярия»)');
