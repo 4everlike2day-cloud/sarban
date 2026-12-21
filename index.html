@@ -57,8 +57,8 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=74"></script>
-<script src="enc.js?v=7"></script>
+<script src="data.js?v=75"></script>
+<script src="enc.js?v=8"></script>
 <script src="guide.js?v=8"></script>
 <script>
 {
@@ -936,6 +936,18 @@ const CEV=[
    txt:()=>'У ворот вас останавливает чиновник фемы: войску нужно перевезти припасы, и каждый, у кого есть вьючные животные, обязан помочь. «Два дня, потом вернём. Казна заплатит».',
    ch:[[WTX.w_nicangaria.ch[0],()=>{S.day+=2;S.silver+=3;return 'Через два дня ваше животное возвращается, усталое, но целое, а чиновник отсчитывает 3 серебра.'},WTX.w_nicangaria.hint[0]],
     [WTX.w_nicangaria.ch[1],()=>{if(S.silver<6){S.day+=2;return 'Откупиться нечем. Животное уходит с обозом и возвращается через два дня.'}S.silver-=6;return 'Чиновник прячет 6 серебра в рукав и делает вид, что вас не видел.'},WTX.w_nicangaria.hint[1]]]},
+  {id:'w_fghorse',t:WTX.w_fghorse.t,tag:'typ',city:['OS'],w:6,walk:1,wd:'bazaar',
+   txt:()=>'Горец-пастух ведёт в поводу крепкого вьючного коня: «Отдаю дешевле базара. Зимы у нас долгие, а кормить нечем. Он и в горах пройдёт, и груз потянет».',
+   ch:[[WTX.w_fghorse.ch[0],()=>{const p=Math.ceil((anPrice('phorse')||Math.max(4,Math.round(C[S.city].camel*0.4)))*0.7);if(S.silver<p)return 'Серебра не хватает.';S.silver-=p;S.phorses=(S.phorses||0)+1;return 'Конь ваш за '+p+' серебра. Пастух треплет его по гриве на прощание.'},WTX.w_fghorse.hint[0]],
+    [WTX.w_fghorse.ch[1],()=>'Пастух пожимает плечами и ведёт коня дальше по рядам.']]},
+  {id:'w_fgwater',t:WTX.w_fgwater.t,tag:'typ',city:['OS'],w:6,walk:1,wd:'sady',
+   txt:()=>'Распорядитель воды открывает заслонку на большом арыке и машет вам: «Пока вода идёт, напоите животных и наберите бурдюки. Через час очередь соседей».',
+   ch:[[WTX.w_fgwater.ch[0],()=>{const n=Math.min(3,Math.max(0,maxFood()-S.food));S.food+=n;return n>0?'Животные пьют вдоволь, бурдюки полны: запас на '+n+' дня больше.':'Бурдюки и так полны, но животные напились вволю.'},WTX.w_fgwater.hint[0]],
+    [WTX.w_fgwater.ch[1],()=>'Вы благодарите и идёте дальше между садами.']]},
+  {id:'w_fgsalt',t:WTX.w_fgsalt.t,tag:'typ',city:['OS'],w:5,walk:1,wd:'roads',
+   txt:()=>'Рудокоп спустился с гор с мешками нашатыря: «Возьми весь вьюк. Дешевле, чем у перекупщиков на базаре, — мне бы до снега обратно успеть».',
+   ch:[[WTX.w_fgsalt.ch[0],()=>{const p=Math.ceil(buyP('naosha')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('naosha',1,p);return 'Вьюк нашатыря ваш за '+p+' серебра.'},WTX.w_fgsalt.hint[0]],
+    [WTX.w_fgsalt.ch[1],()=>'Рудокоп взваливает мешки на осла и уходит к базару.']]},
   {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
    txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
    ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
