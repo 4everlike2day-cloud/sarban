@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.6</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.7</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -427,6 +427,9 @@ function paxArrive(c){const ps=(S.pax||[]).filter(p=>p.to===c);if(!ps.length)ret
  S.pax=S.pax.filter(p=>p.to!==c);toast('Поручение закрыто')}
 function arrive(c,first){
  molvaSync();S.city=c;if(!S.visited.includes(c))S.visited.push(c);S.trv=0;S.lossTxt=null;
+ if(S.sdebt>0){let d=Math.round(S.sdebt*100)/100;S.sdebt=0;const paid=Math.min(S.silver,d);S.silver-=paid;d-=paid;let tx='Расчёт с сарбаном за воду и еду в дороге ('+numR(d+paid)+' серебра): '+(paid>0?'отдали '+numR(paid)+' серебра':'серебра нет');
+  if(d>0.01){const g=G.find(x=>(S.cargo[x.id]||0)>=1);if(g){const v=Math.floor(sellP(g.id,c)||0),back=Math.max(0,Math.floor(v-d));takeQ(g.id,1);S.silver+=back;tx+=(paid>0?', остальное':'')+' — он взял вьюк груза ('+g.n.toLowerCase()+')'+(back>0?' и отдал разницу: '+back+' серебра':'')}else{S.rep=(S.rep||0)-1;tx+='. Долг ('+numR(d)+') он простил, но о вас пошла молва как о должнике'}}
+  S.log.push('<b>'+dstr(S.day)+'</b> '+tx+'.');setTimeout(()=>note('Расчёт с сарбаном',tx+'.'),300)}
  if(S.gdebt>0){const d=Math.ceil(S.gdebt);S.gdebt=0;if(S.silver>=d){S.silver-=d;S.log.push('<b>'+dstr(S.day)+'</b> Расплатились с охраной за дорогу в долг: '+d+' серебра.');setTimeout(()=>note('Расчёт с охраной','В городе вы отдали охранникам долг за дорогу: '+d+' серебра. Они остаются с вами.'),400)}
   else{const g=S.guards,had=Math.floor(S.silver)>0;S.silver=0;S.guards=0;if(S.pass)S.pass.guards=0;S.log.push('<b>'+dstr(S.day)+'</b> Охране заплатить нечем, и охранники ушли.');setTimeout(()=>note('Охрана ушла',up(pl(g,'охранник','охранника','охранников'))+(had?' забрали остаток серебра в счёт долга и остались в городе:':' ушли без расчёта и остались в городе:')+' здесь они наймутся к другому каравану. Новых можно нанять в караван-сарае, когда появятся деньги.'),400)}}
  const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
@@ -575,11 +578,11 @@ const EV=[
   fact:EVTX.endere.fact},
  {id:'bandits',t:EVTX.bandits.t,tag:'typ',ter:['steppe','oasis','corridor','mountain'],w:3,rep:1,
   txt:()=>EVTX.bandits.txt,
-  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;S.food-=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
+  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;S.food-=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
       [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},EVTX.bandits.hint[3]]]},
  {id:'wolves',t:EVTX.wolves.t,tag:'typ',ter:['steppe','mountain'],w:2,
   txt:()=>EVTX.wolves.txt,
-  ch:[[EVTX.wolves.ch[0],()=>{S.food-=1;return 'Волки не подошли.'},EVTX.wolves.hint[0]],[EVTX.wolves.ch[1],()=>{if(S.guards>=2)return 'Охрана отогнала стаю.';return loseCamel()},EVTX.wolves.hint[1]]]},
+  ch:[[EVTX.wolves.ch[0],()=>{S.food-=1;return 'Волки не подошли.'},EVTX.wolves.hint[0]],[EVTX.wolves.ch[1],()=>{if(S.guards>=2||(S.trip&&S.trip.conv))return S.guards>=2?'Охрана отогнала стаю.':'Охрана попутного каравана отогнала стаю.';return loseCamel()},EVTX.wolves.hint[1]]]},
  {id:'nomads',t:EVTX.nomads.t,tag:'typ',ter:['steppe'],w:2,cond:()=>tripIn('tarim','west'),
   txt:()=>EVTX.nomads.txt,
   ch:[[EVTX.nomads.ch[0],()=>{if((S.cargo.silk||0)<1)return 'Целого вьюка шёлка нет, кочевники уезжают.';const sb=S.basis.silk||sellP('silk',S.trip.a);takeQ('silk',1);addBuy('horse',1,sb);return 'Сделка: у вас '+gl('horse')+'.'}],[EVTX.nomads.ch[1],()=>{S.food-=1;S.trip.len=Math.max(S.trip.i+1,S.trip.len-2);return 'Они показывают короткий путь: минус два дня.'}]]},
@@ -1190,20 +1193,30 @@ let timer=null,speed=1;
 function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
- if(maxFood()<days)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а идти около '+days);
- else if(S.food<days)ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+'. Купите провиант в караван-сарае');
+ const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),need=hotD?Math.ceil(days*1.5):days;
+ const wg=waterGap(S.city,to,days,ter),gapNeed=hotD?Math.ceil(wg.gap*1.5):wg.gap;
+ if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days));
+ else if(S.food<Math.min(need,maxFood()-0.5))ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+(hotD?' — летом в пустыне воды уходит в полтора раза больше, нужно около '+need:'')+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ if(!roadKnown(S.city,to)&&regOf(to)!=='rum')ws.push('нет карты земли «'+REG[regOf(to)].t+'»: без неё караван заблудится и через пару дней вернётся (карты — в канцелярии)');
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
  if(C[S.city].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает с караваном: на посту будут проблемы (вкладка «Канцелярия»)');
  if(S.guards&&S.silver<S.guards*0.15*days)ws.push('серебра не хватит на жалованье охране, она уйдёт');
  if(ws.length)ask('Перед дорогой в '+cA(to)+': '+ws.join('; ')+'. Всё равно выходить?',()=>startTrip(i));else startTrip(i);
 }
 /* Стоянки с водой на длинных переходах: чем легче уровень, тем чаще и щедрее */
+// Попутный караван: свои запасы кончились — день обходятся сами (вода в колодце, дичь) или покупают у интенданта сарбана по цене провианта ×1,5; без серебра — в долг до города
+function convFeed(t,lack){
+ if(rnd()<0.3){if(!t.cfFree){t.cfFree=1;S.log.push('<b>'+dstr(S.day)+'</b> Свои запасы кончились, но сегодня обошлись: нашли воду в старом колодце, погонщики подстрелили дичь.')}return}
+ const c=Math.round(lack*foodPrice()*1.5*100)/100;t.cfPaid=(t.cfPaid||0)+c;
+ if(S.silver>=c)S.silver-=c;else{S.sdebt=(S.sdebt||0)+c-S.silver;S.silver=0}
+ if(!t.cfWarn){t.cfWarn=1;const tx='Свои запасы кончились. Интендант сарбана выдаёт воду и еду по '+numR(foodPrice()*1.5)+' серебра за день'+(S.sdebt>0?' — серебра нет, он записывает долг до города':'')+'.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);toast(tx,5000)}}
+function waterGap(a,b,days,ter){const st=stations(a,b,days,ter),pts=[0,...st.map(x=>x.d),days];let g=0;for(let k=1;k<pts.length;k++)g=Math.max(g,pts[k]-pts[k-1]);return {gap:g,n:st.length}}
 function stations(a,b,len,ter){const P=STNP[S.diff||'normal'];if(len<P.min)return [];const n=Math.floor((len-1)/P.gap),nm=STNN[a+'-'+b]||STNN[b+'-'+a];const gen=(['west','khor'].includes(regOf(a))||['west','khor'].includes(regOf(b)))&&['desert','steppe'].includes(ter)?'караван-сарай':STNT[ter];const out=[];for(let k=1;k<=n;k++)out.push({d:Math.round(len*k/(n+1)),n:nm?(a==='DH'?nm[k-1]:nm[n-k])||gen:gen});return out}
 function convoyHTML(){if(S.diff==='easy')return '';const c=S.city;const L=E.map((e,i)=>[e,i]).filter(([e])=>(e[0]===c||e[1]===c)&&e[2]>=20);
  return L.map(([e,i])=>{const to=e[0]===c?e[1]:e[0];const fee=Math.round(e[2]*0.6)+5;return '<span>Ждать попутный караван в '+cA(to)+'<small>5–15 дней в караван-сарае; проводник большого каравана знает колодцы, разбойники нападают реже; взнос около '+fee+' серебра</small></span><div class="row"><button data-conv="'+i+'">Ждать</button></div>'}).join('')}
 function convoyWait(i){const e=E[i];const c=S.city,to=e[0]===c?e[1]:e[0];const n=ri(5,15),fee=Math.round(e[2]*0.6)+5;passDays(n);S.log.push('<b>'+dstr(S.day)+'</b> '+pl(n,'день','дня','дней')+' ждали попутный караван в '+cA(to)+'.');
  const nm=pick(['Бахрам','Нанидат','Вагиш','Тудун','Ашина','Мах-ян']);
- ask('Пришёл караван сарбана '+nm+': полсотни верблюдов, идут в '+cA(to)+'. Он берёт вас с собой за '+fee+' серебра: его проводник знает все колодцы, у стоянок вода будет всегда. Выходят сегодня.'+(S.silver<fee?' <b>Серебра у вас не хватает.</b>':''),()=>{if(S.silver<fee){toast('Не хватает серебра');return}S.silver-=fee;S.nextConv=1;startTrip(i)});render()}
+ ask('Пришёл караван сарбана '+nm+': полсотни верблюдов, идут в '+cA(to)+'. Он берёт вас с собой за '+fee+' серебра: его проводник знает все колодцы, у стоянок вода будет всегда. Выходят сегодня.'+(S.silver<fee?' <b>Серебра у вас не хватает.</b>':'')+(()=>{const st=stations(c,to,e[2],e[3]),fd=st.length?st[0].d:e[2],hot=e[3]==='desert'&&summer(S.day),nd=Math.ceil(fd*(hot?1.5:1)*0.85);return S.food<nd?' Воды у вас на '+pl(Math.floor(S.food),'день','дня','дней')+', а до '+(st.length?'первой стоянки':'цели')+' около '+pl(nd,'дня','дней','дней')+': когда своё кончится, интендант сарбана продаст воду и еду по '+numR(foodPrice()*1.5)+' серебра за день'+(S.silver<5?', а без серебра — в долг до города':'')+'. В караван-сарае дешевле.':''})(),()=>{if(S.silver<fee){toast('Не хватает серебра');return}S.silver-=fee;S.nextConv=1;startTrip(i)});render()}
 function stationTick(t){const st=(t.st||[]).find(x=>x.d===t.i);if(!st)return;if(st.n==='форт Эндере'&&!S.seen.endere)return;const P=STNP[S.diff||'normal'];const room=Math.max(0,maxFood()-S.food);
  if(!t.conv&&rnd()<P.dry){S.log.push('<b>'+dstr(S.day)+'</b> '+up(st.n)+': колодец пересох, воды нет.');toast(up(st.n)+': воды нет',4000);return}
  if(t.conv){const g=Math.floor(room);S.food+=g;if(g>0){S.dry=0;S.log.push('<b>'+dstr(S.day)+'</b> '+up(st.n)+': проводник каравана набрал воды на всех: запаса +'+pl(g,'день','дня','дней')+'.');toast(up(st.n)+': +'+pl(g,'день','дня','дней'),3500)}return}
@@ -1229,7 +1242,7 @@ function startTrip(i,go){{const e0=edgeAt(i),a0=S.city,b0=e0[0]===a0?e0[1]:e0[0]
  S.trip={a:from,b:to,len:fast?Math.max(1,Math.round(days*0.87)):days,i:0,ter};S.trip.st=stations(from,to,S.trip.len,ter);if(S.nextConv){S.trip.conv=1;S.nextConv=0}
 if(i===DETI)S.trip.detour=1;
 if(passOf(from,to)&&deepWinter(S.day+Math.round(S.trip.len*0.4)))S.trip.shut=rnd()<(S.diff==='easy'?0.35:0.6);
-if(i!==DETI&&!roadKnown(from,to))S.trip.nomap=Math.min(ri(2,3),Math.max(1,S.trip.len-1));if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
+if(i!==DETI&&!S.trip.conv&&!roadKnown(from,to))S.trip.nomap=Math.min(ri(2,3),Math.max(1,S.trip.len-1));if(ter==='desert'&&summer(S.day))setTimeout(()=>toast('Лето в пустыне: караван идёт ночью, а днём ставит навесы и пережидает жару',5000),400);acc=0;S.mapView=null;try{const sc=document.querySelector('.scene');if(sc&&sc.getBoundingClientRect().top<0)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}if(S.guards>0)S.hadGuard=true;S.screen='travel';
  S.log=S.log||[];S.log.push('<b>'+dstr(S.day)+'</b> Вышли из '+cG(from)+' в '+cA(to)+(i===DETI?' в обход тибетцев, через уйгурские кочевья':'')+'. '+up(TER[ter])+', около '+pl(days,'дня','дней','дней')+'.');
  render();run();
 }
@@ -1241,12 +1254,13 @@ function tick(){
  if(t.nomap&&!t.back&&t.i>=t.nomap){const tx='Без карты '+REG[regOf(t.b)].r+' '+mapName(regOf(t.b))+' проводники путаются в развилках. На '+(['','первый','второй','третий'][t.i]||t.i+'-й')+' день пути караван сбился с дороги — придётся возвращаться в '+cA(t.a)+'.';compLeave('видит, что караван повернул назад.');S.trip={a:t.b,b:t.a,len:t.len,i:t.len-t.i,ter:t.ter,back:1,lost:1};S.km+=Math.round((2*t.i-t.len)*27);S.log.push('<b>'+dstr(S.day)+'</b> '+tx);note('Сбились с пути',tx+' Карту этой земли можно купить в канцелярии.');renderStats();renderTravel();return}
  let eat=1;if(summer(S.day)&&t.ter==='desert')eat=1.5;if(t.conv)eat*=0.85;
  S.food-=eat;stationTick(t);
+ if(t.conv&&S.food<0){const lack=-S.food;S.food=0;S.dry=0;convFeed(t,lack)}
  if(S.debt>0)S.debt*=1.001;
- if(S.guards){const w=0.15*S.guards;
+ if(S.guards&&!t.conv){const w=0.15*S.guards;
   if(S.silver>=w){S.silver-=w;if(!t.gWarn&&S.silver<w*5){t.gWarn=1;S.log.push('<b>'+dstr(S.day)+'</b> Серебра на жалованье охране осталось на несколько дней.');toast('Охрана ворчит: серебра на жалованье почти не осталось',4000)}}
   else{S.gdebt=(S.gdebt||0)+w-S.silver;S.silver=0;if(!t.gUnpaid){t.gUnpaid=1;const tx='Серебро кончилось, охране платить нечем. Охранники ворчат, но обещают довести караван до '+cG(t.b)+'. Там они ждут расчёта.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}}}
  if(S.food<0)S.food=0;
- if(S.food<=0){S.dry=(S.dry||0)+1;const hot=summer(S.day)&&t.ter!=='mountain';const lim=hot?2:4;
+ if(S.food<=0&&!t.conv){S.dry=(S.dry||0)+1;const hot=summer(S.day)&&t.ter!=='mountain';const lim=hot?2:4;
   hurt(hot?18:10);spirit(1,-8);
   if(S.dry===1)S.log.push('Вода кончилась. '+(hot?'В такую жару люди продержатся без воды около двух дней.':'Без воды люди продержатся лишь несколько дней.')+' Ищите воду или поворачивайте назад.');
   if(S.dry>lim)hurt(30);
@@ -1528,7 +1542,7 @@ function renderRoads(){
   else if(S.food<e[2])ws.push(['water','Запасов меньше, чем дней пути: докупите провиант в караван-сарае.',1]);
   {const h=hNow(to,S.day+e[2]);if(h&&(S.news&&S.news[h.id]||S.visited.includes(to)))ws.push(['war','<b>'+C[to].n+'</b>: '+HST[h.st].n.toLowerCase()+'.',1])}
   if(C[c].tang&&C[to].tang&&!passOK())ws.push(['pass','Гуосо не совпадает с караваном: переоформите его в канцелярии, иначе на посту штраф.',1]);
-  if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push(['map','Нет карты земли '+REG[regOf(to)].r+': без неё караван заблудится и вернётся. Карты продаются в канцелярии.',2]);
+  if(!roadKnown(c,to)&&regOf(to)!=='rum')ws.push(['map','Нет карты земли «'+REG[regOf(to)].t+'»: без неё караван заблудится и вернётся. Карты продаются в канцелярии.',2]);
   const fr=S.freight.some(f=>f.to===to);
   // В землю ромеев без её карты не пускаем: дорогу через Тавр знают только проводники с картой
   const closed=closedRoad(c,to);if(closed)ws.push(['ban','Дорога на восток перерезана тибетцами. Обход — из Турфана, через уйгурские кочевья.',2]);
@@ -1637,7 +1651,7 @@ function roadBrief(full){const c=S.city,out=[];
   const r2=[regOf(c),regOf(to)],west=r2.some(x=>x==='iraq'||x==='syria'),hotS=summer(S.day)||summer(S.day+days),winS=winter(S.day)||winter(S.day+days);
   const hot=ter==='desert'&&hotS,cold=ter==='mountain'&&winS;
   const w=[];if(hot)w.push('летний зной, идут ночами');if(cold)w.push('на перевалах зима');
-  let tx='<b>'+cN(to)+'</b> — '+pl(days,'день','дня','дней')+', '+(TERN[ter]||ter)+(w.length?', '+w.join(', '):'')+'. '+(maxFood()<days?'Запаса на такой путь вашему каравану не увезти.':'Запаса вашему каравану хватит.');
+  let tx='<b>'+cN(to)+'</b> — '+pl(days,'день','дня','дней')+', '+(TERN[ter]||ter)+(w.length?', '+w.join(', '):'')+'. '+(()=>{const wg=waterGap(c,to,days,ter);return maxFood()<wg.gap?'Запаса на такой путь вашему каравану не увезти.':wg.n&&maxFood()<days?'Весь путь запасом не покрыть, но в пути '+pl(wg.n,'стоянка','стоянки','стоянок')+' с водой.':'Запаса вашему каравану хватит.'})();
   if(full){
    const isBad=k=>k==='camel'?hotS&&west:k==='drom'?ter==='mountain'||(winS&&!west):k==='donkey'?ter==='desert'&&hotS:k==='phorse'?ter==='desert':k==='yak'?(ter==='desert'||ter==='oasis')&&hotS:false;
    const NPL={camel:'бактрианы',drom:'дромадеры',donkey:'ослы',phorse:'вьючные кони',yak:'яки'};
