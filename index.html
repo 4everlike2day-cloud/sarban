@@ -57,7 +57,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=77"></script>
+<script src="data.js?v=78"></script>
 <script src="enc.js?v=9"></script>
 <script src="guide.js?v=8"></script>
 <script>
@@ -86,7 +86,7 @@ const E=[
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
 const IMP={};
-const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff','pepper']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','wine','horse']]];
+const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff','pepper']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','figs','raisin','wine','horse']]];
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];
  const imp=[...(PIMP[c]||[])]; // недобор не заполняется автоматически: набор задаёт владелец
@@ -278,7 +278,7 @@ function genPax(c){S.pax=S.pax||[];const h=hNow(c,S.day);const r=regOf(c);
   const ts=CK.filter(k=>k!==c&&D[c][k]>=400&&D[c][k]<2000);if(ts.length){const to=pick(ts);S.offers.push({pax:'envoy',to,pay:fmt(45+D[c][to]/9),due:S.day+Math.round(D[c][to]/27*1.6+10),id:21})}}}
 function genOffers(){
  const c=S.city;S.offers=[];
- if(!C[c].sells.length)return; // переправа без своих товаров (Амуль) — фрахта нет
+ if(!C[c].sells.length)return; // город без товаров — фрахта нет
  const cl=cityClass(c),n=cl==='big'?ri(3,4):cl==='node'?ri(2,3):ri(1,2);
  for(let i=0;i<n;i++){
   let targets=CK.filter(k=>k!==c&&D[c][k]<(n>=3?2600:1700)&&!S.offers.some(o=>o.to===k));
