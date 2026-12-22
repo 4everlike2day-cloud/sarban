@@ -1257,7 +1257,7 @@ function animalDies(k,t){t.died=1;const over0=used();setA(k,nA(k)-1);
  if(S.pass&&S.pass.an&&S.pass.an[k]>0){S.pass.an[k]--;tx+=' Падёж впишут в гуосо на ближайшем посту.'}
  S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}
 function compTick(){const c=S.comp;if(!c)return;const cm=COMP[c.rel];S.food-=cm.eat;if(!compStrong())return;
- if(c.rel==='buddh'&&S.health<100)S.health=Math.min(100,S.health+0.4);
+ if(c.rel==='buddh'&&S.health>0&&S.health<100)S.health=Math.min(100,S.health+0.4);
  if(c.rel==='christ'){const l=CLANG[S.trip.b][0];S.lx[l]=(S.lx[l]||0)+0.4}
  if(c.rel==='islam')S.lx.ar=(S.lx.ar||0)+0.4;
  if(c.rel==='manich')spirit(0,1);
@@ -1785,7 +1785,7 @@ function tabInn(){
  const sub='<div class="bztabs" role="tablist">'+[['yard','Постоялый двор','yard'],['an','Рынок животных','animals']].map(([v,t,ic])=>'<button data-inn="'+v+'" class="'+(it===v?'on':'')+'" role="tab" aria-selected="'+(it===v)+'">'+tIco(ic)+t+'</button>').join('')+'</div>';
  if(it==='an')return sub+innAnimals();
  return sub+'<div class="svc">'+
- '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
+ '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные</small></span><div class="row"><button data-s="food5" '+(maxFood()-Math.floor(S.food)<1||S.silver<Math.min(5,maxFood()-Math.floor(S.food))*foodPrice()?'disabled':'')+'>+5 дн.</button><button data-s="foodmax" '+(maxFood()-Math.floor(S.food)<1||S.silver<foodPrice()?'disabled':'')+'>Доверху</button></div>'+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
  '<span>Расспросить о дорогах<small>Погонщики — сколько идти, какая погода, хватит ли запаса: 1 серебро. Бывалый караван-баши — ещё и животные, расход запасов, разбойники, беды в городах: 6 серебра</small></span><div class="row"><button data-s="roads" '+(S.silver>=1?'':'disabled')+'>Погонщиков · 1</button><button data-s="roads2" '+(S.silver>=6?'':'disabled')+'>Караван-баши · 6</button></div>'+
  REST.map((r,j)=>'<span>'+r.n+', 5 дней<small>'+restPrice(j)+' серебра. '+r.d+'</small><small class="effs">'+effHTML({hp:r.hp,fat:r.fat,mood:r.mood,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest" data-r="'+j+'" '+(S.silver>=restPrice(j)?'':'disabled')+'>Отдыхать</button></div>').join('')+
