@@ -1097,7 +1097,7 @@ const CEV=[
   ch:[[CVTX.letter.ch[0],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.lets=S.lets||[];const due=letDue(S.city,L.to);S.lets.push({id:L.id,to:L.to,from:S.city,due,pay:L.pay});return 'Письмо зашито в ваш пояс. Доставить в '+cA(L.to)+' до '+dstr(due)}],[CVTX.letter.ch[1],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.letDone=S.letDone||{};S.letDone[L.id]=-1;return up(L.who)+' ищет другого купца.'}]]},
  {id:'silkmoney',t:CVTX.silkmoney.t,tag:'doc',city:['TF'],w:5,cond:()=>(S.cargo.silk||0)>=1,
   txt:()=>CVTX.silkmoney.txt,
-  ch:[[CVTX.silkmoney.ch[0],()=>{const n=Math.min(2,Math.floor(S.cargo.silk));const p=sellP('silk',S.city)+4;S.silver+=n*p;takeQ('silk',n);return 'Продано '+n+' по '+p+'.'},CVTX.silkmoney.hint[0]],[CVTX.silkmoney.ch[1],()=>'Чиновник недоволен, но не настаивает.']],
+  ch:[[CVTX.silkmoney.ch[0],()=>{const n=Math.min(2,Math.floor(S.cargo.silk));const p=sellP('silk',S.city)+4;S.silver+=n*p;takeQ('silk',n);S.flags.soldSilk=1;return 'Продано '+n+' по '+p+'.'},CVTX.silkmoney.hint[0]],[CVTX.silkmoney.ch[1],()=>'Чиновник недоволен, но не настаивает.']],
   fact:CVTX.silkmoney.fact},
  {id:'worms',t:CVTX.worms.t,tag:'leg',city:['HT'],w:5,
   txt:()=>CVTX.worms.txt,
@@ -1406,7 +1406,7 @@ const QFR={0.25:'¼',0.5:'½',0.75:'¾'};
 function canBuy(g){const q=buyQ(g);return impLeft(g)>=1&&q>=0.25&&S.silver>=Math.ceil(buyP(g)*q)}
 function trade(g,n){
  if(n>0){const p=buyP(g);if(!canBuy(g))return;const q=buyQ(g);S.silver-=Math.ceil(p*q);addBuy(g,q,p);stAct('tr');if(isImp(S.city,g))S.mk[S.city].q[g]-=q;S.adj[g]*=1+IMPACT*q;tradeXP(0.5*q)}
- else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
+ else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk')S.flags.soldSilk=1;if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
  if(worth()>=S.startWorth*3)ach('x3');
 }
 function govRes(g){const o=S.gov;if(!o||o.g!==g)return 0;return Math.min(S.cargo[g]||0,Math.max(0,o.need-o.done))}
@@ -2105,7 +2105,7 @@ function chalT(){return CHAL.txt[CHAL.period]||CHAL.txt.day}
 function chalSeed(){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1;if(CHAL.period==='month')return 60000000+y*100+m;if(CHAL.period==='week'){const d=new Date(Date.UTC(y,t.getMonth(),t.getDate()));const wd=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-wd);const y0=new Date(Date.UTC(d.getUTCFullYear(),0,1));return 50000000+d.getUTCFullYear()*100+Math.ceil(((d-y0)/864e5+1)/7)}return y*10000+m*100+t.getDate()}
 function rateHTML(){const r=rateScore();const row=(a,b)=>'<div class="est"><b>'+a+'</b><small>'+b+'</small></div>';
  let nk='';try{nk=localStorage.getItem('sarban_nick')||''}catch(e){}
- return '<h3>'+(FEAT.rating?'Очки для рейтинга: ':'Итоговые очки: ')+r.total.toLocaleString('ru')+'</h3><div class="estats">'+row(r.p1,'прибыль '+r.P+' серебра')+row(r.p2,r.G+' городов × 40')+row(r.p3,'действия: '+r.A)+row(r.B,'бонусы: '+r.nA+' достижений'+(S.ach.path?', Великий путь':''))+'</div>'+
+ return '<h3>'+(FEAT.rating?'Очки для рейтинга: ':'Итоговые очки: ')+r.total.toLocaleString('ru')+'</h3><div class="estats">'+row(r.p1,'прибыль '+r.P+' серебра')+row(r.p2,pl(r.G,'город','города','городов')+' × 40')+row(r.p3,'действия: '+r.A)+row(r.B,'бонусы: '+pl(r.nA,'достижение','достижения','достижений')+(S.ach.path?', Великий путь':''))+'</div>'+
   '<p class="now">Множитель уровня ×'+r.M+(r.V<1?', гибель ×0,8':'')+'. Прибыль считается с убыванием: каждое удвоение даёт одинаковую прибавку, поэтому города и дела весят не меньше денег.</p>'+
   (!FEAT.rating?'':API?'<div class="row" style="margin-top:8px"><input id="nick" maxlength="20" placeholder="Ваш ник" value="'+nk.replace(/"/g,'')+'" style="flex:1;min-width:160px"><button class="go" id="rateGo">В таблицу рейтинга</button></div><p class="now" id="rateMsg"></p>':'<p class="now">Таблица рейтинга игроков скоро появится.</p>')}
 async function rateTop(diff){if(!API)return '';try{const r=await fetch(API+'/v1/top?diff='+(diff||'')+'&limit=20');const j=await r.json();if(!j.rows||!j.rows.length)return '<p class="now">В таблице пока никого нет.</p>';
@@ -2115,7 +2115,7 @@ function rateBind(){const b=$('rateGo');if(!b)return;b.onclick=async()=>{const m
 function renderEnd(){
  const o={n:NAT[S.nat].n};const w=worth();const mult=(w/S.startWorth).toFixed(1);
  const dead=S.end==='dead';
- const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Ктесифон, а может быть, и в Константинополь.':(S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
+ const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Ктесифон, а может быть, и в Константинополь.':(dead&&S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':dead&&!S.flags.soldSilk&&Object.keys(S.cargo).some(g=>S.cargo[g]>0)?'Ваш груз так и остался в тюках: его продадут наследники.':!S.flags.soldSilk?'Шёлк в этот раз прошёл мимо ваших рук: его повезли дальше другие купцы.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
  const fut=S.visited.map(c=>'<p>'+cL(c)+'. '+rt(futOf(c).split('. ')[0])+'.</p>').join('');
  /* итоговая сводка: цифры, титулы, чего ещё не сделано */
  const nC=S.visited.length,tC=Object.keys(C).length,lgs=Object.keys(S.lx||{}).filter(l=>lvl(l)>=1&&LANG[l]).map(l=>LANG[l].replace(/ \(.*\)/,''));
@@ -2144,7 +2144,7 @@ function renderEnd(){
  const way=grp('Путь',[[S.km.toLocaleString('ru'),'км пройдено',1],[nC+' / '+tC,'городов посещено',1],[days,'дней в пути',1]]);
  const exp=grp('Опыт',[[lgs.length,'языков'+(lgs.length?': '+lgs.join(', '):''),0],[nEv,'событий пережито'],[earned.length+' / '+ACH.length,'достижений'],[Math.max(0,(S.maps||[]).length-1),'карт земель куплено']].concat(letter?[[letter,'писем доставлено']]:[]));
  const trd=grp('Торговля',[['×'+mult.replace('.',','),'капитал: '+S.startWorth+' → '+w]].concat(S.rep?[[(S.rep>0?'+':'−')+Math.abs(S.rep),'репутация надёжного купца']]:[]).concat(S.favor?[[S.favor,'услуг властям']]:[]).concat(S.debt>0?[[fmt(S.debt),'долг (учтён в капитале)']]:[]));
- const bio=up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?(S.cause&&!S.oldAge?S.cause.bio+(S.trip?' в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):' в '+cP(S.city))+', ':S.oldAge?'Умер от старости в '+pl(age(),'год','года','лет')+' '+(S.trip?'в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', '):('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+(S.oldAge?' '+(RITE[S.rel]||''):'');
+ const bio=up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?(S.cause&&!S.oldAge?S.cause.bio.replace(/ в дороге$/,'')+(S.trip?(/ в [а-яё]+$/.test(S.cause.bio.replace(/ в дороге$/,''))?'':' в пути')+', между '+cI(S.trip.a)+' и '+cI(S.trip.b):' в '+cP(S.city))+', ':S.oldAge?'Умер от старости в '+pl(age(),'год','года','лет')+' '+(S.trip?'в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', '):('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+(S.oldAge?' '+(RITE[S.rel]||''):'');
  $('main').innerHTML='<div class="eend"><div class="panel ehero"><p class="now">Биография купца</p><h2 class="ename">'+S.name+'</h2><div class="etline"><span class="eplate">✦ '+T0[1]+'</span><small>'+up(o.n)+' · '+C[S.home].n+' · '+yr(S.start)+'–'+yr(S.day)+'</small></div>'+
  (lands.length?'<p class="elands">Купец, прошедший через земли: '+lands.join(', ')+'.</p>':'')+''+(S.end==='path'?'<img class="epath" src="assets/map/path_done.webp" alt="Карта всего пройденного пути">':'')+'<p class="elast"><i>«'+endLine+'»</i></p><p class="ebio">'+bio+'</p>'+
  (TT.length>1?'<div class="etitles">'+TT.slice(1).map(t=>'<div class="etitle"><b>'+t[1]+'</b><small>'+t[2]+'</small></div>').join('')+'</div>':'')+'</div>'+
