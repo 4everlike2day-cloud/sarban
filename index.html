@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.9</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.10</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -57,8 +57,8 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=83"></script>
-<script src="enc.js?v=11"></script>
+<script src="data.js?v=90"></script>
+<script src="enc.js?v=14"></script>
 <script src="guide.js?v=8"></script>
 <script>
 {
@@ -591,7 +591,7 @@ const EV=[
   txt:()=>EVTX.nomads.txt,
   ch:[[EVTX.nomads.ch[0],()=>{if((S.cargo.silk||0)<1)return 'Целого вьюка шёлка нет, кочевники уезжают.';const sb=S.basis.silk||sellP('silk',S.trip.a);takeQ('silk',1);addBuy('horse',1,sb);return 'Сделка: у вас '+gl('horse')+'.'}],[EVTX.nomads.ch[1],()=>{S.food-=1;S.trip.len=Math.max(S.trip.i+1,S.trip.len-2);return 'Они показывают короткий путь: минус два дня.'}]]},
  {id:'pass_shut',t:EVTX.pass_shut.t,tag:'typ',ter:['mountain'],w:0,rep:1,cond:()=>false,
-   txt:()=>{const k=[S.trip.a,S.trip.b].sort().join('-');return 'Ночью на седловину лёг глубокий снег, '+PASSES[k]+' закрыт. Проводник говорит, что зимой такое бывает часто: снег сдувает через неделю-другую, а может и не сдуть до весны.'+(k==='KU-SY'?' Через эти горы в 630 году шёл монах Сюаньцзан: в снегах погибли трое-четверо из каждых десяти его спутников, а скота — ещё больше.':'')},
+   txt:()=>{const k=[S.trip.a,S.trip.b].sort().join('-');return 'Ночью на седловину лёг глубокий снег, '+PASSES[k]+(/^перевалы /.test(PASSES[k])?' закрыты':' закрыт')+'. Проводник говорит, что зимой такое бывает часто: снег сдувает через неделю-другую, а может и не сдуть до весны.'+(k==='KU-SY'?' Через эти горы в 630 году шёл монах Сюаньцзан: в снегах погибли трое-четверо из каждых десяти его спутников, а скота — ещё больше.':'')+' Запасов у вас на '+pl(Math.max(0,Math.floor(S.food)),'день','дня','дней')+', а до '+cG(S.trip.b)+' за перевалом ещё '+pl(Math.max(1,Math.ceil(S.trip.len-S.trip.i)),'день','дня','дней')+' пути; назад, до '+cG(S.trip.a)+', — '+pl(Math.max(1,Math.ceil(S.trip.i)),'день','дня','дней')+'.'},
    ch:[[EVTX.pass_shut.ch[0],()=>{const d=ri(8,18);S.day+=d;S.food-=d;hurt(6);if(S.guards)S.silver=Math.max(0,S.silver-0.15*S.guards*d);return 'Пережидали '+pl(d,'день','дня','дней')+' в каменной хижине у подножия. Ветер сдул снег с седловины, перевал открылся.'},EVTX.pass_shut.hint[0]],
        [EVTX.pass_shut.ch[1],()=>{if(rnd()<({easy:0.75,normal:0.6,hard:0.5})[S.diff||'normal']){S.trip.len+=4;return 'Пастух провёл караван ущельем в обход седловины: четыре лишних дня, зато без ожидания.'}S.trip.len+=6;hurt(20);return 'Ущелье упёрлось в обрыв, пришлось возвращаться по своим следам. '+loseCamel()+' Люди обморожены.'},EVTX.pass_shut.hint[1]],
        [EVTX.pass_shut.ch[2],()=>{const t=S.trip;compLeave('видит, что караван повернул назад.');S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:Math.min(t.len-1,t.len-t.i),ter:t.ter,back:1};return 'Караван повернул назад, в '+cA(t.a)+'. Перевал откроется к весне.'},EVTX.pass_shut.hint[2]]]},
@@ -984,6 +984,43 @@ const CEV=[
    txt:()=>'С перевала навстречу идёт караван из Двуречья. Старший вытирает лоб и косится на ваш котёл: «Из Ктесифона идём. За еду и питьё расскажу, что там почём».',
    ch:[[WTX.w_krnews.ch[0],()=>{if(S.silver<2)return 'Угостить нечем, и караванщик вспоминает, что спешит.';S.silver-=2;learn('CT','встречный караван',13);return 'Караванщик ест за троих и говорит за пятерых. Цены Ктесифона записаны в «Известные цены».'},WTX.w_krnews.hint[0]],
     [WTX.w_krnews.ch[1],()=>'Караваны расходятся, звеня колокольцами.']]},
+  {id:'w_amraisin',t:WTX.w_amraisin.t,tag:'typ',city:['AM'],w:6,walk:1,wd:'city',
+   txt:()=>'Хозяйка сгребает изюм с крыши деревянной лопатой прямо в мешки. «Муж сказал: не продавай первому встречному, — сообщает она. — Но вы уже третий. Берите, пока он не вернулся».',
+   ch:[[WTX.w_amraisin.ch[0],()=>{const p=Math.ceil(buyP('raisin')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('raisin',1,p);return 'Вьюк изюма ваш за '+p+' серебра. Осы провожают вас до угла.'},WTX.w_amraisin.hint[0]],
+    [WTX.w_amraisin.ch[1],()=>'«Подожду четвёртого», — пожимает плечами хозяйка.']]},
+  {id:'w_ammelon',t:WTX.w_ammelon.t,tag:'typ',city:['AM'],w:7,walk:1,wd:'river',cond:()=>[6,7,8].includes(mon(S.day)),
+   txt:()=>'У лодок торгуют дынями с речной поймы. Продавец разрезает одну, и сок течёт ему до локтя. Погонщики забывают, о чём говорили.',
+   ch:[[WTX.w_ammelon.ch[0],()=>{if(S.silver<2)return 'Серебра не хватает. Продавец сочувственно съедает ломоть сам.';S.silver-=2;spirit(-10,6);return 'Едят молча, до корки. Корки достаются верблюдам, и те впервые за месяц никого не кусают.'},WTX.w_ammelon.hint[0]],
+    [WTX.w_ammelon.ch[1],()=>'Вы уходите. Погонщики идут следом и вздыхают в такт шагам.']]},
+  {id:'w_amwell',t:WTX.w_amwell.t,tag:'typ',city:['AM'],w:6,walk:1,wd:'sands',
+   txt:()=>'Ветер засыпал колодец у дороги. Трое рабатских сторожей расчищают его по очереди одной лопатой. «Поможешь — нальём бурдюки доверху и дадим лепёшек, — говорит старший. — Нам платят за воду, а не за песок».',
+   ch:[[WTX.w_amwell.ch[0],()=>{S.day+=1;const v=Math.max(0,Math.min(5,maxFood()-S.food));S.food+=v;return v>=1?'К вечеру на дне темнеет вода. Сторожа держат слово: запаса прибавилось.':'К вечеру на дне темнеет вода. Мешки у вас полны, и сторожа платят одной благодарностью.'},WTX.w_amwell.hint[0]],
+    [WTX.w_amwell.ch[1],()=>'«Удачи у нас полно, — отвечает старший. — Лопат мало».']]},
+  {id:'w_nsturq',t:WTX.w_nsturq.t,tag:'typ',city:['NS'],w:6,walk:1,wd:'hills',
+   txt:()=>'У дороги мясник продаёт бирюзу, оставленную ему за долги. Камни лоснятся от бараньего сала и сияют, как небо. «Ювелир даст больше, — вздыхает мясник, — но он опять спросит, почему от неё пахнет ужином».',
+   ch:[[WTX.w_nsturq.ch[0],()=>{const p=Math.ceil(buyP('turq')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('turq',1,p);return 'Вьюк бирюзы ваш за '+p+' серебра. До вечера за караваном идут три собаки.'},WTX.w_nsturq.hint[0]],
+    [WTX.w_nsturq.ch[1],()=>'Мясник протирает камни фартуком. Они сияют ещё ярче.']]},
+  {id:'w_nsrhubarb',t:WTX.w_nsrhubarb.t,tag:'typ',city:['NS'],w:7,walk:1,wd:'hills',cond:()=>[3,4,5].includes(mon(S.day)),
+   txt:()=>'Дети спустились с гор с охапками молодого ревеня. «Сладкий!» — кричат они. Самый младший откусывает, чтобы доказать, и лицо у него складывается пополам.',
+   ch:[[WTX.w_nsrhubarb.ch[0],()=>{if(S.silver<2)return 'Серебра нет. Дети сочувствуют и доедают сами, морщась.';S.silver-=2;spirit(-6,6);return 'Погонщики жуют, жмурятся и просят ещё. Верблюд попробовал и посмотрел на вас с уважением.'},WTX.w_nsrhubarb.hint[0]],
+    [WTX.w_nsrhubarb.ch[1],()=>'«Ну и ладно, — говорит младший. — Он всё равно кислый».']]},
+  {id:'w_nsgates',t:WTX.w_nsgates.t,tag:'typ',city:['NS'],w:6,walk:1,wd:'city',
+   txt:()=>'У харчевни сошлись два каравана: один из Мерва, другой из Рея. Оба старших уверяют, что их дорога хуже. За ужин каждый готов рассказать, что почём там, откуда он пришёл.',
+   ch:[[WTX.w_nsgates.ch[0],()=>{if(S.silver<2)return 'Угостить нечем, и беседа не клеится.';S.silver-=2;learn('MV','встречный караван',14);return 'Караванщик из Мерва загибает пальцы, потом занимает ваши. Цены Мерва записаны в «Известные цены».'},WTX.w_nsgates.hint[0]],
+    [WTX.w_nsgates.ch[1],()=>{if(S.silver<2)return 'Угостить нечем, и беседа не клеится.';S.silver-=2;learn('RY','встречный караван',26);return 'Караванщик из Рея рассказывает цены вперемешку с жалобами на колодцы. Цены Рея записаны в «Известные цены».'},WTX.w_nsgates.hint[1]],
+    [WTX.w_nsgates.ch[2],()=>'За спиной продолжают спорить, чья дорога хуже. Кажется, побеждает Рей.']]},
+  {id:'w_rycarpet',t:WTX.w_rycarpet.t,tag:'typ',city:['RY'],w:6,walk:1,wd:'bazaar',
+   txt:()=>'Ткачиха отдаёт ковры дёшево: на каждом выткан верблюд, и у каждого верблюда пять ног. «Дочка ткала, ей шесть лет, — вздыхает она. — Говорит, так он быстрее».',
+   ch:[[WTX.w_rycarpet.ch[0],()=>{const p=Math.ceil(buyP('carpet')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('carpet',1,p);return 'Вьюк ковров ваш за '+p+' серебра. Ваш верблюд долго разглядывает верхний ковёр и пересчитывает свои ноги.'},WTX.w_rycarpet.hint[0]],
+    [WTX.w_rycarpet.ch[1],()=>'«Ничего, — говорит ткачиха. — Найдётся покупатель, который спешит».']]},
+  {id:'w_rybrick',t:WTX.w_rybrick.t,tag:'typ',city:['RY'],w:7,walk:1,wd:'new',cond:()=>S.day>=HD(759,1,1)&&S.day<HD(775,1,1)&&S.camels>0,
+   txt:()=>'На стройке не хватает вьючных животных. Десятник смотрит на ваш караван, как голодный на пирог: «День возите кирпич — плачу серебром. Верблюдам передайте, что это для наследника халифа».',
+   ch:[[WTX.w_rybrick.ch[0],()=>{S.day+=1;S.silver+=6;spirit(12,-2);return 'К вечеру стена выросла на ладонь, а вы получили 6 серебра. Верблюдам имя наследника ничего не сказало.'},WTX.w_rybrick.hint[0]],
+    [WTX.w_rybrick.ch[1],()=>'Десятник провожает взглядом каждого верблюда отдельно.']]},
+  {id:'w_ryspring',t:WTX.w_ryspring.t,tag:'typ',city:['RY'],w:6,walk:1,wd:'edge',cond:()=>[4,5,6,7,8].includes(mon(S.day)),
+   txt:()=>'Жара такая, что базар закрылся сам собой. У источника под скалой сидит, кажется, весь город, опустив ноги в воду. Незнакомый старик молча двигается и освобождает вам место.',
+   ch:[[WTX.w_ryspring.ch[0],()=>{S.day+=1;spirit(-20,4);return 'До вечера никто не произносит ни слова о ценах. Потом кто-то не выдерживает, и на него шипит весь берег.'},WTX.w_ryspring.hint[0]],
+    [WTX.w_ryspring.ch[1],()=>'Старик двигается обратно. Место занимает коза.']]},
   {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
    txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
    ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
@@ -1072,7 +1109,7 @@ const CEV=[
   ch:[[CVTX.letter.ch[0],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.lets=S.lets||[];const due=letDue(S.city,L.to);S.lets.push({id:L.id,to:L.to,from:S.city,due,pay:L.pay});return 'Письмо зашито в ваш пояс. Доставить в '+cA(L.to)+' до '+dstr(due)}],[CVTX.letter.ch[1],()=>{const L=LETTERS.find(l=>l.id===S.letOff)||letAvail(S.city);S.letDone=S.letDone||{};S.letDone[L.id]=-1;return up(L.who)+' ищет другого купца.'}]]},
  {id:'silkmoney',t:CVTX.silkmoney.t,tag:'doc',city:['TF'],w:5,cond:()=>(S.cargo.silk||0)>=1,
   txt:()=>CVTX.silkmoney.txt,
-  ch:[[CVTX.silkmoney.ch[0],()=>{const n=Math.min(2,Math.floor(S.cargo.silk));const p=sellP('silk',S.city)+4;S.silver+=n*p;takeQ('silk',n);return 'Продано '+n+' по '+p+'.'},CVTX.silkmoney.hint[0]],[CVTX.silkmoney.ch[1],()=>'Чиновник недоволен, но не настаивает.']],
+  ch:[[CVTX.silkmoney.ch[0],()=>{const n=Math.min(2,Math.floor(S.cargo.silk));const p=sellP('silk',S.city)+4;S.silver+=n*p;takeQ('silk',n);S.flags.soldSilk=1;return 'Продано '+n+' по '+p+'.'},CVTX.silkmoney.hint[0]],[CVTX.silkmoney.ch[1],()=>'Чиновник недоволен, но не настаивает.']],
   fact:CVTX.silkmoney.fact},
  {id:'worms',t:CVTX.worms.t,tag:'leg',city:['HT'],w:5,
   txt:()=>CVTX.worms.txt,
@@ -1381,7 +1418,7 @@ const QFR={0.25:'¼',0.5:'½',0.75:'¾'};
 function canBuy(g){const q=buyQ(g);return impLeft(g)>=1&&q>=0.25&&S.silver>=Math.ceil(buyP(g)*q)}
 function trade(g,n){
  if(n>0){const p=buyP(g);if(!canBuy(g))return;const q=buyQ(g);S.silver-=Math.ceil(p*q);addBuy(g,q,p);stAct('tr');if(isImp(S.city,g))S.mk[S.city].q[g]-=q;S.adj[g]*=1+IMPACT*q;tradeXP(0.5*q)}
- else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
+ else{if(!S.cargo[g])return;const p=sellP(g);const t=takeQ(g,1);S.silver+=p*t;stAct('tr');tradeXP(0.5*t);if(g==='silk')S.flags.soldSilk=1;if(g==='silk'&&S.city==='SM')S.flags.soldSilkSM=1;if(g==='silk'&&S.basis.silk&&p>=S.basis.silk*4)ach('silk4');S.adj[g]*=1-IMPACT*t}
  if(worth()>=S.startWorth*3)ach('x3');
 }
 function govRes(g){const o=S.gov;if(!o||o.g!==g)return 0;return Math.min(S.cargo[g]||0,Math.max(0,o.need-o.done))}
@@ -2080,7 +2117,7 @@ function chalT(){return CHAL.txt[CHAL.period]||CHAL.txt.day}
 function chalSeed(){const t=new Date(),y=t.getFullYear(),m=t.getMonth()+1;if(CHAL.period==='month')return 60000000+y*100+m;if(CHAL.period==='week'){const d=new Date(Date.UTC(y,t.getMonth(),t.getDate()));const wd=d.getUTCDay()||7;d.setUTCDate(d.getUTCDate()+4-wd);const y0=new Date(Date.UTC(d.getUTCFullYear(),0,1));return 50000000+d.getUTCFullYear()*100+Math.ceil(((d-y0)/864e5+1)/7)}return y*10000+m*100+t.getDate()}
 function rateHTML(){const r=rateScore();const row=(a,b)=>'<div class="est"><b>'+a+'</b><small>'+b+'</small></div>';
  let nk='';try{nk=localStorage.getItem('sarban_nick')||''}catch(e){}
- return '<h3>'+(FEAT.rating?'Очки для рейтинга: ':'Итоговые очки: ')+r.total.toLocaleString('ru')+'</h3><div class="estats">'+row(r.p1,'прибыль '+r.P+' серебра')+row(r.p2,r.G+' городов × 40')+row(r.p3,'действия: '+r.A)+row(r.B,'бонусы: '+r.nA+' достижений'+(S.ach.path?', Великий путь':''))+'</div>'+
+ return '<h3>'+(FEAT.rating?'Очки для рейтинга: ':'Итоговые очки: ')+r.total.toLocaleString('ru')+'</h3><div class="estats">'+row(r.p1,'прибыль '+r.P+' серебра')+row(r.p2,pl(r.G,'город','города','городов')+' × 40')+row(r.p3,'действия: '+r.A)+row(r.B,'бонусы: '+pl(r.nA,'достижение','достижения','достижений')+(S.ach.path?', Великий путь':''))+'</div>'+
   '<p class="now">Множитель уровня ×'+r.M+(r.V<1?', гибель ×0,8':'')+'. Прибыль считается с убыванием: каждое удвоение даёт одинаковую прибавку, поэтому города и дела весят не меньше денег.</p>'+
   (!FEAT.rating?'':API?'<div class="row" style="margin-top:8px"><input id="nick" maxlength="20" placeholder="Ваш ник" value="'+nk.replace(/"/g,'')+'" style="flex:1;min-width:160px"><button class="go" id="rateGo">В таблицу рейтинга</button></div><p class="now" id="rateMsg"></p>':'<p class="now">Таблица рейтинга игроков скоро появится.</p>')}
 async function rateTop(diff){if(!API)return '';try{const r=await fetch(API+'/v1/top?diff='+(diff||'')+'&limit=20');const j=await r.json();if(!j.rows||!j.rows.length)return '<p class="now">В таблице пока никого нет.</p>';
@@ -2090,7 +2127,7 @@ function rateBind(){const b=$('rateGo');if(!b)return;b.onclick=async()=>{const m
 function renderEnd(){
  const o={n:NAT[S.nat].n};const w=worth();const mult=(w/S.startWorth).toFixed(1);
  const dead=S.end==='dead';
- const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Ктесифон, а может быть, и в Константинополь.':(S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
+ const fate=S.flags.soldSilkSM?'Ваш шёлк из Самарканда ушёл дальше на запад, в Мерв и Ктесифон, а может быть, и в Константинополь.':(dead&&S.cargo.silk?'Ваш шёлк так и остался в тюках: его продадут наследники.':dead&&!S.flags.soldSilk&&Object.keys(S.cargo).some(g=>S.cargo[g]>0)?'Ваш груз так и остался в тюках: его продадут наследники.':!S.flags.soldSilk?'Шёлк в этот раз прошёл мимо ваших рук: его повезли дальше другие купцы.':'Ваш шёлк купил другой купец. Он повезёт его дальше, и рулон пройдёт ещё через несколько рук.');
  const fut=S.visited.map(c=>'<p>'+cL(c)+'. '+rt(futOf(c).split('. ')[0])+'.</p>').join('');
  /* итоговая сводка: цифры, титулы, чего ещё не сделано */
  const nC=S.visited.length,tC=Object.keys(C).length,lgs=Object.keys(S.lx||{}).filter(l=>lvl(l)>=1&&LANG[l]).map(l=>LANG[l].replace(/ \(.*\)/,''));
@@ -2119,7 +2156,7 @@ function renderEnd(){
  const way=grp('Путь',[[S.km.toLocaleString('ru'),'км пройдено',1],[nC+' / '+tC,'городов посещено',1],[days,'дней в пути',1]]);
  const exp=grp('Опыт',[[lgs.length,'языков'+(lgs.length?': '+lgs.join(', '):''),0],[nEv,'событий пережито'],[earned.length+' / '+ACH.length,'достижений'],[Math.max(0,(S.maps||[]).length-1),'карт земель куплено']].concat(letter?[[letter,'писем доставлено']]:[]));
  const trd=grp('Торговля',[['×'+mult.replace('.',','),'капитал: '+S.startWorth+' → '+w]].concat(S.rep?[[(S.rep>0?'+':'−')+Math.abs(S.rep),'репутация надёжного купца']]:[]).concat(S.favor?[[S.favor,'услуг властям']]:[]).concat(S.debt>0?[[fmt(S.debt),'долг (учтён в капитале)']]:[]));
- const bio=up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?(S.cause&&!S.oldAge?S.cause.bio+(S.trip?' в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):' в '+cP(S.city))+', ':S.oldAge?'Умер от старости в '+pl(age(),'год','года','лет')+' '+(S.trip?'в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', '):('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+(S.oldAge?' '+(RITE[S.rel]||''):'');
+ const bio=up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?(S.cause&&!S.oldAge?S.cause.bio.replace(/ в дороге$/,'')+(S.trip?(/ в [а-яё]+$/.test(S.cause.bio.replace(/ в дороге$/,''))?'':' в пути')+', между '+cI(S.trip.a)+' и '+cI(S.trip.b):' в '+cP(S.city))+', ':S.oldAge?'Умер от старости в '+pl(age(),'год','года','лет')+' '+(S.trip?'в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', '):('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+(S.oldAge?' '+(RITE[S.rel]||''):'');
  $('main').innerHTML='<div class="eend"><div class="panel ehero"><p class="now">Биография купца</p><h2 class="ename">'+S.name+'</h2><div class="etline"><span class="eplate">✦ '+T0[1]+'</span><small>'+up(o.n)+' · '+C[S.home].n+' · '+yr(S.start)+'–'+yr(S.day)+'</small></div>'+
  (lands.length?'<p class="elands">Купец, прошедший через земли: '+lands.join(', ')+'.</p>':'')+''+(S.end==='path'?'<img class="epath" src="assets/map/path_done.webp" alt="Карта всего пройденного пути">':'')+'<p class="elast"><i>«'+endLine+'»</i></p><p class="ebio">'+bio+'</p>'+
  (TT.length>1?'<div class="etitles">'+TT.slice(1).map(t=>'<div class="etitle"><b>'+t[1]+'</b><small>'+t[2]+'</small></div>').join('')+'</div>':'')+'</div>'+
