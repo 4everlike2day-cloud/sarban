@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.8</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.9</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -57,8 +57,8 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=73"></script>
-<script src="enc.js?v=6"></script>
+<script src="data.js?v=83"></script>
+<script src="enc.js?v=11"></script>
 <script src="guide.js?v=8"></script>
 <script>
 {
@@ -86,7 +86,7 @@ const E=[
 /* road distances in km between all cities (days x 27) */
 const D={};for(const s0 of CK){const d=Object.fromEntries(CK.map(k=>[k,1e9]));d[s0]=0;const q=new Set(CK);while(q.size){let u=null;for(const k of q)if(u===null||d[k]<d[u])u=k;q.delete(u);for(const [a,b,days] of E){const v=a===u?b:b===u?a:null;if(v&&d[u]+days*27<d[v])d[v]=d[u]+days*27}}D[s0]=d}
 const IMP={};
-const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff','pepper']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','wine','horse']]];
+const GCAT=[['tex','Ткани',['silk','sogsilk','bsilk','cotton','linen','mulham','dibaj','carpet','fur']],['spice','Благовония',['incense','myrrh','musk','camphor','agar','amber','saff','pepper']],['gem','Камни и металлы',['jade','lapis','turq','pearls','coral','silver','brass','mirror']],['craft','Ремесло',['paper','papyrus','glass','ceramics','tceram','dyes','oil','naosha']],['food','Еда и кони',['dates','figs','raisin','wine','horse']]];
 const gDist=(g,c)=>Math.min(...GI[g].src.map(([s0,m,ex])=>D[s0][c]+(ex||0)));
 CK.forEach(c=>{const own=OWN[c]||[];
  const imp=[...(PIMP[c]||[])]; // недобор не заполняется автоматически: набор задаёт владелец
@@ -278,7 +278,7 @@ function genPax(c){S.pax=S.pax||[];const h=hNow(c,S.day);const r=regOf(c);
   const ts=CK.filter(k=>k!==c&&D[c][k]>=400&&D[c][k]<2000);if(ts.length){const to=pick(ts);S.offers.push({pax:'envoy',to,pay:fmt(45+D[c][to]/9),due:S.day+Math.round(D[c][to]/27*1.6+10),id:21})}}}
 function genOffers(){
  const c=S.city;S.offers=[];
- if(!C[c].sells.length)return; // переправа без своих товаров (Амуль) — фрахта нет
+ if(!C[c].sells.length)return; // город без товаров — фрахта нет
  const cl=cityClass(c),n=cl==='big'?ri(3,4):cl==='node'?ri(2,3):ri(1,2);
  for(let i=0;i<n;i++){
   let targets=CK.filter(k=>k!==c&&D[c][k]<(n>=3?2600:1700)&&!S.offers.some(o=>o.to===k));
@@ -499,11 +499,11 @@ const passDesc=()=>!S.pass?'гуосо у вас нет':'выдан в '+cP(S.p
 function postCh(){
  if(passOK())return [['Получить печать и идти дальше',()=>'Печать поставлена. С новой отметкой бумаги примут на следующем посту.']];
  if(!S.pass)return [['Купить временную бумагу (8 серебра)',()=>{S.silver-=8;S.pass=passNew(S.trip.b);return 'Офицер переписывает ваш караван и выдаёт бумагу до ближайшей префектуры.'},'',8],
-  ['Ждать, пока запросят префектуру',()=>{S.trip.len+=5;S.food-=5;S.pass=passNew(S.trip.b);return 'Пять дней ожидания. Наконец из префектуры приходит разрешение, и вам выписывают гуосо.'},'−5 дней запасов']];
+  ['Ждать, пока запросят префектуру',()=>{S.trip.len+=5;S.pass=passNew(S.trip.b);return 'Пять дней ожидания. Наконец из префектуры приходит разрешение, и вам выписывают гуосо.'},'−5 дней запасов']];
  const fine=S.nat==='han'?5:10;
  return [['Заплатить штраф '+fine,()=>'Офицер записывает штраф в книгу.'+pay(fine),'бумаги так и не совпадут, на следующей заставе снова спросят',fine],
   ['Поднести «подарок» (5)',()=>{S.silver-=5;if(rnd()<0.6)return 'Офицер не стал пересчитывать верблюдов.';return 'Подарок взяли, но штраф всё равно выписали.'+pay(fine)},'риск: подарок и штраф',5],
-  ['Ждать разбирательства',()=>{S.trip.len+=4;S.food-=4;return 'Четыре дня вас держат у поста, пока пишут в префектуру. Наконец отпускают.'},'−4 дня запасов']];
+  ['Ждать разбирательства',()=>{S.trip.len+=4;return 'Четыре дня вас держат у поста, пока пишут в префектуру. Наконец отпускают.'},'−4 дня запасов']];
 }
 function hurt(n){S.health=Math.max(0,S.health-n)}
 function starveCause(){if(DF().soft||S.cause||S.oldAge||S.food>0||!S.trip)return;const d=S.trip.ter==='desert';S.cause={title:d?'Умер от жажды':'Умер от голода',sub:d?'в пустыне кончилась вода':'кончились запасы',bio:d?'Умер от жажды в пустыне':'Умер от голода в дороге'}}
@@ -571,19 +571,19 @@ const EV=[
   ch:[[EVTX.prayer.ch[0],()=>{spirit(-10,5);return 'Даже те, кто чтит других богов, стоят рядом. Тишина и общие слова успокаивают людей.'}],[EVTX.prayer.ch[1],()=>{spirit(-3,0);return 'Он молится один. Караван собирается в путь.'}]]},
  {id:'ruins',t:EVTX.ruins.t,tag:'typ',ter:['desert'],w:3,cond:()=>onEdge('HT')&&onEdge('DH'),
   txt:()=>EVTX.ruins.txt,
-  ch:[[EVTX.ruins.ch[0],()=>{S.trip.len+=1;S.food-=1;if(rnd()<0.6){const s=ri(8,20);S.silver+=s;return 'В песке старые монеты: +'+s+' серебра.'}return 'Только черепки и деревянные таблички с непонятными буквами.'}],[EVTX.ruins.ch[1],()=>'Вы проходите мимо.']],
+  ch:[[EVTX.ruins.ch[0],()=>{S.trip.len+=1;if(rnd()<0.6){const s=ri(8,20);S.silver+=s;return 'В песке старые монеты: +'+s+' серебра.'}return 'Только черепки и деревянные таблички с непонятными буквами.'}],[EVTX.ruins.ch[1],()=>'Вы проходите мимо.']],
   fact:EVTX.ruins.fact},
  {id:'endere',t:EVTX.endere.t,tag:'doc',ter:['desert'],w:4,cond:()=>onEdge('HT')&&onEdge('DH')&&(!endereSt()||endereNow()),
   txt:()=>{const y=yr(S.day);return 'Над барханами встаёт глиняный вал танского форта. Он стережёт дорогу из Китая в Хотан на полпути между Нией и Черченом. Рядом из песка торчит старая ступа и стены брошенного поселения. '+(y>=764?'Связь с Китаем почти прервана, и гарнизон держится сам по себе. Солдаты смотрят на караван настороженно: в округе ходят тибетские разъезды.':y>=757?'Гарнизон поредел: лучшие войска Аньси ушли на восток воевать с Ань Лушанем. Оставшимся солдатам нужны деньги и новости.':'У ворот стоят солдаты, а у колодца поят верблюдов проезжие купцы.')},
   ch:()=>{const y=yr(S.day),fee=y>=764?4:2;return [
    ['Переночевать под стенами форта ('+fee+' серебра за воду)',()=>{S.silver-=Math.min(S.silver,fee);const n=Math.min(4,Math.max(0,maxFood()-Math.floor(S.food)));S.food+=n;S.health=Math.min(100,S.health+6);return 'Ночь под защитой стен. Солдаты дали набрать воды: +'+n+' дн. запаса, люди отдохнули.'},'−'+fee+' серебра, вода и отдых'],
-   ['Осмотреть развалины старого поселения (день пути)',()=>{S.trip.len+=1;S.food-=1;if(rnd()<0.5){const g=ri(6,14);S.silver+=g;return 'Под валом форта, в слежавшемся мусоре, вы находите обрывок кожи с непонятными буквами и пару старых монет: +'+g+' серебра.'}return 'Ветер заносит песком обломки балок и черепки. Солдат смеётся: здесь давно всё перекопали до вас.'},'−1 день, шанс найти монеты'],
+   ['Осмотреть развалины старого поселения (день пути)',()=>{S.trip.len+=1;if(rnd()<0.5){const g=ri(6,14);S.silver+=g;return 'Под валом форта, в слежавшемся мусоре, вы находите обрывок кожи с непонятными буквами и пару старых монет: +'+g+' серебра.'}return 'Ветер заносит песком обломки балок и черепки. Солдат смеётся: здесь давно всё перекопали до вас.'},'−1 день, шанс найти монеты'],
    ['Не задерживаться',()=>'Вы проходите мимо форта, и вал скоро скрывается за барханами.']]},
   fact:EVTX.endere.fact},
  {id:'bandits',t:EVTX.bandits.t,tag:'typ',ter:['steppe','oasis','corridor','mountain'],w:3,rep:1,
   txt:()=>EVTX.bandits.txt,
-  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;S.food-=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
-      [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},EVTX.bandits.hint[3]]]},
+  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
+      [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},()=>EVTX.bandits.hint[3]+(HARD()?' (около '+Math.round((1-Math.min(1,0.3+S.guards*0.08))*40)+'%)':'')]]},
  {id:'wolves',t:EVTX.wolves.t,tag:'typ',ter:['steppe','mountain'],w:2,
   txt:()=>EVTX.wolves.txt,
   ch:[[EVTX.wolves.ch[0],()=>{S.food-=1;return 'Волки не подошли.'},EVTX.wolves.hint[0]],[EVTX.wolves.ch[1],()=>{if(S.guards>=2||(S.trip&&S.trip.conv))return S.guards>=2?'Охрана отогнала стаю.':'Охрана попутного каравана отогнала стаю.';return loseCamel()},EVTX.wolves.hint[1]]]},
@@ -601,14 +601,14 @@ const EV=[
        [EVTX.uyghur_camp.ch[1],()=>{S.trip.len+=5;if(rnd()<(S.diff==='easy'?0.7:0.5))return 'Обошли ставку дальними балками: пять лишних дней, но вас никто не остановил.';return 'Дозорные кагана нагнали караван. '+loseCargo(2)},EVTX.uyghur_camp.hint[1]]]},
   {id:'snow',t:EVTX.snow.t,tag:'typ',ter:['mountain'],w:5,rep:1,cond:()=>winter(S.day),
   txt:()=>EVTX.snow.txt,
-  ch:[[EVTX.snow.ch[0],()=>{hurt(25);return rnd()<0.5?loseCamel()+' Люди обморожены.':'Прошли, но люди обморожены.'},EVTX.snow.hint[0]],[EVTX.snow.ch[1],()=>{S.trip.len+=6;S.food-=6;hurt(8);return 'Шесть дней в каменной хижине. Снег осел.'},EVTX.snow.hint[1]]]},
+  ch:[[EVTX.snow.ch[0],()=>{hurt(25);return rnd()<0.5?loseCamel()+' Люди обморожены.':'Прошли, но люди обморожены.'},EVTX.snow.hint[0]],[EVTX.snow.ch[1],()=>{S.trip.len+=6;hurt(8);return 'Шесть дней в каменной хижине. Снег осел.'},EVTX.snow.hint[1]]]},
  {id:'headache',t:EVTX.headache.t,tag:'doc',ter:['mountain'],w:2,cond:()=>tripIn('tarim','west'),
   txt:()=>EVTX.headache.txt,
-  ch:[[EVTX.headache.ch[0],()=>{S.trip.len+=2;S.food-=2;return 'Медленно, но все держатся на ногах.'},EVTX.headache.hint[0]],[EVTX.headache.ch[1],()=>{hurt(18);return 'Быстрее, но двое погонщиков едва живы.'},EVTX.headache.hint[1]]],
+  ch:[[EVTX.headache.ch[0],()=>{S.trip.len+=2;return 'Медленно, но все держатся на ногах.'},EVTX.headache.hint[0]],[EVTX.headache.ch[1],()=>{hurt(18);return 'Быстрее, но двое погонщиков едва живы.'},EVTX.headache.hint[1]]],
   fact:EVTX.headache.fact},
  {id:'ford',t:EVTX.ford.t,tag:'typ',ter:['mountain','oasis'],w:2,cond:()=>[4,5,6].includes(mon(S.day)),
   txt:()=>EVTX.ford.txt,
-  ch:[[EVTX.ford.ch[0],()=>rnd()<0.4?loseCamel():'Переправились, промокнув до нитки.',EVTX.ford.hint[0]],[EVTX.ford.ch[1],()=>{S.trip.len+=1;S.food-=1;return 'К утру вода спала, переправа спокойная.'}]]},
+  ch:[[EVTX.ford.ch[0],()=>rnd()<0.4?loseCamel():'Переправились, промокнув до нитки.',EVTX.ford.hint[0]],[EVTX.ford.ch[1],()=>{S.trip.len+=1;return 'К утру вода спала, переправа спокойная.'}]]},
  {id:'monk',t:EVTX.monk.t,tag:'typ',ter:['any'],w:1,cond:()=>!S.comp&&!(S.compDone||{})['buddh']&&tripIn(...COMP['buddh'].rg)&&!!compGoal('buddh'),gen:()=>{S._cg=compGoal('buddh')},
   txt:()=>COMP['buddh'].meet+' Идёт он в '+cA(S._cg)+'.',
   fact:FACTC['buddh'],
@@ -688,10 +688,10 @@ const EV=[
   fact:EVTX.post_station.fact},
  {id:'sick',t:EVTX.sick.t,tag:'typ',ter:['any'],w:2,rep:1,
   txt:()=>EVTX.sick.txt,
-  ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;S.food-=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},EVTX.sick.hint[2]]]},
+  ch:[[EVTX.sick.ch[0],()=>{S.trip.len+=3;hurt(5);return 'Отлежались.'},EVTX.sick.hint[0]],[EVTX.sick.ch[1],()=>{hurt(20);return 'Шли, но люди ослабли.'},EVTX.sick.hint[1]],[EVTX.sick.ch[2],()=>{if((S.cargo.naosha||0)<JIN/BALE){hurt(15);return 'Нашатыря нет. Пришлось идти так.'}takeQ('naosha',JIN/BALE);return 'Лекарство помогло: ушёл один цзинь (около 0,6 кг) нашатыря из вашего груза.'},()=>(S.cargo.naosha||0)<JIN/BALE?'нашатыря в грузе нет: −15 здоровья':EVTX.sick.hint[2]]]},
  {id:'lame',t:EVTX.lame.t,tag:'typ',ter:['any'],w:2,rep:1,cond:()=>camN()>0,
   txt:()=>EVTX.lame.txt,
-  ch:[[EVTX.lame.ch[0],()=>loseCamel(),EVTX.lame.hint[0]],[EVTX.lame.ch[1],()=>{S.trip.len+=2;S.food-=2;return 'Два лишних дня, но верблюд поправился.'},EVTX.lame.hint[1]]]},
+  ch:[[EVTX.lame.ch[0],()=>loseCamel(),EVTX.lame.hint[0]],[EVTX.lame.ch[1],()=>{S.trip.len+=2;return 'Два лишних дня, но верблюд поправился.'},EVTX.lame.hint[1]]]},
  {id:'guosuo',t:EVTX.guosuo.t,tag:'doc',ter:['desert'],w:20,cond:()=>onEdge('DH')&&S.trip.a==='DH',
   txt:()=>EVTX.guosuo.txt,
   ch:()=>postCh().concat([['Обойти заставу ночью',()=>{if(rnd()<0.35)return 'Поймали.'+pay(20)+' За обход заставы по танским законам грозит каторга, но вас отпустили за штраф.';hurt(5);return 'Прошли тайком.'},'риск: штраф 20']]),
@@ -732,7 +732,7 @@ const EV=[
   fact:EVTX.warpath.fact},
  {id:'bisotun',t:EVTX.bisotun.t,tag:'doc',ter:['mountain'],w:25,cond:()=>onEdge('HM')&&onEdge('KR'),
   txt:()=>EVTX.bisotun.txt,
-  ch:[[EVTX.bisotun.ch[0],()=>{S.trip.len+=1;S.food-=1;ach('bisotun');return 'Вы стоите под скалой до вечера. Царь попирает ногой поверженного, перед ним вереница пленников со связанными руками. Прочесть знаки никто в караване не может.'},EVTX.bisotun.hint[0]],[EVTX.bisotun.ch[1],()=>'Вы проходите мимо. Скала ещё долго видна за спиной.']],
+  ch:[[EVTX.bisotun.ch[0],()=>{S.trip.len+=1;ach('bisotun');return 'Вы стоите под скалой до вечера. Царь попирает ногой поверженного, перед ним вереница пленников со связанными руками. Прочесть знаки никто в караване не может.'},EVTX.bisotun.hint[0]],[EVTX.bisotun.ch[1],()=>'Вы проходите мимо. Скала ещё долго видна за спиной.']],
   fact:EVTX.bisotun.fact},
  // ---- Земля VI (Ирак)
  {id:'zab',t:EVTX.zab.t,tag:'doc',ter:['mountain','oasis','steppe'],w:20,cond:()=>tripIn('jibal','iraq')&&(regOf(S.trip.a)==='iraq'||regOf(S.trip.b)==='iraq'),
@@ -760,7 +760,7 @@ const CEV=[
       [CVTX.k_uyghur.ch[1],()=>{if(rnd()<0.5&&S.silver>=18){S.silver-=18;S.phorses=(S.phorses||0)+1;return 'К закату торговец сбавил цену почти вдвое. Конь ваш за 18 серебра.'}return 'Торговец оказывается упрямее вас, и вы уходите ни с чем.'},CVTX.k_uyghur.hint[1]],
       [CVTX.k_uyghur.ch[2],()=>'Вы смотрите, как чиновники отдают шёлк. Табун уходит на север.',CVTX.k_uyghur.hint[2]]],
   fact:CVTX.k_uyghur.fact},
- {id:'k_ushr',t:CVTX.k_ushr.t,tag:'doc',city:['SM','BK','MV','NS'],w:30,rep:0,cond:()=>S.diff!=='easy'&&S.rel!=='islam'&&S.day>=HD(751,1,1),
+ {id:'k_ushr',t:CVTX.k_ushr.t,tag:'doc',city:['SM','BK','MV','NS'],w:30,rep:0,cond:()=>S.diff!=='easy'&&S.rel!=='islam'&&S.day>=HD(751,1,1)&&Object.keys(S.cargo||{}).some(g=>!isHead(g)&&S.cargo[g]>0),
   txt:()=>CVTX.k_ushr.txt,
   ch:[[CVTX.k_ushr.ch[0],()=>{const p=Math.max(4,fmt(S.silver*0.05));S.silver-=Math.min(S.silver,p);return 'Вы платите '+p+' серебра, и сборщик ставит на пропуск печать.'},CVTX.k_ushr.hint[0]],
       [CVTX.k_ushr.ch[1],()=>{if(rnd()<0.55)return 'Сборщик ничего не заметил, и вы прошли без платы.';const p=Math.max(8,fmt(S.silver*0.12));S.silver-=Math.min(S.silver,p);S.rep=(S.rep||0)-1;return 'Хитрость раскрыта: штраф '+p+' серебра, а сборщик запомнил ваше лицо.'},CVTX.k_ushr.hint[1]]],
@@ -816,9 +816,9 @@ const CEV=[
   txt:()=>CVTX.phoenix.txt,
   ch:[[CVTX.phoenix.ch[0],()=>{S.silver-=40;S.flags.phoenix=1;return 'Яйцо бережно уложено в тюк с ватой.'},CVTX.phoenix.hint[0],40],[CVTX.phoenix.ch[1],()=>'Бедуин усмехается и прячет яйцо.']],
   fact:CVTX.phoenix.fact},
- {id:'fakesell',t:CVTX.fakesell.t,tag:'leg',city:CK,w:2,rep:1,cond:()=>(S.flags.firecloth&&S.city!=='CT')||(S.flags.phoenix&&S.city!=='KF'),
+ {id:'fakesell',t:CVTX.fakesell.t,tag:'leg',city:CK,w:2,rep:1,cond:()=>((S.flags.firecloth&&S.city!=='CT')||(S.flags.phoenix&&S.city!=='KF'))&&!(S.flags.fsDay&&S.day-S.flags.fsDay<60),
   txt:()=>{const f=S.flags.firecloth&&S.city!=='CT';S.fakeG=f?'firecloth':'phoenix';return f?'Купец на базаре вертит в руках вашу огненную ткань: «Ткань, которую нельзя сжечь? А зачем она мне?» Даёт 20 серебра.':'Здешний купец смеётся над вашим «яйцом феникса»: «Страус! У нас их едят». Даёт 12 серебра.'},
-  ch:[[CVTX.fakesell.ch[0],()=>{const f=S.fakeG==='firecloth';delete S.flags[S.fakeG];S.flags[S.fakeG+'Done']=1;if(rnd()<0.15){S.silver+=f?180:120;ach('collector');return 'Из-за спины купца выходит старик в дорогом халате: он собирает диковины со всего света и не торгуется. '+(f?'180':'120')+' серебра — втрое больше, чем вы заплатили.'}S.silver+=f?20:12;return 'Чудо ушло за бесценок.'}],[CVTX.fakesell.ch[1],()=>'Может, найдётся тот, кто поверит.']]},
+  ch:[[CVTX.fakesell.ch[0],()=>{const f=S.fakeG==='firecloth';delete S.flags[S.fakeG];S.flags[S.fakeG+'Done']=1;if(rnd()<0.15){S.silver+=f?180:120;ach('collector');return 'Из-за спины купца выходит старик в дорогом халате: он собирает диковины со всего света и не торгуется. '+(f?'180':'120')+' серебра — втрое больше, чем вы заплатили.'}S.silver+=f?20:12;return 'Чудо ушло за бесценок.'}],[CVTX.fakesell.ch[1],()=>{S.flags.fsDay=S.day;return 'Может, найдётся тот, кто поверит.'}]]},
  {id:'k_army',t:CVTX.k_army.t,tag:'typ',city:['CA','LZ'],w:6,cond:()=>HARD()&&fame()>0&&S.day<HD(790,1,1)&&!(S.freight||[]).some(f=>f.army),
    txt:()=>'Чиновник военного ведомства '+cG(S.city)+' слышал о вас как о надёжном купце. Гарнизонам в Куче, в Аньси, нужно жалованье: '+'два вьюка казённого шёлка. Довезите к сроку — заплатят щедро и запомнят.',
    ch:[[CVTX.k_army.ch[0],()=>{if(used()+2>cap()+1e-9)return 'Чиновник смотрит на ваших верблюдов: «Им и своё нести тяжело». Груз отдают другому купцу.';const days=S.city==='CA'?106:78;const due=S.day+Math.round(days*1.7)+20;S.freight.push({to:'KU',u:2,pay:160,due,g:'silk',from:S.city,day:S.day,army:1});return 'Два вьюка с казёнными печатями погружены. Сдать в Куче до '+dstr(due)+', плата 160 серебра.'},CVTX.k_army.hint[0]],
@@ -924,6 +924,66 @@ const CEV=[
    txt:()=>'Вы за городом, у пастбищ, когда на дальней горе поднимается столб дыма, за ним второй. Пастухи кричат и гонят овец к воротам: «Арабы! Скорее за стены!»',
    ch:[[WTX.w_amrsignal.ch[0],()=>{S.day+=1;spirit(8,0);return 'Вы загоняете животных за стены и целый день ждёте вестей. К вечеру приходит отбой: набег прошёл стороной.'},WTX.w_amrsignal.hint[0]],
     [WTX.w_amrsignal.ch[1],()=>{if(rnd()<0.35){S.health=Math.max(10,S.health-12);const f=Math.min(S.silver,8);S.silver-=f;return 'Конный разъезд налетает из-за холма. Вы отбиваетесь у самых ворот, но двое погонщиков ранены'+(f?', а кошель с '+f+' серебра пропал в суматохе':'')+'.'}return 'Дым оказывается учебной тревогой. Пастухи смущённо возвращаются на пастбища.'}]]},
+  {id:'w_nicfish',t:WTX.w_nicfish.t,tag:'typ',city:['NIC'],w:6,walk:1,wd:'lake',
+   txt:()=>'Рыбаки у западной стены развешивают на жердях вяленую рыбу: «Возьми в дорогу. Лёгкая, не портится, и дешевле, чем в караван-сарае».',
+   ch:[[WTX.w_nicfish.ch[0],()=>{const p=Math.ceil(foodPrice()*5*0.6);if(S.silver<p)return 'Серебра не хватает.';if(S.food+5>maxFood()+1e-9)return 'Мешки и так полны.';S.silver-=p;S.food+=5;return 'Связки рыбы ложатся в мешки: запас на пять дней за '+p+' серебра.'},WTX.w_nicfish.hint[0]],
+    [WTX.w_nicfish.ch[1],()=>'Вы благодарите рыбаков и идёте дальше вдоль воды.']]},
+  {id:'w_nicscribe',t:WTX.w_nicscribe.t,tag:'typ',city:['NIC'],w:7,walk:1,wd:'center',cond:()=>(S.cargo.papyrus||0)>=1,
+   txt:()=>'Писец при Святой Софии замечает у вас в грузе папирус: «Египетский? У нас переписывают книги для монастырей, и папируса вечно не хватает. Дам больше, чем на базаре».',
+   ch:[[WTX.w_nicscribe.ch[0],()=>{if((S.cargo.papyrus||0)<1)return 'Папируса в грузе уже нет.';const p=Math.ceil(sellP('papyrus')*1.4);takeQ('papyrus',1);S.silver+=p;return 'Писец пересчитывает листы и отсыпает '+p+' серебра.'},WTX.w_nicscribe.hint[0]],
+    [WTX.w_nicscribe.ch[1],()=>'Писец вздыхает и уходит к своим чернилам.']]},
+  {id:'w_nicangaria',t:WTX.w_nicangaria.t,tag:'typ',city:['NIC'],w:5,walk:1,wd:'walls',cond:()=>herd()>=2,
+   txt:()=>'У ворот вас останавливает чиновник фемы: войску нужно перевезти припасы, и каждый, у кого есть вьючные животные, обязан помочь. «Два дня, потом вернём. Казна заплатит».',
+   ch:[[WTX.w_nicangaria.ch[0],()=>{S.day+=2;S.silver+=3;return 'Через два дня ваше животное возвращается, усталое, но целое, а чиновник отсчитывает 3 серебра.'},WTX.w_nicangaria.hint[0]],
+    [WTX.w_nicangaria.ch[1],()=>{if(S.silver<6){S.day+=2;return 'Откупиться нечем. Животное уходит с обозом и возвращается через два дня.'}S.silver-=6;return 'Чиновник прячет 6 серебра в рукав и делает вид, что вас не видел.'},WTX.w_nicangaria.hint[1]]]},
+  {id:'w_fghorse',t:WTX.w_fghorse.t,tag:'typ',city:['OS'],w:6,walk:1,wd:'bazaar',
+   txt:()=>'Горец-пастух ведёт в поводу крепкого вьючного коня: «Отдаю дешевле базара. Зимы у нас долгие, а кормить нечем. Он и в горах пройдёт, и груз потянет».',
+   ch:[[WTX.w_fghorse.ch[0],()=>{const p=Math.ceil((anPrice('phorse')||Math.max(4,Math.round(C[S.city].camel*0.4)))*0.7);if(S.silver<p)return 'Серебра не хватает.';S.silver-=p;S.phorses=(S.phorses||0)+1;return 'Конь ваш за '+p+' серебра. Пастух треплет его по гриве на прощание.'},WTX.w_fghorse.hint[0]],
+    [WTX.w_fghorse.ch[1],()=>'Пастух пожимает плечами и ведёт коня дальше по рядам.']]},
+  {id:'w_fgwater',t:WTX.w_fgwater.t,tag:'typ',city:['OS'],w:6,walk:1,wd:'sady',
+   txt:()=>'Распорядитель воды открывает заслонку на большом арыке и машет вам: «Пока вода идёт, напоите животных и наберите бурдюки. Через час очередь соседей».',
+   ch:[[WTX.w_fgwater.ch[0],()=>{const n=Math.min(3,Math.max(0,maxFood()-S.food));S.food+=n;return n>0?'Животные пьют вдоволь, бурдюки полны: запас на '+n+' дня больше.':'Бурдюки и так полны, но животные напились вволю.'},WTX.w_fgwater.hint[0]],
+    [WTX.w_fgwater.ch[1],()=>'Вы благодарите и идёте дальше между садами.']]},
+  {id:'w_fgsalt',t:WTX.w_fgsalt.t,tag:'typ',city:['OS'],w:5,walk:1,wd:'roads',
+   txt:()=>'Рудокоп спустился с гор с мешками нашатыря: «Возьми весь вьюк. Дешевле, чем у перекупщиков на базаре, — мне бы до снега обратно успеть».',
+   ch:[[WTX.w_fgsalt.ch[0],()=>{const p=Math.ceil(buyP('naosha')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('naosha',1,p);return 'Вьюк нашатыря ваш за '+p+' серебра.'},WTX.w_fgsalt.hint[0]],
+    [WTX.w_fgsalt.ch[1],()=>'Рудокоп взваливает мешки на осла и уходит к базару.']]},
+  {id:'w_lzpipa',t:WTX.w_lzpipa.t,tag:'typ',city:['LZ'],w:6,walk:1,wd:'wine',
+   txt:()=>'В винной лавке садятся музыканты из Кучи: пипа, флейта и маленький барабан. Ваши погонщики уже притопывают и косятся на вас.',
+   ch:[[WTX.w_lzpipa.ch[0],()=>{if(S.silver<3)return 'Серебра не хватает даже на первую чашу.';S.silver-=3;spirit(-12,6);return 'Играют до полуночи. Утром погонщики напевают ляньчжоускую песню и вьючат животных быстрее обычного.'},WTX.w_lzpipa.hint[0]],
+    [WTX.w_lzpipa.ch[1],()=>'Музыка ещё долго слышна за спиной.']]},
+  {id:'w_lzsilk',t:WTX.w_lzsilk.t,tag:'typ',city:['LZ'],w:6,walk:1,wd:'walls',cond:()=>S.day<HD(764,1,1),
+   txt:()=>'У ставки солдаты получили жалованье — не монетой, а шёлком. Десятник отводит вас в сторону: «Нам шёлк ни к чему, нам бы серебра. Забирай весь вьюк, отдадим дешевле базара».',
+   ch:[[WTX.w_lzsilk.ch[0],()=>{const p=Math.ceil(buyP('silk')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('silk',1,p);return 'Вьюк казённого шёлка ваш за '+p+' серебра.'},WTX.w_lzsilk.hint[0]],
+    [WTX.w_lzsilk.ch[1],()=>'Десятник пожимает плечами и машет следующему купцу.']]},
+  {id:'w_lztally',t:WTX.w_lztally.t,tag:'typ',city:['LZ'],w:7,walk:1,wd:'out',cond:()=>S.day>=HD(764,12,1),
+   txt:()=>'Тибетский начальник заставы качает головой: у вас нет дощечки с пропуском, а без неё караван не пропустят. Писец показывает на длинную очередь, потом — на свой пустой кошель.',
+   ch:[[WTX.w_lztally.ch[0],()=>{if(S.silver<4){S.day+=1;return 'Серебра не хватает, и вы встаёте в очередь. Дощечку дают только к следующему вечеру.'}S.silver-=4;return 'Писец тут же выводит строку на дощечке. Она ваша за 4 серебра.'},WTX.w_lztally.hint[0]],
+    [WTX.w_lztally.ch[1],()=>{S.day+=1;return 'День уходит на ожидание, зато дощечку дают даром.'},WTX.w_lztally.hint[1]]]},
+  {id:'w_hmcoats',t:WTX.w_hmcoats.t,tag:'typ',city:['HM'],w:7,walk:1,wd:'market',cond:()=>winter(S.day),
+   txt:()=>'Торговка трясёт перед вами овчинным тулупом: «За горой снег по брюхо верблюду. Или берёшь мой товар, или вернёшься за ним с перевала, но дороже». Погонщики молча смотрят на вас и дуют на пальцы.',
+   ch:[[WTX.w_hmcoats.ch[0],()=>{if(S.silver<4)return 'Серебра не хватает. Погонщики вздыхают.';S.silver-=4;spirit(-12,6);return 'Погонщики тут же кутаются в овчину и пахнут теперь, как стадо. Зато никто не дрожит.'},WTX.w_hmcoats.hint[0]],
+    [WTX.w_hmcoats.ch[1],()=>'Торговка пожимает плечами: «Перевал тебе объяснит».']]},
+  {id:'w_hmcheese',t:WTX.w_hmcheese.t,tag:'typ',city:['HM'],w:6,walk:1,wd:'market',
+   txt:()=>'Горцы разложили на рогожах круги сыра и горшки с маслом. «Не испортится до самого Ирака, — клянётся старший. — Нам засветло домой, отдаём дёшево».',
+   ch:[[WTX.w_hmcheese.ch[0],()=>{const p=Math.ceil(foodPrice()*6*0.6);if(S.silver<p)return 'Серебра не хватает.';if(S.food+6>maxFood()+1e-9)return 'Мешки и так полны.';S.silver-=p;S.food+=6;return 'Круги сыра ложатся в мешки: запас на шесть дней за '+p+' серебра.'},WTX.w_hmcheese.hint[0]],
+    [WTX.w_hmcheese.ch[1],()=>'Горцы машут вам и зовут следующего.']]},
+  {id:'w_hmreader',t:WTX.w_hmreader.t,tag:'typ',city:['HM'],w:5,walk:1,wd:'out',
+   txt:()=>'У скалы с гвоздевидными знаками сидит старик с посохом. «За два серебра расскажу, что писали древние цари, — обещает он. — Мой отец толковал, и дед толковал. Каждый раз выходит по-новому». Пастухи рядом прячут улыбки.',
+   ch:[[WTX.w_hmreader.ch[0],()=>{if(S.silver<2)return 'Старик смотрит на ваш кошель и решает, что глаза его устали.';S.silver-=2;spirit(0,6);return 'Старик водит посохом по скале: «Здесь сказано: купец, что идёт с запада на восток или с востока на запад, вернётся домой». Погонщики хохочут всю дорогу до города.'},WTX.w_hmreader.hint[0]],
+    [WTX.w_hmreader.ch[1],()=>'«Цари подождут», — кивает старик и закрывает глаза.']]},
+  {id:'w_krspring',t:WTX.w_krspring.t,tag:'typ',city:['KR'],w:6,walk:1,wd:'arch',
+   txt:()=>'Под скалой бьёт ледяной ключ, над прудом стоят старые деревья. Животные сами сворачивают к воде и ложатся в траву. Погонщики смотрят на вас с надеждой.',
+   ch:[[WTX.w_krspring.ch[0],()=>{S.day+=1;spirit(-20,4);return 'День проходит под шум воды. К вечеру даже самый сварливый верблюд перестаёт плеваться.'},WTX.w_krspring.hint[0]],
+    [WTX.w_krspring.ch[1],()=>'Вы поднимаете животных. Они идут, но оглядываются.']]},
+  {id:'w_krfigs',t:WTX.w_krfigs.t,tag:'typ',city:['KR'],w:6,walk:1,wd:'city',
+   txt:()=>'Крестьянин из-под Хульвана привёз связки сушёного инжира, а его покупатель не явился. «Везти назад через перевал? Лучше уж тебе, и дешевле базара».',
+   ch:[[WTX.w_krfigs.ch[0],()=>{const p=Math.ceil(buyP('figs')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('figs',1,p);return 'Вьюк сушёного инжира ваш за '+p+' серебра.'},WTX.w_krfigs.hint[0]],
+    [WTX.w_krfigs.ch[1],()=>'Крестьянин вздыхает и сам съедает одну инжирину.']]},
+  {id:'w_krnews',t:WTX.w_krnews.t,tag:'typ',city:['KR'],w:6,walk:1,wd:'road',
+   txt:()=>'С перевала навстречу идёт караван из Двуречья. Старший вытирает лоб и косится на ваш котёл: «Из Ктесифона идём. За еду и питьё расскажу, что там почём».',
+   ch:[[WTX.w_krnews.ch[0],()=>{if(S.silver<2)return 'Угостить нечем, и караванщик вспоминает, что спешит.';S.silver-=2;learn('CT','встречный караван',13);return 'Караванщик ест за троих и говорит за пятерых. Цены Ктесифона записаны в «Известные цены».'},WTX.w_krnews.hint[0]],
+    [WTX.w_krnews.ch[1],()=>'Караваны расходятся, звеня колокольцами.']]},
   {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
    txt:()=>'Погонщик из Антиохии сгружает ящики с мылом из оливкового масла. «Один вьюк лишний: покупатель в Халебе не явился. Отдам дешевле, чем на рынке, лишь бы не везти назад».',
    ch:[[WTX.w_alsoap.ch[0],()=>{const p=Math.ceil(buyP('oil')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('oil',1,p);return 'Вьюк антиохийского мыла ваш за '+p+' серебра.'},WTX.w_alsoap.hint[0]],
@@ -1098,7 +1158,7 @@ const CEV=[
 function tripIn(...rs){return !!S.trip&&rs.includes(regOf(S.trip.a))&&rs.includes(regOf(S.trip.b))}
 const chs=ev=>typeof ev.ch==='function'?ev.ch():ev.ch;
 // подсказки вида «…; на сложном …»: на лёгком и среднем уровне часть про сложный не показываем
-const hdHint=h=>{if(!h||typeof h!=='string'||HARD()||!/на сложном/.test(h))return h;return h.split(/[;,]\s*/).filter(x=>!/на сложном/.test(x)).join('; ')};
+const hdHint=h=>{if(typeof h==='function')h=h();if(!h||typeof h!=='string'||HARD()||!/на сложном/.test(h))return h;return h.split(/[;,]\s*/).filter(x=>!/на сложном/.test(x)).join('; ')};
 const costOf=c=>typeof c[3]==='function'?c[3]():(c[3]||0);
 const evById=id=>EV.find(e=>e.id===id)||CEV.find(e=>e.id===id)||(typeof SVEV!=='undefined'&&SVEV.find(e=>e.id===id));
 function pickW(list){const tot=list.reduce((a,e)=>a+e.w,0);let r=rnd()*tot;for(const e of list){r-=e.w;if(r<=0)return e}return list[list.length-1]}
