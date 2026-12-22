@@ -1296,10 +1296,11 @@ let timer=null,speed=1;
 function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
- const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),need=hotD?Math.ceil(days*1.5):days;
- const wg=waterGap(S.city,to,days,ter),gapNeed=hotD?Math.ceil(wg.gap*1.5):wg.gap;
- if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days));
- else if(S.food<Math.min(need,maxFood()-0.5))ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+(hotD?' — летом в пустыне воды уходит в полтора раза больше, нужно около '+need:'')+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),de=dayEat(ter,hotD),need=Math.ceil(days*de-0.05),why=eatWhy(hotD),more=need>days&&why?' — '+why+', нужно около '+need:'';
+ const wg=waterGap(S.city,to,days,ter),gapNeed=Math.ceil(wg.gap*de-0.05);
+ if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days)+more);
+ else if(S.food<Math.min(need,maxFood()-0.5))ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+more+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ else{const lk=waterLack(S.city,to,days,ter,hotD);if(lk>0)ws.push('даже если покупать воду на каждой стоянке, запасов не хватит примерно на '+pl(lk,'последний день','последних дня','последних дней')+' пути'+(why?' ('+why+')':'')+': нужны ещё вьючные животные или попутный караван')}
  if(!roadKnown(S.city,to)&&regOf(to)!=='rum')ws.push('нет карты земли «'+REG[regOf(to)].t+'»: без неё караван заблудится и через пару дней вернётся (карты — в канцелярии)');
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
  if(C[S.city].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает с караваном: на посту будут проблемы (вкладка «Канцелярия»)');
@@ -1314,6 +1315,11 @@ function convFeed(t,lack){
  if(S.silver>=c)S.silver-=c;else{S.sdebt=(S.sdebt||0)+c-S.silver;S.silver=0}
  if(!t.cfWarn){t.cfWarn=1;const tx='Свои запасы кончились. Интендант сарбана выдаёт воду и еду по '+numR(foodPrice()*1.5)+' серебра за день'+(S.sdebt>0?' — серебра нет, он записывает долг до города':'')+'.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);toast(tx,5000)}}
 function waterGap(a,b,days,ter){const st=stations(a,b,days,ter),pts=[0,...st.map(x=>x.d),days];let g=0;for(let k=1;k<pts.length;k++)g=Math.max(g,pts[k]-pts[k-1]);return {gap:g,n:st.length}}
+/* расход запаса за день пути: те же слагаемые, что в tick() */
+function dayEat(ter,hot){let e=hot?1.5:1;e+=0.1*((S.cargo.horse||0)+frH());if(S.comp)e+=COMP[S.comp.rel].eat;if(hot)e+=0.05*nA('donkey');if(ter==='desert'&&S.diff!=='easy')e+=0.04*nA('phorse');return e}
+function eatWhy(hot){const w=[];if(hot)w.push('летом в пустыне воды уходит в полтора раза больше');if((S.cargo.horse||0)+frH())w.push('кони едят из общих запасов');if(S.comp)w.push('попутчик ест вместе с вами');return w.join(', ')}
+/* сколько последних дней пути останется без воды, если на каждой стоянке брать всё, что продают (пересохшие колодцы не считаем) */
+function waterLack(a,b,days,ter,hot){const P=STNP[S.diff||'normal'],cap=maxFood(),e=dayEat(ter,hot),st=stations(a,b,days,ter);let f=Math.min(S.food,cap);for(let d=1;d<=days;d++){f-=e;if(f<-0.01)return days-d+1;if(st.some(x=>x.d===d))f+=Math.floor((cap-f)*P.fill)}return 0}
 function stations(a,b,len,ter){const P=STNP[S.diff||'normal'];if(len<P.min)return [];const n=Math.floor((len-1)/P.gap),nm=STNN[a+'-'+b]||STNN[b+'-'+a];const gen=(['west','khor'].includes(regOf(a))||['west','khor'].includes(regOf(b)))&&['desert','steppe'].includes(ter)?'караван-сарай':STNT[ter];const out=[];for(let k=1;k<=n;k++)out.push({d:Math.round(len*k/(n+1)),n:nm?(a==='DH'?nm[k-1]:nm[n-k])||gen:gen});return out}
 function convoyHTML(){if(S.diff==='easy')return '';const c=S.city;const L=E.map((e,i)=>[e,i]).filter(([e])=>(e[0]===c||e[1]===c)&&e[2]>=20);
  return L.map(([e,i])=>{const to=e[0]===c?e[1]:e[0];const fee=Math.round(e[2]*0.6)+5;return '<span>Ждать попутный караван в '+cA(to)+'<small>5–15 дней в караван-сарае; проводник большого каравана знает колодцы, разбойники нападают реже; взнос около '+fee+' серебра</small></span><div class="row"><button data-conv="'+i+'">Ждать</button></div>'}).join('')}
@@ -1383,7 +1389,7 @@ function tick(){
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
   if(DF().mood&&S.mood<30&&S.guards>0&&rnd()<0.03*S.guards){S.guards--;if(S.pass&&S.pass.guards>0)S.pass.guards--;const tx='Недовольный охранник ушёл ночью: поутру его место у костра пустое. Говорят, он подался назад, в '+cA(t.a)+', наниматься к другим.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}}
  if(S.food<0)S.food=0;
- {const left=Math.ceil(t.len-t.i),need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
+ {const left=Math.ceil(t.len-t.i),need=left*dayEat(t.ter,t.ter==='desert'&&summer(S.day))-0.05;if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
  let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev&&S.stOff)ev=evById('station');if(!ev&&t.shut&&!t.back&&t.i>=Math.ceil(t.len*0.4)){t.shut=0;ev=evById('pass_shut')}if(!ev&&t.detour&&!t.back&&!t.camp&&t.i>=Math.ceil(t.len*0.45)){t.camp=1;ev=evById('uyghur_camp')}if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
@@ -1587,7 +1593,7 @@ async function rateSubmit(nick){const e=nickCheck(nick);if(e)return {err:e};try{
 function foodChip(){
  const f=Math.max(0,Math.floor(S.food)),t=S.trip;
  if(f<=0)return ['Запас','кончился',true];
- if(t){const left=Math.max(0,Math.ceil(t.len-t.i));const need=Math.ceil(left*((t.ter==='desert'&&summer(S.day))?1.5:1));
+ if(t){const left=Math.max(0,Math.ceil(t.len-t.i));const need=Math.ceil(left*dayEat(t.ter,t.ter==='desert'&&summer(S.day))*(t.conv?0.85:1)-0.05);
   if(f<need)return ['Запас',f+' дн. · не хватит '+(need-f),true];
   return ['Запас',f+' дн. · до цели '+left,f-need<2]}
  return ['Запас',f+' / '+maxFood()+' дн.',f<5]}
