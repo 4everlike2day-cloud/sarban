@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.9</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.10</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -591,7 +591,7 @@ const EV=[
   txt:()=>EVTX.nomads.txt,
   ch:[[EVTX.nomads.ch[0],()=>{if((S.cargo.silk||0)<1)return 'Целого вьюка шёлка нет, кочевники уезжают.';const sb=S.basis.silk||sellP('silk',S.trip.a);takeQ('silk',1);addBuy('horse',1,sb);return 'Сделка: у вас '+gl('horse')+'.'}],[EVTX.nomads.ch[1],()=>{S.food-=1;S.trip.len=Math.max(S.trip.i+1,S.trip.len-2);return 'Они показывают короткий путь: минус два дня.'}]]},
  {id:'pass_shut',t:EVTX.pass_shut.t,tag:'typ',ter:['mountain'],w:0,rep:1,cond:()=>false,
-   txt:()=>{const k=[S.trip.a,S.trip.b].sort().join('-');return 'Ночью на седловину лёг глубокий снег, '+PASSES[k]+' закрыт. Проводник говорит, что зимой такое бывает часто: снег сдувает через неделю-другую, а может и не сдуть до весны.'+(k==='KU-SY'?' Через эти горы в 630 году шёл монах Сюаньцзан: в снегах погибли трое-четверо из каждых десяти его спутников, а скота — ещё больше.':'')},
+   txt:()=>{const k=[S.trip.a,S.trip.b].sort().join('-');return 'Ночью на седловину лёг глубокий снег, '+PASSES[k]+(/^перевалы /.test(PASSES[k])?' закрыты':' закрыт')+'. Проводник говорит, что зимой такое бывает часто: снег сдувает через неделю-другую, а может и не сдуть до весны.'+(k==='KU-SY'?' Через эти горы в 630 году шёл монах Сюаньцзан: в снегах погибли трое-четверо из каждых десяти его спутников, а скота — ещё больше.':'')+' Запасов у вас на '+pl(Math.max(0,Math.floor(S.food)),'день','дня','дней')+', а до '+cG(S.trip.b)+' за перевалом ещё '+pl(Math.max(1,Math.ceil(S.trip.len-S.trip.i)),'день','дня','дней')+' пути; назад, до '+cG(S.trip.a)+', — '+pl(Math.max(1,Math.ceil(S.trip.i)),'день','дня','дней')+'.'},
    ch:[[EVTX.pass_shut.ch[0],()=>{const d=ri(8,18);S.day+=d;S.food-=d;hurt(6);if(S.guards)S.silver=Math.max(0,S.silver-0.15*S.guards*d);return 'Пережидали '+pl(d,'день','дня','дней')+' в каменной хижине у подножия. Ветер сдул снег с седловины, перевал открылся.'},EVTX.pass_shut.hint[0]],
        [EVTX.pass_shut.ch[1],()=>{if(rnd()<({easy:0.75,normal:0.6,hard:0.5})[S.diff||'normal']){S.trip.len+=4;return 'Пастух провёл караван ущельем в обход седловины: четыре лишних дня, зато без ожидания.'}S.trip.len+=6;hurt(20);return 'Ущелье упёрлось в обрыв, пришлось возвращаться по своим следам. '+loseCamel()+' Люди обморожены.'},EVTX.pass_shut.hint[1]],
        [EVTX.pass_shut.ch[2],()=>{const t=S.trip;compLeave('видит, что караван повернул назад.');S.km+=Math.round((2*t.i-t.len)*27);S.trip={a:t.b,b:t.a,len:t.len,i:Math.min(t.len-1,t.len-t.i),ter:t.ter,back:1};return 'Караван повернул назад, в '+cA(t.a)+'. Перевал откроется к весне.'},EVTX.pass_shut.hint[2]]]},
