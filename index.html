@@ -57,7 +57,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=80"></script>
+<script src="data.js?v=81"></script>
 <script src="enc.js?v=10"></script>
 <script src="guide.js?v=8"></script>
 <script>
@@ -969,7 +969,7 @@ const CEV=[
    ch:[[WTX.w_hmcheese.ch[0],()=>{const p=Math.ceil(foodPrice()*6*0.6);if(S.silver<p)return 'Серебра не хватает.';if(S.food+6>maxFood()+1e-9)return 'Мешки и так полны.';S.silver-=p;S.food+=6;return 'Круги сыра ложатся в мешки: запас на шесть дней за '+p+' серебра.'},WTX.w_hmcheese.hint[0]],
     [WTX.w_hmcheese.ch[1],()=>'Горцы машут вам и зовут следующего.']]},
   {id:'w_hmreader',t:WTX.w_hmreader.t,tag:'typ',city:['HM'],w:5,walk:1,wd:'out',
-   txt:()=>'У скалы с гвоздевидными знаками сидит старик с посохом. «За два серебра прочту, что писали древние цари, — обещает он. — Мой отец читал, и дед читал. Каждый раз выходит по-новому».',
+   txt:()=>'У скалы с гвоздевидными знаками сидит старик с посохом. «За два серебра расскажу, что писали древние цари, — обещает он. — Мой отец толковал, и дед толковал. Каждый раз выходит по-новому». Пастухи рядом прячут улыбки.',
    ch:[[WTX.w_hmreader.ch[0],()=>{if(S.silver<2)return 'Старик смотрит на ваш кошель и решает, что глаза его устали.';S.silver-=2;spirit(0,6);return 'Старик водит посохом по скале: «Здесь сказано: купец, что идёт с запада на восток или с востока на запад, вернётся домой». Погонщики хохочут всю дорогу до города.'},WTX.w_hmreader.hint[0]],
     [WTX.w_hmreader.ch[1],()=>'«Цари подождут», — кивает старик и закрывает глаза.']]},
   {id:'w_alsoap',t:WTX.w_alsoap.t,tag:'typ',city:['AL'],w:6,walk:1,wd:'market',
