@@ -16,7 +16,7 @@
 | 761 | Резня «ху» (согдийцев и других выходцев из Средней Азии) в Фаньяне, виновен генерал Гао Цзюйжэнь | ✅ (вторичный источник) | Wikipedia «List of massacres in China» |
 | 763, 18 ноября | Тибетцы под предводительством Трисонг Децена занимают Чанъань примерно на 15 дней и сажают марионеточного императора | ✅ | Wikipedia «763»; EBSCO «Tibetans Capture Chang'an» |
 | 763 | Уйгурский каган Бёгю принимает манихейство | ✅ | Waugh, хронология Внутренней Азии |
-| 764 | Тибет берёт Ляньчжоу (Увэй) | ✅ | Columbia Univ., Liangzhou; Wikipedia «Timeline of the Tibetan Empire» |
+| 764, не раньше октября (в игре 1 ноября) | Тибет берёт Ляньчжоу (Увэй) | ✅ | Columbia Univ., Liangzhou; Wikipedia «Timeline of the Tibetan Empire» |
 | 766 | Тибет берёт Ганьчжоу и Сучжоу | ⚠️ 766 (Wikipedia), 771 для Сучжоу (ancientwarhistory.com) | Wikipedia «Timeline of the Tibetan Empire» |
 | 776 | Тибет берёт Гуачжоу | ⚠️ только один источник, к проверке | ancientwarhistory.com |
 | 786–787 | Тибетцы берут Дуньхуан (Шачжоу) | ⚠️ 787 (Waugh); «в 770–780-х» (Wikipedia) | Waugh; Wikipedia «Guiyi Circuit» |

@@ -913,7 +913,7 @@
 
 Нашатырь Ферганы подтверждён: Ибн Хаукаль (X в., пер. Узли 1800) называет в Фергане рудники нашатыря, купороса, железа, ртути, золота и бирюзы. К VIII веку — реконструкция.
 
-К решению: в игре (`HIST`, closedRoad) Ляньчжоу взят тибетцами с 1 января 764, по летописи — не раньше октября 764.
+Решено 22.12.2026 (v0.64.11): в игре (`HIST`, closedRoad) Ляньчжоу взят тибетцами 1 ноября 764; по летописи — не раньше октября 764, точный день неизвестен. Старт тяжёлого уровня — ноябрь — декабрь 764.
 
 ### Фергана (прогулка, v0.64.9)
 
@@ -1007,3 +1007,67 @@
 - Михаил: только 778–782; атингане и необразованность — враждебная традиция, убраны из реплики.
 - Атингане: справка о полемическом характере источников.
 - Воин-пахарь: цепь сигнальных огней — IX–X вв., убрана из сцены.
+
+## Облик городов для нового дизайна (23.12.2026)
+
+| Факт | Статус | Источник |
+|---|---|---|
+| Ранние проезды китайских городских ворот — трапеция на деревянных столбах и балках, арка появилась позже. В старых картинках Чанъаня, Ляньчжоу и Дуньхуана арка неверна | ✅ (источник — блог, подтверждается песенским свитком «Цинмин») | https://greatmingmilitary.blogspot.com/2019/06/chinese-fortification-p2.html |
+| Чанъань: стены из утрамбованной земли ~5,3 м; главные ворота Миндэ — пять проездов, у прочих по три | ✅ | https://www.worldhistory.org/Chang'an ; https://en.shaanxi.gov.cn/as/hac/hos/201704/t20170428_1595612.html |
+| Большая пагода диких гусей: перестройка 701–704 — семь ярусов, квадратная; стихотворение середины VIII в. говорит о семи. Версия о десяти ярусах спорна. Берём семь | ✅ / спорно | https://en.wikipedia.org/wiki/Giant_Wild_Goose_Pagoda |
+| Ляньчжоу: старый город и четыре пристроенных, позже «семь городов»; семиярусная деревянная пагода | ✅ (сведения о городе IV–V вв.; вид в VIII в. — реконструкция) | 甘肃通志, цзюань 23 (zh.wikisource.org) ; https://www.asiaculturaltravel.co.uk/the-dayun-temple/ |
+| Дуньхуан: глинобитные стены и угловые башни; пещеры Могао в городе не показываем, они в стороне | облик типовой | https://faculty.washington.edu/dwaugh/CA/cities/dunhuang/dhwall2.htm |
+| Турфан (Гаочан): внешний, внутренний и дворцовый город; внешняя стена 5,4 км, до 11,5 м высоты, утрамбованная земля; у западных ворот — предвратные укрепления; остатки четырёхъярусного дворца. Видимые руины частью уйгурского времени, на танской основе | ✅ | https://www2.travelchinaguide.com/attraction/xinjiang/turpan/gaochang.htm ; https://en.chinaculture.org/library/2008-01/15/content_39479.htm |
+| Куча: по сторонам дороги у западных ворот — две стоящие статуи Будды около 90 чи (Сюаньцзан, 630-е). Стояли ли они в 757–790 гг., неизвестно | ✅ / допущение | https://depts.washington.edu/silkroad/exhibit/religion/buddhism/tarim/kizil.html |
+| Куча: тройные валы столицы — по хронике о времени Цзинь (III–V вв.) | ✅ | https://dsr.nii.ac.jp/toyobunko/T-VIII-5-A-a-3/V-2/page/0300.html.en |
+| Хотан: город у Йоткана небольшой, 2,5–3,2 км по кругу; о виде столицы известно мало, Стейн предполагает крупные храмы из дерева. Облик — реконструкция | ✅ / реконструкция | https://dsr.nii.ac.jp/toyobunko/VIII-5-B2-7/V-1/page/0256.html.en |
+| Кашгар: ступа Мор (Маури-Тим) — три квадратных яруса и полусферический купол, ~12 м, следы штукатурки. Стоит в ~40 км от города; на силуэте Кашгара — ступа такого же типа, не сама Мор | ✅ / условность | https://dsr.nii.ac.jp/toyobunko/VIII-5-B2-5/V-1/page/0198.html.en |
+| Суяб (Ак-Бешим): цитадель, два примыкающих укреплённых города, большое предместье; во втором городе буддийский храм с чертами танских построек (лестницы, пандус, кирпичная платформа); церковь Востока VIII в. Разрушен в 748, часть стены показываем проломленной (допущение) | ✅ / допущение | https://central-asia.guide/?p=6918 ; https://qazinform.com/news/remains-of-buddhist-temple-found-in-kyrgyzstan-e30b13 ; https://www.iranicaonline.org/?p=1288 |
+| Чач (Мингурик): цитадель со стеной из пахсы и сырца, прямоугольные ступенчатые башни, рядом дворец правителей; город разорён в VIII в. | ✅ (дата разорения спорна) | https://www.advantour.com/uzbekistan/tashkent/history/ming-urik.htm |
+| Фергана: города VII–VIII вв. почти не исследованы, укреплённые здания близки к согдийским и иранским; столица — Ахсикет. Частые башни городища Мингтепа древнее (ряд башен — условность) | ✅ / реконструкция | https://www.iranicaonline.org/?p=46230 ; https://mail.iranicaonline.org/articles/fargana |
+| Бухара: цитадель отдельно на платформе 16–18 м, западнее прямоугольного города со стеной (30–35 га); дворец на семи каменных столбах по Наршахи; мечеть в цитадели с 712–713 | ✅ / chr | https://iranicaonline.org/articles/bukhara-v ; https://www.iranicaonline.org/?p=9690 ; https://iranicaonline.org/articles/bukhara-ii |
+| Амуль: почти правильный четырёхугольник ~9 га на высоком массиве из пахсы, цитадель в северо-западном углу, пять башен; верхние стены уже XIX в. — для VIII в. берём только общий силуэт. Главная переправа через Амударью, поэтому у подножия лодки | ✅ / реконструкция | https://stantrips.com/en/turkmenistan/sights/amul ; https://newscentralasia.net/2018/06/29/journalists-feel-the-heart-of-the-great-silk-road-part-1 ; https://www.iranicaonline.org/?p=5513 |
+| Мерв: цитадель Эрк-Кала и обнесённый валом Гяур-Кала (~2 км в поперечнике, ~340 га); дворец Абу Муслима Дар аль-Имара; гофрированный кёшк Большая Кыз-Кала — не выделяем, чтобы не повторять Самарканд | ✅ | https://www.ucl.ac.uk/archaeology/research/merv/merv ; https://voicesoncentralasia.org/?p=7678 |
+| Нишапур: в сасанидское время цитадель и примыкающий обнесённый стеной город, вокруг много селений | ✅ | https://www.metmuseum.org/about-the-met/collection-areas/islamic-art/nishapur-excavations |
+| Рей: цитадель перестроена на камне и растворе, мечеть 158 г. х. (775), новый город Мухаммадия; аль-Махди правил отсюда с 758 до 768–769 и улучшил укрепления | ✅ | https://my-mesa.org/program/abstracts ; https://www.wikipedia.com/wiki/Military_history_of_Ray,_Iran ; https://isac.uchicago.edu/sites/default/files/uploads/shared/docs/oimp26.pdf |
+| Хамадан: каменный лев стоял у ворот Баб аль-Асад, на холме над Хорасанской дорогой (сброшен Мардавиджем в X в.); на скале Мосалла — остатки прямоугольной цитадели с башнями из камня и кирпича, дата не ясна | ✅ / реконструкция | https://www.iranicaonline.org/?p=3167 ; https://www.iranicaonline.org/articles/hamadan-v-crossref/%22/articles/ecbatana%22 |
+| Керманшах (Кармисин): облик города VIII в. не описан; известные стены — XIX в., не берём. Силуэт — небольшой город без большой стены, реконструкция | реконструкция | https://www.iranicaonline.org/?p=9143 ; https://qdl.qa/en/archive/81055/vdc_100049855657.0x00005a |
+| Ктесифон: свод Таки-Кисра ~35–37 м; фасад из обожжённого кирпича, шесть ярусов глухих аркад по обе стороны; второе крыло рухнуло от паводка в 1887/1888 — в VIII в. рисуем оба крыла | ✅ | https://www.archnet.org/sites/5282 ; https://lex.dk/Taq-i_Kisra ; https://en.wikipedia.org/wiki/Taq_Kasra |
+| Куфа: мечеть 670 г. с наружными стенами из обожжённого кирпича и полукруглыми башнями, плоская тиковая кровля на каменных колоннах ~15,5 м; рядом дворец наместника Дар аль-Имара с двойной стеной | ✅ | https://dennisrhollowayarchitect.com/GreatMosqueKufa.html ; https://archnet.org/sites/3824 ; https://wikiwand.com/en/articles/Masjid_al-Kufa |
+| Анбар (Пероз-Шапур): двойная кирпичная стена с башнями, обмазанная битумом у рва; посередине высокая круглая цитадель — описания IV в. (Аммиан, Зосим); вид в VIII в. — реконструкция | ✅ / реконструкция | https://www.iranicaonline.org/?p=5556 ; https://gedsh.bethmardutho.org/al-Anbar |
+| Ракка: старый город Каллиник с прямоугольной стеной Юстиниана; новый город ар-Рафика заложен в 155 г. х. (771–772). Игра идёт и до этой даты, поэтому рисуем только старый город | ✅ | https://www.aai.uni-hamburg.de/voror/personen/heidemann/medien/heidemann-ola-2005-numayrid-al-raqqa.pdf |
+| Халеб: город вокруг цитадельного холма; мечеть основана ок. 715 рядом с собором св. Елены; нынешний вид крепости — XII–XIII вв., не берём | ✅ | https://www.ancient-history-sites.com/?p=236622 ; https://EN.wikipedia.com/wiki/Great_Mosque_of_Aleppo ; https://archnet.org/authorities/3497 |
+| Дамаск: мечеть 708–715 встроена в стены римского храма, нынешние минареты Иисуса и Кайтбея позже; купол VIII в. — реконструкция | ✅ / реконструкция | https://smarthistory.org/?p=42573 ; https://www.wikiwand.com/en/articles/Minaret_of_Isa |
+| Антиохия: стены охватывали и горный склон — около четверти площади лежало на горе Сильпий; у стен не менее восьми строительных фаз; Железные ворота с плотиной ок. 555 г. | ✅ | https://www.wikipedia.org/wiki/Antakia ; https://www.cambridge.org/core/books/antioch-on-the-orontes/city-walls-of-antioch/18FBD1E6E788EBF65C413479F019F387 ; https://en.wikipedia.org/wiki/Iron_Gate_(Antioch) |
+| Аморий: Верхний город на древнем холме и большой Нижний город, оба со стенами, стена Нижнего ~3 км; купол церкви — перестройка, вероятно, после разгрома 838 г., поэтому для нашего времени рисуем базилику под двускатной крышей | ✅ | https://www.metmuseum.org/essays/the-byzantine-city-of-amorium |
+| Никея: одна стена ~5 км, полукруглые башни через 60–70 м, ворота с парными башнями; ремонт Льва III после осады 727 г. с повторным использованием мрамора и полосами кирпича; второй ряд стен — XIII в. | ✅ | https://www.thebyzantinelegacy.com/nicaea-walls ; https://www.thebyzantinelegacy.com/nicaea ; https://etd.lib.metu.edu.tr/upload/12620645/index.pdf |
+| Константинополь: тройная линия стен Феодосия, известняк с поясами красного кирпича, у внутренней стены 96 башен до 20 м; Золотые ворота с тремя арками | ✅ | https://www.thebyzantinelegacy.com/theodosian-walls ; https://www.worldhistory.org/Theodosian_Walls/ |
+
+## Легенды о солнце и луне (v0.64.11, 23.12.2026)
+
+| Утверждение | Статус | Источник |
+|---|---|---|
+| Трёхлапый ворон живёт на солнце; десять солнц, лучник И сбил девять («Хуайнань-цзы») | легенда ✅ | https://www.atlantis-press.com/article/125920330.pdf ; https://en.wikipedia.org/wiki/Three-legged_crow |
+| Три лапы: ворон — сила ян, числа ян доходят до трёх («Чуньцю юаньминбао», цитата в «Чусюэ цзи», цз. 30) | ✅ | https://www.atlantis-press.com/article/125920330.pdf |
+| «Чусюэ цзи» — танская энциклопедия, составитель Сюй Цзянь (ум. в конце 720-х) | ✅ | https://en.wikipedia.org/wiki/Chuxue_ji |
+| Чёрная птица в красном солнце на стяге из Мавандуя (ок. 168 г. до н. э.) | ✅ (число лап не проверено, в тексты не включено) | https://en.wikipedia.com/wiki/File:Sun_crow_(Western_Han_Chinese_Silk).JPG |
+| Зеркало VIII века: Чанъэ, заяц у ступы, жаба, коричное дерево; Чанъэ стала жабой | ✅ | https://jameelcentre.ashmolean.org/collection/7/10221/10223/21993 |
+| Слова старухи о барабанах, шутка торговца, разговор погонщиков | вымысел | — |
+
+## Знаки и узоры народов (v0.64.11, 23.12.2026)
+
+| Утверждение | Статус | Источник |
+|---|---|---|
+| Крылатый верблюд — облик Вашагна (Веретрагны), бога победы и покровителя путников; трон с верблюдом в доме Панджикента | ✅ | https://sogdians.si.edu/winged-camel-ewer/ |
+| Жемчужный медальон: сасанидский Иран и Согд, до Кореи | ✅ | https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2018/03/Kim_SR_15_2017_pp116_133.pdf ; https://drum.lib.umd.edu/handle/1903/25222 |
+| Крысы Хотана: предание у Сюаньцзана, 150–160 ли к западу; дощечка из Дандан-Уйлика | легенда ✅ | https://dsr.nii.ac.jp/toyobunko/VIII-5-B2-7/V-1/page/0166.html.en ; https://dsr.nii.ac.jp/toyobunko/VIII-5-B2-5/V-1/page/0360.html.en |
+| Пятиструнная пипа в пещерах Кучи; музыка Кучи при Суй и Тан | ✅ | https://govt.chinadaily.com.cn/topics/cultureandarts/treasureofthesilkroad ; https://en.wikipedia.org/wiki/Pipa |
+| Возведение кагана на войлоке, девять кругов, платок («Бэй ши», цз. 99; «Чжоу шу») | ✅ | https://24histories.com/beishi/099 ; https://ctext.org/wiki.pl?chapter=256681 |
+| Клад Бильге-кагана (2001): венец, пояс, олени; козёл на стеле | ✅ (число предметов в источниках расходится, не указываем) | https://depts.washington.edu/silkroad/museums/ubhist/turk.html ; https://isaw.nyu.edu/publications/jiaaa/Stark_JIAAA.pdf ; https://en.wikipedia.com/wiki/Kul_Tigin_stele |
+| Евангелие Рабулы: 586, Бет-Загба, таблицы-аркады с птицами, подновления | ✅ | https://gedsh.bethmardutho.org/Rabbula-Gospels ; https://asia.si.edu/?p=45325 |
+| Мшатта: аль-Валид II, зигзаг с розетками, справа нет животных | ✅ (мечеть за стеной — вероятное объяснение) | https://en.wikipedia.org/wiki/Mshatta_Facade ; https://depts.washington.edu/silkroad/cities/jordan/mshatta/mshatta.html |
+| Сенмурв: пёс, лев, павлин; штукатурка из-под Рея (вероятно, Чал-Тархан) | ✅ | https://www.britishmuseum.org/collection/object/W_1922-0308-1 ; https://www.britishmuseum.org/collection/object/W_1973-0725-1 |
+| Милиарисий Льва III, 720 г., крест на ступенях, без людей | ✅ | https://en.wikipedia.org/wiki/Miliaresion ; https://coinweek.com/coinweek-ancient-coin-series-coins-of-the-iconoclasts/ |
+| Лулав и этрог на сасанидских еврейских печатях; звезда Давида — общий знак с XIX в. | ✅ | https://collections.penn.museum/collections/object/158616 ; https://www.cambridge.org/core/books/babylonian-jews-and-sasanian-imperialism-in-late-antiquity/rabbis-and-fire-temples/AEB0DE407526B95ECB229747E0C1346A ; https://www.jta.org/1999/08/27/ny/a-six-sided-star-is-born |
+| Слова монаха о крысах | вымысел | — |
+

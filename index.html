@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.10</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.11</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -57,7 +57,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=90"></script>
+<script src="data.js?v=91"></script>
 <script src="enc.js?v=14"></script>
 <script src="guide.js?v=8"></script>
 <script>
@@ -264,7 +264,7 @@ function beginGame(){
   {const tx='На старте: '+S.silver+' серебра, '+herdTxt();S.log.push('<b>Начало пути.</b> С собой '+S.silver+' серебра; животные: '+herdTxt()+'.');setTimeout(()=>toast(tx,5000),700)}}
  if(C[d.city].tang)S.pass=passNew(d.city);
  S.maps=[regOf(d.city)];
- S.day=S.diff==='hard'?HD(764,1,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.dieAge=ri(50,60);S.start=S.day;S.startWorth=worth();S.visited=[d.city];S.path=[d.city];delete S.draft;
+ S.day=S.diff==='hard'?HD(764,11,1)+ri(0,60):S.diff==='normal'?HD(757,3,1)+ri(0,40):S.day;S.dieAge=ri(50,60);S.start=S.day;S.startWorth=worth();S.visited=[d.city];S.path=[d.city];delete S.draft;
  arrive(d.city,true);
  setTimeout(()=>{try{const sc=document.querySelector('.scene');if(sc)sc.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}},150);
 }
@@ -298,9 +298,9 @@ function genOffers(){
 
 /* ---------- Живая хронология: состояние городов по дате (docs/timeline-720-780.md) ---------- */
 const HD=(y,m,d)=>(y-750)*365+[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d-1;
-const closedRoad=(a,b)=>!!S&&S.day>=HD(764,1,1)&&a==='DH'&&b==='LZ';
+const closedRoad=(a,b)=>!!S&&S.day>=HD(764,11,1)&&a==='DH'&&b==='LZ';
 /* Закрытые дороги (v0.63.1).
-   1. Коридор: с 764 года тибетцы держат Ляньчжоу, дорога из Дуньхуана на восток перерезана (closedRoad).
+   1. Коридор: с ноября 764 года (по летописи город пал не раньше октября) тибетцы держат Ляньчжоу, дорога из Дуньхуана на восток перерезана (closedRoad).
       Обход — из Турфана на Чанъань севернее, через уйгурские кочевья (так в 789–790 вернулся домой монах Укун).
       У обхода нет ребра в E: это особый путь DET с номером DETI.
    2. Зимние перевалы: в декабре–феврале снег может закрыть высокий перевал; решается при выходе (S.trip.shut),
@@ -330,7 +330,7 @@ const HIST=[
  {id:'anlushan',c:['CA','LZ'],a:HD(755,12,16),z:HD(756,7,13),st:'unrest',t:'На северо-востоке империи восстал Ань Лушань. Войска уходят на восток, цены растут.'},
  {id:'yangzhou760',c:['CA','LZ'],a:HD(760,1,1),z:HD(760,12,31),st:'unrest',t:'Из южных земель идут вести: в Янчжоу при подавлении мятежа перебили тысячи арабских и персидских купцов. К чужеземцам в городах стали относиться хуже.'},
  {id:'changan763',c:['CA'],a:HD(763,11,18),z:HD(763,12,31),st:'siege',t:'Тибетцы вошли в Чанъань и грабят город. Император бежал.'},
- {id:'liangzhou764',c:['LZ'],a:HD(764,1,1),z:HD(766,12,31),st:'war',t:'Тибетские войска взяли Ляньчжоу и идут вдоль коридора. Дорога из Дуньхуана на восток перерезана.'},
+ {id:'liangzhou764',c:['LZ'],a:HD(764,11,1),z:HD(766,12,31),st:'war',t:'Тибетские войска взяли Ляньчжоу и идут вдоль коридора. Дорога из Дуньхуана на восток перерезана.'},
  {id:'sharik750',c:['BK','SM'],a:HD(750,7,1),z:HD(750,12,31),st:'unrest',t:'В Бухаре восстал Шарик ибн Шейх против новой власти Аббасидов; против него идёт Зияд ибн Салих, а бухар-худат собирает людей из своих замков.'},
  {id:'muqanna',c:['BK','SM'],a:HD(776,3,1),z:HD(780,6,30),st:'war',t:'Вокруг Бухары и Самарканда бьются с «белоодеждными» сторонниками Муканны. Деревни перешли к мятежникам, на дорогах грабят.'},
  {id:'anlushan2',c:['CA'],a:HD(756,7,14),z:HD(757,11,13),st:'siege',t:'Чанъань в руках мятежников Ань Лушаня. Император бежал на запад.'}];
@@ -564,7 +564,7 @@ const EV=[
  {id:'stars',t:EVTX.stars.t,tag:'typ',ter:['desert','steppe'],w:2,rep:1,cond:()=>!(S.flags.stDay&&S.day-S.flags.stDay<90),
   gen:()=>{S.flags.stDay=S.day},
   txt:()=>EVTX.stars.txt,
-  ch:[[EVTX.stars.ch[0],()=>{spirit(-8,6);return 'Кто-то поёт, кто-то показывает звёзды, по которым ведут караваны. Наутро люди встают легко.'}],[EVTX.stars.ch[1],()=>{spirit(-4,0);return 'Выспались впрок.'}]]},
+  ch:[[EVTX.stars.ch[0],()=>{spirit(-8,6);const ml=!S.flags.moonTale&&(S.nat==='han'||(S.visited||[]).includes('CA'));if(ml)S.flags.moonTale=1;return ml?'Кто-то поёт, кто-то показывает звёзды, по которым ведут караваны. Погонщик, ходивший в Чанъань, рассказывает, что на луне живут заяц и жаба, а на солнце — ворон с тремя лапами. «Кто же их считал?» — спрашивают его. «Тот, кто слезть не смог», — отвечает он. Наутро люди встают легко.':'Кто-то поёт, кто-то показывает звёзды, по которым ведут караваны. Наутро люди встают легко.'}],[EVTX.stars.ch[1],()=>{spirit(-4,0);return 'Выспались впрок.'}]]},
  {id:'prayer',t:EVTX.prayer.t,tag:'typ',ter:['desert','oasis','steppe','mountain','corridor'],w:3,rep:1,cond:()=>!!S.comp&&!(S.flags.prDay&&S.day-S.flags.prDay<45),
   gen:()=>{S.flags.prDay=S.day},
   txt:()=>{const c=COMP[S.comp.rel];return up(c.w)+' на рассвете молится за караван и зовёт всех желающих.'},
@@ -574,8 +574,8 @@ const EV=[
   ch:[[EVTX.ruins.ch[0],()=>{S.trip.len+=1;if(rnd()<0.6){const s=ri(8,20);S.silver+=s;return 'В песке старые монеты: +'+s+' серебра.'}return 'Только черепки и деревянные таблички с непонятными буквами.'}],[EVTX.ruins.ch[1],()=>'Вы проходите мимо.']],
   fact:EVTX.ruins.fact},
  {id:'endere',t:EVTX.endere.t,tag:'doc',ter:['desert'],w:4,cond:()=>onEdge('HT')&&onEdge('DH')&&(!endereSt()||endereNow()),
-  txt:()=>{const y=yr(S.day);return 'Над барханами встаёт глиняный вал танского форта. Он стережёт дорогу из Китая в Хотан на полпути между Нией и Черченом. Рядом из песка торчит старая ступа и стены брошенного поселения. '+(y>=764?'Связь с Китаем почти прервана, и гарнизон держится сам по себе. Солдаты смотрят на караван настороженно: в округе ходят тибетские разъезды.':y>=757?'Гарнизон поредел: лучшие войска Аньси ушли на восток воевать с Ань Лушанем. Оставшимся солдатам нужны деньги и новости.':'У ворот стоят солдаты, а у колодца поят верблюдов проезжие купцы.')},
-  ch:()=>{const y=yr(S.day),fee=y>=764?4:2;return [
+  txt:()=>{const y=yr(S.day);return 'Над барханами встаёт глиняный вал танского форта. Он стережёт дорогу из Китая в Хотан на полпути между Нией и Черченом. Рядом из песка торчит старая ступа и стены брошенного поселения. '+(S.day>=HD(764,11,1)?'Связь с Китаем почти прервана, и гарнизон держится сам по себе. Солдаты смотрят на караван настороженно: в округе ходят тибетские разъезды.':y>=757?'Гарнизон поредел: лучшие войска Аньси ушли на восток воевать с Ань Лушанем. Оставшимся солдатам нужны деньги и новости.':'У ворот стоят солдаты, а у колодца поят верблюдов проезжие купцы.')},
+  ch:()=>{const y=yr(S.day),fee=S.day>=HD(764,11,1)?4:2;return [
    ['Переночевать под стенами форта ('+fee+' серебра за воду)',()=>{S.silver-=Math.min(S.silver,fee);const n=Math.min(4,Math.max(0,maxFood()-Math.floor(S.food)));S.food+=n;S.health=Math.min(100,S.health+6);return 'Ночь под защитой стен. Солдаты дали набрать воды: +'+n+' дн. запаса, люди отдохнули.'},'−'+fee+' серебра, вода и отдых'],
    ['Осмотреть развалины старого поселения (день пути)',()=>{S.trip.len+=1;if(rnd()<0.5){const g=ri(6,14);S.silver+=g;return 'Под валом форта, в слежавшемся мусоре, вы находите обрывок кожи с непонятными буквами и пару старых монет: +'+g+' серебра.'}return 'Ветер заносит песком обломки балок и черепки. Солдат смеётся: здесь давно всё перекопали до вас.'},'−1 день, шанс найти монеты'],
    ['Не задерживаться',()=>'Вы проходите мимо форта, и вал скоро скрывается за барханами.']]},
@@ -710,7 +710,7 @@ const EV=[
   fact:EVTX.gao.fact},
  {id:'tibet',t:EVTX.tibet.t,tag:'typ',ter:['desert','oasis'],w:3,cond:()=>onEdge('HT'),
   txt:()=>EVTX.tibet.txt,
-  ch:[[EVTX.tibet.ch[0],()=>loseCargo(1),EVTX.tibet.hint[0]],[EVTX.tibet.ch[1],()=>{if(S.nat==='saka'||rnd()<0.5)return 'Вас отпускают.';return loseCargo(2)},EVTX.tibet.hint[1]]],
+  ch:()=>Object.keys(S.cargo).every(k=>!(S.cargo[k]>0))?[['Показать, что своего товара нет',()=>'Всадники заглядывают во вьюки, пожимают плечами и отпускают вас.']]:[[EVTX.tibet.ch[0],()=>loseCargo(1),EVTX.tibet.hint[0]],[EVTX.tibet.ch[1],()=>{if(S.nat==='saka'||rnd()<0.5)return 'Вас отпускают.';return loseCargo(2)},EVTX.tibet.hint[1]]],
   fact:EVTX.tibet.fact},
  {id:'fire',t:EVTX.fire.t,tag:'leg',ter:['desert','oasis'],w:4,cond:()=>onEdge('TF')&&summer(S.day),
   txt:()=>EVTX.fire.txt,
@@ -952,7 +952,7 @@ const CEV=[
    txt:()=>'В винной лавке садятся музыканты из Кучи: пипа, флейта и маленький барабан. Ваши погонщики уже притопывают и косятся на вас.',
    ch:[[WTX.w_lzpipa.ch[0],()=>{if(S.silver<3)return 'Серебра не хватает даже на первую чашу.';S.silver-=3;spirit(-12,6);return 'Играют до полуночи. Утром погонщики напевают ляньчжоускую песню и вьючат животных быстрее обычного.'},WTX.w_lzpipa.hint[0]],
     [WTX.w_lzpipa.ch[1],()=>'Музыка ещё долго слышна за спиной.']]},
-  {id:'w_lzsilk',t:WTX.w_lzsilk.t,tag:'typ',city:['LZ'],w:6,walk:1,wd:'walls',cond:()=>S.day<HD(764,1,1),
+  {id:'w_lzsilk',t:WTX.w_lzsilk.t,tag:'typ',city:['LZ'],w:6,walk:1,wd:'walls',cond:()=>S.day<HD(764,11,1),
    txt:()=>'У ставки солдаты получили жалованье — не монетой, а шёлком. Десятник отводит вас в сторону: «Нам шёлк ни к чему, нам бы серебра. Забирай весь вьюк, отдадим дешевле базара».',
    ch:[[WTX.w_lzsilk.ch[0],()=>{const p=Math.ceil(buyP('silk')*0.75);if(S.silver<p)return 'Серебра не хватает.';if(used()+1>cap()+1e-9)return 'Животным некуда взять ещё вьюк.';S.silver-=p;addBuy('silk',1,p);return 'Вьюк казённого шёлка ваш за '+p+' серебра.'},WTX.w_lzsilk.hint[0]],
     [WTX.w_lzsilk.ch[1],()=>'Десятник пожимает плечами и машет следующему купцу.']]},
@@ -1257,7 +1257,7 @@ function animalDies(k,t){t.died=1;const over0=used();setA(k,nA(k)-1);
  if(S.pass&&S.pass.an&&S.pass.an[k]>0){S.pass.an[k]--;tx+=' Падёж впишут в гуосо на ближайшем посту.'}
  S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}
 function compTick(){const c=S.comp;if(!c)return;const cm=COMP[c.rel];S.food-=cm.eat;if(!compStrong())return;
- if(c.rel==='buddh'&&S.health<100)S.health=Math.min(100,S.health+0.4);
+ if(c.rel==='buddh'&&S.health>0&&S.health<100)S.health=Math.min(100,S.health+0.4);
  if(c.rel==='christ'){const l=CLANG[S.trip.b][0];S.lx[l]=(S.lx[l]||0)+0.4}
  if(c.rel==='islam')S.lx.ar=(S.lx.ar||0)+0.4;
  if(c.rel==='manich')spirit(0,1);
@@ -1296,10 +1296,11 @@ let timer=null,speed=1;
 function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
  const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
- const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),need=hotD?Math.ceil(days*1.5):days;
- const wg=waterGap(S.city,to,days,ter),gapNeed=hotD?Math.ceil(wg.gap*1.5):wg.gap;
- if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days));
- else if(S.food<Math.min(need,maxFood()-0.5))ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+(hotD?' — летом в пустыне воды уходит в полтора раза больше, нужно около '+need:'')+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),de=dayEat(ter,hotD),need=Math.ceil(days*de-0.05),why=eatWhy(hotD),more=need>days&&why?' — '+why+', нужно около '+need:'';
+ const wg=waterGap(S.city,to,days,ter),gapNeed=Math.ceil(wg.gap*de-0.05);
+ if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days)+more+'. Нужны ещё вьючные животные');
+ else if(S.food<Math.min(need,maxFood()-0.5))ws.push('запасов на '+pl(Math.floor(S.food),'день','дня','дней')+', а идти около '+days+more+'. Купите провиант в караван-сарае'+(S.silver<(need-S.food)*foodPrice()?' — а если серебра не хватает, возьмите в долг у ростовщика или наймитесь погонщиком в чужой караван (вкладка «Караван-сарай»)':''));
+ else{const lk=waterLack(S.city,to,days,ter,hotD);if(lk>0)ws.push('даже если покупать воду на каждой стоянке, запасов не хватит примерно на '+pl(lk,'последний день','последних дня','последних дней')+' пути'+(why?' ('+why+')':'')+': нужны ещё вьючные животные или попутный караван')}
  if(!roadKnown(S.city,to)&&regOf(to)!=='rum')ws.push('нет карты земли «'+REG[regOf(to)].t+'»: без неё караван заблудится и через пару дней вернётся (карты — в канцелярии)');
  if(ter==='mountain'&&(winter(S.day)||winter(S.day+days)))ws.push('зимой на перевале гибнут люди и верблюды');
  if(C[S.city].tang&&C[to].tang&&!passOK())ws.push('гуосо не совпадает с караваном: на посту будут проблемы (вкладка «Канцелярия»)');
@@ -1314,6 +1315,11 @@ function convFeed(t,lack){
  if(S.silver>=c)S.silver-=c;else{S.sdebt=(S.sdebt||0)+c-S.silver;S.silver=0}
  if(!t.cfWarn){t.cfWarn=1;const tx='Свои запасы кончились. Интендант сарбана выдаёт воду и еду по '+numR(foodPrice()*1.5)+' серебра за день'+(S.sdebt>0?' — серебра нет, он записывает долг до города':'')+'.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);toast(tx,5000)}}
 function waterGap(a,b,days,ter){const st=stations(a,b,days,ter),pts=[0,...st.map(x=>x.d),days];let g=0;for(let k=1;k<pts.length;k++)g=Math.max(g,pts[k]-pts[k-1]);return {gap:g,n:st.length}}
+/* расход запаса за день пути: те же слагаемые, что в tick() */
+function dayEat(ter,hot){let e=hot?1.5:1;e+=0.1*((S.cargo.horse||0)+frH());if(S.comp)e+=COMP[S.comp.rel].eat;if(hot)e+=0.05*nA('donkey');if(ter==='desert'&&S.diff!=='easy')e+=0.04*nA('phorse');return e}
+function eatWhy(hot){const w=[];if(hot)w.push('летом в пустыне воды уходит в полтора раза больше');if((S.cargo.horse||0)+frH())w.push('кони едят из общих запасов');if(S.comp)w.push('попутчик ест вместе с вами');return w.join(', ')}
+/* сколько последних дней пути останется без воды, если на каждой стоянке брать всё, что продают (пересохшие колодцы не считаем) */
+function waterLack(a,b,days,ter,hot){const P=STNP[S.diff||'normal'],cap=maxFood(),e=dayEat(ter,hot),st=stations(a,b,days,ter);let f=Math.min(S.food,cap);for(let d=1;d<=days;d++){f-=e;if(f<-0.01)return days-d+1;if(st.some(x=>x.d===d))f+=Math.floor((cap-f)*P.fill)}return 0}
 function stations(a,b,len,ter){const P=STNP[S.diff||'normal'];if(len<P.min)return [];const n=Math.floor((len-1)/P.gap),nm=STNN[a+'-'+b]||STNN[b+'-'+a];const gen=(['west','khor'].includes(regOf(a))||['west','khor'].includes(regOf(b)))&&['desert','steppe'].includes(ter)?'караван-сарай':STNT[ter];const out=[];for(let k=1;k<=n;k++)out.push({d:Math.round(len*k/(n+1)),n:nm?(a==='DH'?nm[k-1]:nm[n-k])||gen:gen});return out}
 function convoyHTML(){if(S.diff==='easy')return '';const c=S.city;const L=E.map((e,i)=>[e,i]).filter(([e])=>(e[0]===c||e[1]===c)&&e[2]>=20);
  return L.map(([e,i])=>{const to=e[0]===c?e[1]:e[0];const fee=Math.round(e[2]*0.6)+5;return '<span>Ждать попутный караван в '+cA(to)+'<small>5–15 дней в караван-сарае; проводник большого каравана знает колодцы, разбойники нападают реже; взнос около '+fee+' серебра</small></span><div class="row"><button data-conv="'+i+'">Ждать</button></div>'}).join('')}
@@ -1383,7 +1389,7 @@ function tick(){
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
   if(DF().mood&&S.mood<30&&S.guards>0&&rnd()<0.03*S.guards){S.guards--;if(S.pass&&S.pass.guards>0)S.pass.guards--;const tx='Недовольный охранник ушёл ночью: поутру его место у костра пустое. Говорят, он подался назад, в '+cA(t.a)+', наниматься к другим.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}}
  if(S.food<0)S.food=0;
- {const left=Math.ceil(t.len-t.i),need=left*((t.ter==='desert'&&summer(S.day))?1.5:1);if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
+ {const left=Math.ceil(t.len-t.i),need=left*dayEat(t.ter,t.ter==='desert'&&summer(S.day))-0.05;if(S.food<need&&S.food>0&&!S.flags.shortWarn){S.flags.shortWarn=1;S.log.push('Запасов не хватит до '+cG(t.b)+': осталось '+Math.floor(S.food)+' дн., а идти ещё '+pl(left,'день','дня','дней')+'. Ищите колодец или пастухов, урезайте траты.');toast('Запасов не хватит до цели')}}
  if(S.interp){S.silver-=S.interp.wage;S.interp.langs.forEach(l=>{S.lx[l]=(S.lx[l]||0)+0.5});if(S.silver<0){S.silver=0;S.log.push('Переводчику нечем платить, он ушёл.');S.interp=null}}
  if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
  let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev&&S.stOff)ev=evById('station');if(!ev&&t.shut&&!t.back&&t.i>=Math.ceil(t.len*0.4)){t.shut=0;ev=evById('pass_shut')}if(!ev&&t.detour&&!t.back&&!t.camp&&t.i>=Math.ceil(t.len*0.45)){t.camp=1;ev=evById('uyghur_camp')}if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
@@ -1587,7 +1593,7 @@ async function rateSubmit(nick){const e=nickCheck(nick);if(e)return {err:e};try{
 function foodChip(){
  const f=Math.max(0,Math.floor(S.food)),t=S.trip;
  if(f<=0)return ['Запас','кончился',true];
- if(t){const left=Math.max(0,Math.ceil(t.len-t.i));const need=Math.ceil(left*((t.ter==='desert'&&summer(S.day))?1.5:1));
+ if(t){const left=Math.max(0,Math.ceil(t.len-t.i));const need=Math.ceil(left*dayEat(t.ter,t.ter==='desert'&&summer(S.day))*(t.conv?0.85:1)-0.05);
   if(f<need)return ['Запас',f+' дн. · не хватит '+(need-f),true];
   return ['Запас',f+' дн. · до цели '+left,f-need<2]}
  return ['Запас',f+' / '+maxFood()+' дн.',f<5]}
@@ -1779,7 +1785,7 @@ function tabInn(){
  const sub='<div class="bztabs" role="tablist">'+[['yard','Постоялый двор','yard'],['an','Рынок животных','animals']].map(([v,t,ic])=>'<button data-inn="'+v+'" class="'+(it===v?'on':'')+'" role="tab" aria-selected="'+(it===v)+'">'+tIco(ic)+t+'</button>').join('')+'</div>';
  if(it==='an')return sub+innAnimals();
  return sub+'<div class="svc">'+
- '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные</small></span><div class="row"><button data-s="food5">+5 дн.</button><button data-s="foodmax">Доверху</button></div>'+
+ '<span>Провиант и вода<small>'+foodPrice()+' за день на весь караван; караван везёт до '+maxFood()+' дней: 12 несут люди, остальное — животные</small></span><div class="row"><button data-s="food5" '+(maxFood()-Math.floor(S.food)<1||S.silver<Math.min(5,maxFood()-Math.floor(S.food))*foodPrice()?'disabled':'')+'>+5 дн.</button><button data-s="foodmax" '+(maxFood()-Math.floor(S.food)<1||S.silver<foodPrice()?'disabled':'')+'>Доверху</button></div>'+
  '<span>Охранник<small>наём 6, жалованье 0,15 в день</small></span><div class="row"><button data-s="guard-">−1</button><button data-s="guard+">+1</button></div>'+
  '<span>Расспросить о дорогах<small>Погонщики — сколько идти, какая погода, хватит ли запаса: 1 серебро. Бывалый караван-баши — ещё и животные, расход запасов, разбойники, беды в городах: 6 серебра</small></span><div class="row"><button data-s="roads" '+(S.silver>=1?'':'disabled')+'>Погонщиков · 1</button><button data-s="roads2" '+(S.silver>=6?'':'disabled')+'>Караван-баши · 6</button></div>'+
  REST.map((r,j)=>'<span>'+r.n+', 5 дней<small>'+restPrice(j)+' серебра. '+r.d+'</small><small class="effs">'+effHTML({hp:r.hp,fat:r.fat,mood:r.mood,xp:'+'+5*DF().lx})+'</small></span><div class="row"><button data-s="rest" data-r="'+j+'" '+(S.silver>=restPrice(j)?'':'disabled')+'>Отдыхать</button></div>').join('')+
@@ -2091,7 +2097,7 @@ function renderCreate(){
  const nb=[...new Set(E.filter(e=>e[0]===d.city||e[1]===d.city).map(e=>e[0]===d.city?e[1]:e[0]))];
  const peoples=CNAT[d.city].map(n=>NAT[n].pl);
  const eY=S.daily?757:prefDiff==='hard'?764:prefDiff==='normal'?757:750;
- const eStart=eY===764?'январь — февраль 764 года (дата выпадет случайно)':eY===757?'март — апрель 757 года (дата выпадет случайно)':dstr(S.day).replace(/\.$/,'');
+ const eStart=eY===764?'ноябрь — декабрь 764 года (дата выпадет случайно)':eY===757?'март — апрель 757 года (дата выпадет случайно)':dstr(S.day).replace(/\.$/,'');
  const eNow=k=>(eY>=764&&C[k].now764)||(eY>=757&&C[k].now757)||C[k].now;
  const A='<div class="panel ca"><div class="chead"><h2>Новая игра</h2></div><p class="now">Ваша история на Шёлковом пути начинается здесь.</p><div class="loop" aria-label="Как идёт игра"><span>Город</span><span>Базар</span><span>Дорога</span><span>События</span><span>Новый город</span></div><p class="now" style="margin:4px 0 0;font-size:13px">«То, что дёшево на родине, может стать редкостью за тысячу вёрст»</p>'+
  '<div class="sec"><div class="lab">01 · Сложность и режим</div>'+
@@ -2135,7 +2141,7 @@ function renderEnd(){
  const days=S.day-S.start,wn=+mult;
  const TT=[[!!S.ach.path,'Хозяин Шёлкового пути','прошёл дорогу от Поднебесной до Константинополя'],[wn>=10,'Золотой караван','капитал вырос в 10 раз и больше'],[wn>=3&&wn<10,'Удачливый купец','капитал вырос втрое и больше'],[lgs.length>=4,'Полиглот','владеет четырьмя языками и больше'],[nC>=15,'Странник','побывал более чем в 15 городах'],[!!S.ach.noguard,'Одинокий караванщик','дошёл до Самарканда без охраны'],[!!letter,'Верный слову','доставил письмо семье'],[nEv>=25,'Книгочей дороги','пережил и записал 25 событий и больше'],[S.trials>=15&&!dead,'Закалённый','пережил 15 испытаний и больше'],[dead&&!S.oldAge,(S.cause&&S.cause.title)||'Ушёл в пути',(S.cause&&S.cause.sub)||'дорога забрала купца'],[!!S.oldAge,'Прожил долгую жизнь','дожил до седин'],[S.ach.sm&&!S.ach.path,'Дошёл до Самарканда','конец пути в сердце Согда']].filter(x=>x[0]);
  if(!TT.length)TT.push([1,'Начинающий купец','первое путешествие позади']);
- const st=[[nC+' / '+tC,'городов посещено'],[S.km.toLocaleString('ru'),'км пройдено'],[days,'дней в пути'],['×'+mult,'капитал: '+S.startWorth+' → '+w],[lgs.length,'языков освоено'+(lgs.length?': '+lgs.join(', '):'')],[letter,'писем доставлено'],[nEv,'событий пережито'],[earned.length+' / '+ACH.length,'достижений'],[Math.max(0,(S.maps||[]).length-1),'карт земель куплено']].concat(S.rep?[[(S.rep>0?'+':'')+S.rep,'репутация надёжного купца']]:[]).concat(S.favor?[[S.favor,'услуг властям']]:[]);
+ const st=[[nC+' / '+tC,'городов посещено'],[S.km.toLocaleString('ru'),'км пройдено'],[days,'дней в пути'],w>0?['×'+mult,'капитал: '+S.startWorth+' → '+w]:['−'+fmt(Math.abs(w)),'капитал: '+S.startWorth+' → долги больше имущества'],[lgs.length,'языков освоено'+(lgs.length?': '+lgs.join(', '):'')],[letter,'писем доставлено'],[nEv,'событий пережито'],[earned.length+' / '+ACH.length,'достижений'],[Math.max(0,(S.maps||[]).length-1),'карт земель куплено']].concat(S.rep?[[(S.rep>0?'+':'')+S.rep,'репутация надёжного купца']]:[]).concat(S.favor?[[S.favor,'услуг властям']]:[]);
  const yr=d=>(dstr(d).match(/(\d+) г/)||[])[1]||'';
  const lands=Object.keys(REG).filter(r=>REG[r].c.some(c=>S.visited.includes(c))).map(r=>REG[r].t);
  const T0=TT[0];
@@ -2155,7 +2161,7 @@ function renderEnd(){
  const grp=(h,a)=>'<div class="egrp"><h4>'+h+'</h4><div class="estats">'+a.map(x=>'<div class="est'+(x[2]?' main':'')+'"><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join('')+'</div></div>';
  const way=grp('Путь',[[S.km.toLocaleString('ru'),'км пройдено',1],[nC+' / '+tC,'городов посещено',1],[days,'дней в пути',1]]);
  const exp=grp('Опыт',[[lgs.length,'языков'+(lgs.length?': '+lgs.join(', '):''),0],[nEv,'событий пережито'],[earned.length+' / '+ACH.length,'достижений'],[Math.max(0,(S.maps||[]).length-1),'карт земель куплено']].concat(letter?[[letter,'писем доставлено']]:[]));
- const trd=grp('Торговля',[['×'+mult.replace('.',','),'капитал: '+S.startWorth+' → '+w]].concat(S.rep?[[(S.rep>0?'+':'−')+Math.abs(S.rep),'репутация надёжного купца']]:[]).concat(S.favor?[[S.favor,'услуг властям']]:[]).concat(S.debt>0?[[fmt(S.debt),'долг (учтён в капитале)']]:[]));
+ const trd=grp('Торговля',[w>0?['×'+mult.replace('.',','),'капитал: '+S.startWorth+' → '+w]:['−'+fmt(Math.abs(w)),'капитал: '+S.startWorth+' → долги больше имущества']].concat(S.rep?[[(S.rep>0?'+':'−')+Math.abs(S.rep),'репутация надёжного купца']]:[]).concat(S.favor?[[S.favor,'услуг властям']]:[]).concat(S.debt>0?[[fmt(S.debt),'долг (учтён в капитале)']]:[]));
  const bio=up(o.n)+', '+REL[S.rel]+'. Место рождения — '+cN(S.home)+'. Вышел в путь '+dstr(S.start)+' в '+pl(S.age0,'год','года','лет')+'. '+(S.end==='path'?'Прошёл Великий путь от Врат Поднебесной до '+cG(S.city)+' в '+pl(age(),'год','года','лет')+', ':dead?(S.cause&&!S.oldAge?S.cause.bio.replace(/ в дороге$/,'')+(S.trip?(/ в [а-яё]+$/.test(S.cause.bio.replace(/ в дороге$/,''))?'':' в пути')+', между '+cI(S.trip.a)+' и '+cI(S.trip.b):' в '+cP(S.city))+', ':S.oldAge?'Умер от старости в '+pl(age(),'год','года','лет')+' '+(S.trip?'в пути, между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', ':'Умер в пути, '+(S.trip?'между '+cI(S.trip.a)+' и '+cI(S.trip.b):'в '+cP(S.city))+', '):('Осел в городе '+cN(S.city)+' в '+pl(age(),'год','года','лет')+',')+' ')+dstr(S.day)+(S.oldAge?' '+(RITE[S.rel]||''):'');
  $('main').innerHTML='<div class="eend"><div class="panel ehero"><p class="now">Биография купца</p><h2 class="ename">'+S.name+'</h2><div class="etline"><span class="eplate">✦ '+T0[1]+'</span><small>'+up(o.n)+' · '+C[S.home].n+' · '+yr(S.start)+'–'+yr(S.day)+'</small></div>'+
  (lands.length?'<p class="elands">Купец, прошедший через земли: '+lands.join(', ')+'.</p>':'')+''+(S.end==='path'?'<img class="epath" src="assets/map/path_done.webp" alt="Карта всего пройденного пути">':'')+'<p class="elast"><i>«'+endLine+'»</i></p><p class="ebio">'+bio+'</p>'+
@@ -2612,9 +2618,9 @@ function drawScene(ts){
  else{const a=(f-0.62)/0.38;const sx=W*(east?0.9-0.8*a:0.1+0.8*a),sy=hz-Math.sin(Math.PI*a)*hz*0.7;ctx.fillStyle='#e9eef7';ctx.beginPath();ctx.arc(sx,sy,8,0,7);ctx.fill();ctx.fillStyle=st;ctx.beginPath();ctx.arc(sx+3,sy-2,7,0,7);ctx.fill()}
  const [c0,c1,c2]=TERC[ter]||TERC.desert;const X=camX;
  CQ=CITYLAYER?cityPlaces(m,W,H,dir,W*(dir<0?0.36:0.64),H*CITYB,H*CITYH):null;
- if(!artBG(ter,W,H,hz,l,dir,f)){/* пока фоны не загрузились: только земля */
- const gg=ctx.createLinearGradient(0,hz,0,H);gg.addColorStop(0,shade(c2,l));gg.addColorStop(1,shade(c0,l*0.9));ctx.fillStyle=gg;ctx.fillRect(0,hz,W,H-hz);
- }
+ /* земля под рисованными слоями: в просветах между ними холст иначе не закрашен, и отсвет костра копится кадр за кадром */
+ {const gg=ctx.createLinearGradient(0,hz,0,H);gg.addColorStop(0,shade(c2,l));gg.addColorStop(1,shade(c0,l*0.9));ctx.fillStyle=gg;ctx.fillRect(0,hz,W,H-hz)}
+ artBG(ter,W,H,hz,l,dir,f);
  /* редкие сигнальные башни вдали в Хэсийском коридоре */
  if(m.k!=='city'){const pn=ter==='corridor'?'beacon':null;/* юрты и руины уже нарисованы на фонах степи и пустыни */
   if(pn&&SPR[pn]){const sp=W*1.3,off2=X*0.5*dir,i0=Math.floor(off2/sp)-1;for(let i=i0;i<=i0+2;i++){if(hsh(i*7+3)>(pn==='beacon'?0.55:0.35))continue;const x=i*sp-off2+hsh(i)*W*0.6;prop(pn,x,H*0.79,l*0.8,1,0.55)}}}
