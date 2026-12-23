@@ -57,9 +57,9 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=91"></script>
-<script src="enc.js?v=14"></script>
-<script src="guide.js?v=8"></script>
+<script src="data.js?v=92"></script>
+<script src="enc.js?v=15"></script>
+<script src="guide.js?v=9"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -143,7 +143,7 @@ function anPrice(k,c){c=c||S.city;if(!anOK(k))return null;const cm=C[c].camel,r=
  if(k==='camel')return west?Math.round(cm*1.4):cm;
  if(k==='drom')return DROMR.includes(r)?Math.round(cm*(west?0.85:1.15)):null;
  if(k==='donkey')return Math.max(3,Math.round(cm*0.35));
- if(k==='phorse')return Math.max(4,Math.round(cm*(HORSEC.includes(c)?0.4:0.5)));
+ if(k==='phorse')return Math.max(S.nat==='turk'?3:4,Math.round(cm*(HORSEC.includes(c)?0.4:0.5)*(S.nat==='turk'?0.75:1)));
  return YAKC.includes(c)?Math.round(cm*0.6):null}
 const anSell=(k,c)=>{const p=anPrice(k,c);if(p)return Math.round(p*0.6);const cm=C[c||S.city].camel;return Math.round(cm*({camel:1,drom:1,donkey:0.35,phorse:0.5,yak:0.6}[k])*0.5)};
 const cap=()=>ANK.reduce((a,k)=>a+nA(k)*AN[k].cap,0);
@@ -198,21 +198,31 @@ function core(city,g){const bk=GI[g].base<=7,pb=bk?PBB:PB,ps=bk?PSB:PS;return Ma
 // Языковой опыт = «дни живой практики». Пороги: немного 60, сносно 300, свободно 900 (≈2,5 года в среде).
 const lvl=l=>{const x=(S.lx&&S.lx[l])||0;return x>=900?3:x>=300?2:x>=60?1:0};
 const LVLN=['не знаете','немного','сносно','свободно'];
-function cityLvl(c){let L=0;CLANG[c].forEach(l=>{L=Math.max(L,lvl(l));if(S.interp&&S.interp.langs.includes(l))L=Math.max(L,S.interp.q)});if(lvl('sog')>=2&&L<1)L=1;return L}
+function cityLvl(c){let L=0;CLANG[c].forEach(l=>{L=Math.max(L,lvl(l));if(S.interp&&S.interp.langs.includes(l))L=Math.max(L,S.interp.q)});if(L<1&&lvl('sog')>=2&&SOGE.includes(c))L=1;return L}
+// Согдийский выручает на дороге, если хотя бы один её конец лежит в землях, где на нём говорят купцы.
+const sogRoad=()=>lvl('sog')>=1&&!!S.trip&&(SOGE.includes(S.trip.a)||SOGE.includes(S.trip.b));
 const natHere=c=>CNAT[c].includes(S.nat);
 const relHere=c=>CREL[c].includes(S.rel);
 // Спред рынка: лучший продавец (свой язык, свой народ, единоверцы) продаёт по 0,92 от «ядра», а покупает не дешевле 0,98.
 function oMod(city){return (DF().sell+0.03*cityLvl(city)+(natHere(city)?0.03:0)+(relHere(city)?0.02:0))/SELLF}
 function bMod(city){return (1+0.02*(3-cityLvl(city))-(natHere(city)?0.02:0))*(S.priv&&S.priv[city]?0.97:1)}
-function buyP(g){const c=S.city;let p=core(c,g)*(S.noise[g]||1)*(S.adj[g]||1)*bMod(c)*hMod(c,'b');if(isImp(c,g)&&impMark(c,g)<=1)p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
-function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=(city?(mm?mm.n[g]:1):S.noise[g])||1;const a=(city?(mm?mm.a[g]:1):S.adj[g])||1;return Math.max(1,Math.floor(core(c,g)*n*a*SELLM*oMod(c)*(c===S.city?hMod(c,'s'):1)+0.05))}
+// Умение тюрка: кони на базаре дешевле на 8%. Множитель входит и в предел продажи, чтобы перепродажа на месте не стала выгодной.
+const perkB=g=>g==='horse'&&S.nat==='turk'?0.92:1;
+function buyP(g){const c=S.city;let p=core(c,g)*(S.noise[g]||1)*(S.adj[g]||1)*bMod(c)*perkB(g)*hMod(c,'b');if(isImp(c,g)&&impMark(c,g)<=1)p*=1+RISK[regOf(c)];return Math.max(1,Math.ceil(p-0.05))}
+function sellP(g,city){const c=city||S.city;const mm=city&&S.mk&&S.mk[city];const n=(city?(mm?mm.n[g]:1):S.noise[g])||1;const a=(city?(mm?mm.a[g]:1):S.adj[g])||1;let v=core(c,g)*n*a*SELLM*oMod(c)*(c===S.city?hMod(c,'s'):1);
+ // Товар, который продаётся в этом же городе, берут не дороже 95% его цены покупки: иначе знаток языка и земляк зарабатывал бы, не выходя с базара.
+ if((OWN[c]||[]).includes(g)||isImp(c,g)){let b=core(c,g)*n*a*bMod(c)*perkB(g)*(c===S.city?hMod(c,'b'):1);if(isImp(c,g)&&impMark(c,g)<=1)b*=1+RISK[regOf(c)];v=Math.min(v,b*0.95)}
+ return Math.max(1,Math.floor(v+0.05))}
 function worth(){let w=S.silver+S.camels*8+nA('drom')*8+nA('donkey')*3+nA('phorse')*4+nA('yak')*5-S.debt;for(const g in S.cargo)w+=S.cargo[g]*sellP(g,S.city);return fmt(w)}
-function debtLimit(){let l=40+Math.max(0,worth()+S.debt)*0.6;if(natHere(S.city))l*=1.5;return fmt(l)}
+const kinHere=c=>natHere(c)||(S.nat==='jew'&&JNET.includes(c)); // община ручается за своего у ростовщика
+function debtLimit(){let l=40+Math.max(0,worth()+S.debt)*0.6;if(kinHere(S.city))l*=1.5;return fmt(l)}
 
 function mkGet(c){S.mk=S.mk||{};let m=S.mk[c];if(!m){m={d:S.day,n:{},a:{},q:{}};G.forEach(g=>{m.n[g.id]=0.85+rnd()*0.3;m.a[g.id]=1});(IMP[c]||[]).forEach(g=>m.q[g]=IMPQ);S.mk[c]=m;return m}
  m.q=m.q||{};G.forEach(g=>{if(m.n[g.id]===undefined){m.n[g.id]=1;m.a[g.id]=1}});(IMP[c]||[]).forEach(g=>{if(m.q[g]===undefined)m.q[g]=IMPQ});
  const steps=(S.day-m.d)/30;if(steps>0){const k=Math.min(1,steps);G.forEach(g=>{let v=m.n[g.id]+(1-m.n[g.id])*0.25*k+(rnd()-0.5)*0.14*k;m.n[g.id]=Math.max(0.75,Math.min(1.25,v));m.a[g.id]=1+(m.a[g.id]-1)*Math.pow(0.5,steps)});(IMP[c]||[]).forEach(g=>{m.q[g]=Math.min(IMPQ,m.q[g]+IMPQ*k)});m.d=S.day}return m}
 function learn(c,src,lag){mkGet(c);S.known[c]=S.known[c]||{};G.forEach(g=>{S.known[c][g.id]={p:sellP(g.id,c),day:S.day-(lag||0),src}})}
+/* Умение еврея: в городе с общиной ждут письма с ценами из других таких городов. Письмо идёт как караван; более свежие сведения оно не затирает. */
+function letters(c){if(S.nat!=='jew'||!JNET.includes(c))return;JNET.forEach(x=>{if(x===c)return;const lag=Math.round(D[c][x]/27),k=S.known[x],day=k?Math.max(...Object.values(k).filter(v=>v.src!=='слух').map(v=>v.day),-1e9):-1e9;if(day<S.day-lag)learn(x,'письма общины',lag)})}
 function rollRel(nat,city){const w=Object.assign({},NAT[nat].rel);if(nat==='sog'&&SOGISL.includes(city)){w.islam=15;w.zor=(w.zor||0)-15}let tot=0;for(const k in w)tot+=Math.max(0,w[k]);let r=rnd()*tot;for(const k in w){r-=Math.max(0,w[k]);if(r<=0)return k}return Object.keys(w)[0]}
 function draftFor(city,nat){nat=nat||pick(CNAT[city]);return {city,nat,rel:rollRel(nat,city),name:pick(NAT[nat].names),age:ri(20,45)}}
 function newGame(seed){
@@ -285,11 +295,13 @@ function genOffers(){
   // заказы идут в разные стороны: каждый следующий — по другую сторону от города, чем предыдущий
   if(i>=1){const f=S.offers[i-1];const dir=(C[f.to].x-C[c].x)>0;const t2=targets.filter(k=>((C[k].x-C[c].x)>0)!==dir);if(t2.length)targets=t2}
   if(!targets.length)break;
+  if(i===0&&S.nat==='rum'&&targets.includes('CP'))targets=['CP']; // умение ромея: в Константинополь груз найдётся всегда
   const to=pick(targets),dist=D[c][to],kind=pick(['std','std','std','rush','heavy']);
   const g=pick(C[c].sells);let u=kind==='heavy'?ri(3,4):ri(1,3);if(isHead(g)&&u>3)u=3;
   let pay=fmt(u*(isHead(g)?4+dist/120:3+dist/170)*1.6),days=Math.round(dist/27*2+20);
   if(kind==='rush'){pay=fmt(pay*1.5);days=Math.round(dist/27*1.3+10)}
   if(kind==='heavy')pay=fmt(pay*1.15);
+  if(S.nat==='rum'&&(c==='CP'||to==='CP'))pay=fmt(pay*1.25);
   if(fame())pay=fmt(pay*(1+0.1*fame()));
   S.offers.push({to,u,pay,due:S.day+days,g,id:i,kind});
  }
@@ -307,6 +319,8 @@ const closedRoad=(a,b)=>!!S&&S.day>=HD(764,11,1)&&a==='DH'&&b==='LZ';
       событие pass_shut наступает на 40% пути. */
 const DET=['TF','CA',110,'steppe'],DETI=99;
 const edgeAt=i=>i===DETI?DET:E[i];
+/* Умения народов в пути: сак идёт через горы, тюрк — через степь на десятую часть быстрее. В чужом караване (попутном) скорость общая. */
+const legE=(e,conv)=>!conv&&((S.nat==='saka'&&e[3]==='mountain')||(S.nat==='turk'&&e[3]==='steppe'))?[e[0],e[1],Math.max(1,Math.round(e[2]*0.9)),e[3]]:e;
 const detourOpen=()=>!!(S&&S.city==='TF'&&closedRoad('DH','LZ'));
 const PASSES={'KU-SY':'перевал Бедель','KS-OS':'перевалы Алая'};
 const deepWinter=d=>[11,0,1].includes(mon(d));
@@ -436,7 +450,7 @@ function arrive(c,first){
   S.log.push('<b>'+dstr(S.day)+'</b> '+tx+'.');setTimeout(()=>note('Расчёт с сарбаном',tx+'.'),300)}
  if(S.gdebt>0){const d=Math.ceil(S.gdebt);S.gdebt=0;if(S.silver>=d){S.silver-=d;S.log.push('<b>'+dstr(S.day)+'</b> Расплатились с охраной за дорогу в долг: '+d+' серебра.');setTimeout(()=>note('Расчёт с охраной','В городе вы отдали охранникам долг за дорогу: '+d+' серебра. Они остаются с вами.'),400)}
   else{const g=S.guards,had=Math.floor(S.silver)>0;S.silver=0;S.guards=0;if(S.pass)S.pass.guards=0;S.log.push('<b>'+dstr(S.day)+'</b> Охране заплатить нечем, и охранники ушли.');setTimeout(()=>note('Охрана ушла',up(pl(g,'охранник','охранника','охранников'))+(had?' забрали остаток серебра в счёт долга и остались в городе:':' ушли без расчёта и остались в городе:')+' здесь они наймутся к другому каравану. Новых можно нанять в караван-сарае, когда появятся деньги.'),400)}}
- const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);
+ const mk=mkGet(c);S.noise=mk.n;S.adj=mk.a;learn(c,'вы сами',0);letters(c);
  govFail();if(!first&&S.gov&&S.gov.to===c&&(S.cargo[S.gov.g]||0)>0)setTimeout(()=>toast('Товар по поручению можно сдать: Канцелярия → Поручения',4500),600);else if(!first&&!S.gov&&C[c].big&&govOffer(c))setTimeout(()=>toast('В канцелярии есть поручение',3500),900);
  S.mapView=null;S.rumor=null;S.heard=false;S.walkN=0;S.wSeen=[];S.screen='city';S.trip=null;S.worked={};S.tab='city';fameArrive();if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
  if(!first&&S.diff!=='easy'){let v=0;for(const g in S.cargo)if(!isHead(g)&&S.cargo[g]>0&&!(S.gov&&S.gov.g===g))v+=S.cargo[g]*sellP(g,c);if(S.priv&&S.priv[c])v=0;const du=Math.min(S.silver,Math.round(v*(S.diff==='hard'?0.04:0.03)));if(du>=1){S.silver-=du;S.log.push('Ввозная пошлина при въезде: '+du+' серебра.');setTimeout(()=>toast('Ввозная пошлина: −'+du+' серебра',3500),300)}}
@@ -582,8 +596,8 @@ const EV=[
   fact:EVTX.endere.fact},
  {id:'bandits',t:EVTX.bandits.t,tag:'typ',ter:['steppe','oasis','corridor','mountain'],w:3,rep:1,
   txt:()=>EVTX.bandits.txt,
-  ch:[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
-      [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},()=>EVTX.bandits.hint[3]+(HARD()?' (около '+Math.round((1-Math.min(1,0.3+S.guards*0.08))*40)+'%)':'')]]},
+  ch:()=>[[EVTX.bandits.ch[0],()=>{S.silver-=12;return 'Вас пропускают.'},EVTX.bandits.hint[0],12],[EVTX.bandits.ch[1],()=>{let p=0.2+S.guards*0.18+(S.trip&&S.trip.conv?0.4:0)+(S.nat==='han'&&C[S.trip.b].tang&&C[S.trip.a].tang?0.15:0);if(rnd()<p)return 'Охрана отбилась, разбойники ушли ни с чем.';hurt(20);return 'Бой проигран. '+loseCargo(2)},EVTX.bandits.hint[1]],[EVTX.bandits.ch[2],()=>{S.trip.len+=3;return 'Три дня обходных троп.'},EVTX.bandits.hint[2]],
+      [EVTX.bandits.ch[3],()=>{if(rnd()<0.3+S.guards*0.08){const g=ri(14,30);S.silver+=g;S.rep=(S.rep||0)+1;return 'Главарь пал, а его люди разбежались. Из его кошеля вы взяли '+g+' серебра, и о вас пошла слава.'}return lethal(0.4,'Герой одной дороги','поединок с главарём','Пал в поединке с главарём разбойников','Вы выходите вперёд, и сабля главаря оказывается быстрее. Охрана хоронит вас у обочины и благодарит за красивую речь перед боем.',()=>{hurt(35);return 'Вас ранили, но отбили свои.'})},()=>EVTX.bandits.hint[3]+(HARD()?' (около '+Math.round((1-Math.min(1,0.3+S.guards*0.08))*40)+'%)':'')],...(S.nat==='arab'?[[PERK.arab.ch,()=>{const ar=arRoad();if(rnd()<(ar?0.8:0.5)){spirit(0,4);return PERK.arab.ok}const f=Math.min(S.silver,12);S.silver-=f;return PERK.arab.no+(f>=1?' Пришлось отдать '+fmt(f)+' серебра.':' Взять с вас нечего, и вас отпускают.')},arRoad()?'удаётся чаще всего (80%); иначе −12 серебра':'здесь арабский понимают не все (50%); иначе −12 серебра']]:[])]},
  {id:'wolves',t:EVTX.wolves.t,tag:'typ',ter:['steppe','mountain'],w:2,
   txt:()=>EVTX.wolves.txt,
   ch:[[EVTX.wolves.ch[0],()=>{S.food-=1;return 'Волки не подошли.'},EVTX.wolves.hint[0]],[EVTX.wolves.ch[1],()=>{if(S.guards>=2||(S.trip&&S.trip.conv))return S.guards>=2?'Охрана отогнала стаю.':'Охрана попутного каравана отогнала стаю.';return loseCamel()},EVTX.wolves.hint[1]]]},
@@ -634,7 +648,7 @@ const EV=[
   txt:()=>S.resc==='caravan'?'Когда надежды почти не осталось, на горизонте показываются верблюды: чужой караван идёт к воде. У них полные бурдюки.':'К вашей стоянке подъезжают всадники. Это разбойники, но у них есть вода, а у вас её нет.',
   ch:()=>S.resc==='caravan'?[
    ['Купить воду (3 серебра за день запаса)',()=>{const n=Math.min(5,maxFood(),Math.floor(S.silver/3));if(n<=0)return 'Платить нечем. Караванщик качает головой и уходит.';S.silver-=n*3;S.food+=n;S.dry=0;spirit(0,15);return 'Вам продали воды на '+pl(n,'день','дня','дней')+'. Люди пьют и не могут остановиться.'},'по 3 за день'],
-   ['Просить о помощи',()=>{const ok=rnd()<(cityLvl(S.trip.a)>=1||lvl('sog')>=1?0.75:0.4);if(ok){S.food+=2;S.dry=0;spirit(0,12);return 'Вас поняли и поделились водой на два дня. В пустыне так поступают с теми, кто в беде.'}return 'Вас не поняли или не захотели понять. Караван уходит.'}],
+   ['Просить о помощи',()=>{const ok=rnd()<(cityLvl(S.trip.a)>=1||sogRoad()?0.75:0.4);if(ok){S.food+=2;S.dry=0;spirit(0,12);return 'Вас поняли и поделились водой на два дня. В пустыне так поступают с теми, кто в беде.'}return 'Вас не поняли или не захотели понять. Караван уходит.'}],
    ['Идти своей дорогой',()=>'Караван скрывается за барханами.']]
   :[
    ['Отдать вьюк груза за воду',()=>{const ks=Object.keys(S.cargo).filter(k=>!isHead(k));if(!ks.length)return 'Отдать нечего. Всадники смеются и уезжают.';const g=cheapG();const q=takeQ(g,1);S.food+=4;S.dry=0;spirit(0,8);return 'Забрали '+fmtQ(g,q)+' ('+GI[g].n.toLowerCase()+'), оставили воды на четыре дня.'},'−1 вьюк'],
@@ -659,7 +673,7 @@ const EV=[
    mkGet(o);const bg=goods[0];const bp=fmt(goods.reduce((a,g)=>a+sellP(g,o),0)/Math.max(1,goods.length)*1.35);
    const mine=Object.keys(S.cargo).filter(g=>S.cargo[g]>=0.01);const sg=mine.length?pick(mine):null;const sp=sg?fmt(sellP(sg,t.a)*0.8):0;
    S.npc={o,lag,lag2,who:W[0],name:pick(W[1]),goods,bg,bp,sg,sp,lang,nn}},
-  txt:()=>{const n=S.npc;const common=lvl(n.lang)>=1||(S.interp&&S.interp.langs.includes(n.lang))||(lvl('sog')>=1&&n.nn!=='han');return 'Навстречу идёт караван. Ведёт его '+n.who+' <i class="pers">'+n.name+'</i> из '+cG(n.o)+(n.o!==S.trip.b?', по дороге он прошёл '+cN(S.trip.b):'')+'. Говорит по-'+({zh:'китайски',sog:'согдийски',turk:'тюркски',toch:'тохарски',saka:'сакски',ar:'арабски',fa:'персидски',gr:'гречески',syr:'сирийски'})[n.lang]+'. '+(common?'':'Общего языка у вас почти нет, объясняетесь жестами. ')},
+  txt:()=>{const n=S.npc;const common=lvl(n.lang)>=1||(S.interp&&S.interp.langs.includes(n.lang))||(sogRoad()&&n.nn!=='han');return 'Навстречу идёт караван. Ведёт его '+n.who+' <i class="pers">'+n.name+'</i> из '+cG(n.o)+(n.o!==S.trip.b?', по дороге он прошёл '+cN(S.trip.b):'')+'. Говорит по-'+({zh:'китайски',sog:'согдийски',turk:'тюркски',toch:'тохарски',saka:'сакски',ar:'арабски',fa:'персидски',gr:'гречески',syr:'сирийски'})[n.lang]+'. '+(common?'':'Общего языка у вас почти нет, объясняетесь жестами. ')},
   ch:()=>{const n=S.npc;return [
    ['Поговорить: цены, дорога, рассказы',()=>{xp(n.lang,2);spirit(0,5);return npcTalk(n)}],
    ...(n.sg?[['Продать ему '+(isHead(n.sg)?'1 голову':'1 вьюк')+' ('+GI[n.sg].n.toLowerCase()+') за '+n.sp+(S.basis[n.sg]?' ('+(n.sp>=S.basis[n.sg]?'+':'−')+Math.abs(Math.round(100*(n.sp/S.basis[n.sg]-1)))+'% к вашей цене покупки)':''),()=>{const t=takeQ(n.sg,1);const p=fmt(n.sp*t);S.silver+=p;xp(n.lang,1);return 'Продали '+gl(n.sg)+' ('+fmtQ(n.sg,t)+') за '+p+' серебра.'},(isHead(n.sg)?'−1 голова':'−1 вьюк')]]:[]),
@@ -1219,8 +1233,10 @@ function npcTalk(n){const t=S.trip;const out=[];
  if(f){S.lore[n.o+f]=1;out.push('<b>Рассказ.</b> '+n.name+' рассказывает о родном '+cP(n.o)+'. '+rt(C[n.o][f]))}
  else out.push('<b>Рассказ.</b> Всё, что он знает о '+cP(n.o)+', вы уже слышали. Вечер проходит за песнями у костра.');
  return out.join('<br>')}
+// Арабский на дороге: хотя бы один её конец — город, где говорят по-арабски.
+const arRoad=()=>!!S.trip&&[S.trip.a,S.trip.b].some(c=>CLANG[c].includes('ar'));
 function roadEvent(){const ter=S.trip.ter;const L=EV.filter(e=>e.w>0&&(e.ter.includes(ter)||e.ter.includes('any'))&&(e.rep||!S.seen[e.id])&&(!e.cond||e.cond()));if(!L.length)return null;
- const W=L.map(e=>e.w*(e.id==='bandits'?(dangerHere()?3:1)*(S.trip&&S.trip.conv?0.3:1):1));let r=rnd()*W.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i]}return L[L.length-1]}
+ const W=L.map(e=>e.w*(e.id==='bandits'?(dangerHere()?3:1)*(S.trip&&S.trip.conv?0.3:1)*(S.nat==='turk'&&ter==='steppe'?0.5:1):1));let r=rnd()*W.reduce((a,b)=>a+b,0);for(let i=0;i<L.length;i++){r-=W[i];if(r<=0)return L[i]}return L[L.length-1]}
 const endereSt=()=>{const t=S.trip;return !!(t&&(t.st||[]).some(x=>x.n==='форт Эндере'))};
 const endereNow=()=>{const t=S.trip;return !!(t&&(t.st||[]).some(x=>x.n==='форт Эндере'&&x.d===t.i))};
 function forced(){return EV.find(e=>(e.w>=20||(e.id==='endere'&&endereNow()))&&!S.seen[e.id]&&e.ter.includes(S.trip.ter)&&e.cond&&e.cond())}
@@ -1295,7 +1311,7 @@ let timer=null,speed=1;
 /* дорога без карты: в незнакомую землю без её карты караван через 2–3 дня сбивается с пути и возвращается */
 function roadKnown(a,b){return S.maps.includes(regOf(b))||S.visited.includes(b)||S.edges.includes([a,b].sort().join('-'))}
 function tryTrip(i){{const [x,y]=edgeAt(i),to=S.city===x?y:x;if(S.ban&&S.ban[to]>S.day){toast('В '+cA(to)+' вас не пустят до '+dstr(S.ban[to]));return}if(regOf(to)==='rum'&&regOf(S.city)!=='rum'&&!S.maps.includes('rum'))return}
- const [a,b,days,ter]=edgeAt(i);const to=S.city===a?b:a;const ws=[];
+ const [a,b,days,ter]=legE(edgeAt(i));const to=S.city===a?b:a;const ws=[];
  const hotD=ter==='desert'&&(summer(S.day)||summer(S.day+days)),de=dayEat(ter,hotD),need=Math.ceil(days*de-0.05),why=eatWhy(hotD),more=need>days&&why?' — '+why+', нужно около '+need:'';
  const wg=waterGap(S.city,to,days,ter),gapNeed=Math.ceil(wg.gap*de-0.05);
  if(maxFood()<gapNeed)ws.push('верблюды увезут воду только на '+pl(maxFood(),'день','дня','дней')+', а '+(wg.n?'между стоянками с водой до '+pl(gapNeed,'дня','дней','дней')+' пути':'идти около '+days)+more+'. Нужны ещё вьючные животные');
@@ -1343,7 +1359,7 @@ function startTrip(i,go){{const e0=edgeAt(i),a0=S.city,b0=e0[0]===a0?e0[1]:e0[0]
   ask('<b>Старый сарбан.</b> У ворот '+cG(a0)+' вас окликает седой сарбан с обветренным лицом: «Идёшь вдоль песков в '+cA(b0)+'? Это самая страшная дорога, какую я знаю: полтора месяца пустыни. Воду берут у колодцев и в редких оазисах, а между ними — только песок. Бери больше верблюдов, чем нужно для товара. Не жалей дня у колодца. А если можешь — иди с большим караваном.»',()=>startTrip(i,true),{yes:'Всё равно идти',no:'Проверить запасы'});return}}
 
  if(used()>cap()+1e-9){toast('Груз не помещается на животных: купите вьючных животных или продайте лишнее',4500);return}
- const [a,b,days,ter]=edgeAt(i);const from=S.city,to=from===a?b:a;
+ const [a,b,days,ter]=legE(edgeAt(i),S.nextConv);const from=S.city,to=from===a?b:a;
  if(closedRoad(from,to)||(i===DETI&&!detourOpen()))return;
  compCheckRoute(to);
  learn(from,'вы сами',0);if(S.mk[from])S.mk[from].d=S.day;S.flags.post=0;S.flags.komm=0;
@@ -1378,13 +1394,13 @@ function tick(){
   if(!S.flags.rescued&&rnd()<0.2){S.flags.rescued=1;S._rescue=1}}
  else{S.dry=0;if(S.health<100)S.health=Math.min(100,S.health+0.5)}
  const yakOK=nA('yak')>0&&nA('yak')>=S.camels;
- if(t.ter==='mountain'&&winter(S.day))hurt(yakOK?0.3:0.6);
+ if(t.ter==='mountain'&&winter(S.day))hurt((yakOK?0.3:0.6)*(S.nat==='saka'?0.5:1));
  if(nA('donkey')&&t.ter==='desert'&&summer(S.day))S.food-=0.05*nA('donkey');
  if(nA('yak')&&(t.ter==='desert'||t.ter==='oasis')&&summer(S.day)&&rnd()<0.03){setA('yak',nA('yak')-1);S.food=Math.min(S.food,maxFood());S.log.push('Як не вынес жары и пал.'+fitCargo())}
  if(t.ter==='desert'&&S.nat!=='saka'&&summer(S.day))hurt(0.3);
  if(S.cargo.horse||frH())S.food-=0.1*((S.cargo.horse||0)+frH());
  compTick();animalTick(t);
- {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&winter(S.day))df+=1;if(t.ter==='mountain'&&!yakOK)df+=0.5;if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70&&S.food>0&&S.health>0)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
+ {let df=1.5,dm=-0.3;if(t.ter==='desert'&&summer(S.day))df+=1;if(t.ter==='mountain'&&S.nat!=='saka'){if(winter(S.day))df+=1;if(!yakOK)df+=0.5}if(S.food<=0)dm-=3;if(S.fat>70)dm-=0.5;if(S.mood>=70&&S.food>0&&S.health>0)S.health=Math.min(100,S.health+0.3);spirit(df,dm);
   if(S.fat>=70)hurt(0.3);
   if(S.fat>=90&&rnd()<0.3){t.len+=1;if(!S.flags.tired){S.flags.tired=1;S.log.push('Люди и верблюды выбились из сил: караван идёт медленнее.')}}
   if(DF().mood&&S.mood<30&&S.guards>0&&rnd()<0.03*S.guards){S.guards--;if(S.pass&&S.pass.guards>0)S.pass.guards--;const tx='Недовольный охранник ушёл ночью: поутру его место у костра пустое. Говорят, он подался назад, в '+cA(t.a)+', наниматься к другим.';S.log.push('<b>'+dstr(S.day)+'</b> '+tx);S.lossTxt=tx}}
@@ -1497,7 +1513,7 @@ function effHTML(e){return Object.keys(e).filter(k=>!(k==='fat'&&!DF().fat)&&!(k
 function farCity(a,b){const d=gdist(S.city);const cs=CK.filter(k=>d[k]>=a&&d[k]<=b);return cs.length?pick(cs):null}
 function jobNote(t,b){S.log.push(t+': '+b);note(t,b)}
 function jobIncident(id){
- if(S.worked.inc||rnd()>0.22)return false;S.worked.inc=1;const c=S.city;
+ if(id==='music'||S.worked.inc||rnd()>0.22)return false;S.worked.inc=1;const c=S.city;
  if(id==='interp')return 'j_interp';
  if(id==='stall'){const k=pick(['far','news','deal','coin','fr']);
   if(k==='news'){const h=HIST.find(h=>!(S.news||{})[h.id]&&h.a>S.day&&h.a-S.day<=120&&!h.c.includes(c));if(h){S.news=S.news||{};S.news[h.id]=1;jobNote('Вести издалека','Купец из дальних краёв рассказывает за прилавком: '+h.t+' ('+h.c.map(x=>C[x].n).join(', ')+')');return true}}
@@ -1526,6 +1542,7 @@ function jobIncident(id){
 const foreignLangs=()=>Object.keys(S.lx||{}).filter(l=>LANG[l]&&lvl(l)>=1&&!CLANG[S.city].includes(l));
 const JOBS=[
  {id:'interp',n:'Толмач при посольском дворе: «Тайна трёх печатей»',d:9,pay:()=>ri(14,20)+3*foreignLangs().length,note:'Старый писец рассказывает: в большом городе у казначейства лежит договор с тремя печатями, и никто не может прочесть вторую. Каждый год в день осеннего равноденствия толмачи собираются на «ночь глиняных ключей» и передают друг другу правила чтения чужих писем. Посольский двор ищет вольного толмача. Нужно знать минимум два чужих языка.',cond:()=>C[S.city].big&&foreignLangs().length>=2,eff:{silver:'14–26',fat:-10,mood:6,xp2:5}},
+ {id:'music',n:PERK.kuch.job,d:1,pay:()=>ri(2,4)+(C[S.city].big?2:0),note:PERK.kuch.note,cond:()=>S.nat==='kuch',eff:{silver:'2–6',fat:-10,mood:10}},
  {id:'stall',n:'Торговать за прилавком у местного купца',d:10,pay:()=>ri(7,12)+(C[S.city].big?4:0),note:'Надёжно, но медленно и скучно.',eff:{silver:'7–16',hp:10,fat:-15,mood:-5,xp:10}},
  {id:'scribe',n:'Писарь и переводчик на базаре',d:8,pay:()=>ri(5,9)+4*Math.min(cityLvl(S.city),Math.max(...Object.keys(LANG).filter(l=>l!==CLANG[S.city][0]).map(lvl))),note:'Платят тем больше, чем лучше вы знаете язык рынка и ещё какой-нибудь язык.',cond:()=>cityLvl(S.city)>=2,eff:{silver:'5–21',fat:-10,xp:12,xp2:6}},
  {id:'camels',n:'Сдать вьючных животных внаём',d:10,pay:()=>Math.round(cap()*0.65),note:'Чем больше груза могут нести ваши животные, тем больше доход. Животные вернутся уставшими, зато люди отдохнут.',cond:()=>herd()>0,eff:{silver:'0,65 за вьюк груза',hp:5,fat:20,mood:5}},
@@ -1629,7 +1646,7 @@ function renderStats(){
  '<div class="sg">'+bar('Запас',IC('waterskin')+' '+(fd>0?fd+' дн.':'нет'),fpct,'#8fd3ff',lv(fc[2],fpct<40),fnote)+bar('Здоровье',h,h,'#57c7a6',lv(h<35,h<65))+(DF().fat?bar('Усталость',f,f,'#d9a441',lv(f>=70,f>=40)):'')+(DF().mood?bar('Дух каравана',m,m,'#e98fb0',lv(m<30,m<55)):'')+'</div>'+bagHTML();
 }
 /* карточка обхода через уйгуров (только в Турфане, пока коридор перерезан) */
-function detourCard(){if(!detourOpen())return '';const [,to,days]=DET;const ws=[['ban','Прямая дорога на восток перерезана тибетцами. Этот путь идёт севернее, через Бэйтин и уйгурские кочевья: долго, зато открыт.',1]];
+function detourCard(){if(!detourOpen())return '';const [,to,days]=legE(DET);const ws=[['ban','Прямая дорога на восток перерезана тибетцами. Этот путь идёт севернее, через Бэйтин и уйгурские кочевья: долго, зато открыт.',1]];
  {const n=stations('TF',to,days,'steppe').length;if(n)ws.push(['water','По пути '+pl(n,'стоянка','стоянки','стоянок')+' у кочевий: там продают воду и еду.',0])}
  if(S.food<days&&maxFood()>=days)ws.push(['water','Запасов меньше, чем дней пути: докупите провиант в караван-сарае.',1]);
  const wic=ws.map(([k,t,lv])=>'<button class="wi'+(lv>1?' bad':'')+'" data-wt="'+t.replace(/"/g,'&quot;')+'" title="'+t.replace(/"/g,'&quot;')+'" aria-label="'+t.replace(/"/g,'&quot;')+'">'+WICO[k]+'</button>').join('');
@@ -1641,7 +1658,7 @@ function renderRoads(){
  if(pending)h+='<div class="ask"><p style="margin-top:0">'+pending.text+'</p><div class="row"><button class="go" id="askY">'+(pending.lb&&pending.lb.yes||'Да')+'</button><button id="askN">'+(pending.lb&&pending.lb.no||'Отмена')+'</button></div></div>';
  if(S.screen==='city'){const c=S.city;
   h+='<div class="roads">'+E.map((e,i)=>[e,i]).filter(([e])=>e[0]===c||e[1]===c).sort((p,q)=>C[p[0][0]===c?p[0][1]:p[0][0]].lon-C[q[0][0]===c?q[0][1]:q[0][0]].lon).map(([e,i])=>{
-  const to=e[0]===c?e[1]:e[0];const ws=[];/* [иконка, текст, серьёзность] */
+  e=legE(e);const to=e[0]===c?e[1]:e[0];const ws=[];/* [иконка, текст, серьёзность] */
   if(e[3]==='mountain'&&(winter(S.day)||winter(S.day+e[2])))ws.push(['snow','Зима на перевале: холод выматывает людей, яки и бактрианы держатся лучше.',1]);
   if(passOf(c,to)&&deepWinter(S.day+Math.round(e[2]*0.4)))ws.push(['snow','С декабря по февраль '+passOf(c,to)+' часто закрывает снегом: можно застрять на неделю-другую или повернуть назад.',2]);
   if(e[3]==='desert'&&(summer(S.day)||summer(S.day+e[2]/2)))ws.push(['sun','Летний зной: запас воды тает быстрее, караван идёт ночами.',1]);
@@ -1756,7 +1773,7 @@ function knownTable(){
 /* «Расспросить о дорогах»: за монету правдивая сводка по дорогам к соседним городам */
 const TERN={desert:'пустыня',oasis:'оазисы',mountain:'горы и перевалы',steppe:'степь',corridor:'коридор вдоль гор'};
 function roadBrief(full){const c=S.city,out=[];
- E.filter(e=>e[0]===c||e[1]===c).forEach(e=>{const to=e[0]===c?e[1]:e[0],days=e[2],ter=e[3];
+ E.filter(e=>e[0]===c||e[1]===c).forEach(e=>{e=legE(e);const to=e[0]===c?e[1]:e[0],days=e[2],ter=e[3];
   const r2=[regOf(c),regOf(to)],west=r2.some(x=>x==='iraq'||x==='syria'),hotS=summer(S.day)||summer(S.day+days),winS=winter(S.day)||winter(S.day+days);
   const hot=ter==='desert'&&hotS,cold=ter==='mountain'&&winS;
   const w=[];if(hot)w.push('летний зной, идут ночами');if(cold)w.push('на перевалах зима');
@@ -1802,7 +1819,7 @@ function innAnimals(){
  '</div>'}
 function tabLend(){
  const lim=debtLimit();const room=Math.max(0,lim-S.debt);
- return '<p>Ростовщик даёт в долг под 15% сразу и ещё по 0,1% за каждый день. Вернуть можно в любом городе. Непогашенный долг вычтут из итогового состояния.'+(natHere(S.city)?' Здесь живёт ваша община ('+NAT[S.nat].pl+'), поэтому лимит в полтора раза выше.':'')+'</p>'+
+ return '<p>Ростовщик даёт в долг под 15% сразу и ещё по 0,1% за каждый день. Вернуть можно в любом городе. Непогашенный долг вычтут из итогового состояния.'+(kinHere(S.city)?' Здесь за вас ручается ваша община ('+NAT[S.nat].pl+'), поэтому лимит в полтора раза выше.':'')+'</p>'+
  '<div class="svc" style="margin-top:12px"><span>Взять в долг<small>можно ещё до '+fmt(room)+' серебра (лимит '+lim+')</small></span><div class="row">'+[20,50,100].map(n=>'<button data-borrow="'+n+'" '+(S.debt+n*1.15>lim?'disabled':'')+'>+'+n+'</button>').join('')+'</div>'+
  '<span>Вернуть долг<small>сейчас вы должны '+fmt(S.debt)+'</small></span><div class="row"><button data-repay="10" '+(S.debt>0&&S.silver>=1?'':'disabled')+'>−10</button><button data-repay="9999" '+(S.debt>0&&S.silver>=1?'':'disabled')+'>Всё, что можно</button></div></div>'+
  (S.debt>worth()+S.debt?'<p class="warn">Долг больше всего, что у вас есть.</p>':'');
@@ -1951,7 +1968,7 @@ const age=()=>S.age0+Math.floor((S.day-S.start)/365);
 function langBar(l){const x=Math.min(900,(S.lx&&S.lx[l])||0);const L=lvl(l);const lo=[0,60,300,900][L],hi=[60,300,900,900][L];const f=L>=3?100:Math.round(100*(x-lo)/(hi-lo));return '<span class="hb" style="width:90px" title="'+Math.round(x)+' из '+hi+' дней практики"><i style="width:'+f+'%"></i></span><small class="lxn">'+(L>=3?'':Math.round(x)+'/'+hi)+'</small>'}
 const UND=['вас понимают плохо','вас понимают немного','вас понимают хорошо','вас понимают отлично'];
 function plqHTML(c){const L=cityLvl(c);const bits=[CNAT[c].map(n=>NAT[n].pl).join(' и ')];if(natHere(c))bits.push('ваша община');if(relHere(c))bits.push('ваши единоверцы');bits.push(UND[L]);
- return '<details class="plq"><summary><b>'+C[c].n+'</b><small>'+bits.join(' · ')+'</small></summary><p>Здесь живут '+CNAT[c].map(n=>NAT[n].pl).join(', ')+(natHere(c)?'. Здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p><p>На этом рынке '+UND[L]+'. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2?' Согдийский выручает почти везде: на нём говорили купцы по всему пути.':'')+'</p></details>'}
+ return '<details class="plq"><summary><b>'+C[c].n+'</b><small>'+bits.join(' · ')+'</small></summary><p>Здесь живут '+CNAT[c].map(n=>NAT[n].pl).join(', ')+(natHere(c)?'. Здесь есть ваша община: цены лучше, ростовщик доверяет больше.':'.')+(relHere(c)?' Здесь есть ваши единоверцы.':'')+'</p><p>На этом рынке '+UND[L]+'. Чем лучше вы понимаете продавца, тем меньше разница между ценой покупки и продажи.'+(lvl('sog')>=2&&SOGE.includes(c)&&!CLANG[c].includes('sog')?' Вас выручает согдийский: от Чанъаня до Мерва на нём договариваются купцы разных народов.':'')+'</p></details>'}
 /* молва (сложный уровень): слава живёт по областям. Весть о поступке сразу известна в области, где он случился;
    в другие области она идёт с караванами (MOLVA.step дней на область) и слабеет (decay на область).
    Поступок в пути разносят только свои люди: сила road. Глобальный S.rep считается как раньше (итог партии);
@@ -1983,7 +2000,7 @@ function tabPeople(){
  // Карточка купца — пары «подпись / значение» в два столбца
  const pf=(k,v)=>'<div><small>'+k+'</small><b>'+v+'</b></div>';
  const prof='<div class="prof"><div class="lab">Ваш купец · '+DF().n+' уровень · '+(S.mode==='path'?'Великий путь':'Вольный купец')+'</div><h3>'+S.name+'</h3><div class="pgrid">'+
-  pf('Народ',up(NAT[S.nat].n))+pf('Возраст',pl(age(),'год','года','лет'))+pf('Родина',cN(S.home))+pf('Вера',up(REL[S.rel]))+pf('Родной язык',up(LANG[nl]))+pf('В пути',pl(S.day-S.start,'день','дня','дней')+' · '+pl(S.visited.length,'город','города','городов'))+'</div></div>';
+  pf('Народ',up(NAT[S.nat].n))+pf('Возраст',pl(age(),'год','года','лет'))+pf('Родина',cN(S.home))+pf('Вера',up(REL[S.rel]))+pf('Родной язык',up(LANG[nl]))+pf('В пути',pl(S.day-S.start,'день','дня','дней')+' · '+pl(S.visited.length,'город','города','городов'))+'</div>'+(PERK[S.nat]?'<p class="now" style="margin:8px 0 0"><b>'+PERK[S.nat].n+'.</b> '+PERK[S.nat].t+'</p>':'')+'</div>';
  // Плашка города: коротко, полный текст по нажатию
  const plq=plqHTML(c);
  // Языки: родной, здешние, начатые — строками; остальные одной строкой
@@ -2103,7 +2120,7 @@ function renderCreate(){
  '<div class="sec"><div class="lab">01 · Сложность и режим</div>'+
  (S.daily?'<p class="now">'+chalT().n+': одна судьба на всех '+chalT().now+', средний уровень. Начало пути: '+eStart+'.</p>':'<div class="ogrid g3">'+diffBtns+'</div><div class="seldesc"><b>'+dd.n+' — '+dd.t+'</b><p>'+dd.d+'</p><p class="now" style="margin:6px 0">Начало пути: <b>'+eStart+'</b>.</p><button class="lnk" data-info="diff">Подробнее об уровнях сложности →</button></div>')+
  '<div class="ogrid g2" style="margin-top:12px">'+modeBtns+'</div><div class="seldesc"><p>'+MODES[md][2]+'</p></div></div>'+
- '<div class="sec"><div class="lab">02 · Происхождение</div><div class="sub">Родной город</div><div class="chips">'+cityBtns+'</div><div class="sub">Народ</div><div class="chips">'+natBtns+'</div><p class="now">В городе '+cN(d.city)+' живут '+peoples.join(' и ')+'. Народ определяет родной язык и имя.</p><div class="sub">Вера</div><div class="chips"><span class="chip on">'+up(REL[d.rel])+'</span><button class="chip" id="rerel">Другая</button></div><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div></div>';
+ '<div class="sec"><div class="lab">02 · Происхождение</div><div class="sub">Родной город</div><div class="chips">'+cityBtns+'</div><div class="sub">Народ</div><div class="chips">'+natBtns+'</div><p class="now">В городе '+cN(d.city)+' живут '+peoples.join(' и ')+'. Народ определяет родной язык, имя и умение.</p>'+(PERK[d.nat]?'<p class="now"><b>'+PERK[d.nat].n+'.</b> '+PERK[d.nat].t+'</p>':'')+'<div class="sub">Вера</div><div class="chips"><span class="chip on">'+up(REL[d.rel])+'</span><button class="chip" id="rerel">Другая</button></div><p class="now">Выпадает по тому, во что верили люди этого народа в этих местах.</p></div></div>';
  const B='<div class="panel cb"><div class="sec" style="border-top:0;margin-top:0;padding-top:0"><div class="lab">03 · Купец</div><div class="sub">Имя</div><div class="row"><input id="nm" value="'+d.name.replace(/"/g,'')+'" maxlength="40" class="nmin"><button id="rename">Другое</button></div><p class="now">'+up(NAT[d.nat].n)+' · '+pl(d.age,'год','года','лет')+' · родной язык: '+LANG[NAT[d.nat].lang]+'. Имена вымышленные.</p></div>'+
  '<div class="fate"><button class="go big" id="begin">Начать путь</button><div class="row2"><button id="reroll">Случайная судьба</button><button id="daily">'+chalT().n+'</button></div><div class="fnote"><button class="lnk" data-info="fate">Что такое судьба и испытание?</button>'+(FEAT.seed?'<span class="seedw" id="seedw"><button class="lnk" id="seedBtn" title="Ввести код судьбы">Код судьбы: '+S.seed+'</button></span>':'')+'</div></div></div>';
  const Cc='<aside class="panel cc"><div class="cimg" style="background-image:url(assets/cities/thumb_'+d.city+'.webp)"><span>'+rg.r+' · '+rg.t+'</span></div><h3>'+cN(d.city)+'</h3><p class="now">'+rt(c.alt)+(c.tang?' · империя Тан':'')+' · '+eY+' год</p><p>'+rt(eNow(d.city))+'</p>'+

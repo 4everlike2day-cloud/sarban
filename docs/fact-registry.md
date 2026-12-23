@@ -1071,3 +1071,12 @@
 | Лулав и этрог на сасанидских еврейских печатях; звезда Давида — общий знак с XIX в. | ✅ | https://collections.penn.museum/collections/object/158616 ; https://www.cambridge.org/core/books/babylonian-jews-and-sasanian-imperialism-in-late-antiquity/rabbis-and-fire-temples/AEB0DE407526B95ECB229747E0C1346A ; https://www.jta.org/1999/08/27/ny/a-six-sided-star-is-born |
 | Слова монаха о крысах | вымысел | — |
 
+## Умения народов (v0.64.12, 23.12.2026)
+
+| Утверждение | Статус | Источник |
+|---|---|---|
+| Музыка и танцы Кучи популярны при дворах Суй и Тан | ✅ | https://govt.chinadaily.com.cn/topics/cultureandarts/treasureofthesilkroad ; https://www.csmonitor.com/1981/0507/050713.html |
+| Два письма еврейских купцов на еврейско-персидском из Дандан-Уйлика под Хотаном, ок. 790 г. | ✅ | https://invisibleeast.site.ox.ac.uk/judeo-persian ; https://languagehat.com/a-judaeo-persian-letter-from-dandan-uiliq/ |
+| Аман — обещание безопасности; восходит к покровительству (дживар) у арабских племён | ✅ | https://en.wikipedia.org/wiki/Am%C4%81n_(Islam) |
+| Согдийский как общий язык купцов — только от Чанъаня до Мерва | игровая граница | решение владельца 23.12.2026 |
+| Список городов сети писем (кроме Хотана), все числа умений | игровая условность | docs/peoples-perks.md |
