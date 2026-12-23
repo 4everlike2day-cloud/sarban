@@ -564,7 +564,7 @@ const EV=[
  {id:'stars',t:EVTX.stars.t,tag:'typ',ter:['desert','steppe'],w:2,rep:1,cond:()=>!(S.flags.stDay&&S.day-S.flags.stDay<90),
   gen:()=>{S.flags.stDay=S.day},
   txt:()=>EVTX.stars.txt,
-  ch:[[EVTX.stars.ch[0],()=>{spirit(-8,6);return 'Кто-то поёт, кто-то показывает звёзды, по которым ведут караваны. Наутро люди встают легко.'}],[EVTX.stars.ch[1],()=>{spirit(-4,0);return 'Выспались впрок.'}]]},
+  ch:[[EVTX.stars.ch[0],()=>{spirit(-8,6);const ml=!S.flags.moonTale&&(S.nat==='han'||(S.visited||[]).includes('CA'));if(ml)S.flags.moonTale=1;return ml?'Кто-то поёт, кто-то показывает звёзды, по которым ведут караваны. Погонщик, ходивший в Чанъань, рассказывает, что на луне живут заяц и жаба, а на солнце — ворон с тремя лапами. «Кто же их считал?» — спрашивают его. «Тот, кто слезть не смог», — отвечает он. Наутро люди встают легко.':'Кто-то поёт, кто-то показывает звёзды, по которым ведут караваны. Наутро люди встают легко.'}],[EVTX.stars.ch[1],()=>{spirit(-4,0);return 'Выспались впрок.'}]]},
  {id:'prayer',t:EVTX.prayer.t,tag:'typ',ter:['desert','oasis','steppe','mountain','corridor'],w:3,rep:1,cond:()=>!!S.comp&&!(S.flags.prDay&&S.day-S.flags.prDay<45),
   gen:()=>{S.flags.prDay=S.day},
   txt:()=>{const c=COMP[S.comp.rel];return up(c.w)+' на рассвете молится за караван и зовёт всех желающих.'},
