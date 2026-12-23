@@ -1053,3 +1053,21 @@
 | Чёрная птица в красном солнце на стяге из Мавандуя (ок. 168 г. до н. э.) | ✅ (число лап не проверено, в тексты не включено) | https://en.wikipedia.com/wiki/File:Sun_crow_(Western_Han_Chinese_Silk).JPG |
 | Зеркало VIII века: Чанъэ, заяц у ступы, жаба, коричное дерево; Чанъэ стала жабой | ✅ | https://jameelcentre.ashmolean.org/collection/7/10221/10223/21993 |
 | Слова старухи о барабанах, шутка торговца, разговор погонщиков | вымысел | — |
+
+## Знаки и узоры народов (v0.64.11, 23.12.2026)
+
+| Утверждение | Статус | Источник |
+|---|---|---|
+| Крылатый верблюд — облик Вашагна (Веретрагны), бога победы и покровителя путников; трон с верблюдом в доме Панджикента | ✅ | https://sogdians.si.edu/winged-camel-ewer/ |
+| Жемчужный медальон: сасанидский Иран и Согд, до Кореи | ✅ | https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2018/03/Kim_SR_15_2017_pp116_133.pdf ; https://drum.lib.umd.edu/handle/1903/25222 |
+| Крысы Хотана: предание у Сюаньцзана, 150–160 ли к западу; дощечка из Дандан-Уйлика | легенда ✅ | https://dsr.nii.ac.jp/toyobunko/VIII-5-B2-7/V-1/page/0166.html.en ; https://dsr.nii.ac.jp/toyobunko/VIII-5-B2-5/V-1/page/0360.html.en |
+| Пятиструнная пипа в пещерах Кучи; музыка Кучи при Суй и Тан | ✅ | https://govt.chinadaily.com.cn/topics/cultureandarts/treasureofthesilkroad ; https://en.wikipedia.org/wiki/Pipa |
+| Возведение кагана на войлоке, девять кругов, платок («Бэй ши», цз. 99; «Чжоу шу») | ✅ | https://24histories.com/beishi/099 ; https://ctext.org/wiki.pl?chapter=256681 |
+| Клад Бильге-кагана (2001): венец, пояс, олени; козёл на стеле | ✅ (число предметов в источниках расходится, не указываем) | https://depts.washington.edu/silkroad/museums/ubhist/turk.html ; https://isaw.nyu.edu/publications/jiaaa/Stark_JIAAA.pdf ; https://en.wikipedia.com/wiki/Kul_Tigin_stele |
+| Евангелие Рабулы: 586, Бет-Загба, таблицы-аркады с птицами, подновления | ✅ | https://gedsh.bethmardutho.org/Rabbula-Gospels ; https://asia.si.edu/?p=45325 |
+| Мшатта: аль-Валид II, зигзаг с розетками, справа нет животных | ✅ (мечеть за стеной — вероятное объяснение) | https://en.wikipedia.org/wiki/Mshatta_Facade ; https://depts.washington.edu/silkroad/cities/jordan/mshatta/mshatta.html |
+| Сенмурв: пёс, лев, павлин; штукатурка из-под Рея (вероятно, Чал-Тархан) | ✅ | https://www.britishmuseum.org/collection/object/W_1922-0308-1 ; https://www.britishmuseum.org/collection/object/W_1973-0725-1 |
+| Милиарисий Льва III, 720 г., крест на ступенях, без людей | ✅ | https://en.wikipedia.org/wiki/Miliaresion ; https://coinweek.com/coinweek-ancient-coin-series-coins-of-the-iconoclasts/ |
+| Лулав и этрог на сасанидских еврейских печатях; звезда Давида — общий знак с XIX в. | ✅ | https://collections.penn.museum/collections/object/158616 ; https://www.cambridge.org/core/books/babylonian-jews-and-sasanian-imperialism-in-late-antiquity/rabbis-and-fire-temples/AEB0DE407526B95ECB229747E0C1346A ; https://www.jta.org/1999/08/27/ny/a-six-sided-star-is-born |
+| Слова монаха о крысах | вымысел | — |
+
