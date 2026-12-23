@@ -57,9 +57,9 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=92"></script>
-<script src="enc.js?v=15"></script>
-<script src="guide.js?v=9"></script>
+<script src="data.js?v=93"></script>
+<script src="enc.js?v=16"></script>
+<script src="guide.js?v=10"></script>
 <script>
 {
 const DF=()=>DIFF[(S&&S.diff)||'normal'];
@@ -393,7 +393,7 @@ function govOffer(c){
  const big=ts.filter(k=>C[k].big);if(big.length)ts=big;
  const to=pick(ts),g=pick(gs),need=govNeed(),dist=D[c][to];
  const due=S.diff==='easy'?null:S.day+Math.max(300,Math.round(dist/27*(S.diff==='hard'?4.5:5.5))+60);
- const o={from:c,to,g,need,done:0,due,pay:fmt(60+need*4+dist/25),start:S.day};
+ const o={from:c,to,g,need,done:0,due,pay:fmt((60+need*4+dist/25)*(S.nat==='pers'?1.25:1)),start:S.day};
  S.govOf[c]={day:S.day,o};return o}
 function govTake(){const o=govOffer(S.city);if(!o)return;S.gov=Object.assign({},o);S.govSeen[S.city]=S.day;delete S.govOf[S.city];
  S.log.push('<b>'+dstr(S.day)+'</b> Взято поручение: '+GOVN[regOf(o.from)]+' '+cG(o.from)+' просит доставить в '+cA(o.to)+' '+o.need+' вьюков ('+gl(o.g)+').');
@@ -455,7 +455,7 @@ function arrive(c,first){
  S.mapView=null;S.rumor=null;S.heard=false;S.walkN=0;S.wSeen=[];S.screen='city';S.trip=null;S.worked={};S.tab='city';fameArrive();if(!first)S.log.push('<b>'+dstr(S.day)+'</b> Прибыли в '+cA(c)+'.');
  if(!first&&S.diff!=='easy'){let v=0;for(const g in S.cargo)if(!isHead(g)&&S.cargo[g]>0&&!(S.gov&&S.gov.g===g))v+=S.cargo[g]*sellP(g,c);if(S.priv&&S.priv[c])v=0;const du=Math.min(S.silver,Math.round(v*(S.diff==='hard'?0.04:0.03)));if(du>=1){S.silver-=du;S.log.push('Ввозная пошлина при въезде: '+du+' серебра.');setTimeout(()=>toast('Ввозная пошлина: −'+du+' серебра',3500),300)}}
  unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);if(!first)compArrive(c);if(!first&&S.flags.forger&&C[c].tang&&rnd()<0.25){S.flags.forger=0;const f=pay(20);S.log.push('На заставе схватили человека с поддельным гуосо, и он назвал вас. Штраф — 20 серебра.'+f);note('Подделка раскрыта','Человек с переписанным вами пропуском попался и назвал ваше имя. Штраф — 20 серебра.'+f)}
- {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=S.diff==='easy'?5:15;S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
+ {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=Math.ceil((S.diff==='easy'?5:15)*(S.nat==='aram'?0.5:1));S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
  if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');if(!first&&!S.cargoLost&&S.edges.length>=10)ach('noloss');if(!first&&HARD()&&Object.keys(REG).every(g=>repIn(g)>=3))ach('fameall');
  const done=S.freight.filter(f=>f.to===c);
  done.forEach(f=>{stAct('q');const late=S.day>f.due;const p=late?fmt(f.pay/2):f.pay;S.silver+=p;S.frDone++;if(f.army){S.rep=(S.rep||0)+(late?-2:1);S.log.push(late?'Казённый шёлк опоздал: гарнизон месяц сидел без жалованья. О вас дурно говорят в канцеляриях.':'Казённый шёлк сдан в срок: в военном ведомстве запомнили ваше имя.')}S.log.push('Фрахт доставлен в '+C[c].n+': +'+p+' серебра'+(late?' (опоздание, половина платы)':'')+'.')});
@@ -532,19 +532,19 @@ const EV=[
  {id:'fever',t:EVTX.fever.t,tag:'typ',ter:['any'],w:3,rep:1,cond:()=>HARD()&&(S.fat>50||S.health<70)&&S.day-(S.flags.feverDay||-999)>90,
   txt:()=>EVTX.fever.txt,
   ch:[[EVTX.fever.ch[0],()=>{S.flags.feverDay=S.day;passDays(2,false);S.food-=2;S.health=Math.min(100,S.health+10);return 'Два дня вы пролежали под войлоком. Жар спал, но запасы стали меньше.'},EVTX.fever.hint[0]],
-      [EVTX.fever.ch[1],()=>(S.flags.feverDay=S.day,0)||lethal(0.15,'Умер в лихорадке','болезнь в пути','Умер от лихорадки в дороге','Вы идёте, шатаясь в седле. К вечеру вас снимают с верблюда уже без сознания, а наутро караван останавливается над свежей насыпью.',()=>{hurt(18);return 'Вы дошли, но ослабли.'}),EVTX.fever.hint[1]]]},
+      [EVTX.fever.ch[1],()=>(S.flags.feverDay=S.day,0)||lethal(S.nat==='aram'?0.07:0.15,'Умер в лихорадке','болезнь в пути','Умер от лихорадки в дороге','Вы идёте, шатаясь в седле. К вечеру вас снимают с верблюда уже без сознания, а наутро караван останавливается над свежей насыпью.',()=>{hurt(S.nat==='aram'?9:18);return 'Вы дошли, но ослабли.'}),()=>S.nat==='aram'?'риск смерти 7%, −9 здоровья':EVTX.fever.hint[1]]]},
  {id:'storm2',t:EVTX.storm2.t,tag:'typ',ter:['desert'],w:2,rep:1,cond:()=>HARD()&&S.food<8,
   txt:()=>EVTX.storm2.txt,
-  ch:[[EVTX.storm2.ch[0],()=>{S.food-=2;S.trip.len+=1;return 'Буря прошла над вами. Запас воды кончается быстрее.'},EVTX.storm2.hint[0]],
-      [EVTX.storm2.ch[1],()=>lethal(0.2,'Занесён песком','буря в пустыне','Пропал в песчаной буре','Песчаная стена накрывает вас на полпути к скалам. Остальные нашли только седло и верёвку.',()=>{hurt(25);return 'Вы укрылись за скалой, но избиты песком до крови.'}),EVTX.storm2.hint[1]]]},
+  ch:[[EVTX.storm2.ch[0],()=>{S.food-=S.nat==='pers'?1:2;S.trip.len+=1;return 'Буря прошла над вами. Запас воды кончается быстрее.'},()=>S.nat==='pers'?'−1 день запасов':EVTX.storm2.hint[0]],
+      [EVTX.storm2.ch[1],()=>lethal(S.nat==='pers'?0.1:0.2,'Занесён песком','буря в пустыне','Пропал в песчаной буре','Песчаная стена накрывает вас на полпути к скалам. Остальные нашли только седло и верёвку.',()=>{hurt(S.nat==='pers'?12:25);return 'Вы укрылись за скалой, но избиты песком до крови.'}),()=>S.nat==='pers'?'риск смерти 10%, −12 здоровья':EVTX.storm2.hint[1]]]},
 
  {id:'chinacar',t:EVTX.chinacar.t,tag:'leg',ter:['any'],w:3,rep:1,cond:()=>tripIn('tarim')&&(S.flags.firecloth||S.flags.phoenix),
   txt:()=>'Навстречу идёт караван танского вельможи. Слуги замечают '+(S.flags.firecloth?'вашу огненную ткань':'ваше яйцо')+' и зовут хозяина. Тот ахает: «'+(S.flags.firecloth?'Ткань, очищаемая огнём, из страны Дацинь!':'Яйцо фэнхуана! Знак добродетельного правителя!')+'»',
   ch:()=>{const f=S.flags.firecloth?'firecloth':'phoenix';const p=f==='firecloth'?120:80;return [['Продать за '+p+' серебра',()=>{S.silver+=p;delete S.flags[f];S.flags[f+'Done']=1;S.log.push(f==='firecloth'?'Огненная ткань продана танскому вельможе вдвое дороже.':'Яйцо феникса продано танскому вельможе вдвое дороже.');return 'Вас обманули в пути, а вы вернули своё с прибылью. Вельможа счастлив.'},'+'+p+' серебра'],['Не продавать',()=>'Вельможа долго оглядывается на ваш караван.']]}},
  {id:'storm',t:EVTX.storm.t,tag:'typ',ter:['desert'],w:3,rep:1,
   txt:()=>EVTX.storm.txt,
-  ch:[[EVTX.storm.ch[0],()=>{S.food-=2;S.trip.len+=2;S.fat=Math.max(0,(S.fat||0)-20);return 'Два дня вы лежите под войлоком. Буря уходит, все целы и даже отоспались, но запасы тают.'},EVTX.storm.hint[0]],
-      [EVTX.storm.ch[1],()=>{if(rnd()<0.5){return loseCamel()+' '+loseCargo(1)}return 'Вам повезло: тропа не потерялась, вы даже выиграли день.'},EVTX.storm.hint[1]]]},
+  ch:[[EVTX.storm.ch[0],()=>{if(S.nat==='pers'){S.food-=1;S.trip.len+=1;S.fat=Math.max(0,(S.fat||0)-20);return 'Вы загодя заметили жёлтую полосу на небе и увели караван за бархан. К утру ветер стих: потерян один день, все целы и отоспались.'}S.food-=2;S.trip.len+=2;S.fat=Math.max(0,(S.fat||0)-20);return 'Два дня вы лежите под войлоком. Буря уходит, все целы и даже отоспались, но запасы тают.'},()=>S.nat==='pers'?'−1 день запасов, люди отдохнут':EVTX.storm.hint[0]],
+      [EVTX.storm.ch[1],()=>{if(rnd()<(S.nat==='pers'?0.25:0.5)){return loseCamel()+' '+loseCargo(1)}return 'Вам повезло: тропа не потерялась, вы даже выиграли день.'},()=>S.nat==='pers'?'риск 25%: потеря верблюда и вьюка':EVTX.storm.hint[1]]]},
  {id:'bones',t:EVTX.bones.t,tag:'doc',ter:['desert'],w:2,cond:()=>tripIn('east','tarim'),
   txt:()=>EVTX.bones.txt,
   ch:[[EVTX.bones.ch[0],()=>'Мрачные вехи выводят вас к колодцу.'],[EVTX.bones.ch[1],()=>{if(rnd()<0.45){S.food-=4;S.trip.len+=3;return 'Вы заблудились и три дня ищете тропу.'}S.trip.len=Math.max(S.trip.i+1,S.trip.len-2);return 'Риск оправдался: вы срезали два дня.'},EVTX.bones.hint[1]]],
@@ -661,7 +661,7 @@ const EV=[
   txt:()=>'На обочине — остатки чужого каравана. '+S._wr.txt,
   ch:()=>{const w=S._wr;return [
    ['Забрать уцелевшие тюки',()=>{const room=Math.max(0,Math.floor(cap()-used()+1e-9));const t=Math.min(w.n,room);let r=t?'Погрузили '+fmtQ(w.g,t)+': '+gl(w.g)+'.':'Места в караване нет, тюки остались лежать.';if(t)addBuy(w.g,t,1);
-     if(w.k==='plague'&&rnd()<0.5){S.health=Math.max(5,S.health-20);r+=' Вскоре у погонщиков начался жар: мор не ушёл с этого места.'}
+     if(w.k==='plague'&&rnd()<0.5){S.health=Math.max(5,S.health-(S.nat==='aram'?10:20));r+=' Вскоре у погонщиков начался жар: мор не ушёл с этого места.'}
      else if(w.k==='bandit'&&HARD()&&rnd()<0.2){S.health=Math.max(5,S.health-10);r+=' Разбойники были недалеко и вернулись. Отбились с трудом.'}
      if(S.diff!=='easy')spirit(0,-5);return r},'до '+w.n+' вьюков, товар неизвестен'],
    ['Осмотреть вещи погибших',()=>{const f=rnd()<0.6?lostFind(true):'';if(f)return f;const p=ri(2,6);S.silver+=p;return 'Среди вещей нашлось немного серебра: '+p+'.'},'может найтись что-то ценное'],
@@ -1215,15 +1215,17 @@ const evById=id=>EV.find(e=>e.id===id)||CEV.find(e=>e.id===id)||(typeof SVEV!=='
 function pickW(list){const tot=list.reduce((a,e)=>a+e.w,0);let r=rnd()*tot;for(const e of list){r-=e.w;if(r<=0)return e}return list[list.length-1]}
 const ekey=t=>[t.a,t.b].sort().join('-');
 const dangerHere=()=>S.trip&&S.danger&&S.danger[ekey(S.trip)]>S.day;
+/* умение согдийца: на дорогах востока встречные рассказывают больше и вернее */
+const sogNet=()=>S.nat==='sog'&&sogRoad();
 const NPC_TIPS=1;/* сколько товаров в наводке; на лёгком уровне будет 3 */
 function npcTalk(n){const t=S.trip;const out=[];
  const cs=[n.o,t.b].filter((v,i,a)=>a.indexOf(v)===i);const city=pick(cs);mkGet(city);
- const pool=[...new Set([...Object.keys(S.cargo),...G.map(g=>g.id)])];const gs=[];while(gs.length<NPC_TIPS&&pool.length){const g=pool.splice(Math.floor(rnd()*Math.min(pool.length,Object.keys(S.cargo).length||pool.length)),1)[0];gs.push(g)}
+ const pool=[...new Set([...Object.keys(S.cargo),...G.map(g=>g.id)])];const gs=[];while(gs.length<NPC_TIPS*(sogNet()?3:1)&&pool.length){const g=pool.splice(Math.floor(rnd()*Math.min(pool.length,Object.keys(S.cargo).length||pool.length)),1)[0];gs.push(g)}
  S.known[city]=S.known[city]||{};gs.forEach(g=>{S.known[city][g]={p:sellP(g,city),day:S.day-(city===n.o?n.lag:n.lag2),src:'караван: '+n.name}});
  out.push('<b>Цены.</b> В '+cP(city)+' '+gs.map(g=>gl(g)+' продают по '+S.known[city][g].p+' '+perU(g)).join(', ')+'. Записано в «Известные цены».');
  const ahead=E.filter(e=>(e[0]===t.b||e[1]===t.b)&&!((e[0]===t.a&&e[1]===t.b)||(e[1]===t.a&&e[0]===t.b)));
  const r=rnd();
- if(r<0.4&&ahead.length){const e=pick(ahead);const k=[e[0],e[1]].sort().join('-');const truth=rnd()<0.7;S.danger=S.danger||{};
+ if(r<0.4&&ahead.length){const e=pick(ahead);const k=[e[0],e[1]].sort().join('-');const truth=rnd()<(sogNet()?0.95:0.7);S.danger=S.danger||{};
   if(rnd()<0.6){if(truth)S.danger[k]=S.day+60;out.push('<b>Дорога.</b> Говорит, на пути '+cN(e[0])+' — '+cN(e[1])+' видели разбойников.')}
   else{if(truth)delete S.danger[k];out.push('<b>Дорога.</b> Говорит, на пути '+cN(e[0])+' — '+cN(e[1])+' сейчас спокойно.')}}
  else if(r<0.7){const mt=ahead.some(e=>e[3]==='mountain');
@@ -1392,7 +1394,7 @@ function tick(){
   if((S.cargo.horse||0)>0&&S.dry>=2&&rnd()<0.35){takeQ('horse',1);S.log.push('Пал конь от жажды.')}
   if(S.dry>=(winter(S.day)?14:7)&&rnd()<0.3)S.log.push(loseCamel());
   if(!S.flags.rescued&&rnd()<0.2){S.flags.rescued=1;S._rescue=1}}
- else{S.dry=0;if(S.health<100)S.health=Math.min(100,S.health+0.5)}
+ else{S.dry=0;if(S.health<100&&(S.health>0||S.nat!=='aram'))S.health=Math.min(100,S.health+(S.nat==='aram'?1:0.5))}
  const yakOK=nA('yak')>0&&nA('yak')>=S.camels;
  if(t.ter==='mountain'&&winter(S.day))hurt((yakOK?0.3:0.6)*(S.nat==='saka'?0.5:1));
  if(nA('donkey')&&t.ter==='desert'&&summer(S.day))S.food-=0.05*nA('donkey');

@@ -1078,5 +1078,8 @@
 | Музыка и танцы Кучи популярны при дворах Суй и Тан | ✅ | https://govt.chinadaily.com.cn/topics/cultureandarts/treasureofthesilkroad ; https://www.csmonitor.com/1981/0507/050713.html |
 | Два письма еврейских купцов на еврейско-персидском из Дандан-Уйлика под Хотаном, ок. 790 г. | ✅ | https://invisibleeast.site.ox.ac.uk/judeo-persian ; https://languagehat.com/a-judaeo-persian-letter-from-dandan-uiliq/ |
 | Аман — обещание безопасности; восходит к покровительству (дживар) у арабских племён | ✅ | https://en.wikipedia.org/wiki/Am%C4%81n_(Islam) |
+| Джурджис ибн Бахтишу, сироязычный христианский врач из Гундишапура, вызван к аль-Мансуру в 765 г. | ✅ | https://en.wikipedia.org/wiki/Bukhtishu ; https://pmc.ncbi.nlm.nih.gov/articles/PMC1676324 |
+| Персидские писцы (дабиры) — основа гражданского управления, традиция сохранилась в халифате; Ибн аль-Мукаффа — персидский секретарь (ум. 757) | ✅ | https://www.iranicaonline.org/?p=64717 ; https://iranicaonline.org/articles/correspondence-ii |
+| Согдийцы — главные караванные купцы Центральной Азии V–VIII вв.; «Старые письма» (ок. 313) с новостями компаньонам | ✅ | https://iranicaonline.org/articles/sogdian-trade ; https://sogdians.si.edu/ancient-letters/ |
 | Согдийский как общий язык купцов — только от Чанъаня до Мерва | игровая граница | решение владельца 23.12.2026 |
 | Список городов сети писем (кроме Хотана), все числа умений | игровая условность | docs/peoples-perks.md |
