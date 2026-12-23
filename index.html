@@ -40,7 +40,7 @@
   <div class="fgrid">
     <div>
       <p class="fname">Караван-баши: Хозяин Шёлкового пути</p>
-      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.11</span>.</p>
+      <p>Историческая игра о торговле на Шёлковом пути в эпоху Тан. Версия <span id="ver">v0.64.12</span>.</p>
       <p id="rateP" hidden><a href="#" id="rateA">Рейтинг купцов</a></p>
       <p class="now"><label><input type="checkbox" id="nostat"> не отправлять анонимную статистику игры</label></p>
           </div>
@@ -57,7 +57,7 @@
   <p class="copy">© 2026 SilkPass · Караван-баши. Все права защищены. Изображения и музыка созданы для проекта, в том числе с помощью нейросетей.</p>
 </footer>
 <div class="toast" id="toast"></div><div class="notes" id="notes" aria-live="polite"></div>
-<script src="data.js?v=93"></script>
+<script src="data.js?v=94"></script>
 <script src="enc.js?v=16"></script>
 <script src="guide.js?v=10"></script>
 <script>
@@ -228,7 +228,7 @@ function draftFor(city,nat){nat=nat||pick(CNAT[city]);return {city,nat,rel:rollR
 function newGame(seed){
  S={r:seed>>>0,seed:seed>>>0};
  Object.assign(S,{day:ri(20,200),start:0,city:'CA',silver:115,camels:3,donkeys:0,yaks:0,guards:1,food:20,health:100,
-  cargo:{},basis:{},visited:[],path:[],edges:[],km:0,trials:0,ach:{},flags:{},seen:{},log:[],screen:'create',tab:'city',noise:{},adj:{},trip:null,ev:null,end:null,startWorth:0,hadGuard:false,rumor:null,
+  cargo:{},basis:{},visited:[],path:[],edges:[],legs:0,km:0,trials:0,ach:{},flags:{},seen:{},log:[],screen:'create',tab:'city',noise:{},adj:{},trip:null,ev:null,end:null,startWorth:0,hadGuard:false,rumor:null,
   fat:0,mood:70,debt:0,borrowed:0,freight:[],offers:[],frDone:0,worked:{},mk:{},known:{},pass:null,lx:{},interp:null});
  S.draft=draftFor(pick(REG.east.c));S.draft.mode='path';S.city=S.draft.city;
 }
@@ -456,7 +456,7 @@ function arrive(c,first){
  if(!first&&S.diff!=='easy'){let v=0;for(const g in S.cargo)if(!isHead(g)&&S.cargo[g]>0&&!(S.gov&&S.gov.g===g))v+=S.cargo[g]*sellP(g,c);if(S.priv&&S.priv[c])v=0;const du=Math.min(S.silver,Math.round(v*(S.diff==='hard'?0.04:0.03)));if(du>=1){S.silver-=du;S.log.push('Ввозная пошлина при въезде: '+du+' серебра.');setTimeout(()=>toast('Ввозная пошлина: −'+du+' серебра',3500),300)}}
  unlock('c_'+c,C[c].n);if(!first)hNews();landSting(c);if(!first)compArrive(c);if(!first&&S.flags.forger&&C[c].tang&&rnd()<0.25){S.flags.forger=0;const f=pay(20);S.log.push('На заставе схватили человека с поддельным гуосо, и он назвал вас. Штраф — 20 серебра.'+f);note('Подделка раскрыта','Человек с переписанным вами пропуском попался и назвал ваше имя. Штраф — 20 серебра.'+f)}
  {const h=hNow(c,S.day);if(h&&h.st==='plague'&&!first){const l=Math.ceil((S.diff==='easy'?5:15)*(S.nat==='aram'?0.5:1));S.health=Math.max(1,S.health-l);S.log.push('В городе мор: люди в караване слабеют (−'+l+' здоровья).')}}
- if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');if(!first&&!S.cargoLost&&S.edges.length>=10)ach('noloss');if(!first&&HARD()&&Object.keys(REG).every(g=>repIn(g)>=3))ach('fameall');
+ if(!first){if(c==='HT')ach('south');if(c==='SY')ach('suyab');if(c==='MV')ach('mv');if(c==='HM')ach('hm');if(c==='CT')ach('ct');if(c==='DM')ach('dm');if(c==='AT')ach('at');if(c==='CP')ach('cp')}if(c==='CA'&&!first)ach('ca');if(!first&&!S.cargoLost&&(S.legs??S.edges.length)>=10)ach('noloss');if(!first&&HARD()&&Object.keys(REG).every(g=>repIn(g)>=3))ach('fameall');
  const done=S.freight.filter(f=>f.to===c);
  done.forEach(f=>{stAct('q');const late=S.day>f.due;const p=late?fmt(f.pay/2):f.pay;S.silver+=p;S.frDone++;if(f.army){S.rep=(S.rep||0)+(late?-2:1);S.log.push(late?'Казённый шёлк опоздал: гарнизон месяц сидел без жалованья. О вас дурно говорят в канцеляриях.':'Казённый шёлк сдан в срок: в военном ведомстве запомнили ваше имя.')}S.log.push('Фрахт доставлен в '+C[c].n+': +'+p+' серебра'+(late?' (опоздание, половина платы)':'')+'.')});
  if(done.length){toast('Фрахт оплачен');if(!first){const W=['Приказчик хозяина пересчитал тюки, сверил печати и отсчитал','Хозяин груза ждал у ворот: осмотрел вьюки, ощупал верёвки и выдал','Получатель долго разглядывал печати на тюках, потом кивнул и выложил'];
@@ -647,9 +647,9 @@ const EV=[
   gen:()=>{S.resc=rnd()<0.65?'caravan':'bandits'},
   txt:()=>S.resc==='caravan'?'Когда надежды почти не осталось, на горизонте показываются верблюды: чужой караван идёт к воде. У них полные бурдюки.':'К вашей стоянке подъезжают всадники. Это разбойники, но у них есть вода, а у вас её нет.',
   ch:()=>S.resc==='caravan'?[
-   ['Купить воду (3 серебра за день запаса)',()=>{const n=Math.min(5,maxFood(),Math.floor(S.silver/3));if(n<=0)return 'Платить нечем. Караванщик качает головой и уходит.';S.silver-=n*3;S.food+=n;S.dry=0;spirit(0,15);return 'Вам продали воды на '+pl(n,'день','дня','дней')+'. Люди пьют и не могут остановиться.'},'по 3 за день'],
-   ['Просить о помощи',()=>{const ok=rnd()<(cityLvl(S.trip.a)>=1||sogRoad()?0.75:0.4);if(ok){S.food+=2;S.dry=0;spirit(0,12);return 'Вас поняли и поделились водой на два дня. В пустыне так поступают с теми, кто в беде.'}return 'Вас не поняли или не захотели понять. Караван уходит.'}],
-   ['Идти своей дорогой',()=>'Караван скрывается за барханами.']]
+   ['Купить воду (3 серебра за день запаса)',()=>{const n=Math.min(5,maxFood(),Math.floor(S.silver/3));if(n<=0)return 'Платить нечем. Караванщик качает головой и уходит.';S.silver-=n*3;S.food+=n;S.dry=0;spirit(0,15);return 'Вам продали воды на '+pl(n,'день','дня','дней')+'. Люди пьют и не могут остановиться.'},'не больше чем на 5 дней'],
+   ['Просить о помощи',()=>{const ok=rnd()<(cityLvl(S.trip.a)>=1||sogRoad()?0.75:0.4);if(ok){S.food+=2;S.dry=0;spirit(0,12);return 'Вас поняли и поделились водой на два дня. В пути так поступают с теми, кто в беде.'}return 'Вас не поняли или не захотели понять. Караван уходит.'}],
+   ['Идти своей дорогой',()=>'Караван скрывается за поворотом дороги.']]
   :[
    ['Отдать вьюк груза за воду',()=>{const ks=Object.keys(S.cargo).filter(k=>!isHead(k));if(!ks.length)return 'Отдать нечего. Всадники смеются и уезжают.';const g=cheapG();const q=takeQ(g,1);S.food+=4;S.dry=0;spirit(0,8);return 'Забрали '+fmtQ(g,q)+' ('+GI[g].n.toLowerCase()+'), оставили воды на четыре дня.'},'−1 вьюк'],
    ['Отдать серебро за воду',()=>{const p=Math.min(S.silver,25);if(p<10)return 'Серебра мало. Всадники уезжают ни с чем, вода уходит с ними.';S.silver-=p;S.food+=3;S.dry=0;return 'Взяли '+fmt(p)+' серебра, оставили воды на три дня.'},'до 25 серебра'],
@@ -1412,7 +1412,7 @@ function tick(){
  if(S.health<=0){starveCause();return DF().soft?softRescue():finish('dead')}
  let ev=null;if(S._rescue&&S.health>0){S._rescue=0;ev=evById('rescue')}if(!ev&&S.lossTxt)ev=evById('loss');if(!ev&&S.stOff)ev=evById('station');if(!ev&&t.shut&&!t.back&&t.i>=Math.ceil(t.len*0.4)){t.shut=0;ev=evById('pass_shut')}if(!ev&&t.detour&&!t.back&&!t.camp&&t.i>=Math.ceil(t.len*0.45)){t.camp=1;ev=evById('uyghur_camp')}if(!ev)ev=forced();if(!ev&&rnd()<(S.diff!=='easy'&&(hNow(t.a,S.day)||hNow(t.b,S.day))&&['war','siege'].includes((hNow(t.a,S.day)||hNow(t.b,S.day)).st)?0.12:0.075))ev=roadEvent();
  if(ev){stop();if(ev.gen)ev.gen();S.evTxt=null;S.ev=ev.id;S.screen='event';sban('Событие в пути: <b>'+ev.t+'</b> — выберите действие ниже');render();setTimeout(()=>{try{document.querySelector('.panel.ev').scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}},80);return}
- if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back)S.edges.push([t.a,t.b].sort().join('-'));S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
+ if(t.i>=t.len){stop();S.flags.tired=0;S.flags.shortWarn=0;S.flags.rescued=0;S.flags.wellHint=0;S.km+=Math.round(t.len*27);if(!t.back){if(S.legs===undefined)S.legs=S.edges.length;S.edges.push([t.a,t.b].sort().join('-'));if(Object.values(S.cargo).some(q=>q>0))S.legs++}S.path.push(t.b);S.flags.hungry=0;arrive(t.b);return}
  renderTravel();renderStats();drawMap();
 }
 function choose(k){
