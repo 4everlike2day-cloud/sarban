@@ -1556,6 +1556,10 @@ function work(id){stAct('jb');
  S.log.push(j.n+': '+pl(j.d,'день','дня','дней')+', +'+p+' серебра.');toast('+'+p+' серебра');
  const inc=jobIncident(id);if(typeof inc==='string'){S.evTxt=null;S.ev=inc;S.screen='event';render();return}render();
 }
+/* что помешает довезти: нет карты земли на кратчайшем пути, зимний перевал (если выйти сегодня) */
+function frWarn(to){let c=S.city,d=0,g=0;const m=new Set(),w=[];while(c!==to&&g++<40){const e=E.find(x=>{const v=x[0]===c?x[1]:x[1]===c?x[0]:null;return v&&D[c][to]===x[2]*27+D[v][to]});if(!e)break;const v=e[0]===c?e[1]:e[0];
+  if(!roadKnown(c,v))m.add(regOf(v));if(e[3]==='mountain'&&(winter(S.day+d)||winter(S.day+d+e[2])))w[0]='на пути зимний перевал';d+=e[2];c=v}
+ if(m.size)w.unshift((m.size>1?'нет карт земель ':'нет карты земли ')+[...m].map(r=>'«'+REG[r].t+'»').join(', '));return w.join('; ')}
 function takeFreight(i){const o=S.offers[i];if(o&&o.pax){S.pax=S.pax||[];const adv=o.pax==='smug'?Math.round(o.pay*0.3):0;S.silver+=adv;S.pax.push({k:o.pax,to:o.to,pay:o.pay,due:o.due,who:o.who||null,from:S.city,day:S.day,adv});S.offers.splice(i,1);S.log.push(o.pax==='smug'?'Взялись сопроводить чужой караван в '+cA(o.to)+' за '+o.pay+'; задаток '+adv+' серебра хозяин отсчитал сразу. Тюки не открывать.':o.pax==='noble'?'Взято особое поручение: сопроводить «купца» с семьёй в '+cA(o.to)+' за '+o.pay+'. Не расспрашивайте его.':'Взято поручение посла: доставить его в '+cA(o.to)+' за '+o.pay+' до '+dstr(o.due)+'.');render();return}if(!o||!frFits(o))return;S.freight.push({to:o.to,u:o.u,pay:o.pay,due:o.due,g:o.g,from:S.city,day:S.day});S.offers.splice(i,1);S.log.push('Взят фрахт: '+unitW(o.g,o.u)+', '+gl(o.g)+', в '+cA(o.to)+' за '+o.pay+'.');render()}
 function borrow(n){if(S.debt+n>debtLimit())return;if(S.borrowDay==null)S.borrowDay=S.day;S.silver+=n;S.debt+=n*1.15;S.borrowed=1;S.log.push('Заём '+n+' серебра. Долг вырос на '+fmt(n*1.15)+'.');render()}
 function repay(n){n=Math.min(n,S.silver,S.debt);if(n<=0)return;S.silver-=n;S.debt-=n;if(S.debt<0.5){S.debt=0;S.borrowDay=null}render()}
@@ -1950,13 +1954,13 @@ const SVEV=[
 function tabWork(){
  const jobs=suspect()?[]:JOBS.filter(j=>!j.cond||j.cond());
  const fineTxt=({easy:'Опоздаете — получите половину.',normal:'Опоздаете — платы не будет и придётся заплатить штраф.',hard:'Опоздаете — платы не будет, штраф и арест при въезде в город.'})[S.diff||'normal'];
- const frCard=(o,i)=>{let tag='',what,more,fits=true;
+ const frCard=(o,i)=>{let tag='',what,more,fits=true;const warn=frWarn(o.to);
   if(o.pax==='smug'){tag='тёмное дело';what='Сопроводить чужой караван';more='Хозяин даёт своих навьюченных верблюдов с кормом, места у вас они не занимают. Что в тюках, он не говорит. За риск он сразу платит задаток — треть платы; задаток остаётся у вас, даже если караван перехватят. Риск: обыск на заставах и у ворот; если поймают — штраф, тюрьма или исправительные работы и дурная слава.'}
   else if(o.pax==='noble'){tag='особое поручение';what='Проводить «купца» с семьёй';more='Хорошо одетый «купец» просит выдать его за часть вашего каравана: в городе тревожно, у ворот ищут людей. Риск: дозоры на дороге.'}
   else if(o.pax){tag='посол';what='Проводить посла с письмом';more='Посол едет с вашим караваном. '+fineTxt}
   else{tag=o.kind==='rush'?'срочно':o.kind==='heavy'?'тяжёлый груз':'';what=unitW(o.g,o.u)+': '+gl(o.g);fits=frFits(o);
    more='Опоздаете — получите половину. '+(isHead(o.g)?'Кони идут своим ходом и места не занимают, но едят запасы: 0,1 дня на голову в день.':'Груз занимает место у ваших животных.')}
-  return '<div class="frc">'+(tag?'<div class="ftag"><span class="tag">'+tag+'</span></div>':'')+'<div class="ft">'+what+' → '+cA(o.to)+'</div><div class="fm">Плата: <b>'+o.pay+'</b> серебра<br>Срок: '+dstr(o.due).replace(/ /g,'\u00a0')+'</div><div class="frfoot"><details><summary>Подробнее</summary><p>'+more+'</p></details><div class="row">'+(fits?'':'<small class="fm">не хватает места</small>')+'<button data-fr="'+i+'" '+(fits?'':'disabled')+'>Взять</button></div></div></div>'};
+  return '<div class="frc">'+(tag?'<div class="ftag"><span class="tag">'+tag+'</span></div>':'')+'<div class="ft">'+what+' → '+cA(o.to)+'</div><div class="fm">Плата: <b>'+o.pay+'</b> серебра<br>Срок: '+dstr(o.due).replace(/ /g,'\u00a0')+(warn?'<br><span style="color:#d9a441">Учтите: '+warn+'</span>':'')+'</div><div class="frfoot"><details><summary>Подробнее</summary><p>'+more+'</p></details><div class="row">'+(fits?'':'<small class="fm">не хватает места</small>')+'<button data-fr="'+i+'" '+(fits?'':'disabled')+'>Взять</button></div></div></div>'};
  const offers=S.offers.map(frCard).join('');
  const wt=S.wkTab||'fr';
  const sub='<div class="bztabs" role="tablist">'+[['fr','Фрахт','freight'],['job','Подработка','job']].map(([v,t,ic])=>'<button data-wk="'+v+'" class="'+(wt===v?'on':'')+'" role="tab" aria-selected="'+(wt===v)+'">'+tIco(ic)+t+'</button>').join('')+'</div>';
