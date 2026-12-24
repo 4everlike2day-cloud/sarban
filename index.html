@@ -2070,7 +2070,7 @@ function travelActs(){const t=S.trip;const p=waterChance();const lbl=p>=0.7?'ш�
  if(DF().fat)B.push('<button id="rd" '+(S.flags.rd===S.day?'disabled':'')+'><b>Днёвка</b><small>+1 день, отдых</small></button>');
  B.push('<button id="sw" '+(S.flags.sw===S.day?'disabled':'')+'><b>Добыть провиант</b><small>+½ дня, '+lbl+'</small></button>');
  if(S.diff==='hard'&&ANK.reduce((a,k)=>a+nA(k),0)>1)B.push('<button id="slg" class="neg"><b>Забить скот</b><small>мясо, −1 животное</small></button>');
- B.push('<button id="tb" class="neg"><b>Повернуть назад</b><small>в '+C[t.a].n+'</small></button>');
+ B.push('<button id="tb" class="neg"><b>Повернуть назад</b><small>в '+(ACC[t.a]||C[t.a].n)+'</small></button>');
  return '<div class="acts2">'+B.join('')+'</div>'}
 function waterChance(){const t=S.trip;let p={oasis:.85,corridor:.55,steppe:.6,mountain:.7,desert:.25}[t.ter]||.5;
  if(summer(S.day))p*=t.ter==='mountain'?1.1:0.6;if(winter(S.day)&&t.ter==='mountain')p=Math.max(p,0.9);if([2,3,4].includes(mon(S.day)))p*=1.15;
